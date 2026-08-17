@@ -1,0 +1,7 @@
+# One Solana wallet per line. Duplicate addresses are discarded at startup.
+2CQgjcdNEo7WtbQLpJTAVcC3Ga61pNvRDTgP5grzctFG
+H8UKNvUeaqpVT7DZ8TXJVreSQEXDjTA7fEv8hjD3FzHm
+6szYcVRMxwBWM9z4FLjufqw2Ce66d1C328bgSXkgncxv
+FcvvJvHU1jk5Y5JqjsuoSwzqgiqTAdxmzbggYmVQWJMD
+9ryBR3SnxgGPhWsKvsfxuNHUCTt6tSpLe8wrKCShXLaq
+[redacted-vanity-address]

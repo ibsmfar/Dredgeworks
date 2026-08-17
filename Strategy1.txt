@@ -1,0 +1,93 @@
+KILL TRENCHES — STRATEGY 1
+
+Status
+
+Forward-paper hypothesis only. This is not validated edge and is not authorized for
+real-capital deployment.
+
+Objective
+
+Harvest the brief upward window in adversarial Pump.fun launches, then leave before
+the operator or bundled supply unloads. The goal is not to identify good coins or
+hold investments. It is to repeat small, survivable harvests beneath the ice.
+
+Candidate selection
+
+1. Observe 2CQ buying a newly launched Pump.fun coin.
+2. Reject Mayhem coins.
+3. Require the named deployer to have previously launched at least one coin that
+   reached $15,000 market cap.
+4. At coin age seven seconds, require at least one non-2CQ buy during the preceding
+   one second.
+
+Entry
+
+- The decision cannot occur before both the 2CQ buy is observable and the coin is
+  seven seconds old.
+- Model one additional second for transaction construction and landing.
+- A normal entry therefore occurs around eight seconds after launch.
+- Enter only while the bonding curve remains active and the required flow is still
+  observable.
+
+Primary exit
+
+- Hard-stop trigger: -8% from entry.
+- If price reaches +15%, arm a trailing exit.
+- Once armed, sell after a 15% pullback from the highest observed price.
+- Maximum holding time: 60 seconds.
+- Model one second of sell latency.
+- The -8% stop is a trigger, not a guaranteed fill. Bundle unloads can gap the
+  realized exit substantially lower.
+
+Secondary paper exit
+
+- After +15%, allow a 30% pullback and exit completely at 3x.
+- This underperformed the primary exit historically but retained the rare large
+  winner and is worth observing as a separate paper arm.
+
+Sizing
+
+- Begin forward testing at 0.01-0.025 SOL per attempt.
+- Increase only after real shadow fills confirm latency, fees and gap behavior.
+- Preliminary capacity ceiling: the smaller of 0.15 SOL or 0.5% of the entry
+  virtual quote reserve.
+- Experimental hard upper bound: 0.20 SOL.
+- Do not use the combined-sample mathematical optimum near 0.325 SOL; it consumed
+  too much edge and depended heavily on the unusually strong early sample.
+
+Historical replay result
+
+- 33 qualifying trades using equal $1 stakes.
+- Total modeled net profit: $1.05 on $33 of cumulative turnover.
+- Average modeled net return: +3.18% per attempt.
+- Assumptions: 4% all-in round-trip cost and one-second latency each way.
+- Early sample: six trades, +8.30% average.
+- Later sample: 27 trades, +2.04% average.
+- Worst realized replay fills: -16.8% and -21.4% despite the -8% trigger.
+
+What the ablations showed
+
+- Neither deployer history nor recent buying: -5.88% per attempt.
+- Deployer history alone: -2.93%.
+- Recent buying alone: -3.60%.
+- Both together: +3.18%.
+
+The historical pocket exists only at the intersection of both filters. The sample
+is small and was found through repeated analysis, so forward performance may vanish.
+
+Rejected or weaker variants
+
+- A -2% hard-stop trigger lost 1.97% per attempt by firing on normal volatility.
+- A 2x exit was approximately flat.
+- Recovering principal at 2x and running the remainder averaged +1.36%.
+- The 3x/30% runner averaged +2.66%.
+- Exiting on the named deployer's visible sales lost money. It cannot detect supply
+  hidden across operator-controlled or bundled wallets.
+
+Central unresolved risk
+
+The current selector depends on 2CQ. If that actor rotates wallets, the signal is
+lost. 2CQ must be treated as a temporary teacher: infer the launch heuristics it is
+using, replace the address dependency with observable conditions, and improve the
+strategy using forward data. In many cases 2CQ has already exited before this
+strategy enters, so this is not direct copy-trading.

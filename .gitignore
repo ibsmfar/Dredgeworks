@@ -1,0 +1,13 @@
+/.env
+/data/
+/target/
+/watcher/target/
+/.venv/
+/secrets/
+/analysis/artifacts/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store

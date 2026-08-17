@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: killtrenches-analysis
+Version: 0.1.0
+Summary: Leakage-safe behavioural research pipeline for Kill Trenches
+Requires-Python: >=3.10
+Requires-Dist: hdbscan<0.9,>=0.8.40
+Requires-Dist: numpy<3,>=1.26
+Requires-Dist: scikit-learn<2,>=1.5
+Requires-Dist: solders<1,>=0.26
+Requires-Dist: zstandard<1,>=0.23
+Provides-Extra: dev
+Requires-Dist: ruff<1,>=0.12; extra == "dev"

@@ -1,0 +1,308 @@
+use std::{env, path::PathBuf, time::Duration};
+
+use anyhow::{Context, Result, bail};
+
+#[derive(Clone, Debug)]
+pub struct Config {
+    pub api_base: String,
+    pub api_key: Option<String>,
+    pub helius_wss_url: String,
+    pub helius_rpc_url: String,
+    pub dexscreener_api_base: String,
+    pub max_candidate_pools: usize,
+    pub max_exact_candidates: usize,
+    pub max_helius_credits: f64,
+    pub database_path: PathBuf,
+    pub report_dir: PathBuf,
+    pub poll_interval: Duration,
+    pub observer_interval: Duration,
+    pub request_spacing: Duration,
+    pub radar_limit: usize,
+    pub observer_batch_size: usize,
+    pub entry_profiles: Vec<EntryProfile>,
+    pub discovery_min_buy_share: f64,
+    pub discovery_min_buy_delta_usd: f64,
+    pub discovery_min_buy_mcap_ratio: f64,
+    pub max_candidate_mcap_usd: f64,
+    pub flow_window: Duration,
+    pub flow_bucket: Duration,
+    pub min_entry_mcap_usd: f64,
+    pub max_entry_mcap_usd: f64,
+    pub min_liquidity_usd: f64,
+    pub starting_balance_usd: f64,
+    pub notional_usd: f64,
+    pub entry_slippage_bps: f64,
+    pub exit_slippage_bps: f64,
+    pub round_trip_fee_bps: f64,
+    pub hard_stop_loss_pct: f64,
+    pub probe_fraction: f64,
+    pub probe_scale_trigger_pct: f64,
+    pub probe_scale_confirmation: Duration,
+    pub exit_fast_window: Duration,
+    pub exit_fast_bucket: Duration,
+    pub exit_min_sell_share: f64,
+    pub exit_min_net_sell_usd: f64,
+    pub exit_min_net_sell_liquidity_ratio: f64,
+    pub exit_min_active_buckets: usize,
+    pub exit_negative_confirmation: Duration,
+    pub exit_buy_exhaustion_ratio: f64,
+    pub exit_exhaustion_max_buy_share: f64,
+    pub exit_exhaustion_confirmation: Duration,
+    pub runner_scaleout_trigger_pct: f64,
+    pub runner_scaleout_fraction: f64,
+    pub runner_exhaustion_confirmation: Duration,
+    pub metric_persist_interval: Duration,
+    pub max_hold: Duration,
+    pub candidate_timeout: Duration,
+    pub cooldown: Duration,
+    pub radar_retention: Duration,
+    pub observer_retention: Duration,
+    pub runner_thresholds_pct: Vec<f64>,
+}
+
+#[derive(Clone, Debug)]
+pub struct EntryProfile {
+    pub id: u32,
+    pub name: &'static str,
+    pub discovery_pulses: u32,
+    pub buy_floor_usd: f64,
+    pub liquidity_fraction: f64,
+    pub buy_cap_usd: f64,
+    pub min_buy_share: f64,
+    pub confirmation_seconds: u64,
+    pub min_active_buckets: usize,
+    pub max_single_batch_share: f64,
+    pub min_price_return_pct: f64,
+    pub max_runup_pct: f64,
+}
+
+impl EntryProfile {
+    pub fn minimum_buy_volume(&self, liquidity_usd: f64) -> f64 {
+        self.buy_floor_usd
+            .max((liquidity_usd * self.liquidity_fraction).min(self.buy_cap_usd))
+    }
+}
+
+impl Config {
+    pub fn from_env() -> Result<Self> {
+        let poll_seconds = parse_u64("S4_POLL_SECONDS", 30)?;
+        let api_key = env::var("JUPITER_API_KEY")
+            .ok()
+            .filter(|key| !key.trim().is_empty());
+        // Keyless access is 0.5 RPS; a free key raises it to 1 RPS.
+        let default_spacing_ms = if api_key.is_some() { 1_100 } else { 2_100 };
+        let request_spacing_ms = parse_u64("S4_REQUEST_SPACING_MS", default_spacing_ms)?;
+
+        let helius_wss_url = env::var("SOLANA_WSS_URL")
+            .context("SOLANA_WSS_URL is required for exact candidate flow")?;
+        let derived_rpc_url = if let Some(rest) = helius_wss_url.strip_prefix("wss://") {
+            format!("https://{rest}")
+        } else if let Some(rest) = helius_wss_url.strip_prefix("ws://") {
+            format!("http://{rest}")
+        } else {
+            bail!("SOLANA_WSS_URL must begin with wss:// or ws://");
+        };
+
+        let config = Self {
+            api_base: env::var("S4_JUPITER_API_BASE")
+                .unwrap_or_else(|_| "https://api.jup.ag/tokens/v2".into()),
+            api_key,
+            helius_wss_url,
+            helius_rpc_url: env::var("SOLANA_RPC_URL").unwrap_or(derived_rpc_url),
+            dexscreener_api_base: env::var("S4_DEXSCREENER_API_BASE")
+                .unwrap_or_else(|_| "https://api.dexscreener.com".into()),
+            max_candidate_pools: parse_usize_range("S4_MAX_CANDIDATE_POOLS", 1, 1, 4)?,
+            max_exact_candidates: parse_usize_range("S4_MAX_EXACT_CANDIDATES", 8, 1, 100)?,
+            max_helius_credits: parse_f64("S4_MAX_HELIUS_CREDITS", 100_000.0)?,
+            database_path: env::var("S4_PAPER_DB_PATH")
+                .map(PathBuf::from)
+                .unwrap_or_else(|_| PathBuf::from("./data/strategy4_helius_live_paper.sqlite")),
+            report_dir: env::var("S4_REPORT_DIR")
+                .map(PathBuf::from)
+                .unwrap_or_else(|_| PathBuf::from("./data/strategy4_helius_live_report")),
+            poll_interval: Duration::from_secs(poll_seconds),
+            observer_interval: Duration::from_secs(parse_u64("S4_OBSERVER_INTERVAL_SECONDS", 60)?),
+            request_spacing: Duration::from_millis(request_spacing_ms),
+            radar_limit: parse_usize_range("S4_RADAR_LIMIT", 100, 1, 100)?,
+            observer_batch_size: parse_usize_range("S4_OBSERVER_BATCH_SIZE", 100, 1, 100)?,
+            entry_profiles: vec![default_profile()],
+            discovery_min_buy_share: parse_f64("S4_DISCOVERY_MIN_BUY_SHARE", 0.55)?,
+            discovery_min_buy_delta_usd: parse_f64("S4_DISCOVERY_MIN_BUY_DELTA_USD", 250.0)?,
+            discovery_min_buy_mcap_ratio: parse_f64("S4_DISCOVERY_MIN_BUY_MCAP_RATIO", 0.005)?,
+            max_candidate_mcap_usd: parse_f64("S4_MAX_CANDIDATE_MCAP_USD", 10_000_000.0)?,
+            flow_window: Duration::from_secs(parse_u64("S4_FLOW_WINDOW_SECONDS", 300)?),
+            flow_bucket: Duration::from_secs(parse_u64("S4_FLOW_BUCKET_SECONDS", 15)?),
+            min_entry_mcap_usd: parse_f64("S4_MIN_ENTRY_MCAP_USD", 150_000.0)?,
+            max_entry_mcap_usd: parse_f64("S4_MAX_ENTRY_MCAP_USD", 10_000_000.0)?,
+            min_liquidity_usd: parse_f64("S4_MIN_LIQUIDITY_USD", 0.0)?,
+            starting_balance_usd: parse_f64("S4_STARTING_BALANCE_USD", 500.0)?,
+            notional_usd: parse_f64("S4_NOTIONAL_USD", 100.0)?,
+            entry_slippage_bps: parse_f64("S4_ENTRY_SLIPPAGE_BPS", 50.0)?,
+            exit_slippage_bps: parse_f64("S4_EXIT_SLIPPAGE_BPS", 50.0)?,
+            round_trip_fee_bps: parse_f64("S4_ROUND_TRIP_FEE_BPS", 30.0)?,
+            hard_stop_loss_pct: parse_f64("S4_HARD_STOP_LOSS_PCT", 15.0)?,
+            probe_fraction: parse_f64("S4_PROBE_FRACTION", 0.20)?,
+            probe_scale_trigger_pct: parse_f64("S4_PROBE_SCALE_TRIGGER_PCT", 20.0)?,
+            probe_scale_confirmation: Duration::from_secs(parse_u64(
+                "S4_PROBE_SCALE_CONFIRMATION_SECONDS",
+                30,
+            )?),
+            exit_fast_window: Duration::from_secs(parse_u64("S4_EXIT_FAST_WINDOW_SECONDS", 30)?),
+            exit_fast_bucket: Duration::from_secs(parse_u64("S4_EXIT_FAST_BUCKET_SECONDS", 5)?),
+            exit_min_sell_share: parse_f64("S4_EXIT_MIN_SELL_SHARE", 0.53)?,
+            exit_min_net_sell_usd: parse_f64("S4_EXIT_MIN_NET_SELL_USD", 2_000.0)?,
+            exit_min_net_sell_liquidity_ratio: parse_f64(
+                "S4_EXIT_MIN_NET_SELL_LIQUIDITY_RATIO",
+                0.05,
+            )?,
+            exit_min_active_buckets: parse_usize_range("S4_EXIT_MIN_ACTIVE_BUCKETS", 2, 1, 20)?,
+            exit_negative_confirmation: Duration::from_secs(parse_u64(
+                "S4_EXIT_NEGATIVE_CONFIRMATION_SECONDS",
+                30,
+            )?),
+            exit_buy_exhaustion_ratio: parse_f64("S4_EXIT_BUY_EXHAUSTION_RATIO", 0.70)?,
+            exit_exhaustion_max_buy_share: parse_f64("S4_EXIT_EXHAUSTION_MAX_BUY_SHARE", 0.50)?,
+            exit_exhaustion_confirmation: Duration::from_secs(parse_nonnegative_u64(
+                "S4_EXIT_EXHAUSTION_CONFIRMATION_SECONDS",
+                90,
+            )?),
+            runner_scaleout_trigger_pct: parse_f64("S4_RUNNER_SCALEOUT_TRIGGER_PCT", 0.0)?,
+            runner_scaleout_fraction: parse_f64("S4_RUNNER_SCALEOUT_FRACTION", 0.50)?,
+            runner_exhaustion_confirmation: Duration::from_secs(parse_u64(
+                "S4_RUNNER_EXHAUSTION_CONFIRMATION_SECONDS",
+                90,
+            )?),
+            metric_persist_interval: Duration::from_secs(parse_u64(
+                "S4_METRIC_PERSIST_SECONDS",
+                5,
+            )?),
+            max_hold: Duration::from_secs(parse_u64("S4_MAX_HOLD_SECONDS", 10_800)?),
+            candidate_timeout: Duration::from_secs(parse_u64("S4_CANDIDATE_TIMEOUT_SECONDS", 300)?),
+            cooldown: Duration::from_secs(parse_u64("S4_COOLDOWN_SECONDS", 3_600)?),
+            radar_retention: Duration::from_secs(parse_u64("S4_RADAR_RETENTION_DAYS", 3)? * 86_400),
+            observer_retention: Duration::from_secs(
+                parse_u64("S4_OBSERVER_RETENTION_HOURS", 6)? * 3_600,
+            ),
+            runner_thresholds_pct: parse_f64_list("S4_RUNNER_THRESHOLDS_PCT", "20,30,50,100")?,
+        };
+        if config.min_entry_mcap_usd > config.max_entry_mcap_usd {
+            bail!("S4_MIN_ENTRY_MCAP_USD cannot exceed S4_MAX_ENTRY_MCAP_USD");
+        }
+        if config.max_candidate_mcap_usd > config.max_entry_mcap_usd {
+            bail!("S4_MAX_CANDIDATE_MCAP_USD cannot exceed S4_MAX_ENTRY_MCAP_USD");
+        }
+        if config.discovery_min_buy_mcap_ratio > 1.0 {
+            bail!("S4_DISCOVERY_MIN_BUY_MCAP_RATIO cannot exceed 1.0");
+        }
+        if config.exit_min_sell_share > 1.0
+            || config.exit_min_net_sell_liquidity_ratio > 1.0
+            || config.exit_buy_exhaustion_ratio > 1.0
+            || config.exit_exhaustion_max_buy_share > 1.0
+            || config.runner_scaleout_fraction > 1.0
+        {
+            bail!("Strategy 4 exit ratios and shares cannot exceed 1.0");
+        }
+        if config.hard_stop_loss_pct < 0.0 {
+            bail!("S4_HARD_STOP_LOSS_PCT cannot be negative");
+        }
+        if config.starting_balance_usd <= 0.0 {
+            bail!("S4_STARTING_BALANCE_USD must be greater than zero");
+        }
+        if config.notional_usd > config.starting_balance_usd {
+            bail!("S4_NOTIONAL_USD cannot exceed S4_STARTING_BALANCE_USD");
+        }
+        if !(0.0 < config.probe_fraction && config.probe_fraction <= 1.0) {
+            bail!("S4_PROBE_FRACTION must be greater than 0 and at most 1");
+        }
+        if config.probe_scale_trigger_pct < 0.0 {
+            bail!("S4_PROBE_SCALE_TRIGGER_PCT cannot be negative");
+        }
+        Ok(config)
+    }
+}
+
+pub(crate) fn default_profile() -> EntryProfile {
+    EntryProfile {
+        id: 1,
+        name: "balanced",
+        discovery_pulses: 4,
+        buy_floor_usd: 5_000.0,
+        liquidity_fraction: 0.05,
+        buy_cap_usd: 20_000.0,
+        min_buy_share: 0.50,
+        confirmation_seconds: 75,
+        min_active_buckets: 3,
+        max_single_batch_share: 0.40,
+        min_price_return_pct: 2.0,
+        max_runup_pct: 30.0,
+    }
+}
+
+fn parse_f64_list(name: &str, default: &str) -> Result<Vec<f64>> {
+    let value = env::var(name).unwrap_or_else(|_| default.to_owned());
+    let mut values = value
+        .split(',')
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(|value| {
+            value
+                .parse::<f64>()
+                .with_context(|| format!("invalid {name} value: {value}"))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    values.retain(|value| value.is_finite() && *value > 0.0);
+    values.sort_by(f64::total_cmp);
+    values.dedup();
+    if values.is_empty() {
+        bail!("{name} must contain at least one positive number");
+    }
+    Ok(values)
+}
+
+fn parse_u64(name: &str, default: u64) -> Result<u64> {
+    let value = env::var(name)
+        .ok()
+        .map(|value| value.parse::<u64>())
+        .transpose()
+        .with_context(|| format!("{name} must be a positive integer"))?
+        .unwrap_or(default);
+    if value == 0 {
+        bail!("{name} must be greater than zero");
+    }
+    Ok(value)
+}
+
+fn parse_nonnegative_u64(name: &str, default: u64) -> Result<u64> {
+    env::var(name)
+        .ok()
+        .map(|value| value.parse::<u64>())
+        .transpose()
+        .with_context(|| format!("{name} must be a non-negative integer"))
+        .map(|value| value.unwrap_or(default))
+}
+
+fn parse_f64(name: &str, default: f64) -> Result<f64> {
+    let value = env::var(name)
+        .ok()
+        .map(|value| value.parse::<f64>())
+        .transpose()
+        .with_context(|| format!("{name} must be a number"))?
+        .unwrap_or(default);
+    if !value.is_finite() || value < 0.0 {
+        bail!("{name} must be a finite non-negative number");
+    }
+    Ok(value)
+}
+
+fn parse_usize_range(name: &str, default: usize, min: usize, max: usize) -> Result<usize> {
+    let value = env::var(name)
+        .ok()
+        .map(|value| value.parse::<usize>())
+        .transpose()
+        .with_context(|| format!("{name} must be an integer"))?
+        .unwrap_or(default);
+    if !(min..=max).contains(&value) {
+        bail!("{name} must be between {min} and {max}");
+    }
+    Ok(value)
+}

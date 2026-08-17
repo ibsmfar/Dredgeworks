@@ -1,0 +1,84 @@
+# Strategy 3: Copytrading Attention Wallets
+
+Status: backburner.
+
+Core idea:
+- Monitor known attention wallets.
+- Buy after their first buy on a coin.
+- Do not chase repeat buys on the same wallet/mint in the same day.
+- Exit fast: either take profit, hard stop, trailing pullback, or timeout.
+- Goal is not to worship wallets; goal is to infer which wallet decisions create exploitable follower flow.
+
+Wallets that mattered most in the 50-day replay:
+- runitbackghost: Bf4zji6S979QySiGNjPJ2VMZ5i2SRVtAzfx8QUBScJm6
+- frankdegod: 498g1rVnFcnjBjpfw1xyqA1WvgQXUU8RWuELjxkjAayQ
+- solstice: 4ugDhHJ8XDXAeABmrNmGffFaLbJb9BkPyiFGVSV9ocwo
+
+Best tested setup:
+- Position size: 1 SOL.
+- Entry: next-slot modeled entry after observed wallet buy.
+- Network/tip cost: 0.002 SOL round trip.
+- One entry max per wallet/mint/day.
+- PumpSwap only in the modeled replay.
+
+Chosen rules:
+- frankdegod: only follow source buys >= 5 SOL-equivalent; exit at +30%, -8%, or 120s timeout.
+- runitbackghost: only follow source buys >= 0.5 SOL-equivalent; exit after 8% trailing pullback, -8%, or 300s timeout.
+- solstice: promising but sample too small to trust.
+
+50-day combined result for frankdegod + runitbackghost:
+- Trades: 362.
+- Wins: 155.
+- Win rate: 42.82%.
+- Total modeled P&L: +11.887 SOL.
+- Average return per trade: +3.28%.
+- Profit factor: 1.65.
+- Max modeled drawdown: -1.416 SOL.
+- Implied EV at 1 SOL size: about +0.0328 SOL per trade.
+
+Risk/reward profile:
+- Average win: about +17.7%.
+- Average loss: about -7.5%.
+- Losses happen more often than wins.
+- Winners were roughly 2.35x larger than losers.
+- Break-even win rate was roughly 29.8%.
+
+Key learned insights:
+- Blind copytrading is not edge.
+- Wallet identity is fragile; the wallet can change, decay, or become crowded.
+- Source buy size mattered materially.
+- Repeated buys on the same coin should not be treated as independent signals.
+- frankdegod was the cleaner signal across the 50-day sweep.
+- runitbackghost was positive overall but regime-dependent; most strength came from the recent window.
+- pow and some other obvious attention wallets were negative after realistic latency/cost assumptions.
+- Known attention alone is insufficient; some attention is exit liquidity for the source wallet.
+- The real question is not "which wallet bought?" but "what observable conditions made this buy likely to attract profitable downstream flow?"
+
+Validation split:
+- frankdegod stayed positive in both prior-43-day and recent-7-day windows.
+- runitbackghost was weak/negative in the prior window and strong in the recent window.
+- combined results looked good, but were improved heavily by the recent runitbackghost regime.
+- solstice had only 6 usable PumpSwap replay trades, so no serious conclusion.
+
+Major caveats:
+- Backtest assumes modeled next-slot entry, not guaranteed live latency.
+- Historical timestamps are not precise enough to prove exact live observation timing.
+- Failed sends, quote drift, route differences, and sell inclusion latency were not fully priced.
+- Pool replay was PumpSwap only; other venues were deferred.
+- SOL/USD was held fixed at 78 for SOL-equivalent sizing.
+- This should be paper traded before any real capital.
+
+Backburner direction:
+- If resumed, start with frankdegod as the primary paper-trade arm.
+- Keep runitbackghost behind a regime filter; do not run it blindly.
+- Continue logging rejected wallet buys to learn what should be ignored.
+- Add live latency fields: observation delay, quote delay, send delay, confirmation delay.
+- Test whether source buy size, coin liquidity, recent volume, market cap, and wallet's own sell timing explain the winners.
+- The strategic objective remains extracting the heuristic, not depending on the wallet.
+
+Artifacts:
+- 50-day report: analysis/artifacts/strategy3_50d_backtest/report.json
+- 50-day outcomes: analysis/artifacts/strategy3_50d_backtest/outcomes.csv
+- 50-day summary: analysis/artifacts/strategy3_50d_backtest/summary.csv
+- Wallet list: watcher/wallets_strategy3_50d.csv
+- Earlier 7-day replay note: STRATEGY3_COPYTRADE_REPLAY.md

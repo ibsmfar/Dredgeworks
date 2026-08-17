@@ -1,0 +1,20 @@
+KILL TRENCHES — MAIN OBJECTIVES
+
+1. INFER 2CQ'S DECISION HEURISTICS
+
+Use 2CQ as a labeled example of a sophisticated selector: determine which
+observable launch conditions cause it to choose a coin while rejecting hundreds of
+others. The objective is to reproduce the durable parts of its decision process—not
+to depend on its address or copy its transaction after it becomes visible. The
+system must remain useful if 2CQ changes wallets, divides activity across wallets,
+or disappears entirely.
+
+2. IMPROVE STRATEGY 1
+
+Improve the current adversarial new-launch harvesting strategy: candidate
+selection, entry timing, execution assumptions, runner behavior, escape rules and
+cost control. Every change must be evaluated using causal information, realistic
+latency, gap-through losses, total portfolio expectancy and unseen forward data.
+The present seven-second 2CQ/deployer/activity runner is a research hypothesis, not
+finished edge; the goal is to replace wallet dependence with independently
+observable heuristics and produce robust net profitability.

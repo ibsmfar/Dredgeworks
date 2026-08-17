@@ -1,0 +1,293 @@
+KILL TRENCHES — STRATEGY NOTES
+
+Status: Strategy 1 is the current data-collection and research workstream. Strategies
+2 through 4A are separate ideas only; do not implement them yet and do not treat the
+current new-pair collector as evidence for them.
+
+Shared objective
+
+The objective is short-duration scalping, not finding coins to invest in. These are
+adversarial, momentum-driven markets, so every strategy must eventually be tested
+using executable prices, realistic latency, fees, tips, slippage, failed fills, and
+the possibility that the apparent opportunity was manufactured specifically to
+attract exit liquidity. None of the ideas below should be treated as having edge
+until it produces positive out-of-sample net expectancy.
+
+
+STRATEGY 1 — HARVESTING ADVERSARIAL NEW-PAIR LAUNCH FLOW
+
+Scope and market premise
+
+This is the strategy currently being researched by the Pump.fun new-pair collector.
+It is separate from all of the strategies below. The target market is the first
+seconds and minutes of newly launched Solana coins, where launchers, insiders,
+bundled wallets, bots, and followers compete to extract one another.
+
+The premise is not that activity is organic or that a coin is fundamentally good.
+Much of the visible demand may be manufactured by one operation using many wallets
+to create the appearance of broad participation before selling into later buyers.
+Nevertheless, repeated launch-and-extract operations may produce consistent early
+price paths. If an observable part of that path remains after realistic detection
+and execution delay, it may be possible to enter with a small amount and exit before
+the operator's extraction phase.
+
+Current objective
+
+Identify recurring launch playbooks and determine whether information available in
+the first 1, 3, 5, or 10 seconds predicts a tradeable upward move before a violent
+drawdown. A coin does not need to double: smaller, brief moves may be useful if they
+remain profitable after all execution costs. The target is a quantified scalp, not
+an overnight hold and not a claim that the token has lasting value.
+
+Core operating ethos — harvest beneath the ice
+
+Approach Strategy 1 like harvesting mussels beneath Arctic ice at low tide. The
+retreating water creates a brief, exploitable window, but the environment never
+becomes safe and the incoming tide is not negotiable. Enter only when the window is
+observable, harvest a modest amount quickly, and leave before the operator's exit,
+liquidity collapse, or changing flow closes the route back out. The goal is not to
+remain for the entire move or extract the maximum possible return; it is to repeat
+survivable harvests while treating time in the market as exposure to ruin.
+
+This metaphor must translate into measurable rules: entry-window age, remaining
+executable upside, maximum holding time, liquidity and exit capacity, signs that
+the window is closing, and a hard abandonment point. A missed opportunity costs
+nothing; staying after the tide turns can consume many successful scalps.
+
+Current evidence being collected
+
+- Pump.fun create transactions and the newly created mint.
+- Early successful transactions and bonding-curve state changes for that mint.
+- Second-by-second timing, inferred executable curve price, volume, and price path.
+- Early buyer/seller and transaction structure where available.
+- Launch metadata and infrastructure fingerprints that may recur across wallets.
+- Promotion, peak, survival, drawdown, and time-to-death behaviour during the watch.
+
+Research method
+
+- Treat each launch as an episode rather than treating each transaction independently.
+- Cluster episodes by early flow, timing, curve path, coordination, and launcher
+  fingerprints to discover repeated operator playbooks without assuming wallet
+  addresses remain stable.
+- Label each episode causally: from the price available after a realistic latency,
+  did a specified upside occur before a specified downside within a fixed horizon?
+- Test candidate heuristics on later, unseen launches and calculate net expectancy
+  after tips, priority fees, trading fees, slippage, failed fills, and rugs.
+- Measure results at multiple latency assumptions because a statistical pattern is
+  useless if faster adversaries consume it before our transaction can land.
+
+Current paper arm (2026-08-11)
+
+The forward paper account uses 2CQ as an initial selector but does not enter merely
+because the wallet bought. It waits until the wallet buy is observable and the coin
+is at least five seconds old, requires a non-2CQ trade in the preceding second,
+requires at least 3 SOL and three non-2CQ wallets in the first second, and requires
+2CQ to retain more than 25% of its original position. Entry and exit each receive
+one second of modeled latency. The provisional exit is +20%, -20%, or 30 seconds,
+with gap-through stops and a conservative 6% round-trip cost.
+
+This is not established edge. The broad five-second survival policy lost about
+7.3% on deployed paper capital in the later replay. The guarded arm produced three
+trades and +9.07% net in the earlier sample, then 39 trades and -0.04% in the later
+sample. That is sufficient to justify forward paper observation, not real capital.
+Implementation and commands are documented under “Latency-aware paper account” in
+README.md; results are isolated in data/paper.sqlite.
+
+Harvest-matrix replay update (2026-08-11)
+
+Six selector families and three harvest/escape policies were replayed at 3-, 5-
+and 7-second decisions, 250-ms to 1-second latency, and 2%-6% cost assumptions in
+two separate synchronized windows. Ordinary 2CQ, recent-activity, dense-flow and
+deployer-history arms did not produce robust executable edge. One prior-$15k
+deployer timing cell was positive in both windows at 4% modeled cost, but failed
+under neighbouring timing assumptions and is treated as a replay coincidence, not
+a strategy. Comparable launches rejected by 2CQ lost money, indicating that 2CQ
+contains selection information even though reacting after its observable purchase
+has not produced a stable follower trade. Full results are in
+analysis/artifacts/harvest-matrix-20260811/FINDINGS.md.
+
+An uncapped-winner follow-up found one paper-worthy arm: recent activity at five
+seconds on a 2CQ-selected launch from a deployer with a prior $15k outcome, followed
+by a one-second modeled fill, no fixed take-profit, a trail armed at +15%, a 15%
+drawdown exit, a -20% hard stop and a 60-second limit. Rare +30%-59% winners offset
+many losses in both full windows at 4% modeled cost, but later chronological halves
+were negative, losses gapped as far as roughly -50%, and the larger window failed
+at 6% cost. This is a forward paper candidate only.
+
+The requested -8% hard-stop trigger made that original five-second configuration
+negative. Retuning the entry to seven seconds produced +8.30% over six early trades
+and +2.04% over 27 later trades at 4% modeled cost; 7.5 seconds remained positive,
+but 6.5 and 8 seconds did not replicate in the later window. Realized losses still
+reached -16.8% and -21.4% because an observed -8% breach plus sell latency is not an
+-8% fill. The seven-second version replaces the five-second version as the forward
+paper hypothesis, with no claim of validated edge.
+
+An ablation of the two defining filters reinforced that they are conjunctive rather
+than interchangeable. With $1 equal stakes, requiring neither lost $14.42 over 245
+trades; prior-$15k deployer history alone lost $1.61 over 55; recent buying alone
+lost $4.06 over 113; and requiring both made $1.05 over 33. This is a historical
+interaction requiring forward validation, not proof that the conjunction persists.
+
+A -2% hard-stop experiment failed. With the rest of the seven-second runner held
+constant, it lost $0.65 across the same 33 $1 attempts (-1.97% per attempt) at 4%
+modeled cost. The trigger fired on 29 of 33 trades and realized losses still reached
+-32.8% because the threshold cannot prevent latency and gap-through. The -2% variant
+is rejected; retain -8% as the forward-paper hypothesis.
+
+Wide-runner exit tests kept the same 33 entries and 4% modeled cost. A 30% trail
+with a 2x cap was essentially flat (+$0.02); a 3x cap made $0.88 (+2.66% per
+attempt); taking half at 2x and running the remainder made $0.45 (+1.36%). Exiting
+on a visible named-deployer sale lost $1.28-$1.38 because it fired on only five
+trades, cut some continuing moves, and did not represent hidden bundle inventory.
+The original 15% trail remains the historical leader at +$1.05 (+3.18%), while the
+3x/30% runner should be retained as a secondary forward-paper arm.
+
+A reserve-aware size sweep found a combined in-sample dollar maximum near 0.325
+SOL, but the larger later sample peaked near 0.20 SOL and had only about 1% expected
+return there. At 0.15 SOL the later sample retained +1.26% average return with 0.99%
+p90 round-trip curve impact. Preliminary sizing is therefore capped at the smaller
+of 0.15 SOL or 0.5% of the entry virtual quote reserve; 0.20 SOL is an experimental
+upper bound. Forward testing should begin at 0.01-0.025 SOL, not at capacity.
+
+Central failure condition
+
+A profitable launcher does not automatically create a profitable follower trade.
+The launcher may profit from free or hidden supply, coordinated inventory, privileged
+entry, and control over the exit. Strategy 1 exists only if observable behaviour
+predicts enough subsequent buying for our later entry and exit to remain profitable.
+
+
+======================================================================
+SEPARATE FUTURE STRATEGIES — NOT PART OF THE CURRENT NEW-PAIR ANALYSIS
+======================================================================
+
+
+STRATEGY 2 — HEIKEN ASHI MOMENTUM FLIP ON OLDER COINS
+
+Core idea
+
+Most onchain coins are momentum-driven and many do not remain active for even two
+hours. This strategy therefore applies to the relatively older survivors. After a
+series of red Heiken Ashi candles, the first or second green candle may identify a
+momentum reversal with modest remaining upside that can be captured by entering,
+waiting briefly, and taking profit.
+
+Primary timeframe: 4-hour Heiken Ashi candles.
+Alternatives to test: 1-hour and 2-hour candles.
+
+Open questions to test
+
+- Whether the first green candle or second green candle offers better net expectancy.
+- Whether two green candles confirm momentum or merely mean most upside has passed.
+- How much prior red history is meaningful.
+- Whether market cap, liquidity, age, volume, and drawdown depth change the result.
+- Appropriate profit target, stop, time stop, and momentum-based exit.
+- Whether a signal is valid only after the HA candle closes; entering before its
+  close is a separate strategy and must be tested separately to avoid lookahead.
+
+
+STRATEGY 3 — COPY-TRADING SCALP
+
+Core idea
+
+When a significant wallet buys, immediately buy a small amount and then sell into
+the follower volume that wallet attracts. The expected holding period is short.
+The opportunity, if one remains, comes from reacting before the wider group of
+copy-traders rather than from assuming the significant wallet is reliably correct.
+
+Reasons edge may be absent
+
+- Existing copy-trading bots may already consume nearly all of the opportunity.
+- The observed wallet may itself be entering late or acting as part of the launch.
+- Wallet identities become stale and operators rotate through many wallets.
+- The significant wallet may be bait, and followers may be intended exit liquidity.
+- Signal, construction, landing, and exit latency may exceed the profitable window.
+
+What eventually needs testing
+
+- Net return from the price available after realistic detection and landing delay.
+- Which wallet behaviours predict subsequent follower flow, not merely past success.
+- How quickly follower volume arrives and how quickly the initiating wallet exits.
+- Whether there is enough executable depth for both entry and exit.
+- Whether wallet/operator clustering survives wallet rotation.
+
+
+STRATEGY 4 — NEWS-DRIVEN VOLUME SCALP
+
+Core idea
+
+Trade sudden increases in volume caused by a specific news event. This can apply to
+new or older coins, but their behaviour differs:
+
+- New coins can receive an unusually large rush as participants pile into the event.
+- Older coins often experience brief upside that is quickly sold off.
+
+The setup is highly event-specific. Examples will be added as they are supplied.
+The eventual test must distinguish genuinely new information from recycled news,
+coordinated promotion, and price movement that began before the public event.
+
+Overlap with Strategy 3
+
+A significant wallet purchase may itself be the news-triggering event, so the same
+coin can trigger Strategies 3 and 4. Such a trade must not be counted twice. The
+research should identify whether the actionable signal was the wallet transaction,
+the external news event, or the combined signal, and evaluate that setup separately.
+
+
+STRATEGY 4A — EXTREME-VOLUME TREND-RIDE VARIANT
+
+This is the niche case where the attention and volume are so large that the trade
+should not be treated as a quick fixed-target news scalp. Even if an insider
+deployed the coin and sells inventory, incoming demand may temporarily overwhelm
+those sales and keep the trend alive. In that regime, ride the move using 5-minute
+Heiken Ashi momentum and exit when the trend ends rather than exiting immediately.
+
+This must be recognized as a distinct regime. A normal manufactured spike should
+not be converted into a trend trade merely because the initial exit was missed.
+The main research question is whether the extreme-volume regime can be identified
+early and causally, before most of its upside has already occurred.
+
+
+PORTFOLIO NOTE
+
+The four strategy families target different contexts: adversarial new-pair launch
+flow, slower momentum reversals in older survivors, immediate follower-flow scalps,
+and event-driven volume shocks. Their datasets, edges, frequencies, overlapping
+trades, capital usage, and correlated losses must be measured separately before
+calculating combined portfolio expectancy.
+
+
+EXECUTION BENCHMARK — 2026-08-11
+
+Ten harmless mainnet transactions were sent from the disposable benchmark wallet
+through Helius Sender's SWQOS-only Newark endpoint. Each transaction used a warm
+connection, a 0.000005 SOL Sender tip, a 100,000 compute-unit limit, and a 200,000
+micro-lamport compute-unit price. Results:
+
+- 10/10 landed successfully, with no on-chain errors.
+- Local construction and signing: 0.45 ms median, 2.45 ms maximum.
+- Sender HTTP acknowledgement: 44.06 ms median, 46.67 ms maximum.
+- Confirmed observation through Helius RPC polling: 463.11 ms median, 709.36 ms maximum.
+- Five landed one slot after the blockhash context; five landed two slots after it.
+- Total cost: 0.000300 SOL (0.000250 SOL network/priority fees plus 0.000050 SOL tips).
+
+The polling loop first saw every transaction at confirmed commitment, so this run
+does not resolve processed latency. A WebSocket subscription established before
+broadcast is required for that measurement. These figures establish Sender's
+baseline for simple transactions; real Pump trades must still account for signal
+delivery, account contention, stale curve state, slippage, and exit construction.
+
+Fast observation update (2026-08-11)
+
+- A paired 60-second launch probe matched 26 transactions. Processed delivery was
+  298 ms earlier than confirmed at the median (274 ms mean; 24-512 ms range).
+- The operational launch and wallet streams now use processed commitment, while
+  every stored raw transaction and curve snapshot records commitment provenance.
+- A controlled Sender transaction reached the processed wallet watcher 187 ms
+  after local submission. Its SQLite commit completed and emitted the paper wake
+  one millisecond later.
+- Both collectors emit a loopback-only UDP wake after a durable database commit.
+  The paper process retains a 10 ms polling fallback, so dropped wake packets do
+  not lose signals.
+- Only accepted paper candidates receive an asynchronous signature-status audit.
+  This does not block entry and does not duplicate the full confirmed stream.
