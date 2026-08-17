@@ -94,8 +94,10 @@ pub struct Candidate {
 pub struct Position {
     pub trade_id: i64,
     pub opened_at: DateTime<Utc>,
+    pub probe_entry_price: f64,
     pub entry_price: f64,
     pub high_price: f64,
+    pub peak_mark_return_pct: f64,
     pub peak_rolling_buy_usd: f64,
     pub adverse_flow_started_at: Option<DateTime<Utc>>,
     pub exhaustion_started_at: Option<DateTime<Utc>>,

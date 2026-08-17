@@ -52,6 +52,11 @@ pub struct Config {
     pub probe_fraction: f64,
     pub probe_scale_trigger_pct: f64,
     pub probe_scale_confirmation: Duration,
+    pub probe_scale_min_age: Duration,
+    pub probe_scale_max_runup_pct: f64,
+    pub probe_scale_min_buy_share: f64,
+    pub profit_guard_trigger_pct: f64,
+    pub profit_guard_max_pullback_pct: f64,
     pub exit_fast_window: Duration,
     pub exit_fast_bucket: Duration,
     pub exit_min_sell_share: f64,
@@ -188,6 +193,14 @@ impl Config {
                 "S4_PROBE_SCALE_CONFIRMATION_SECONDS",
                 30,
             )?),
+            probe_scale_min_age: Duration::from_secs(parse_u64(
+                "S4_PROBE_SCALE_MIN_AGE_SECONDS",
+                45,
+            )?),
+            probe_scale_max_runup_pct: parse_f64("S4_PROBE_SCALE_MAX_RUNUP_PCT", 75.0)?,
+            probe_scale_min_buy_share: parse_f64("S4_PROBE_SCALE_MIN_BUY_SHARE", 0.515)?,
+            profit_guard_trigger_pct: parse_f64("S4_PROFIT_GUARD_TRIGGER_PCT", 50.0)?,
+            profit_guard_max_pullback_pct: parse_f64("S4_PROFIT_GUARD_MAX_PULLBACK_PCT", 20.0)?,
             exit_fast_window: Duration::from_secs(parse_u64("S4_EXIT_FAST_WINDOW_SECONDS", 30)?),
             exit_fast_bucket: Duration::from_secs(parse_u64("S4_EXIT_FAST_BUCKET_SECONDS", 5)?),
             exit_min_sell_share: parse_f64("S4_EXIT_MIN_SELL_SHARE", 0.53)?,
@@ -250,6 +263,7 @@ impl Config {
             || config.exit_exhaustion_max_buy_share > 1.0
             || config.runner_scaleout_fraction > 1.0
             || config.compound_scale_liquidity_fraction > 1.0
+            || config.probe_scale_min_buy_share > 1.0
         {
             bail!("Strategy 4 exit ratios and shares cannot exceed 1.0");
         }
@@ -267,6 +281,12 @@ impl Config {
         }
         if config.probe_scale_trigger_pct < 0.0 {
             bail!("S4_PROBE_SCALE_TRIGGER_PCT cannot be negative");
+        }
+        if config.probe_scale_max_runup_pct < config.probe_scale_trigger_pct {
+            bail!("S4_PROBE_SCALE_MAX_RUNUP_PCT cannot be below the scale trigger");
+        }
+        if config.profit_guard_max_pullback_pct > 100.0 {
+            bail!("S4_PROFIT_GUARD_MAX_PULLBACK_PCT cannot exceed 100");
         }
         if config.compound_scale_liquidity_fraction <= 0.0 {
             bail!("compound scale liquidity fraction must be greater than zero");

@@ -824,8 +824,10 @@ fn process_candidate(
         return Ok(Some(Worker::Position(Position {
             trade_id,
             opened_at: now,
+            probe_entry_price: entry_price,
             entry_price,
             high_price: mark_price,
+            peak_mark_return_pct: 0.0,
             peak_rolling_buy_usd: evaluation.metrics.buy_usd,
             adverse_flow_started_at: None,
             exhaustion_started_at: None,
@@ -956,6 +958,12 @@ fn process_position(
         && metrics.buy_usd <= position.peak_rolling_buy_usd * config.exit_buy_exhaustion_ratio;
     let exhaustion_signal = buy_exhausted && buy_share <= config.exit_exhaustion_max_buy_share;
     let mut mark_return_pct = (mark_price / position.entry_price - 1.0) * 100.0;
+    position.peak_mark_return_pct = position.peak_mark_return_pct.max(mark_return_pct);
+    let probe_runup_pct = (mark_price / position.probe_entry_price - 1.0) * 100.0;
+    let probe_age = flow_now
+        .signed_duration_since(position.opened_at)
+        .to_std()
+        .unwrap_or_default();
     let probe_flow_holds = !exhaustion_signal && buy_share >= profile.min_buy_share;
     let scale_entry_gate_holds = !config.compound_scale_requires_entry_gate
         || compound_scale_entry_gate_holds(
@@ -968,6 +976,9 @@ fn process_position(
         );
     let probe_scale_ready = !position.scaled_in
         && mark_return_pct >= config.probe_scale_trigger_pct
+        && probe_runup_pct <= config.probe_scale_max_runup_pct
+        && probe_age >= config.probe_scale_min_age
+        && buy_share >= config.probe_scale_min_buy_share
         && probe_flow_holds
         && scale_entry_gate_holds;
     let scale_in_now = if probe_scale_ready {
@@ -1006,6 +1017,8 @@ fn process_position(
             position.scaled_in = true;
             position.probe_scale_started_at = None;
             mark_return_pct = (mark_price / position.entry_price - 1.0) * 100.0;
+            position.high_price = mark_price;
+            position.peak_mark_return_pct = mark_return_pct;
             storage.scale_trade(
                 position.trade_id,
                 position.entry_price,
@@ -1018,11 +1031,12 @@ fn process_position(
                 &position.latest,
                 "paper_scale_in",
                 &format!(
-                    "profile={}; scale_price={scale_price:.12}; added_notional_usd={:.2}; total_notional_usd={:.2}; weighted_entry_price={:.12}; mark_return_pct={mark_return_pct:.4}; five_minute_buy_usd={:.2}; five_minute_buy_share={buy_share:.4}",
+                    "profile={}; scale_price={scale_price:.12}; added_notional_usd={:.2}; total_notional_usd={:.2}; weighted_entry_price={:.12}; probe_runup_pct={probe_runup_pct:.4}; probe_age_seconds={:.1}; mark_return_pct={mark_return_pct:.4}; five_minute_buy_usd={:.2}; five_minute_buy_share={buy_share:.4}",
                     profile.name,
                     added_notional_usd,
                     position.deployed_notional_usd,
                     position.entry_price,
+                    probe_age.as_secs_f64(),
                     metrics.buy_usd,
                 ),
             )?;
@@ -1030,6 +1044,16 @@ fn process_position(
     }
     let hard_stop =
         config.hard_stop_loss_pct > 0.0 && mark_return_pct <= -config.hard_stop_loss_pct;
+    let pullback_from_high_pct = if position.high_price > 0.0 {
+        (mark_price / position.high_price - 1.0) * 100.0
+    } else {
+        0.0
+    };
+    let profit_guard = position.scaled_in
+        && position.peak_mark_return_pct >= config.profit_guard_trigger_pct
+        && pullback_from_high_pct <= -config.profit_guard_max_pullback_pct
+        && (buy_share <= config.exit_exhaustion_max_buy_share
+            || fast_sell_share >= config.exit_min_sell_share);
     let scale_out_now = !negative_catalyst
         && exhaustion_signal
         && !position.runner_scaled_out
@@ -1086,7 +1110,7 @@ fn process_position(
             now,
             profile.id,
             "position",
-            !(hard_stop || negative_catalyst || exhaustion),
+            !(hard_stop || profit_guard || negative_catalyst || exhaustion),
             &position.latest,
         )?;
         position.last_persisted_at = Some(now);
@@ -1095,6 +1119,8 @@ fn process_position(
     let held = now.signed_duration_since(position.opened_at).to_std()?;
     let exit_reason = if hard_stop {
         Some("hard_loss_cap")
+    } else if profit_guard {
+        Some("profit_guard")
     } else if negative_catalyst {
         Some("negative_flow_catalyst")
     } else if exhaustion {
@@ -1135,12 +1161,13 @@ fn process_position(
         &position.latest,
         "paper_sell",
         &format!(
-            "profile={}; reason={reason}; exit_price={exit_price:.12}; net_return_pct={:.4}; pnl_usd={pnl_usd:.4}; runner_scaled_out={}; remaining_fraction={:.4}; realized_proceeds_multiple={:.4}; five_minute_buy_usd={:.2}; five_minute_sell_usd={:.2}; five_minute_buy_share={buy_share:.4}; peak_five_minute_buy_usd={:.2}; fast_buy_usd={:.2}; fast_sell_usd={:.2}; fast_sell_share={fast_sell_share:.4}; fast_net_sell_usd={fast_net_sell_usd:.2}; required_net_sell_usd={required_net_sell_usd:.2}",
+            "profile={}; reason={reason}; exit_price={exit_price:.12}; net_return_pct={:.4}; pnl_usd={pnl_usd:.4}; runner_scaled_out={}; remaining_fraction={:.4}; realized_proceeds_multiple={:.4}; peak_mark_return_pct={:.4}; pullback_from_high_pct={pullback_from_high_pct:.4}; five_minute_buy_usd={:.2}; five_minute_sell_usd={:.2}; five_minute_buy_share={buy_share:.4}; peak_five_minute_buy_usd={:.2}; fast_buy_usd={:.2}; fast_sell_usd={:.2}; fast_sell_share={fast_sell_share:.4}; fast_net_sell_usd={fast_net_sell_usd:.2}; required_net_sell_usd={required_net_sell_usd:.2}",
             profile.name,
             realized_net * 100.0,
             position.runner_scaled_out,
             position.remaining_fraction,
             position.realized_proceeds_multiple,
+            position.peak_mark_return_pct,
             metrics.buy_usd,
             metrics.sell_usd,
             position.peak_rolling_buy_usd,
