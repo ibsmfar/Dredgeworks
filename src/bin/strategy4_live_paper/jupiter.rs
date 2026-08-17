@@ -1,4 +1,7 @@
-use std::{sync::Arc, time::Duration};
+use std::{
+    sync::Arc,
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
 
 use anyhow::{Context, Result, bail};
 use reqwest::{Client, StatusCode};
@@ -8,6 +11,7 @@ use tokio::{
 };
 
 use crate::{config::Config, model::TokenSnapshot};
+use tracing::warn;
 
 #[derive(Clone)]
 pub struct JupiterClient {
@@ -64,6 +68,7 @@ impl JupiterClient {
             if let Some(key) = &self.api_key {
                 request = request.header("x-api-key", key);
             }
+            let mut server_delay = None;
             match request.send().await {
                 Ok(response) if response.status().is_success() => {
                     return response
@@ -75,9 +80,19 @@ impl JupiterClient {
                     if response.status() == StatusCode::TOO_MANY_REQUESTS
                         || response.status().is_server_error() =>
                 {
-                    if attempt == 4 {
-                        bail!("Jupiter returned {} after four attempts", response.status());
+                    let status = response.status();
+                    if status == StatusCode::TOO_MANY_REQUESTS {
+                        server_delay = rate_limit_reset_delay(&response);
                     }
+                    if attempt == 4 {
+                        bail!("Jupiter returned {status} after four attempts");
+                    }
+                    warn!(
+                        attempt,
+                        %status,
+                        wait_seconds = server_delay.unwrap_or(delay).as_secs_f64(),
+                        "Jupiter request throttled or unavailable; retrying"
+                    );
                 }
                 Ok(response) => {
                     let status = response.status();
@@ -90,8 +105,10 @@ impl JupiterClient {
                     }
                 }
             }
-            sleep(delay).await;
-            delay *= 2;
+            sleep(server_delay.unwrap_or(delay)).await;
+            if server_delay.is_none() {
+                delay *= 2;
+            }
         }
         unreachable!()
     }
@@ -104,4 +121,16 @@ impl JupiterClient {
         }
         *last_request = Instant::now();
     }
+}
+
+fn rate_limit_reset_delay(response: &reqwest::Response) -> Option<Duration> {
+    let reset = response
+        .headers()
+        .get("x-ratelimit-reset")?
+        .to_str()
+        .ok()?
+        .parse::<u64>()
+        .ok()?;
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_secs();
+    Some(Duration::from_secs(reset.saturating_sub(now).max(1)))
 }

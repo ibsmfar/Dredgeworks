@@ -11,7 +11,13 @@ mod model;
 #[path = "strategy4_live_paper/storage.rs"]
 mod storage;
 
-use std::{env, fs, io::Cursor, path::PathBuf, time::Duration};
+use std::{
+    collections::{HashSet, VecDeque},
+    env, fs,
+    io::Cursor,
+    path::PathBuf,
+    time::Duration,
+};
 
 use anyhow::{Context, Result, bail};
 use chrono::{DateTime, FixedOffset, NaiveDateTime, TimeZone, Utc};
@@ -47,51 +53,23 @@ struct ReplayMethod {
     min_entry_mcap_usd: f64,
     hard_stop_loss_pct: f64,
     probe_fraction: f64,
-    max_reentries: usize,
-    reentry_delay_seconds: u64,
+    rearm_delay_seconds: u64,
     exhaustion_confirmation_seconds: u64,
     negative_confirmation_seconds: u64,
     staged_runner: bool,
 }
 
-const REPLAY_METHODS: [ReplayMethod; 3] = [
-    ReplayMethod {
-        name: "probe20_to100",
-        entry_confirmation_seconds: 75,
-        min_entry_mcap_usd: 150_000.0,
-        hard_stop_loss_pct: 15.0,
-        probe_fraction: 0.20,
-        max_reentries: 3,
-        reentry_delay_seconds: 120,
-        exhaustion_confirmation_seconds: 90,
-        negative_confirmation_seconds: 30,
-        staged_runner: false,
-    },
-    ReplayMethod {
-        name: "probe30_to100",
-        entry_confirmation_seconds: 75,
-        min_entry_mcap_usd: 150_000.0,
-        hard_stop_loss_pct: 15.0,
-        probe_fraction: 0.30,
-        max_reentries: 3,
-        reentry_delay_seconds: 120,
-        exhaustion_confirmation_seconds: 90,
-        negative_confirmation_seconds: 30,
-        staged_runner: false,
-    },
-    ReplayMethod {
-        name: "probe50_to100",
-        entry_confirmation_seconds: 75,
-        min_entry_mcap_usd: 150_000.0,
-        hard_stop_loss_pct: 15.0,
-        probe_fraction: 0.50,
-        max_reentries: 3,
-        reentry_delay_seconds: 120,
-        exhaustion_confirmation_seconds: 90,
-        negative_confirmation_seconds: 30,
-        staged_runner: false,
-    },
-];
+const REPLAY_METHOD: ReplayMethod = ReplayMethod {
+    name: "current_live_strategy",
+    entry_confirmation_seconds: 75,
+    min_entry_mcap_usd: 150_000.0,
+    hard_stop_loss_pct: 15.0,
+    probe_fraction: 0.20,
+    rearm_delay_seconds: 120,
+    exhaustion_confirmation_seconds: 90,
+    negative_confirmation_seconds: 30,
+    staged_runner: false,
+};
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -278,9 +256,15 @@ async fn main() -> Result<()> {
         }
     );
 
-    for method in REPLAY_METHODS {
-        run_replay_method(&args, &pool, &decoded, &token, supply, &base_config, method)?;
-    }
+    run_replay_method(
+        &args,
+        &pool,
+        &decoded,
+        &token,
+        supply,
+        &base_config,
+        REPLAY_METHOD,
+    )?;
     Ok(())
 }
 
@@ -299,8 +283,16 @@ fn run_replay_method(
         profile.confirmation_seconds = method.entry_confirmation_seconds;
     }
     config.min_entry_mcap_usd = method.min_entry_mcap_usd;
+    // Historical replays intentionally allow high-cap exceptions so we can
+    // measure whether relative flow would have justified a trade. Live keeps
+    // its protective market-cap ceiling.
+    config.max_entry_mcap_usd = f64::MAX;
+    config.max_candidate_mcap_usd = f64::MAX;
     config.hard_stop_loss_pct = method.hard_stop_loss_pct;
     config.probe_fraction = method.probe_fraction;
+    config.compound_portfolio_after_probe = true;
+    config.compound_scale_requires_entry_gate = true;
+    config.compound_scale_liquidity_fraction = 0.01;
     config.probe_scale_trigger_pct = 20.0;
     config.probe_scale_confirmation = Duration::from_secs(30);
     config.exit_exhaustion_confirmation =
@@ -314,7 +306,7 @@ fn run_replay_method(
         config.runner_scaleout_trigger_pct = 0.0;
     }
     let config_description = format!(
-        "strategy4_replay method={} mint={} pool={} start={} end={} entry_confirmation_seconds={} min_entry_mcap_usd={} hard_stop_loss_pct={} probe_fraction={} probe_scale_trigger_pct={} probe_scale_confirmation_seconds={} max_reentries={} reentry_delay_seconds={} exhaustion_confirmation_seconds={} negative_confirmation_seconds={} staged_runner={} config={config:#?}",
+        "strategy4_replay method={} mint={} pool={} start={} end={} entry_confirmation_seconds={} min_entry_mcap_usd={} max_entry_mcap_usd=unbounded hard_stop_loss_pct={} probe_fraction={} compound_portfolio_after_probe=true compound_scale_requires_entry_gate=true compound_scale_liquidity_fraction={} probe_scale_trigger_pct={} probe_scale_confirmation_seconds={} recurrent_rearming=true rearm_delay_seconds={} exhaustion_confirmation_seconds={} negative_confirmation_seconds={} staged_runner={} config={config:#?}",
         method.name,
         args.mint,
         pool.address,
@@ -324,10 +316,10 @@ fn run_replay_method(
         method.min_entry_mcap_usd,
         method.hard_stop_loss_pct,
         method.probe_fraction,
+        config.compound_scale_liquidity_fraction,
         config.probe_scale_trigger_pct,
         config.probe_scale_confirmation.as_secs(),
-        method.max_reentries,
-        method.reentry_delay_seconds,
+        method.rearm_delay_seconds,
         method.exhaustion_confirmation_seconds,
         method.negative_confirmation_seconds,
         method.staged_runner,
@@ -350,36 +342,37 @@ fn run_replay_method(
     engine.inject_candidate(args.start, token.clone(), &storage)?;
 
     let mut was_active = true;
-    let mut closed_trades_seen = 0_u64;
-    let mut reentry_attempts = 0_usize;
-    let mut reentry_at = None;
+    let mut rearm_attempts = 0_usize;
+    let mut dormant_since = None;
+    let mut activation_events = VecDeque::new();
     for event in decoded.events.iter().cloned() {
         let observed_at = event.observed_at;
         let event_price = event.price_usd;
+        activation_events.push_back(event.clone());
+        let activation_cutoff = observed_at - chrono::Duration::seconds(120);
+        while activation_events
+            .front()
+            .is_some_and(|event| event.observed_at < activation_cutoff)
+        {
+            activation_events.pop_front();
+        }
         engine.ingest_flow_updates_at(observed_at, [FlowUpdate::Event(event)], &storage)?;
         let mut active = engine.has_active_workers();
         if was_active && !active {
-            let (closed_trades, _) = storage.totals(1)?;
-            if closed_trades > closed_trades_seen {
-                closed_trades_seen = closed_trades;
-                if reentry_attempts < method.max_reentries {
-                    reentry_at = Some(
-                        observed_at
-                            + chrono::Duration::seconds(method.reentry_delay_seconds as i64),
-                    );
-                }
-            }
+            dormant_since = Some(observed_at);
         }
-        if !active && reentry_at.is_some_and(|ready_at| observed_at >= ready_at) {
-            engine.inject_reentry_candidate(
+        let rearm_ready = dormant_since.is_some_and(|started_at| {
+            observed_at.signed_duration_since(started_at).num_seconds()
+                >= method.rearm_delay_seconds as i64
+        });
+        if !active && rearm_ready && replay_activation_qualifies(&activation_events, &config) {
+            engine.inject_candidate(
                 observed_at,
                 snapshot_at_price(&token, event_price),
-                10,
-                0.60,
                 &storage,
             )?;
-            reentry_attempts += 1;
-            reentry_at = None;
+            rearm_attempts += 1;
+            dormant_since = None;
             active = true;
         }
         was_active = active;
@@ -387,8 +380,63 @@ fn run_replay_method(
     engine.process_maintenance(args.end, &storage)?;
     storage.finish("replayed")?;
 
-    print_report(&storage, run_id, &decoded, supply, reentry_attempts, method)?;
+    print_report(&storage, run_id, &decoded, supply, rearm_attempts, method)?;
     Ok(())
+}
+
+fn replay_activation_qualifies(events: &VecDeque<ExactFlowEvent>, config: &Config) -> bool {
+    let Some(first) = events.front() else {
+        return false;
+    };
+    let Some(last) = events.back() else {
+        return false;
+    };
+    if last
+        .observed_at
+        .signed_duration_since(first.observed_at)
+        .num_seconds()
+        < 45
+    {
+        return false;
+    }
+    let buy_usd = events
+        .iter()
+        .filter(|event| event.buy)
+        .map(|event| event.notional_usd)
+        .sum::<f64>();
+    let sell_usd = events
+        .iter()
+        .filter(|event| !event.buy)
+        .map(|event| event.notional_usd)
+        .sum::<f64>();
+    let total = buy_usd + sell_usd;
+    let buy_share = if total > 0.0 { buy_usd / total } else { 0.0 };
+    let mut active_buy_buckets = HashSet::new();
+    for event in events.iter().filter(|event| event.buy) {
+        let age = last
+            .observed_at
+            .signed_duration_since(event.observed_at)
+            .num_seconds()
+            .max(0) as u64;
+        active_buy_buckets.insert(age / config.flow_bucket.as_secs().max(1));
+    }
+    let price_return_pct = if first.price_usd > 0.0 {
+        (last.price_usd / first.price_usd - 1.0) * 100.0
+    } else {
+        0.0
+    };
+    let profile = &config.entry_profiles[0];
+    // Historical replay has no Jupiter rank or five-minute market-cap ratio.
+    // Approximate the live high-turnover exception with overwhelming exact
+    // buy flow plus advancing price; the normal directional path is unchanged.
+    let normal_directional_flow = buy_share >= config.discovery_min_buy_share;
+    let overwhelming_turnover = buy_share >= config.discovery_turnover_min_buy_share
+        && buy_usd >= profile.buy_floor_usd * config.discovery_turnover_buy_multiple
+        && price_return_pct >= config.discovery_turnover_min_price_change_pct;
+    buy_usd >= profile.buy_floor_usd
+        && (normal_directional_flow || overwhelming_turnover)
+        && active_buy_buckets.len() >= profile.min_active_buckets
+        && price_return_pct >= profile.min_price_return_pct
 }
 
 fn parse_args() -> Result<Args> {
@@ -403,9 +451,6 @@ fn parse_args() -> Result<Args> {
     let end = parse_time(&values[2])?;
     if end <= start {
         bail!("end time must be after start time");
-    }
-    if end.signed_duration_since(start).num_hours() > 6 {
-        bail!("replay windows are capped at six hours; use a narrower candidate window");
     }
     let mut pool = None;
     let mut sol_usd = None;
@@ -935,7 +980,7 @@ fn print_report(
     run_id: i64,
     decoded: &DecodedReplay,
     supply: f64,
-    reentry_attempts: usize,
+    rearm_attempts: usize,
     method: ReplayMethod,
 ) -> Result<()> {
     let connection = storage.connection();
@@ -958,8 +1003,12 @@ fn print_report(
     println!("candidate_status: {candidate_status}");
     println!("entry_evaluations: {evaluations} ({qualifying} qualifying)");
     println!("trades: {trade_count}");
+    let account = storage.paper_account()?;
     println!(
-        "portfolio: deployed=${total_notional:.2} pnl=${total_pnl:.3} return_on_deployed={:.3}%",
+        "portfolio: gross_deployed=${total_notional:.2} pnl=${total_pnl:.3} realized_balance=${:.3} available_cash=${:.3} open_deployed=${:.3} return_on_gross_deployed={:.3}%",
+        account.starting_balance_usd + account.realized_pnl_usd,
+        account.available_cash_usd(),
+        account.open_deployed_usd,
         if total_notional > 0.0 {
             total_pnl / total_notional * 100.0
         } else {
@@ -980,8 +1029,8 @@ fn print_report(
         }
     );
     println!(
-        "reentry_attempts: {reentry_attempts}/{} (delay={}s)",
-        method.max_reentries, method.reentry_delay_seconds
+        "recurrent_rearms: {rearm_attempts} (fresh-flow proxy; delay={}s)",
+        method.rearm_delay_seconds
     );
     let last_price = decoded.events.last().map(|event| event.price_usd);
     let peak_price = decoded
@@ -990,7 +1039,7 @@ fn print_report(
         .map(|event| event.price_usd)
         .fold(decoded.initial_price_usd, f64::max);
     println!(
-        "candidate_path: start_mcap=${:.0} peak_mcap=${:.0} end_mcap=${:.0} peak_return={:.3}% end_return={:.3}%",
+        "full_window_path: start_mcap=${:.0} peak_mcap=${:.0} end_mcap=${:.0} peak_return={:.3}% end_return={:.3}%",
         decoded.initial_price_usd * supply,
         peak_price * supply,
         last_price.unwrap_or(decoded.initial_price_usd) * supply,

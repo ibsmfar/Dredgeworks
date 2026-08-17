@@ -21,6 +21,11 @@ pub struct Config {
     pub observer_batch_size: usize,
     pub entry_profiles: Vec<EntryProfile>,
     pub discovery_min_buy_share: f64,
+    pub discovery_turnover_min_buy_share: f64,
+    pub discovery_turnover_buy_multiple: f64,
+    pub discovery_turnover_mcap_ratio: f64,
+    pub discovery_turnover_min_price_change_pct: f64,
+    pub discovery_turnover_max_rank: usize,
     pub discovery_min_buy_delta_usd: f64,
     pub discovery_min_buy_mcap_ratio: f64,
     pub max_candidate_mcap_usd: f64,
@@ -31,6 +36,15 @@ pub struct Config {
     pub min_liquidity_usd: f64,
     pub starting_balance_usd: f64,
     pub notional_usd: f64,
+    /// Replay experiment: after a fixed probe confirms, deploy all currently
+    /// available paper cash. Disabled for the live paper trader.
+    pub compound_portfolio_after_probe: bool,
+    /// Replay-only throttle guard: a probe must repeat the complete entry-flow
+    /// gate before compound capital can be added.
+    pub compound_scale_requires_entry_gate: bool,
+    /// Maximum fraction of reported pool liquidity that compound exposure may
+    /// occupy. Ignored unless compound portfolio scaling is enabled.
+    pub compound_scale_liquidity_fraction: f64,
     pub entry_slippage_bps: f64,
     pub exit_slippage_bps: f64,
     pub round_trip_fee_bps: f64,
@@ -54,7 +68,10 @@ pub struct Config {
     pub metric_persist_interval: Duration,
     pub max_hold: Duration,
     pub candidate_timeout: Duration,
-    pub cooldown: Duration,
+    pub rebound_drawdown_trigger_pct: f64,
+    pub rebound_confirmation: Duration,
+    pub rebound_min_buy_share: f64,
+    pub rebound_min_price_return_pct: f64,
     pub radar_retention: Duration,
     pub observer_retention: Duration,
     pub runner_thresholds_pct: Vec<f64>,
@@ -73,7 +90,6 @@ pub struct EntryProfile {
     pub min_active_buckets: usize,
     pub max_single_batch_share: f64,
     pub min_price_return_pct: f64,
-    pub max_runup_pct: f64,
 }
 
 impl EntryProfile {
@@ -127,6 +143,22 @@ impl Config {
             observer_batch_size: parse_usize_range("S4_OBSERVER_BATCH_SIZE", 100, 1, 100)?,
             entry_profiles: vec![default_profile()],
             discovery_min_buy_share: parse_f64("S4_DISCOVERY_MIN_BUY_SHARE", 0.55)?,
+            discovery_turnover_min_buy_share: parse_f64(
+                "S4_DISCOVERY_TURNOVER_MIN_BUY_SHARE",
+                0.50,
+            )?,
+            discovery_turnover_buy_multiple: parse_f64("S4_DISCOVERY_TURNOVER_BUY_MULTIPLE", 2.0)?,
+            discovery_turnover_mcap_ratio: parse_f64("S4_DISCOVERY_TURNOVER_MCAP_RATIO", 0.015)?,
+            discovery_turnover_min_price_change_pct: parse_f64(
+                "S4_DISCOVERY_TURNOVER_MIN_PRICE_CHANGE_PCT",
+                10.0,
+            )?,
+            discovery_turnover_max_rank: parse_usize_range(
+                "S4_DISCOVERY_TURNOVER_MAX_RANK",
+                10,
+                1,
+                100,
+            )?,
             discovery_min_buy_delta_usd: parse_f64("S4_DISCOVERY_MIN_BUY_DELTA_USD", 250.0)?,
             discovery_min_buy_mcap_ratio: parse_f64("S4_DISCOVERY_MIN_BUY_MCAP_RATIO", 0.005)?,
             max_candidate_mcap_usd: parse_f64("S4_MAX_CANDIDATE_MCAP_USD", 10_000_000.0)?,
@@ -137,6 +169,15 @@ impl Config {
             min_liquidity_usd: parse_f64("S4_MIN_LIQUIDITY_USD", 0.0)?,
             starting_balance_usd: parse_f64("S4_STARTING_BALANCE_USD", 500.0)?,
             notional_usd: parse_f64("S4_NOTIONAL_USD", 100.0)?,
+            compound_portfolio_after_probe: parse_bool("S4_COMPOUND_PORTFOLIO_AFTER_PROBE", false)?,
+            compound_scale_requires_entry_gate: parse_bool(
+                "S4_COMPOUND_SCALE_REQUIRES_ENTRY_GATE",
+                false,
+            )?,
+            compound_scale_liquidity_fraction: parse_f64(
+                "S4_COMPOUND_SCALE_LIQUIDITY_FRACTION",
+                0.01,
+            )?,
             entry_slippage_bps: parse_f64("S4_ENTRY_SLIPPAGE_BPS", 50.0)?,
             exit_slippage_bps: parse_f64("S4_EXIT_SLIPPAGE_BPS", 50.0)?,
             round_trip_fee_bps: parse_f64("S4_ROUND_TRIP_FEE_BPS", 30.0)?,
@@ -178,7 +219,13 @@ impl Config {
             )?),
             max_hold: Duration::from_secs(parse_u64("S4_MAX_HOLD_SECONDS", 10_800)?),
             candidate_timeout: Duration::from_secs(parse_u64("S4_CANDIDATE_TIMEOUT_SECONDS", 300)?),
-            cooldown: Duration::from_secs(parse_u64("S4_COOLDOWN_SECONDS", 3_600)?),
+            rebound_drawdown_trigger_pct: parse_f64("S4_REBOUND_DRAWDOWN_TRIGGER_PCT", 15.0)?,
+            rebound_confirmation: Duration::from_secs(parse_u64(
+                "S4_REBOUND_CONFIRMATION_SECONDS",
+                30,
+            )?),
+            rebound_min_buy_share: parse_f64("S4_REBOUND_MIN_BUY_SHARE", 0.55)?,
+            rebound_min_price_return_pct: parse_f64("S4_REBOUND_MIN_PRICE_RETURN_PCT", 2.0)?,
             radar_retention: Duration::from_secs(parse_u64("S4_RADAR_RETENTION_DAYS", 3)? * 86_400),
             observer_retention: Duration::from_secs(
                 parse_u64("S4_OBSERVER_RETENTION_HOURS", 6)? * 3_600,
@@ -191,14 +238,18 @@ impl Config {
         if config.max_candidate_mcap_usd > config.max_entry_mcap_usd {
             bail!("S4_MAX_CANDIDATE_MCAP_USD cannot exceed S4_MAX_ENTRY_MCAP_USD");
         }
-        if config.discovery_min_buy_mcap_ratio > 1.0 {
-            bail!("S4_DISCOVERY_MIN_BUY_MCAP_RATIO cannot exceed 1.0");
+        if config.discovery_min_buy_mcap_ratio > 1.0 || config.discovery_turnover_mcap_ratio > 1.0 {
+            bail!("Strategy 4 discovery market-cap ratios cannot exceed 1.0");
         }
-        if config.exit_min_sell_share > 1.0
+        if config.discovery_min_buy_share > 1.0
+            || config.discovery_turnover_min_buy_share > 1.0
+            || config.rebound_min_buy_share > 1.0
+            || config.exit_min_sell_share > 1.0
             || config.exit_min_net_sell_liquidity_ratio > 1.0
             || config.exit_buy_exhaustion_ratio > 1.0
             || config.exit_exhaustion_max_buy_share > 1.0
             || config.runner_scaleout_fraction > 1.0
+            || config.compound_scale_liquidity_fraction > 1.0
         {
             bail!("Strategy 4 exit ratios and shares cannot exceed 1.0");
         }
@@ -217,6 +268,15 @@ impl Config {
         if config.probe_scale_trigger_pct < 0.0 {
             bail!("S4_PROBE_SCALE_TRIGGER_PCT cannot be negative");
         }
+        if config.compound_scale_liquidity_fraction <= 0.0 {
+            bail!("compound scale liquidity fraction must be greater than zero");
+        }
+        if config.discovery_turnover_buy_multiple < 1.0 {
+            bail!("S4_DISCOVERY_TURNOVER_BUY_MULTIPLE must be at least 1");
+        }
+        if config.rebound_drawdown_trigger_pct < 0.0 {
+            bail!("S4_REBOUND_DRAWDOWN_TRIGGER_PCT cannot be negative");
+        }
         Ok(config)
     }
 }
@@ -234,7 +294,6 @@ pub(crate) fn default_profile() -> EntryProfile {
         min_active_buckets: 3,
         max_single_batch_share: 0.40,
         min_price_return_pct: 2.0,
-        max_runup_pct: 30.0,
     }
 }
 
@@ -292,6 +351,17 @@ fn parse_f64(name: &str, default: f64) -> Result<f64> {
         bail!("{name} must be a finite non-negative number");
     }
     Ok(value)
+}
+
+fn parse_bool(name: &str, default: bool) -> Result<bool> {
+    let Some(value) = env::var(name).ok() else {
+        return Ok(default);
+    };
+    match value.trim().to_ascii_lowercase().as_str() {
+        "1" | "true" | "yes" | "on" => Ok(true),
+        "0" | "false" | "no" | "off" => Ok(false),
+        _ => bail!("{name} must be true or false"),
+    }
 }
 
 fn parse_usize_range(name: &str, default: usize, min: usize, max: usize) -> Result<usize> {

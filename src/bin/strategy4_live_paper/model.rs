@@ -82,6 +82,9 @@ pub struct Candidate {
     pub promoted_pulse: u64,
     pub evaluation_count: u64,
     pub last_persisted_at: Option<DateTime<Utc>>,
+    /// Highest observed price since this promotion. Used to distinguish a
+    /// fresh advance from a weak bounce after a sharp candidate-level dump.
+    pub high_price: f64,
     /// Replay-only confirmation gate. Live candidates leave this unset.
     pub recent_min_buy_share: Option<(u64, f64)>,
     pub latest: TokenSnapshot,
@@ -98,6 +101,7 @@ pub struct Position {
     pub exhaustion_started_at: Option<DateTime<Utc>>,
     pub probe_scale_started_at: Option<DateTime<Utc>>,
     pub deployed_fraction: f64,
+    pub deployed_notional_usd: f64,
     pub scaled_in: bool,
     pub remaining_fraction: f64,
     pub realized_proceeds_multiple: f64,
@@ -117,7 +121,6 @@ pub enum Worker {
 pub struct Variant {
     pub profile: EntryProfile,
     pub workers: HashMap<String, Worker>,
-    pub cooldown_until: HashMap<String, DateTime<Utc>>,
 }
 
 impl Variant {
@@ -125,7 +128,6 @@ impl Variant {
         Self {
             profile,
             workers: HashMap::new(),
-            cooldown_until: HashMap::new(),
         }
     }
 }

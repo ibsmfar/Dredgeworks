@@ -70,6 +70,9 @@ async fn run() -> Result<()> {
         discovery_min_buy_mcap_ratio = config.discovery_min_buy_mcap_ratio,
         notional_usd = config.notional_usd,
         starting_balance_usd = config.starting_balance_usd,
+        compound_portfolio_after_probe = config.compound_portfolio_after_probe,
+        compound_scale_requires_entry_gate = config.compound_scale_requires_entry_gate,
+        compound_scale_liquidity_fraction = config.compound_scale_liquidity_fraction,
         max_candidates = config.max_exact_candidates,
         "starting Strategy 4 HELIUS-EVENT LIVE PAPER ONLY"
     );
@@ -96,10 +99,16 @@ async fn run() -> Result<()> {
                 flow_controller.sync_candidates(engine.active_candidate_specs());
             }
             _ = radar_ticker.tick() => {
-                let trending = client
-                    .trending(config.radar_limit)
-                    .await
-                    .context("Jupiter discovery radar failed after retries")?;
+                let trending = match client.trending(config.radar_limit).await {
+                    Ok(trending) => trending,
+                    Err(error) => {
+                        warn!(
+                            error = %format!("{error:#}"),
+                            "Jupiter discovery radar pulse skipped after retries; exact-flow monitoring remains active"
+                        );
+                        continue;
+                    }
+                };
 
                 let pulse = engine.next_pulse();
                 let now = Utc::now();

@@ -183,6 +183,7 @@ impl Engine {
                         reason.as_str(),
                         "no_supported_pool" | "no_candidate_vault_resolved"
                     ) {
+                        let mut ended = false;
                         for variant in &mut self.variants {
                             let Some(Worker::Candidate(candidate)) = variant.workers.remove(&mint)
                             else {
@@ -202,10 +203,10 @@ impl Engine {
                                 "candidate_unsupported",
                                 &reason,
                             )?;
-                            variant.cooldown_until.insert(
-                                mint.clone(),
-                                now + ChronoDuration::from_std(self.config.cooldown)?,
-                            );
+                            ended = true;
+                        }
+                        if ended {
+                            reset_radar_streak(&mut self.radar, &mint, self.pulse);
                         }
                     }
                 }
@@ -262,8 +263,9 @@ impl Engine {
             let histories = &self.flow_history;
             let exact_flow = &self.exact_flow;
             let exact_ready_at = &self.exact_ready_at;
+            let mut ended_mints = Vec::new();
             for variant in &mut self.variants {
-                process_workers(
+                ended_mints.extend(process_workers(
                     &self.config,
                     self.pulse,
                     now,
@@ -273,7 +275,10 @@ impl Engine {
                     exact_flow,
                     exact_ready_at,
                     storage,
-                )?;
+                )?);
+            }
+            for mint in ended_mints {
+                reset_radar_streak(&mut self.radar, &mint, self.pulse);
             }
         }
         Ok(())
@@ -339,6 +344,7 @@ impl Engine {
                     promoted_pulse: self.pulse,
                     evaluation_count: 0,
                     last_persisted_at: None,
+                    high_price: token.usd_price.unwrap_or(0.0),
                     recent_min_buy_share,
                     latest: token.clone(),
                 }),
@@ -358,8 +364,9 @@ impl Engine {
         let histories = &self.flow_history;
         let exact_flow = &self.exact_flow;
         let exact_ready_at = &self.exact_ready_at;
+        let mut ended_mints = Vec::new();
         for variant in &mut self.variants {
-            process_workers(
+            ended_mints.extend(process_workers(
                 &self.config,
                 self.pulse,
                 now,
@@ -369,7 +376,10 @@ impl Engine {
                 exact_flow,
                 exact_ready_at,
                 storage,
-            )?;
+            )?);
+        }
+        for mint in ended_mints {
+            reset_radar_streak(&mut self.radar, &mint, self.pulse);
         }
         Ok(())
     }
@@ -425,7 +435,7 @@ impl Engine {
 
     fn update_radar(&mut self, now: DateTime<Utc>, trending: &[TokenSnapshot]) -> Result<()> {
         let until = now + ChronoDuration::from_std(self.config.observer_retention)?;
-        for token in trending {
+        for (index, token) in trending.iter().enumerate() {
             let stats = token.stats5m.as_ref();
             let buy_volume = stats.and_then(|stats| stats.buy_volume).unwrap_or(0.0);
             let sell_volume = stats.and_then(|stats| stats.sell_volume).unwrap_or(0.0);
@@ -456,8 +466,15 @@ impl Engine {
             let volume_advanced =
                 buy_volume >= state.last_buy_volume_5m + self.config.discovery_min_buy_delta_usd;
             let fresh_activity = first_sample || counter_advanced || volume_advanced;
+            let price_change_pct = stats.and_then(|stats| stats.price_change).unwrap_or(0.0);
+            let normal_directional_flow = buy_share >= self.config.discovery_min_buy_share;
+            let overwhelming_turnover = index + 1 <= self.config.discovery_turnover_max_rank
+                && buy_share >= self.config.discovery_turnover_min_buy_share
+                && buy_volume >= minimum_buy * self.config.discovery_turnover_buy_multiple
+                && buy_mcap_ratio >= self.config.discovery_turnover_mcap_ratio
+                && price_change_pct >= self.config.discovery_turnover_min_price_change_pct;
             let qualifies = buy_volume >= minimum_buy
-                && buy_share >= self.config.discovery_min_buy_share
+                && (normal_directional_flow || overwhelming_turnover)
                 && candidate_universe
                 && fresh_activity;
             state.streak = if qualifies && state.last_pulse + 1 == self.pulse {
@@ -539,14 +556,6 @@ fn promote_candidates(
         if streak < variant.profile.discovery_pulses || variant.workers.contains_key(&token.id) {
             continue;
         }
-        if variant
-            .cooldown_until
-            .get(&token.id)
-            .is_some_and(|until| *until > now)
-        {
-            continue;
-        }
-
         let episode_id =
             storage.open_candidate_episode(pulse, now, variant.profile.id, index + 1, token)?;
         let buy_volume = token
@@ -585,6 +594,7 @@ fn promote_candidates(
                 promoted_pulse: pulse,
                 evaluation_count: 0,
                 last_persisted_at: None,
+                high_price: token.usd_price.unwrap_or(0.0),
                 recent_min_buy_share: None,
                 latest: token.clone(),
             }),
@@ -604,7 +614,8 @@ fn process_workers(
     exact_flow: &HashMap<String, VecDeque<ExactFlowEvent>>,
     exact_ready_at: &HashMap<String, DateTime<Utc>>,
     storage: &Storage,
-) -> Result<()> {
+) -> Result<Vec<String>> {
+    let mut ended_mints = Vec::new();
     let mints = variant.workers.keys().cloned().collect::<Vec<_>>();
     for mint in mints {
         let Some(worker) = variant.workers.remove(&mint) else {
@@ -638,12 +649,19 @@ fn process_workers(
         if let Some(worker) = next {
             variant.workers.insert(mint.clone(), worker);
         } else {
-            variant
-                .cooldown_until
-                .insert(mint, now + ChronoDuration::from_std(config.cooldown)?);
+            ended_mints.push(mint);
         }
     }
-    Ok(())
+    Ok(ended_mints)
+}
+
+fn reset_radar_streak(radar: &mut HashMap<String, RadarState>, mint: &str, pulse: u64) {
+    if let Some(state) = radar.get_mut(mint) {
+        // The previous episode cannot donate its Jupiter streak to the next
+        // one. Four newly-qualified pulses must accrue before re-promotion.
+        state.streak = 0;
+        state.last_pulse = pulse;
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -662,6 +680,13 @@ fn process_candidate(
     if let Some(snapshot) = snapshot {
         candidate.latest = snapshot.clone();
     }
+    let current_price = candidate.latest.usd_price.unwrap_or(0.0);
+    candidate.high_price = candidate.high_price.max(current_price);
+    let drawdown_from_candidate_high_pct = if candidate.high_price > 0.0 && current_price > 0.0 {
+        (current_price / candidate.high_price - 1.0) * 100.0
+    } else {
+        0.0
+    };
     candidate.evaluation_count += 1;
 
     // Every promotion/re-promotion must earn a fresh confirmation window.
@@ -689,6 +714,31 @@ fn process_candidate(
         if recent.buy_share < minimum_share {
             evaluation.qualifies = false;
             evaluation.reasons.push("weak_recent_reentry_flow");
+        }
+    }
+    if config.rebound_drawdown_trigger_pct > 0.0
+        && drawdown_from_candidate_high_pct <= -config.rebound_drawdown_trigger_pct
+    {
+        let window_seconds = config.rebound_confirmation.as_secs().max(1);
+        let recent = flow_metrics(
+            history,
+            exact_events,
+            now,
+            window_seconds,
+            config.exit_fast_bucket.as_secs().min(window_seconds).max(1),
+        );
+        let rebound_confirmed = rebound_flow_confirmed(
+            &recent,
+            window_seconds,
+            config.exit_fast_bucket.as_secs(),
+            config.rebound_min_buy_share,
+            config.rebound_min_price_return_pct,
+        );
+        if !rebound_confirmed {
+            evaluation.qualifies = false;
+            evaluation
+                .reasons
+                .push("sharp_drawdown_rebound_unconfirmed");
         }
     }
     if evaluation.qualifies {
@@ -753,7 +803,7 @@ fn process_candidate(
                 &candidate.latest,
                 "paper_buy",
                 &format!(
-                    "profile={}; entry_price={entry_price:.12}; notional_usd={:.2}; exact_buy_rolling_usd={:.2}; buy_share={:.3}; active_buckets={}; price_return_pct={:.3}",
+                    "profile={}; entry_price={entry_price:.12}; notional_usd={:.2}; exact_buy_rolling_usd={:.2}; buy_share={:.3}; active_buckets={}; price_return_pct={:.3}; drawdown_from_candidate_high_pct={drawdown_from_candidate_high_pct:.3}",
                     profile.name,
                     initial_notional_usd,
                     evaluation.metrics.buy_usd,
@@ -781,6 +831,7 @@ fn process_candidate(
             exhaustion_started_at: None,
             probe_scale_started_at: None,
             deployed_fraction: config.probe_fraction,
+            deployed_notional_usd: initial_notional_usd,
             scaled_in: config.probe_fraction >= 1.0,
             remaining_fraction: 1.0,
             realized_proceeds_multiple: 0.0,
@@ -810,6 +861,21 @@ fn process_candidate(
         return Ok(None);
     }
     Ok(Some(Worker::Candidate(candidate)))
+}
+
+fn rebound_flow_confirmed(
+    metrics: &FlowMetrics,
+    window_seconds: u64,
+    bucket_seconds: u64,
+    minimum_buy_share: f64,
+    minimum_price_return_pct: f64,
+) -> bool {
+    let bucket_seconds = bucket_seconds.min(window_seconds).max(1);
+    let required_buckets = 2_usize.min(window_seconds.div_ceil(bucket_seconds) as usize);
+    metrics.history_seconds + 0.5 >= window_seconds as f64
+        && metrics.buy_share >= minimum_buy_share
+        && metrics.price_return_pct >= minimum_price_return_pct
+        && metrics.active_buckets >= required_buckets
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -891,9 +957,19 @@ fn process_position(
     let exhaustion_signal = buy_exhausted && buy_share <= config.exit_exhaustion_max_buy_share;
     let mut mark_return_pct = (mark_price / position.entry_price - 1.0) * 100.0;
     let probe_flow_holds = !exhaustion_signal && buy_share >= profile.min_buy_share;
+    let scale_entry_gate_holds = !config.compound_scale_requires_entry_gate
+        || compound_scale_entry_gate_holds(
+            config,
+            profile,
+            &position.latest,
+            history,
+            exact_events,
+            flow_now,
+        );
     let probe_scale_ready = !position.scaled_in
         && mark_return_pct >= config.probe_scale_trigger_pct
-        && probe_flow_holds;
+        && probe_flow_holds
+        && scale_entry_gate_holds;
     let scale_in_now = if probe_scale_ready {
         let started_at = position.probe_scale_started_at.get_or_insert(flow_now);
         flow_now
@@ -906,19 +982,35 @@ fn process_position(
     };
     if scale_in_now {
         let added_fraction = 1.0 - position.deployed_fraction;
-        let added_notional_usd = config.notional_usd * added_fraction;
-        if storage.paper_account()?.available_cash_usd() + f64::EPSILON < added_notional_usd {
+        let available_cash_usd = storage.paper_account()?.available_cash_usd().max(0.0);
+        let added_notional_usd = if config.compound_portfolio_after_probe {
+            let liquidity_cap_usd =
+                position.latest.liquidity.unwrap_or(0.0) * config.compound_scale_liquidity_fraction;
+            let capacity_usd = (liquidity_cap_usd - position.deployed_notional_usd).max(0.0);
+            available_cash_usd.min(capacity_usd)
+        } else {
+            config.notional_usd * added_fraction
+        };
+        if added_notional_usd <= f64::EPSILON {
+            position.probe_scale_started_at = Some(flow_now);
+        } else if available_cash_usd + f64::EPSILON < added_notional_usd {
             position.probe_scale_started_at = Some(flow_now);
         } else {
             let scale_price = mark_price * (1.0 + config.entry_slippage_bps / 10_000.0);
-            let weighted_units =
-                position.deployed_fraction / position.entry_price + added_fraction / scale_price;
-            position.entry_price = 1.0 / weighted_units;
+            let total_notional_usd = position.deployed_notional_usd + added_notional_usd;
+            let weighted_units = position.deployed_notional_usd / position.entry_price
+                + added_notional_usd / scale_price;
+            position.entry_price = total_notional_usd / weighted_units;
+            position.deployed_notional_usd = total_notional_usd;
             position.deployed_fraction = 1.0;
             position.scaled_in = true;
             position.probe_scale_started_at = None;
             mark_return_pct = (mark_price / position.entry_price - 1.0) * 100.0;
-            storage.scale_trade(position.trade_id, position.entry_price, config.notional_usd)?;
+            storage.scale_trade(
+                position.trade_id,
+                position.entry_price,
+                position.deployed_notional_usd,
+            )?;
             storage.event(
                 pulse,
                 now,
@@ -929,7 +1021,7 @@ fn process_position(
                     "profile={}; scale_price={scale_price:.12}; added_notional_usd={:.2}; total_notional_usd={:.2}; weighted_entry_price={:.12}; mark_return_pct={mark_return_pct:.4}; five_minute_buy_usd={:.2}; five_minute_buy_share={buy_share:.4}",
                     profile.name,
                     added_notional_usd,
-                    config.notional_usd,
+                    position.deployed_notional_usd,
                     position.entry_price,
                     metrics.buy_usd,
                 ),
@@ -1018,16 +1110,14 @@ fn process_position(
     };
 
     let exit_price = mark_price * (1.0 - config.exit_slippage_bps / 10_000.0);
-    let realized_gross = position.deployed_fraction
-        * blended_gross_return(
-            position.realized_proceeds_multiple,
-            position.remaining_fraction,
-            position.entry_price,
-            exit_price,
-        );
-    let realized_net =
-        realized_gross - position.deployed_fraction * config.round_trip_fee_bps / 10_000.0;
-    let pnl_usd = config.notional_usd * realized_net;
+    let realized_gross = blended_gross_return(
+        position.realized_proceeds_multiple,
+        position.remaining_fraction,
+        position.entry_price,
+        exit_price,
+    );
+    let realized_net = realized_gross - config.round_trip_fee_bps / 10_000.0;
+    let pnl_usd = position.deployed_notional_usd * realized_net;
     storage.close_trade(ClosedTrade {
         trade_id: position.trade_id,
         closed_at: now,
@@ -1068,6 +1158,34 @@ fn process_position(
         "paper sell"
     );
     Ok(None)
+}
+
+fn compound_scale_entry_gate_holds(
+    config: &Config,
+    profile: &EntryProfile,
+    token: &TokenSnapshot,
+    history: Option<&VecDeque<FlowSample>>,
+    exact_events: Option<&VecDeque<ExactFlowEvent>>,
+    now: DateTime<Utc>,
+) -> bool {
+    let metrics = flow_metrics(
+        history,
+        exact_events,
+        now,
+        profile.confirmation_seconds,
+        config.flow_bucket.as_secs(),
+    );
+    let minimum_buy_usd = profile.minimum_buy_volume(token.liquidity.unwrap_or(0.0));
+    let available_buckets = profile
+        .confirmation_seconds
+        .div_ceil(config.flow_bucket.as_secs()) as usize;
+    let required_buckets = profile.min_active_buckets.min(available_buckets);
+
+    metrics.buy_usd >= minimum_buy_usd
+        && metrics.buy_share >= profile.min_buy_share
+        && metrics.active_buckets >= required_buckets
+        && metrics.largest_buy_share <= profile.max_single_batch_share
+        && metrics.price_return_pct >= profile.min_price_return_pct
 }
 
 fn blended_gross_return(
@@ -1142,10 +1260,6 @@ fn evaluate_entry(
     if metrics.price_return_pct < profile.min_price_return_pct {
         reasons.push("price_not_advancing");
     }
-    if metrics.runup_from_low_pct > profile.max_runup_pct {
-        reasons.push("locally_overextended");
-    }
-
     EntryEvaluation {
         qualifies: reasons.is_empty(),
         minimum_buy_usd,
@@ -1368,5 +1482,42 @@ mod tests {
 
         assert!(buy_volume_mcap_ratio(&plansem) > 0.005);
         assert!(buy_volume_mcap_ratio(&large_cap) < 0.005);
+    }
+
+    #[test]
+    fn ending_an_episode_requires_a_fresh_radar_streak() {
+        let mut radar = HashMap::from([(
+            "mint".to_owned(),
+            RadarState {
+                streak: 12,
+                last_pulse: 40,
+                last_buy_volume_5m: 50_000.0,
+                last_num_buys_5m: Some(100),
+            },
+        )]);
+
+        reset_radar_streak(&mut radar, "mint", 41);
+
+        assert_eq!(radar["mint"].streak, 0);
+        assert_eq!(radar["mint"].last_pulse, 41);
+        assert_eq!(radar["mint"].last_buy_volume_5m, 50_000.0);
+    }
+
+    #[test]
+    fn sharp_drawdown_rebound_needs_renewed_buy_pressure() {
+        let weak_bounce = FlowMetrics {
+            history_seconds: 30.0,
+            buy_share: 0.459,
+            price_return_pct: 11.0,
+            active_buckets: 5,
+            ..FlowMetrics::default()
+        };
+        let recovered = FlowMetrics {
+            buy_share: 0.58,
+            ..weak_bounce.clone()
+        };
+
+        assert!(!rebound_flow_confirmed(&weak_bounce, 30, 5, 0.55, 2.0));
+        assert!(rebound_flow_confirmed(&recovered, 30, 5, 0.55, 2.0));
     }
 }
