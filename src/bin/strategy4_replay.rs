@@ -12,7 +12,7 @@ mod model;
 mod storage;
 
 use std::{
-    collections::{HashSet, VecDeque},
+    collections::{HashMap, HashSet, VecDeque},
     env, fs,
     io::Cursor,
     path::PathBuf,
@@ -41,6 +41,7 @@ struct Args {
     mint: String,
     start: DateTime<Utc>,
     end: DateTime<Utc>,
+    warmup_start: DateTime<Utc>,
     pool: Option<String>,
     sol_usd: Option<f64>,
     database: PathBuf,
@@ -61,10 +62,10 @@ struct ReplayMethod {
 
 const REPLAY_METHOD: ReplayMethod = ReplayMethod {
     name: "current_live_strategy",
-    entry_confirmation_seconds: 75,
+    entry_confirmation_seconds: 45,
     min_entry_mcap_usd: 150_000.0,
     hard_stop_loss_pct: 15.0,
-    probe_fraction: 0.20,
+    probe_fraction: 0.0,
     rearm_delay_seconds: 120,
     exhaustion_confirmation_seconds: 90,
     negative_confirmation_seconds: 30,
@@ -126,7 +127,7 @@ struct ReplayCache {
     transactions: Vec<Value>,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 struct DecodedReplay {
     initial_price_usd: f64,
     initial_liquidity_usd: f64,
@@ -146,9 +147,12 @@ async fn main() -> Result<()> {
         .install_default()
         .map_err(|_| anyhow::anyhow!("failed to install the rustls crypto provider"))?;
     dotenvy::dotenv().ok();
-    let args = parse_args()?;
+    let mut args = parse_args()?;
     let mut base_config = Config::from_env().context("invalid Strategy 4 configuration")?;
     base_config.database_path = args.database.clone();
+    args.warmup_start = args.start
+        - chrono::Duration::from_std(base_config.heikin_ashi_warmup)
+            .unwrap_or(chrono::Duration::zero());
     let http = Client::builder()
         .timeout(Duration::from_secs(45))
         .user_agent("kill-trenches-strategy4-replay/0.1")
@@ -179,24 +183,24 @@ async fn main() -> Result<()> {
     } else {
         let sol_prices = match args.sol_usd {
             Some(price) => vec![SolPricePoint {
-                unix_seconds: args.start.timestamp(),
+                unix_seconds: args.warmup_start.timestamp(),
                 price_usd: price,
             }],
-            None => fetch_sol_prices(&http, args.start, args.end).await?,
+            None => fetch_sol_prices(&http, args.warmup_start, args.end).await?,
         };
         let (transactions, estimated_helius_credits) = fetch_transactions(
             &http,
             &base_config.helius_rpc_url,
             &pool.address,
             &args.mint,
-            args.start,
+            args.warmup_start,
             args.end,
         )
         .await?;
         let cache = ReplayCache {
             mint: args.mint.clone(),
             pool: pool.address.clone(),
-            start: args.start.to_rfc3339(),
+            start: args.warmup_start.to_rfc3339(),
             end: args.end.to_rfc3339(),
             estimated_helius_credits,
             sol_prices,
@@ -207,7 +211,8 @@ async fn main() -> Result<()> {
     };
 
     let decoded = decode_transactions(&cache, &args.mint, &pool, raydium.as_ref())?;
-    if decoded.events.is_empty() {
+    let visible_decoded = visible_decoded_replay(&decoded, args.start, args.end)?;
+    if visible_decoded.events.is_empty() {
         bail!("no supported pool swaps found in the requested window");
     }
     let supply = metadata
@@ -215,15 +220,15 @@ async fn main() -> Result<()> {
         .or(metadata.total_supply)
         .filter(|value| *value > 0.0)
         .context("Jupiter did not return a usable circulating or total supply")?;
-    let initial_mcap = decoded.initial_price_usd * supply;
+    let initial_mcap = visible_decoded.initial_price_usd * supply;
     let token = TokenSnapshot {
         id: metadata.id.clone(),
         name: metadata.name.clone(),
         symbol: metadata.symbol.clone(),
-        usd_price: Some(decoded.initial_price_usd),
+        usd_price: Some(visible_decoded.initial_price_usd),
         mcap: Some(initial_mcap),
-        fdv: Some(decoded.initial_price_usd * metadata.total_supply.unwrap_or(supply)),
-        liquidity: Some(decoded.initial_liquidity_usd),
+        fdv: Some(visible_decoded.initial_price_usd * metadata.total_supply.unwrap_or(supply)),
+        liquidity: Some(visible_decoded.initial_liquidity_usd),
         organic_score: None,
         audit: None,
         stats5m: None,
@@ -246,7 +251,11 @@ async fn main() -> Result<()> {
         }
     );
     println!("fetched_transactions: {}", cache.transactions.len());
-    println!("decoded_pool_swaps: {}", decoded.events.len());
+    println!("decoded_pool_swaps: {}", visible_decoded.events.len());
+    println!(
+        "warmup_swaps: {}",
+        decoded.events.len().saturating_sub(visible_decoded.events.len())
+    );
     println!(
         "estimated_helius_credits: {}",
         if cache_hit {
@@ -260,6 +269,7 @@ async fn main() -> Result<()> {
         &args,
         &pool,
         &decoded,
+        &visible_decoded,
         &token,
         supply,
         &base_config,
@@ -273,6 +283,7 @@ fn run_replay_method(
     args: &Args,
     pool: &ReplayPool,
     decoded: &DecodedReplay,
+    visible_decoded: &DecodedReplay,
     token: &TokenSnapshot,
     supply: f64,
     base_config: &Config,
@@ -291,10 +302,11 @@ fn run_replay_method(
     config.hard_stop_loss_pct = method.hard_stop_loss_pct;
     config.probe_fraction = method.probe_fraction;
     config.compound_portfolio_after_probe = true;
-    config.compound_scale_requires_entry_gate = true;
-    config.compound_scale_liquidity_fraction = 0.01;
-    config.probe_scale_trigger_pct = 20.0;
-    config.probe_scale_confirmation = Duration::from_secs(30);
+    config.compound_scale_requires_entry_gate = false;
+    config.compound_scale_liquidity_fraction = 1.0;
+    config.probe_scale_trigger_pct = 15.0;
+    // Keep the live configuration value so internal corpus sweeps exercise
+    // the same throttle timing that a live paper run would use.
     config.exit_exhaustion_confirmation =
         Duration::from_secs(method.exhaustion_confirmation_seconds);
     config.exit_negative_confirmation = Duration::from_secs(method.negative_confirmation_seconds);
@@ -331,6 +343,14 @@ fn run_replay_method(
     )?;
     let run_id = storage.run_id;
     let mut engine = Engine::new(config.clone());
+    for event in decoded
+        .events
+        .iter()
+        .filter(|event| event.observed_at < args.start)
+        .cloned()
+    {
+        engine.ingest_flow_updates_at(event.observed_at, [FlowUpdate::Event(event)], &storage)?;
+    }
     engine.ingest_flow_updates_at(
         args.start,
         [FlowUpdate::Ready {
@@ -344,8 +364,14 @@ fn run_replay_method(
     let mut was_active = true;
     let mut rearm_attempts = 0_usize;
     let mut dormant_since = None;
+    let mut dormant_exit_reason: Option<String> = None;
     let mut activation_events = VecDeque::new();
-    for event in decoded.events.iter().cloned() {
+    for event in decoded
+        .events
+        .iter()
+        .filter(|event| event.observed_at >= args.start && event.observed_at < args.end)
+        .cloned()
+    {
         let observed_at = event.observed_at;
         let event_price = event.price_usd;
         activation_events.push_back(event.clone());
@@ -360,10 +386,16 @@ fn run_replay_method(
         let mut active = engine.has_active_workers();
         if was_active && !active {
             dormant_since = Some(observed_at);
+            dormant_exit_reason = storage.latest_trade_exit_reason(&args.mint)?;
         }
+        let rearm_delay_seconds =
+            if dormant_exit_reason.as_deref() == Some("heikin_ashi_red_close") {
+                config.heikin_ashi_reentry_cooldown.as_secs()
+            } else {
+                method.rearm_delay_seconds
+            };
         let rearm_ready = dormant_since.is_some_and(|started_at| {
-            observed_at.signed_duration_since(started_at).num_seconds()
-                >= method.rearm_delay_seconds as i64
+            observed_at.signed_duration_since(started_at).num_seconds() >= rearm_delay_seconds as i64
         });
         if !active && rearm_ready && replay_activation_qualifies(&activation_events, &config) {
             engine.inject_candidate(
@@ -373,6 +405,7 @@ fn run_replay_method(
             )?;
             rearm_attempts += 1;
             dormant_since = None;
+            dormant_exit_reason = None;
             active = true;
         }
         was_active = active;
@@ -380,7 +413,14 @@ fn run_replay_method(
     engine.process_maintenance(args.end, &storage)?;
     storage.finish("replayed")?;
 
-    print_report(&storage, run_id, &decoded, supply, rearm_attempts, method)?;
+    print_report(
+        &storage,
+        run_id,
+        visible_decoded,
+        supply,
+        rearm_attempts,
+        method,
+    )?;
     Ok(())
 }
 
@@ -479,6 +519,7 @@ fn parse_args() -> Result<Args> {
         mint,
         start,
         end,
+        warmup_start: start - chrono::Duration::seconds(1_800),
         pool,
         sol_usd,
         database,
@@ -495,6 +536,27 @@ fn snapshot_at_price(initial: &TokenSnapshot, price_usd: f64) -> TokenSnapshot {
     }
     token.usd_price = Some(price_usd);
     token
+}
+
+fn visible_decoded_replay(
+    decoded: &DecodedReplay,
+    start: DateTime<Utc>,
+    end: DateTime<Utc>,
+) -> Result<DecodedReplay> {
+    let events = decoded
+        .events
+        .iter()
+        .filter(|event| event.observed_at >= start && event.observed_at < end)
+        .cloned()
+        .collect::<Vec<_>>();
+    let first = events
+        .first()
+        .context("no decoded swaps inside requested replay window")?;
+    Ok(DecodedReplay {
+        initial_price_usd: first.price_usd,
+        initial_liquidity_usd: decoded.initial_liquidity_usd,
+        events,
+    })
 }
 
 fn parse_time(value: &str) -> Result<DateTime<Utc>> {
@@ -803,6 +865,7 @@ fn decode_transactions(
             pre_quote / pre_token * quote_usd
         });
         initial_liquidity_usd.get_or_insert(pre_quote * quote_usd * 2.0);
+        let trader = transaction_trader_owner(transaction, mint, buy);
         events.push(ExactFlowEvent {
             mint: mint.to_owned(),
             signature,
@@ -815,6 +878,7 @@ fn decode_transactions(
             token_amount: token_delta.abs(),
             price_usd,
             notional_usd: quote_delta.abs() * quote_usd,
+            trader,
         });
     }
     // Helius already returns ascending transaction order. This stable sort only
@@ -891,6 +955,44 @@ fn pool_balance(transaction: &Value, field: &str, owner: &str, mint: &str) -> Op
         .and_then(|amount| amount.parse::<f64>().ok())
 }
 
+fn transaction_trader_owner(transaction: &Value, mint: &str, buy: bool) -> Option<String> {
+    let mut balances: HashMap<(u64, String), (f64, f64)> = HashMap::new();
+    for (field, side) in [
+        ("preTokenBalances", 0_usize),
+        ("postTokenBalances", 1_usize),
+    ] {
+        for balance in transaction
+            .get("meta")?
+            .get(field)?
+            .as_array()?
+            .iter()
+            .filter(|balance| balance.get("mint").and_then(Value::as_str) == Some(mint))
+        {
+            let index = balance.get("accountIndex").and_then(Value::as_u64)?;
+            let owner = balance.get("owner").and_then(Value::as_str)?.to_owned();
+            let amount = balance
+                .pointer("/uiTokenAmount/uiAmountString")
+                .and_then(Value::as_str)
+                .and_then(|value| value.parse::<f64>().ok())?;
+            let entry = balances.entry((index, owner)).or_default();
+            if side == 0 {
+                entry.0 = amount;
+            } else {
+                entry.1 = amount;
+            }
+        }
+    }
+    balances
+        .into_iter()
+        .filter_map(|((_index, owner), (pre, post))| {
+            let delta = post - pre;
+            let trader_side = if buy { delta > 0.0 } else { delta < 0.0 };
+            trader_side.then_some((owner, delta.abs()))
+        })
+        .max_by(|left, right| left.1.total_cmp(&right.1))
+        .map(|(owner, _)| owner)
+}
+
 fn nearest_sol_price(prices: &[SolPricePoint], timestamp: i64) -> Result<f64> {
     prices
         .iter()
@@ -900,7 +1002,7 @@ fn nearest_sol_price(prices: &[SolPricePoint], timestamp: i64) -> Result<f64> {
 }
 
 fn replay_cache_path(args: &Args, pool: &str) -> PathBuf {
-    let start = args.start.format("%Y%m%dT%H%M%SZ");
+    let start = args.warmup_start.format("%Y%m%dT%H%M%SZ");
     let end = args.end.format("%Y%m%dT%H%M%SZ");
     PathBuf::from(format!(
         "./data/strategy4_replay_cache/{}-{}-{}-{}.json.zst",

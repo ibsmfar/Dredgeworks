@@ -40,6 +40,9 @@ pub struct ExactFlowEvent {
     pub token_amount: f64,
     pub price_usd: f64,
     pub notional_usd: f64,
+    /// Actual swap participant when full transaction metadata is available.
+    /// The compact live vault stream intentionally leaves this unset.
+    pub trader: Option<String>,
 }
 
 #[derive(Clone, Debug)]
@@ -675,6 +678,7 @@ fn handle_text_message(
         token_amount,
         price_usd,
         notional_usd: token_amount * execution_price,
+        trader: None,
     }));
     Ok(())
 }

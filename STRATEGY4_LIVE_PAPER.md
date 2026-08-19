@@ -36,7 +36,7 @@ transaction sender and cannot place a real trade.
 - Buys in at least three 15-second buckets.
 - Largest buy at most 40% of rolling buys.
 - Locally derived price advances at least 2%. Run-up from the confirmation-window
-  low remains recorded for analysis but never blocks the initial $20 probe.
+  low remains recorded for analysis but never blocks the initial $5 probe.
 - If price is at least 15% below the candidate's post-promotion high, entry is
   blocked until a fresh 30-second Helius window has at least 55% buy share, 2%
   price advancement, and buys distributed across multiple buckets.
@@ -44,8 +44,19 @@ transaction sender and cannot place a real trade.
 - No fixed post-expiry or post-trade cooldown. Ending an episode resets its
   Jupiter streak; the mint must earn four newly qualifying pulses before it can
   be promoted again.
-- Start with a $20 probe. Scale total exposure to $100 only after price has advanced
-  at least 20% and qualifying buy flow persists for another 30 seconds.
+- Start with a virtual $0 probe. After the original confirmation, advance total
+  exposure through $50, $100, and then remaining available cash. Every stage after $50
+  requires a completely fresh 30-second Helius window after the preceding fill:
+  at least 52% buys, buys in two 15-second buckets, sufficient prorated buy volume,
+  no concentrated buyer, and at least 2% additional price advancement. An inherited
+  impulse therefore cannot confirm its own next throttle stage.
+- The $50 position must itself reach +10% before increasing to $100. The weighted
+  $100 position must reach +20% before remaining cash can be deployed. A brief
+  qualifying burst therefore risks only the smaller tranche unless it produces
+  enough actual price extension to earn more capital.
+- Reaching +20% at $100 does not by itself permit the final throttle. The newest
+  30 seconds must contain at least 100 buys with broad participation, and this
+  must happen within 120 seconds of reaching $100. A later burst starts over.
 - Paper account starts at $500. Open exposure reserves cash; new entries and scale-ins
   are rejected when available paper cash is insufficient.
 
@@ -56,10 +67,13 @@ transaction sender and cannot place a real trade.
 - Fast negative catalyst: completed 30-second flow is at least 53% sells, net selling
   exceeds both $2,000 and 5% of scaled liquidity, spans two five-second buckets, and
   persists for 30 completed seconds.
-- Emergency loss cap: -15%. This cannot protect against a one-swap gap-to-zero rug;
-  the $20 probe is the dependable dollar-risk control in that case.
+- Emergency loss cap: -15%. Virtual probes have no capital at risk; the cap only
+  becomes financially relevant after the first funded stage.
 - Price declines alone do not close a profitable trade; they are context for the
   volume/flow invalidation rules.
+- On the first qualified full-size profit-guard pullback, trim 40% and leave 60%
+  exposed until sustained flow exhaustion or a negative catalyst. This avoids
+  treating an ordinary volatile pullback as a terminal top.
 - Maximum hold: three hours.
 - Paper fills: 50 bps entry slippage, 50 bps exit slippage, and 30 bps round-trip fees.
 
@@ -191,12 +205,25 @@ S4_REBOUND_MIN_BUY_SHARE           default 0.55
 S4_REBOUND_MIN_PRICE_RETURN_PCT    default 2
 S4_MAX_HOLD_SECONDS                default 10800
 S4_NOTIONAL_USD                    default 100
-S4_COMPOUND_PORTFOLIO_AFTER_PROBE  default false
+S4_COMPOUND_PORTFOLIO_AFTER_PROBE  default false (enabled in the current experiment)
 S4_COMPOUND_SCALE_REQUIRES_ENTRY_GATE default false
 S4_COMPOUND_SCALE_LIQUIDITY_FRACTION default 0.01
+S4_PROBE_FRACTION                  default 0 (virtual probe; first funding is $50)
+S4_SCALE_STAGE_ONE_USD             default 50
+S4_SCALE_STAGE_TWO_USD             default 100
+S4_SCALE_STAGE_FRESH_WINDOW_SECONDS default 30
+S4_SCALE_STAGE_MIN_BUY_SHARE       default 0.52
+S4_SCALE_STAGE_MIN_ACTIVE_BUCKETS  default 2
+S4_SCALE_STAGE_MIN_PRICE_RETURN_PCT default 2
+S4_SCALE_STAGE_TWO_MIN_RETURN_PCT  default 10
+S4_FULL_SCALE_MIN_RETURN_PCT       default 20
+S4_FULL_SCALE_REARM_PULLBACK_PCT  default 0 (disabled)
 S4_PROBE_SCALE_MIN_AGE_SECONDS       default 45
 S4_PROBE_SCALE_MAX_RUNUP_PCT         default 75
 S4_PROBE_SCALE_MIN_BUY_SHARE         default 0.515
+S4_PROBE_HARD_STOP_LOSS_PCT          default 50
+S4_PROBE_PROFIT_GUARD_TRIGGER_PCT    default 20
+S4_PROBE_PROFIT_GUARD_MAX_PULLBACK_PCT default 20
 S4_PROFIT_GUARD_TRIGGER_PCT          default 50
 S4_PROFIT_GUARD_MAX_PULLBACK_PCT     default 20
 S4_MAX_EXACT_CANDIDATES            default 8

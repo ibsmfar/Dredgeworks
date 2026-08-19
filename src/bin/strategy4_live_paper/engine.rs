@@ -7,7 +7,10 @@ use tracing::{debug, info, warn};
 use crate::{
     config::{Config, EntryProfile},
     helius::{CandidateSpec, ExactFlowEvent, FlowUpdate},
-    model::{Candidate, Position, RadarState, TokenSnapshot, Variant, Worker},
+    model::{
+        Candidate, HeikinAshiCandle, HeikinAshiState, Position, RadarState, RawCandle,
+        TokenSnapshot, Variant, Worker,
+    },
     storage::{ClosedTrade, EntryEvaluationRecord, Storage},
 };
 
@@ -28,6 +31,9 @@ pub struct FlowMetrics {
     pub sell_active_buckets: usize,
     pub price_return_pct: f64,
     pub runup_from_low_pct: f64,
+    pub buy_transactions: u64,
+    pub unique_traders: u64,
+    pub net_buyers: i64,
 }
 
 #[derive(Clone, Debug)]
@@ -36,6 +42,18 @@ struct EntryEvaluation {
     minimum_buy_usd: f64,
     metrics: FlowMetrics,
     reasons: Vec<&'static str>,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct BreadthGate {
+    available: bool,
+    qualifies: bool,
+    buy_transactions: u64,
+    traders: u64,
+    net_buyers: i64,
+    required_buy_transactions: u64,
+    required_traders: u64,
+    required_net_buyers: u64,
 }
 
 pub struct Engine {
@@ -51,6 +69,9 @@ pub struct Engine {
     observed_order: Vec<String>,
     observer_cursor: usize,
 }
+
+const HEIKIN_ASHI_5M_CANDLE_SECONDS: i64 = 300;
+const HEIKIN_ASHI_1M_CANDLE_SECONDS: i64 = 60;
 
 impl Engine {
     pub fn new(config: Config) -> Self {
@@ -249,7 +270,9 @@ impl Engine {
             .max()
             .unwrap_or(90)
             .max(self.config.flow_window.as_secs())
-            .max(self.config.exit_fast_window.as_secs()) as i64;
+            .max(self.config.exit_fast_window.as_secs())
+            .max(self.config.heikin_ashi_warmup.as_secs())
+            .max(HEIKIN_ASHI_5M_CANDLE_SECONDS as u64) as i64;
         let cutoff = now - ChronoDuration::seconds(longest + 10);
         for history in self.exact_flow.values_mut() {
             while history
@@ -277,8 +300,14 @@ impl Engine {
                     storage,
                 )?);
             }
-            for mint in ended_mints {
-                reset_radar_streak(&mut self.radar, &mint, self.pulse);
+            for ended in ended_mints {
+                apply_ended_worker_radar_state(
+                    &mut self.radar,
+                    &ended,
+                    self.pulse,
+                    now,
+                    self.config.heikin_ashi_reentry_cooldown,
+                );
             }
         }
         Ok(())
@@ -346,6 +375,8 @@ impl Engine {
                     last_persisted_at: None,
                     high_price: token.usd_price.unwrap_or(0.0),
                     recent_min_buy_share,
+                    heikin_ashi_5m: HeikinAshiState::default(),
+                    heikin_ashi_1m: HeikinAshiState::default(),
                     latest: token.clone(),
                 }),
             );
@@ -378,8 +409,14 @@ impl Engine {
                 storage,
             )?);
         }
-        for mint in ended_mints {
-            reset_radar_streak(&mut self.radar, &mint, self.pulse);
+        for ended in ended_mints {
+            apply_ended_worker_radar_state(
+                &mut self.radar,
+                &ended,
+                self.pulse,
+                now,
+                self.config.heikin_ashi_reentry_cooldown,
+            );
         }
         Ok(())
     }
@@ -454,10 +491,20 @@ impl Engine {
                 && buy_mcap_ratio >= self.config.discovery_min_buy_mcap_ratio;
             let state = self.radar.entry(token.id.clone()).or_insert(RadarState {
                 streak: 0,
+                recent_qualifications: VecDeque::new(),
                 last_pulse: 0,
                 last_buy_volume_5m: 0.0,
                 last_num_buys_5m: None,
+                cooldown_until: None,
             });
+            if state.cooldown_until.is_some_and(|until| until > now) {
+                state.streak = 0;
+                state.recent_qualifications.clear();
+                state.last_pulse = self.pulse;
+                state.last_buy_volume_5m = buy_volume;
+                state.last_num_buys_5m = stats.and_then(|stats| stats.num_buys);
+                continue;
+            }
             let first_sample = state.last_pulse == 0;
             let counter_advanced = stats
                 .and_then(|stats| stats.num_buys)
@@ -473,17 +520,25 @@ impl Engine {
                 && buy_volume >= minimum_buy * self.config.discovery_turnover_buy_multiple
                 && buy_mcap_ratio >= self.config.discovery_turnover_mcap_ratio
                 && price_change_pct >= self.config.discovery_turnover_min_price_change_pct;
-            let qualifies = buy_volume >= minimum_buy
+            let base_qualifies = buy_volume >= minimum_buy
                 && (normal_directional_flow || overwhelming_turnover)
-                && candidate_universe
-                && fresh_activity;
-            state.streak = if qualifies && state.last_pulse + 1 == self.pulse {
-                state.streak + 1
-            } else if qualifies {
-                1
-            } else {
-                0
-            };
+                && candidate_universe;
+            // A cached Jupiter sample is neither evidence for nor against the
+            // move. Record only fresh activity or a genuine failed gate, then
+            // promote on three positive decisions among the last four.
+            if fresh_activity || !base_qualifies {
+                state
+                    .recent_qualifications
+                    .push_back(base_qualifies && fresh_activity);
+                while state.recent_qualifications.len() > 4 {
+                    state.recent_qualifications.pop_front();
+                }
+            }
+            state.streak = state
+                .recent_qualifications
+                .iter()
+                .filter(|qualifies| **qualifies)
+                .count() as u32;
             state.last_pulse = self.pulse;
             state.last_buy_volume_5m = buy_volume;
             state.last_num_buys_5m = stats.and_then(|stats| stats.num_buys);
@@ -596,6 +651,8 @@ fn promote_candidates(
                 last_persisted_at: None,
                 high_price: token.usd_price.unwrap_or(0.0),
                 recent_min_buy_share: None,
+                heikin_ashi_5m: HeikinAshiState::default(),
+                heikin_ashi_1m: HeikinAshiState::default(),
                 latest: token.clone(),
             }),
         );
@@ -614,7 +671,7 @@ fn process_workers(
     exact_flow: &HashMap<String, VecDeque<ExactFlowEvent>>,
     exact_ready_at: &HashMap<String, DateTime<Utc>>,
     storage: &Storage,
-) -> Result<Vec<String>> {
+) -> Result<Vec<EndedWorker>> {
     let mut ended_mints = Vec::new();
     let mints = variant.workers.keys().cloned().collect::<Vec<_>>();
     for mint in mints {
@@ -649,19 +706,64 @@ fn process_workers(
         if let Some(worker) = next {
             variant.workers.insert(mint.clone(), worker);
         } else {
-            ended_mints.push(mint);
+            let exit_reason = storage.latest_trade_exit_reason(&mint)?;
+            ended_mints.push(EndedWorker { mint, exit_reason });
         }
     }
     Ok(ended_mints)
 }
 
+struct EndedWorker {
+    mint: String,
+    exit_reason: Option<String>,
+}
+
+fn apply_ended_worker_radar_state(
+    radar: &mut HashMap<String, RadarState>,
+    ended: &EndedWorker,
+    pulse: u64,
+    _now: DateTime<Utc>,
+    _heikin_ashi_cooldown: std::time::Duration,
+) {
+    if ended
+        .exit_reason
+        .as_deref()
+        .is_some_and(|reason| reason.starts_with("heikin_ashi_"))
+    {
+        reset_radar_streak(radar, &ended.mint, pulse);
+    } else {
+        reset_radar_streak(radar, &ended.mint, pulse);
+    }
+}
+
 fn reset_radar_streak(radar: &mut HashMap<String, RadarState>, mint: &str, pulse: u64) {
     if let Some(state) = radar.get_mut(mint) {
         // The previous episode cannot donate its Jupiter streak to the next
-        // one. Four newly-qualified pulses must accrue before re-promotion.
+        // one. Three newly-qualified decisions must accrue before re-promotion.
         state.streak = 0;
+        state.recent_qualifications.clear();
         state.last_pulse = pulse;
     }
+}
+
+fn apply_radar_cooldown(
+    radar: &mut HashMap<String, RadarState>,
+    mint: &str,
+    pulse: u64,
+    until: DateTime<Utc>,
+) {
+    let state = radar.entry(mint.to_owned()).or_insert(RadarState {
+        streak: 0,
+        recent_qualifications: VecDeque::new(),
+        last_pulse: pulse,
+        last_buy_volume_5m: 0.0,
+        last_num_buys_5m: None,
+        cooldown_until: None,
+    });
+    state.streak = 0;
+    state.recent_qualifications.clear();
+    state.last_pulse = pulse;
+    state.cooldown_until = Some(until);
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -688,6 +790,23 @@ fn process_candidate(
         0.0
     };
     candidate.evaluation_count += 1;
+    let heikin_ashi_warmup_start = candidate.promoted_at
+        - ChronoDuration::from_std(config.heikin_ashi_warmup)
+            .unwrap_or(ChronoDuration::zero());
+    let _ = update_heikin_ashi_state(
+        &mut candidate.heikin_ashi_5m,
+        exact_events,
+        heikin_ashi_warmup_start,
+        now,
+        HEIKIN_ASHI_5M_CANDLE_SECONDS,
+    );
+    let _ = update_heikin_ashi_state(
+        &mut candidate.heikin_ashi_1m,
+        exact_events,
+        heikin_ashi_warmup_start,
+        now,
+        HEIKIN_ASHI_1M_CANDLE_SECONDS,
+    );
 
     // Every promotion/re-promotion must earn a fresh confirmation window.
     // An already-open Helius stream proves transport readiness, not that the
@@ -796,12 +915,17 @@ fn process_candidate(
             initial_notional_usd,
         )?;
         storage.finish_candidate_episode(candidate.episode_id, "entered", now, Some(trade_id))?;
+        let entry_event = if initial_notional_usd > 0.0 {
+            "paper_buy"
+        } else {
+            "virtual_probe_started"
+        };
         storage.event(
                 pulse,
                 now,
                 profile.id,
                 &candidate.latest,
-                "paper_buy",
+                entry_event,
                 &format!(
                     "profile={}; entry_price={entry_price:.12}; notional_usd={:.2}; exact_buy_rolling_usd={:.2}; buy_share={:.3}; active_buckets={}; price_return_pct={:.3}; drawdown_from_candidate_high_pct={drawdown_from_candidate_high_pct:.3}",
                     profile.name,
@@ -817,9 +941,10 @@ fn process_candidate(
             token = candidate.latest.label(),
             mint = candidate.latest.id,
             entry_price,
+            notional_usd = initial_notional_usd,
             exact_buy_usd = evaluation.metrics.buy_usd,
             buy_share = evaluation.metrics.buy_share,
-            "paper buy"
+            "virtual probe / paper entry"
         );
         return Ok(Some(Worker::Position(Position {
             trade_id,
@@ -831,14 +956,25 @@ fn process_candidate(
             peak_rolling_buy_usd: evaluation.metrics.buy_usd,
             adverse_flow_started_at: None,
             exhaustion_started_at: None,
+            profit_guard_started_at: None,
             probe_scale_started_at: None,
+            scale_stage: if config.probe_fraction >= 1.0 { 4 } else { 0 },
+            last_scale_at: now,
+            last_scale_price: entry_price,
+            full_scale_armed_at: None,
+            full_scale_armed_high_price: 0.0,
+            full_scale_pullback_seen: false,
             deployed_fraction: config.probe_fraction,
             deployed_notional_usd: initial_notional_usd,
             scaled_in: config.probe_fraction >= 1.0,
             remaining_fraction: 1.0,
             realized_proceeds_multiple: 0.0,
             runner_scaled_out: false,
+            profit_guard_scaled_out: false,
             last_flow_check_second: None,
+            heikin_ashi_5m: candidate.heikin_ashi_5m,
+            heikin_ashi_1m: candidate.heikin_ashi_1m,
+            consecutive_red_1m_heikin_ashi: 0,
             last_persisted_at: Some(now),
             latest: candidate.latest,
         })));
@@ -904,7 +1040,68 @@ fn process_position(
         return Ok(Some(Worker::Position(position)));
     };
     position.high_price = position.high_price.max(mark_price);
-    if position.last_flow_check_second == Some(now.timestamp()) {
+    let closed_heikin_ashi_5m = update_heikin_ashi_state(
+        &mut position.heikin_ashi_5m,
+        exact_events,
+        position.opened_at,
+        now,
+        HEIKIN_ASHI_5M_CANDLE_SECONDS,
+    );
+    let closed_heikin_ashi_1m = update_heikin_ashi_state(
+        &mut position.heikin_ashi_1m,
+        exact_events,
+        position.opened_at,
+        now,
+        HEIKIN_ASHI_1M_CANDLE_SECONDS,
+    );
+    if let Some(candle) = closed_heikin_ashi_5m {
+        storage.event(
+            pulse,
+            now,
+            profile.id,
+            &position.latest,
+            "paper_heikin_ashi_5m_close",
+            &format!(
+                "profile={}; start_ts={}; open={:.12}; high={:.12}; low={:.12}; close={:.12}; color={}",
+                profile.name,
+                candle.start_ts,
+                candle.open,
+                candle.high,
+                candle.low,
+                candle.close,
+                if candle.close < candle.open { "red" } else { "green" },
+            ),
+        )?;
+    }
+    if let Some(candle) = closed_heikin_ashi_1m {
+        let is_red = candle.close < candle.open;
+        if is_red {
+            position.consecutive_red_1m_heikin_ashi += 1;
+        } else {
+            position.consecutive_red_1m_heikin_ashi = 0;
+        }
+        storage.event(
+            pulse,
+            now,
+            profile.id,
+            &position.latest,
+            "paper_heikin_ashi_1m_close",
+            &format!(
+                "profile={}; start_ts={}; open={:.12}; high={:.12}; low={:.12}; close={:.12}; color={}; consecutive_red_1m={}",
+                profile.name,
+                candle.start_ts,
+                candle.open,
+                candle.high,
+                candle.low,
+                candle.close,
+                if is_red { "red" } else { "green" },
+                position.consecutive_red_1m_heikin_ashi,
+            ),
+        )?;
+    }
+    let heikin_ashi_5m_red_close = closed_heikin_ashi_5m
+        .is_some_and(|candle| candle.close < candle.open);
+    if !heikin_ashi_5m_red_close && position.last_flow_check_second == Some(now.timestamp()) {
         return Ok(Some(Worker::Position(position)));
     }
     position.last_flow_check_second = Some(now.timestamp());
@@ -965,22 +1162,101 @@ fn process_position(
         .to_std()
         .unwrap_or_default();
     let probe_flow_holds = !exhaustion_signal && buy_share >= profile.min_buy_share;
-    let scale_entry_gate_holds = !config.compound_scale_requires_entry_gate
-        || compound_scale_entry_gate_holds(
-            config,
-            profile,
-            &position.latest,
-            history,
-            exact_events,
-            flow_now,
-        );
-    let probe_scale_ready = !position.scaled_in
+    let next_scale_stage = (position.scale_stage + 1).min(4);
+    let (fresh_stage_ready, fresh_stage_metrics, fresh_stage_minimum_buy_usd) =
+        if config.compound_portfolio_after_probe && position.scale_stage <= 3 {
+            fresh_scale_stage_gate(
+                config,
+                profile,
+                &position.latest,
+                history,
+                exact_events,
+                flow_now,
+                position.last_scale_at,
+                position.last_scale_price,
+                mark_price,
+            )
+        } else {
+            (false, FlowMetrics::default(), 0.0)
+        };
+    let probe_scale_ready = position.scale_stage == 0
         && mark_return_pct >= config.probe_scale_trigger_pct
         && probe_runup_pct <= config.probe_scale_max_runup_pct
         && probe_age >= config.probe_scale_min_age
         && buy_share >= config.probe_scale_min_buy_share
         && probe_flow_holds
-        && scale_entry_gate_holds;
+        && fresh_stage_ready;
+    let stage_return_hurdle_holds = scale_stage_return_hurdle_holds(
+        position.scale_stage,
+        mark_return_pct,
+        config.scale_stage_two_min_return_pct,
+        config.full_scale_min_return_pct,
+    );
+    let full_scale_stage_is_fresh = full_scale_stage_is_fresh(
+        next_scale_stage,
+        position.last_scale_at,
+        flow_now,
+        config.full_scale_max_stage_age,
+    );
+    let breadth_gate = scale_breadth_gate(
+        config,
+        next_scale_stage,
+        &position.latest,
+        &metrics,
+        &fresh_stage_metrics,
+    );
+    let full_scale_rearm_enabled = config.full_scale_rearm_pullback_pct > 0.0;
+    if full_scale_rearm_enabled
+        && position.scale_stage == 3
+        && mark_return_pct >= config.full_scale_min_return_pct
+    {
+        if position.full_scale_armed_at.is_none() {
+            position.full_scale_armed_at = Some(flow_now);
+            position.full_scale_armed_high_price = mark_price;
+            storage.event(
+                pulse,
+                now,
+                profile.id,
+                &position.latest,
+                "paper_full_scale_armed",
+                &format!(
+                    "profile={}; mark_price={mark_price:.12}; weighted_return_pct={mark_return_pct:.4}; required_pullback_pct={:.4}",
+                    profile.name,
+                    config.full_scale_rearm_pullback_pct,
+                ),
+            )?;
+        } else if !position.full_scale_pullback_seen {
+            position.full_scale_armed_high_price =
+                position.full_scale_armed_high_price.max(mark_price);
+        }
+    }
+    if full_scale_rearm_enabled
+        && position.scale_stage == 3
+        && position.full_scale_armed_at.is_some()
+        && !position.full_scale_pullback_seen
+        && position.full_scale_armed_high_price > 0.0
+    {
+        let pullback_pct = (mark_price / position.full_scale_armed_high_price - 1.0) * 100.0;
+        if pullback_pct <= -config.full_scale_rearm_pullback_pct {
+            position.full_scale_pullback_seen = true;
+            storage.event(
+                pulse,
+                now,
+                profile.id,
+                &position.latest,
+                "paper_full_scale_pullback",
+                &format!(
+                    "profile={}; armed_high_price={:.12}; mark_price={mark_price:.12}; pullback_pct={pullback_pct:.4}",
+                    profile.name,
+                    position.full_scale_armed_high_price,
+                ),
+            )?;
+        }
+    }
+    let full_scale_reclaim_holds = !full_scale_rearm_enabled
+        || position.scale_stage != 3
+        || (position.full_scale_pullback_seen
+            && mark_price >= position.full_scale_armed_high_price);
     let scale_in_now = if probe_scale_ready {
         let started_at = position.probe_scale_started_at.get_or_insert(flow_now);
         flow_now
@@ -989,32 +1265,60 @@ fn process_position(
             .is_ok_and(|duration| duration >= config.probe_scale_confirmation)
     } else {
         position.probe_scale_started_at = None;
-        false
+        fresh_stage_ready
+            && !exhaustion_signal
+            && stage_return_hurdle_holds
+            && full_scale_stage_is_fresh
+            && full_scale_reclaim_holds
+            && breadth_gate.qualifies
     };
     if scale_in_now {
-        let added_fraction = 1.0 - position.deployed_fraction;
         let available_cash_usd = storage.paper_account()?.available_cash_usd().max(0.0);
-        let added_notional_usd = if config.compound_portfolio_after_probe {
+        let next_stage = if config.compound_portfolio_after_probe {
+            next_scale_stage
+        } else {
+            3
+        };
+        let desired_total_notional_usd = if config.compound_portfolio_after_probe {
             let liquidity_cap_usd =
                 position.latest.liquidity.unwrap_or(0.0) * config.compound_scale_liquidity_fraction;
-            let capacity_usd = (liquidity_cap_usd - position.deployed_notional_usd).max(0.0);
-            available_cash_usd.min(capacity_usd)
+            let portfolio_cap_usd = position.deployed_notional_usd + available_cash_usd;
+            let stage_target_usd = match next_stage {
+                1 => config.scale_stage_one_usd,
+                2 => config.scale_stage_two_usd,
+                3 => config.scale_stage_three_usd,
+                _ => portfolio_cap_usd,
+            };
+            stage_target_usd
+                .min(portfolio_cap_usd)
+                .min(liquidity_cap_usd)
         } else {
-            config.notional_usd * added_fraction
+            config.notional_usd
         };
+        let added_notional_usd =
+            (desired_total_notional_usd - position.deployed_notional_usd).max(0.0);
         if added_notional_usd <= f64::EPSILON {
             position.probe_scale_started_at = Some(flow_now);
         } else if available_cash_usd + f64::EPSILON < added_notional_usd {
             position.probe_scale_started_at = Some(flow_now);
         } else {
+            let pre_scale_return_pct = mark_return_pct;
             let scale_price = mark_price * (1.0 + config.entry_slippage_bps / 10_000.0);
             let total_notional_usd = position.deployed_notional_usd + added_notional_usd;
             let weighted_units = position.deployed_notional_usd / position.entry_price
                 + added_notional_usd / scale_price;
             position.entry_price = total_notional_usd / weighted_units;
             position.deployed_notional_usd = total_notional_usd;
-            position.deployed_fraction = 1.0;
+            position.deployed_fraction = total_notional_usd / config.notional_usd;
             position.scaled_in = true;
+            position.scale_stage = next_stage;
+            position.last_scale_at = flow_now;
+            position.last_scale_price = scale_price;
+            if next_stage == 3 {
+                position.full_scale_armed_at = None;
+                position.full_scale_armed_high_price = 0.0;
+                position.full_scale_pullback_seen = false;
+            }
             position.probe_scale_started_at = None;
             mark_return_pct = (mark_price / position.entry_price - 1.0) * 100.0;
             position.high_price = mark_price;
@@ -1031,27 +1335,92 @@ fn process_position(
                 &position.latest,
                 "paper_scale_in",
                 &format!(
-                    "profile={}; scale_price={scale_price:.12}; added_notional_usd={:.2}; total_notional_usd={:.2}; weighted_entry_price={:.12}; probe_runup_pct={probe_runup_pct:.4}; probe_age_seconds={:.1}; mark_return_pct={mark_return_pct:.4}; five_minute_buy_usd={:.2}; five_minute_buy_share={buy_share:.4}",
+                    "profile={}; stage={next_stage}; scale_price={scale_price:.12}; added_notional_usd={:.2}; total_notional_usd={:.2}; weighted_entry_price={:.12}; probe_runup_pct={probe_runup_pct:.4}; probe_age_seconds={:.1}; pre_scale_return_pct={pre_scale_return_pct:.4}; mark_return_pct={mark_return_pct:.4}; five_minute_buy_usd={:.2}; five_minute_buy_share={buy_share:.4}; breadth_available={}; buy_transactions_5m={}; traders_5m={}; net_buyers_5m={}; required_buy_transactions_5m={}; required_traders_5m={}; required_net_buyers_5m={}; fresh_buy_usd={:.2}; fresh_minimum_buy_usd={fresh_stage_minimum_buy_usd:.2}; fresh_buy_share={:.4}; fresh_active_buckets={}; fresh_price_return_pct={:.4}",
                     profile.name,
                     added_notional_usd,
                     position.deployed_notional_usd,
                     position.entry_price,
                     probe_age.as_secs_f64(),
                     metrics.buy_usd,
+                    breadth_gate.available,
+                    breadth_gate.buy_transactions,
+                    breadth_gate.traders,
+                    breadth_gate.net_buyers,
+                    breadth_gate.required_buy_transactions,
+                    breadth_gate.required_traders,
+                    breadth_gate.required_net_buyers,
+                    fresh_stage_metrics.buy_usd,
+                    fresh_stage_metrics.buy_share,
+                    fresh_stage_metrics.active_buckets,
+                    fresh_stage_metrics.price_return_pct,
                 ),
             )?;
         }
     }
-    let hard_stop =
-        config.hard_stop_loss_pct > 0.0 && mark_return_pct <= -config.hard_stop_loss_pct;
+    let active_hard_stop_pct = if position.scaled_in {
+        config.hard_stop_loss_pct
+    } else {
+        config.probe_hard_stop_loss_pct
+    };
+    let hard_stop = active_hard_stop_pct > 0.0 && mark_return_pct <= -active_hard_stop_pct;
+    let virtual_probe = position.deployed_notional_usd <= f64::EPSILON;
+    let hard_stop_exit = hard_stop && virtual_probe;
     let pullback_from_high_pct = if position.high_price > 0.0 {
         (mark_price / position.high_price - 1.0) * 100.0
     } else {
         0.0
     };
-    let profit_guard = position.scaled_in
+    let weak_flow_for_profit_guard = if config.profit_guard_require_both_flow_signals {
+        buy_share <= config.exit_exhaustion_max_buy_share
+            && fast_sell_share >= config.exit_min_sell_share
+    } else {
+        buy_share <= config.exit_exhaustion_max_buy_share
+            || fast_sell_share >= config.exit_min_sell_share
+    };
+    let profit_guard_signal = position.scale_stage >= 4
         && position.peak_mark_return_pct >= config.profit_guard_trigger_pct
         && pullback_from_high_pct <= -config.profit_guard_max_pullback_pct
+        && weak_flow_for_profit_guard;
+    let profit_guard = if profit_guard_signal {
+        let started_at = position.profit_guard_started_at.get_or_insert(flow_now);
+        flow_now
+            .signed_duration_since(*started_at)
+            .to_std()
+            .is_ok_and(|duration| duration >= config.profit_guard_confirmation)
+    } else {
+        position.profit_guard_started_at = None;
+        false
+    };
+    let profit_guard_scaleout_now = profit_guard
+        && !position.profit_guard_scaled_out
+        && config.profit_guard_scaleout_fraction > 0.0;
+    if profit_guard_scaleout_now {
+        let fraction = config
+            .profit_guard_scaleout_fraction
+            .min(position.remaining_fraction);
+        let scale_price = mark_price * (1.0 - config.exit_slippage_bps / 10_000.0);
+        position.realized_proceeds_multiple += fraction * scale_price / position.entry_price;
+        position.remaining_fraction -= fraction;
+        position.profit_guard_scaled_out = true;
+        position.profit_guard_started_at = None;
+        storage.event(
+            pulse,
+            now,
+            profile.id,
+            &position.latest,
+            "paper_profit_guard_scale_out",
+            &format!(
+                "profile={}; scale_price={scale_price:.12}; sold_fraction={fraction:.4}; remaining_fraction={:.4}; mark_return_pct={mark_return_pct:.4}; peak_mark_return_pct={:.4}; pullback_from_high_pct={pullback_from_high_pct:.4}; five_minute_buy_share={buy_share:.4}",
+                profile.name,
+                position.remaining_fraction,
+                position.peak_mark_return_pct,
+            ),
+        )?;
+    }
+    let profit_guard_exit = profit_guard && config.profit_guard_scaleout_fraction <= 0.0;
+    let probe_profit_guard = !position.scaled_in
+        && position.peak_mark_return_pct >= config.probe_profit_guard_trigger_pct
+        && pullback_from_high_pct <= -config.probe_profit_guard_max_pullback_pct
         && (buy_share <= config.exit_exhaustion_max_buy_share
             || fast_sell_share >= config.exit_min_sell_share);
     let scale_out_now = !negative_catalyst
@@ -1098,6 +1467,31 @@ fn process_position(
         position.exhaustion_started_at = None;
         false
     };
+    let exhaustion_exit = exhaustion && virtual_probe;
+    let current_mcap_usd = position.latest.mcap.unwrap_or(f64::INFINITY);
+    let projected_guard_min_return_pct = if current_mcap_usd <= config.heikin_ashi_small_mcap_usd {
+        config.heikin_ashi_small_min_projected_return_pct
+    } else if current_mcap_usd < config.heikin_ashi_large_mcap_usd {
+        config.heikin_ashi_mid_min_projected_return_pct
+    } else {
+        config.heikin_ashi_large_min_projected_return_pct
+    };
+    let projected_guard_price =
+        mark_price * (1.0 - config.heikin_ashi_projected_guard_drift_pct / 100.0);
+    let projected_guard_return_pct = (projected_guard_price / position.entry_price - 1.0) * 100.0;
+    let projected_5m_red = project_heikin_ashi_candle(&position.heikin_ashi_5m, projected_guard_price)
+        .is_some_and(|candle| candle.close < candle.open);
+    let projected_5m_guard = position.peak_mark_return_pct
+        >= config.heikin_ashi_projected_guard_min_peak_return_pct
+        && projected_5m_red
+        && projected_guard_return_pct <= projected_guard_min_return_pct;
+    let heikin_ashi_exit_reason = if projected_5m_guard {
+        Some("heikin_ashi_projected_5m_red_guard")
+    } else if heikin_ashi_5m_red_close {
+        Some("heikin_ashi_5m_red_close")
+    } else {
+        None
+    };
 
     let persist = position.last_persisted_at.is_none_or(|last| {
         now.signed_duration_since(last)
@@ -1110,21 +1504,30 @@ fn process_position(
             now,
             profile.id,
             "position",
-            !(hard_stop || profit_guard || negative_catalyst || exhaustion),
+            !(hard_stop_exit
+                || profit_guard_exit
+                || probe_profit_guard
+                || heikin_ashi_exit_reason.is_some()
+                || negative_catalyst
+                || exhaustion_exit),
             &position.latest,
         )?;
         position.last_persisted_at = Some(now);
     }
 
     let held = now.signed_duration_since(position.opened_at).to_std()?;
-    let exit_reason = if hard_stop {
-        Some("hard_loss_cap")
-    } else if profit_guard {
+    let exit_reason = if hard_stop_exit {
+        Some("virtual_probe_invalidated")
+    } else if probe_profit_guard {
+        Some("probe_profit_guard")
+    } else if profit_guard_exit {
         Some("profit_guard")
+    } else if let Some(reason) = heikin_ashi_exit_reason {
+        Some(reason)
     } else if negative_catalyst {
         Some("negative_flow_catalyst")
-    } else if exhaustion {
-        Some("buy_volume_exhausted")
+    } else if exhaustion_exit {
+        Some("virtual_probe_expired")
     } else if held >= config.max_hold {
         Some("max_hold")
     } else {
@@ -1213,6 +1616,244 @@ fn compound_scale_entry_gate_holds(
         && metrics.active_buckets >= required_buckets
         && metrics.largest_buy_share <= profile.max_single_batch_share
         && metrics.price_return_pct >= profile.min_price_return_pct
+}
+
+#[allow(clippy::too_many_arguments)]
+fn fresh_scale_stage_gate(
+    config: &Config,
+    profile: &EntryProfile,
+    token: &TokenSnapshot,
+    history: Option<&VecDeque<FlowSample>>,
+    exact_events: Option<&VecDeque<ExactFlowEvent>>,
+    now: DateTime<Utc>,
+    last_scale_at: DateTime<Utc>,
+    last_scale_price: f64,
+    mark_price: f64,
+) -> (bool, FlowMetrics, f64) {
+    let window_seconds = config.scale_stage_fresh_window.as_secs().max(1);
+    let metrics = flow_metrics(
+        history,
+        exact_events,
+        now,
+        window_seconds,
+        config.flow_bucket.as_secs(),
+    );
+    let minimum_buy_usd = profile.minimum_buy_volume(token.liquidity.unwrap_or(0.0))
+        * window_seconds as f64
+        / profile.confirmation_seconds.max(1) as f64;
+    let available_buckets = window_seconds.div_ceil(config.flow_bucket.as_secs().max(1)) as usize;
+    let required_buckets = config.scale_stage_min_active_buckets.min(available_buckets);
+    let elapsed = now
+        .signed_duration_since(last_scale_at)
+        .to_std()
+        .unwrap_or_default();
+    let return_since_scale_pct = if last_scale_price > 0.0 {
+        (mark_price / last_scale_price - 1.0) * 100.0
+    } else {
+        0.0
+    };
+    let qualifies = fresh_scale_stage_qualifies(
+        &metrics,
+        minimum_buy_usd,
+        config.scale_stage_min_buy_share,
+        required_buckets,
+        profile.max_single_batch_share,
+        config.scale_stage_min_price_return_pct,
+        return_since_scale_pct,
+        elapsed,
+        config.scale_stage_fresh_window,
+    );
+    (qualifies, metrics, minimum_buy_usd)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn fresh_scale_stage_qualifies(
+    metrics: &FlowMetrics,
+    minimum_buy_usd: f64,
+    minimum_buy_share: f64,
+    minimum_active_buckets: usize,
+    maximum_single_buy_share: f64,
+    minimum_price_return_pct: f64,
+    return_since_scale_pct: f64,
+    elapsed: std::time::Duration,
+    fresh_window: std::time::Duration,
+) -> bool {
+    elapsed >= fresh_window
+        && metrics.buy_usd >= minimum_buy_usd
+        && metrics.buy_share >= minimum_buy_share
+        && metrics.active_buckets >= minimum_active_buckets
+        && metrics.largest_buy_share <= maximum_single_buy_share
+        && metrics.price_return_pct >= minimum_price_return_pct
+        && return_since_scale_pct >= minimum_price_return_pct
+}
+
+fn scale_stage_return_hurdle_holds(
+    current_stage: u8,
+    mark_return_pct: f64,
+    stage_two_min_return_pct: f64,
+    full_scale_min_return_pct: f64,
+) -> bool {
+    match current_stage {
+        0 => true,
+        1 => mark_return_pct >= stage_two_min_return_pct,
+        2 => mark_return_pct >= stage_two_min_return_pct,
+        3 => mark_return_pct >= full_scale_min_return_pct,
+        _ => false,
+    }
+}
+
+fn full_scale_stage_is_fresh(
+    next_stage: u8,
+    last_scale_at: DateTime<Utc>,
+    now: DateTime<Utc>,
+    maximum_age: std::time::Duration,
+) -> bool {
+    next_stage < 4
+        || now
+            .signed_duration_since(last_scale_at)
+            .to_std()
+            .is_ok_and(|elapsed| elapsed <= maximum_age)
+}
+
+fn scale_breadth_gate(
+    config: &Config,
+    next_stage: u8,
+    token: &TokenSnapshot,
+    metrics: &FlowMetrics,
+    fresh_metrics: &FlowMetrics,
+) -> BreadthGate {
+    if next_stage >= 4 {
+        let required_buy_transactions = config.full_scale_min_fresh_buy_transactions;
+        let exact_traders_available = fresh_metrics.unique_traders > 0;
+        let stats = token.stats5m.as_ref();
+        // A compact live stream has exact transaction velocity but not wallet
+        // owners. Its Jupiter wallet totals cover five minutes, so retain the
+        // stricter five-minute floors rather than treating them as fresh 30s
+        // breadth. Historical full-transaction replay can use true fresh
+        // wallet counts directly.
+        let required_traders = if exact_traders_available {
+            config.full_scale_min_fresh_traders
+        } else {
+            config
+                .full_scale_min_fresh_traders
+                .max(config.full_scale_min_traders_5m)
+        };
+        let required_net_buyers = if exact_traders_available {
+            config.full_scale_min_fresh_net_buyers
+        } else {
+            config
+                .full_scale_min_fresh_net_buyers
+                .max(config.full_scale_min_net_buyers_5m)
+        };
+        let traders = if exact_traders_available {
+            fresh_metrics.unique_traders
+        } else {
+            stats.and_then(|value| value.num_traders).unwrap_or(0)
+        };
+        let net_buyers = if exact_traders_available {
+            fresh_metrics.net_buyers
+        } else {
+            stats.and_then(|value| value.num_net_buyers).unwrap_or(0)
+        };
+        let wallet_breadth_available = exact_traders_available
+            || stats
+                .is_some_and(|value| value.num_traders.is_some() && value.num_net_buyers.is_some());
+        return BreadthGate {
+            available: wallet_breadth_available,
+            qualifies: wallet_breadth_available
+                && fresh_metrics.buy_transactions >= required_buy_transactions
+                && traders >= required_traders
+                && net_buyers >= required_net_buyers as i64,
+            buy_transactions: fresh_metrics.buy_transactions,
+            traders,
+            net_buyers,
+            required_buy_transactions,
+            required_traders,
+            required_net_buyers,
+        };
+    }
+
+    let stage_fraction = match next_stage {
+        1 => 0.0,
+        2 => 0.25,
+        3 => 0.50,
+        _ => 1.00,
+    };
+    let required_buy_transactions =
+        (config.full_scale_min_buy_transactions_5m as f64 * stage_fraction).ceil() as u64;
+    let required_traders = (config.full_scale_min_traders_5m as f64 * stage_fraction).ceil() as u64;
+    let required_net_buyers =
+        (config.full_scale_min_net_buyers_5m as f64 * stage_fraction).ceil() as u64;
+
+    if next_stage == 1 {
+        let stats = token.stats5m.as_ref();
+        return BreadthGate {
+            available: stats.is_some(),
+            qualifies: true,
+            buy_transactions: stats.and_then(|value| value.num_buys).unwrap_or(0),
+            traders: stats.and_then(|value| value.num_traders).unwrap_or(0),
+            net_buyers: stats.and_then(|value| value.num_net_buyers).unwrap_or(0),
+            required_buy_transactions,
+            required_traders,
+            required_net_buyers,
+        };
+    }
+
+    if metrics.unique_traders > 0 {
+        return BreadthGate {
+            available: true,
+            qualifies: metrics.buy_transactions >= required_buy_transactions
+                && metrics.unique_traders >= required_traders
+                && metrics.net_buyers >= required_net_buyers as i64,
+            buy_transactions: metrics.buy_transactions,
+            traders: metrics.unique_traders,
+            net_buyers: metrics.net_buyers,
+            required_buy_transactions,
+            required_traders,
+            required_net_buyers,
+        };
+    }
+
+    let Some(stats) = token.stats5m.as_ref() else {
+        // Historical Helius replays currently lack Jupiter's historical
+        // breadth fields. Preserve replay behavior until those are decoded.
+        return BreadthGate {
+            available: false,
+            qualifies: true,
+            buy_transactions: 0,
+            traders: 0,
+            net_buyers: 0,
+            required_buy_transactions,
+            required_traders,
+            required_net_buyers,
+        };
+    };
+    let (Some(buy_transactions), Some(traders), Some(net_buyers)) =
+        (stats.num_buys, stats.num_traders, stats.num_net_buyers)
+    else {
+        return BreadthGate {
+            available: false,
+            qualifies: false,
+            buy_transactions: stats.num_buys.unwrap_or(0),
+            traders: stats.num_traders.unwrap_or(0),
+            net_buyers: stats.num_net_buyers.unwrap_or(0),
+            required_buy_transactions,
+            required_traders,
+            required_net_buyers,
+        };
+    };
+    BreadthGate {
+        available: true,
+        qualifies: buy_transactions >= required_buy_transactions
+            && traders >= required_traders
+            && net_buyers >= required_net_buyers as i64,
+        buy_transactions,
+        traders,
+        net_buyers,
+        required_buy_transactions,
+        required_traders,
+        required_net_buyers,
+    }
 }
 
 fn blended_gross_return(
@@ -1355,6 +1996,8 @@ fn flow_metrics(
         .fold(0.0_f64, f64::max);
     let mut active_buckets = HashSet::new();
     let mut sell_active_buckets = HashSet::new();
+    let mut trader_flow: HashMap<&str, f64> = HashMap::new();
+    let mut buy_signatures = HashSet::new();
     for event in &events {
         let age = now
             .signed_duration_since(event.observed_at)
@@ -1362,8 +2005,16 @@ fn flow_metrics(
             .max(0) as u64;
         if event.buy {
             active_buckets.insert(age / bucket_seconds.max(1));
+            buy_signatures.insert(event.signature.as_str());
         } else {
             sell_active_buckets.insert(age / bucket_seconds.max(1));
+        }
+        if let Some(trader) = event.trader.as_deref() {
+            *trader_flow.entry(trader).or_default() += if event.buy {
+                event.notional_usd
+            } else {
+                -event.notional_usd
+            };
         }
     }
 
@@ -1405,13 +2056,150 @@ fn flow_metrics(
         } else {
             0.0
         },
+        buy_transactions: buy_signatures.len() as u64,
+        unique_traders: trader_flow.len() as u64,
+        net_buyers: trader_flow.values().filter(|flow| **flow > 0.0).count() as i64,
     }
+}
+
+fn update_heikin_ashi_state(
+    state: &mut HeikinAshiState,
+    exact_events: Option<&VecDeque<ExactFlowEvent>>,
+    opened_at: DateTime<Utc>,
+    now: DateTime<Utc>,
+    candle_seconds: i64,
+) -> Option<HeikinAshiCandle> {
+    let mut last_closed = None;
+    if let Some(exact_events) = exact_events {
+        let mut new_events = Vec::new();
+        for event in exact_events.iter().rev() {
+            if event.observed_at < opened_at {
+                break;
+            }
+            if state.processed_signatures.contains(&event.signature) {
+                break;
+            }
+            if event.price_usd > 0.0 {
+                new_events.push(event);
+            }
+        }
+        for event in new_events.into_iter().rev() {
+            close_completed_heikin_ashi_candles(
+                state,
+                candle_start_ts(event.observed_at.timestamp(), candle_seconds),
+                &mut last_closed,
+            );
+            apply_price_to_raw_candle(state, event.observed_at, event.price_usd, candle_seconds);
+            state.processed_signatures.insert(event.signature.clone());
+        }
+    }
+    close_completed_heikin_ashi_candles(
+        state,
+        candle_start_ts(now.timestamp(), candle_seconds),
+        &mut last_closed,
+    );
+    if let Some(raw) = state.raw
+        && raw.start_ts + candle_seconds <= now.timestamp()
+    {
+        last_closed = Some(close_raw_heikin_ashi_candle(state, raw));
+        state.raw = None;
+    }
+    last_closed
+}
+
+fn apply_price_to_raw_candle(
+    state: &mut HeikinAshiState,
+    observed_at: DateTime<Utc>,
+    price: f64,
+    candle_seconds: i64,
+) {
+    let start_ts = candle_start_ts(observed_at.timestamp(), candle_seconds);
+    match &mut state.raw {
+        Some(raw) if raw.start_ts == start_ts => {
+            raw.high = raw.high.max(price);
+            raw.low = raw.low.min(price);
+            raw.close = price;
+        }
+        Some(raw) if raw.start_ts > start_ts => {}
+        _ => {
+            state.raw = Some(RawCandle {
+                start_ts,
+                open: price,
+                high: price,
+                low: price,
+                close: price,
+            });
+        }
+    }
+}
+
+fn close_completed_heikin_ashi_candles(
+    state: &mut HeikinAshiState,
+    next_start_ts: i64,
+    last_closed: &mut Option<HeikinAshiCandle>,
+) {
+    if let Some(raw) = state.raw
+        && raw.start_ts < next_start_ts
+    {
+        *last_closed = Some(close_raw_heikin_ashi_candle(state, raw));
+        state.raw = None;
+    }
+}
+
+fn close_raw_heikin_ashi_candle(
+    state: &mut HeikinAshiState,
+    raw: RawCandle,
+) -> HeikinAshiCandle {
+    let close = (raw.open + raw.high + raw.low + raw.close) / 4.0;
+    let open = state
+        .previous
+        .map(|previous| (previous.open + previous.close) / 2.0)
+        .unwrap_or((raw.open + raw.close) / 2.0);
+    let candle = HeikinAshiCandle {
+        start_ts: raw.start_ts,
+        open,
+        high: raw.high.max(open).max(close),
+        low: raw.low.min(open).min(close),
+        close,
+    };
+    state.previous = Some(candle);
+    candle
+}
+
+fn project_heikin_ashi_candle(
+    state: &HeikinAshiState,
+    projected_close_price: f64,
+) -> Option<HeikinAshiCandle> {
+    let mut raw = state.raw?;
+    if projected_close_price <= 0.0 {
+        return None;
+    }
+    raw.high = raw.high.max(projected_close_price);
+    raw.low = raw.low.min(projected_close_price);
+    raw.close = projected_close_price;
+    let close = (raw.open + raw.high + raw.low + raw.close) / 4.0;
+    let open = state
+        .previous
+        .map(|previous| (previous.open + previous.close) / 2.0)
+        .unwrap_or((raw.open + raw.close) / 2.0);
+    Some(HeikinAshiCandle {
+        start_ts: raw.start_ts,
+        open,
+        high: raw.high.max(open).max(close),
+        low: raw.low.min(open).min(close),
+        close,
+    })
+}
+
+fn candle_start_ts(timestamp: i64, candle_seconds: i64) -> i64 {
+    timestamp.div_euclid(candle_seconds) * candle_seconds
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::model::WindowStats;
+    use chrono::TimeZone;
 
     #[test]
     fn staged_exit_combines_realized_and_remaining_proceeds() {
@@ -1439,6 +2227,59 @@ mod tests {
                 ..WindowStats::default()
             }),
         }
+    }
+
+    fn exact_event(signature: &str, timestamp: i64, price: f64) -> ExactFlowEvent {
+        ExactFlowEvent {
+            mint: "mint".into(),
+            signature: signature.into(),
+            slot: timestamp as u64,
+            observed_at: Utc.timestamp_opt(timestamp, 0).single().unwrap(),
+            buy: true,
+            token_amount: 1.0,
+            price_usd: price,
+            notional_usd: price,
+            trader: None,
+        }
+    }
+
+    #[test]
+    fn heikin_ashi_state_closes_first_red_candle_once() {
+        let opened_at = Utc.timestamp_opt(0, 0).single().unwrap();
+        let mut state = HeikinAshiState::default();
+        let mut events = VecDeque::new();
+
+        events.push_back(exact_event("a", 1, 1.0));
+        events.push_back(exact_event("b", 60, 1.2));
+        events.push_back(exact_event("c", 299, 1.4));
+        let closed = update_heikin_ashi_state(
+            &mut state,
+            Some(&events),
+            opened_at,
+            Utc.timestamp_opt(300, 0).single().unwrap(),
+        )
+        .unwrap();
+        assert!(closed.close >= closed.open);
+
+        events.push_back(exact_event("d", 301, 1.4));
+        events.push_back(exact_event("e", 420, 1.1));
+        events.push_back(exact_event("f", 599, 0.9));
+        let closed = update_heikin_ashi_state(
+            &mut state,
+            Some(&events),
+            opened_at,
+            Utc.timestamp_opt(600, 0).single().unwrap(),
+        )
+        .unwrap();
+        assert!(closed.close < closed.open);
+
+        let duplicate = update_heikin_ashi_state(
+            &mut state,
+            Some(&events),
+            opened_at,
+            Utc.timestamp_opt(601, 0).single().unwrap(),
+        );
+        assert!(duplicate.is_none());
     }
 
     #[test]
@@ -1474,6 +2315,7 @@ mod tests {
                 token_amount: notional_usd,
                 price_usd: 1.0,
                 notional_usd,
+                trader: None,
             });
         }
         let metrics = flow_metrics(Some(&history), Some(&events), now, 60, 15);
@@ -1517,17 +2359,45 @@ mod tests {
             "mint".to_owned(),
             RadarState {
                 streak: 12,
+                recent_qualifications: VecDeque::from([true, true, true, true]),
                 last_pulse: 40,
                 last_buy_volume_5m: 50_000.0,
                 last_num_buys_5m: Some(100),
+                cooldown_until: None,
             },
         )]);
 
         reset_radar_streak(&mut radar, "mint", 41);
 
         assert_eq!(radar["mint"].streak, 0);
+        assert!(radar["mint"].recent_qualifications.is_empty());
         assert_eq!(radar["mint"].last_pulse, 41);
         assert_eq!(radar["mint"].last_buy_volume_5m, 50_000.0);
+    }
+
+    #[test]
+    fn heikin_ashi_exit_applies_reentry_cooldown() {
+        let now = Utc::now();
+        let ended = EndedWorker {
+            mint: "mint".to_owned(),
+            exit_reason: Some("heikin_ashi_red_close".to_owned()),
+        };
+        let mut radar = HashMap::new();
+        apply_ended_worker_radar_state(
+            &mut radar,
+            &ended,
+            7,
+            now,
+            std::time::Duration::from_secs(1_200),
+        );
+
+        let state = radar.get("mint").unwrap();
+        assert_eq!(state.streak, 0);
+        assert!(state.recent_qualifications.is_empty());
+        assert_eq!(state.last_pulse, 7);
+        assert!(state
+            .cooldown_until
+            .is_some_and(|until| until >= now + ChronoDuration::minutes(20)));
     }
 
     #[test]
@@ -1546,5 +2416,79 @@ mod tests {
 
         assert!(!rebound_flow_confirmed(&weak_bounce, 30, 5, 0.55, 2.0));
         assert!(rebound_flow_confirmed(&recovered, 30, 5, 0.55, 2.0));
+    }
+
+    #[test]
+    fn later_scale_stage_rejects_a_decaying_inherited_burst() {
+        let decaying = FlowMetrics {
+            buy_usd: 4_563.0,
+            sell_usd: 8_280.0,
+            buy_share: 0.355,
+            largest_buy_share: 0.20,
+            active_buckets: 2,
+            price_return_pct: -1.0,
+            ..FlowMetrics::default()
+        };
+        let replenished = FlowMetrics {
+            buy_usd: 12_000.0,
+            sell_usd: 5_000.0,
+            buy_share: 12.0 / 17.0,
+            largest_buy_share: 0.25,
+            active_buckets: 2,
+            price_return_pct: 4.0,
+            ..FlowMetrics::default()
+        };
+        let check = |metrics: &FlowMetrics, return_since_scale_pct| {
+            fresh_scale_stage_qualifies(
+                metrics,
+                8_000.0,
+                0.52,
+                2,
+                0.40,
+                2.0,
+                return_since_scale_pct,
+                std::time::Duration::from_secs(30),
+                std::time::Duration::from_secs(30),
+            )
+        };
+
+        assert!(!check(&decaying, -1.0));
+        assert!(check(&replenished, 4.0));
+    }
+
+    #[test]
+    fn each_position_tranche_must_earn_the_next_one() {
+        assert!(scale_stage_return_hurdle_holds(0, 0.0, 10.0, 20.0));
+        assert!(!scale_stage_return_hurdle_holds(1, 9.99, 10.0, 20.0));
+        assert!(scale_stage_return_hurdle_holds(1, 10.0, 10.0, 20.0));
+        assert!(!scale_stage_return_hurdle_holds(2, 9.99, 10.0, 20.0));
+        assert!(scale_stage_return_hurdle_holds(2, 10.0, 10.0, 20.0));
+        assert!(!scale_stage_return_hurdle_holds(3, 19.99, 10.0, 20.0));
+        assert!(scale_stage_return_hurdle_holds(3, 20.0, 10.0, 20.0));
+    }
+
+    #[test]
+    fn final_throttle_must_belong_to_the_same_expansion_campaign() {
+        let now = Utc::now();
+        let maximum_age = std::time::Duration::from_secs(120);
+
+        assert!(full_scale_stage_is_fresh(
+            4,
+            now - ChronoDuration::seconds(120),
+            now,
+            maximum_age,
+        ));
+        assert!(!full_scale_stage_is_fresh(
+            4,
+            now - ChronoDuration::seconds(121),
+            now,
+            maximum_age,
+        ));
+        assert!(full_scale_stage_is_fresh(
+            3,
+            now - ChronoDuration::hours(1),
+            now,
+            maximum_age,
+        ));
     }
 }

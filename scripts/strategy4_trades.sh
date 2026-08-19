@@ -74,6 +74,6 @@ SELECT
          ELSE printf('%+.2f%%',t.net_return_pct) END AS net_return
 FROM paper_trades t
 LEFT JOIN latest_marks m ON m.mint=t.mint AND m.position=1
-WHERE t.run_id=$run_id
+WHERE t.run_id=$run_id AND t.notional_usd>0
 ORDER BY t.opened_at;
 "

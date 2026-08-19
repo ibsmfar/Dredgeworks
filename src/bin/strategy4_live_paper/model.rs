@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet, VecDeque};
 
 use chrono::{DateTime, Utc};
 use serde::Deserialize;
@@ -70,9 +70,13 @@ impl TokenSnapshot {
 #[derive(Clone, Debug)]
 pub struct RadarState {
     pub streak: u32,
+    /// Recent determinate radar decisions. A repeated/cached Jupiter sample is
+    /// neutral and therefore does not erase a real sequence.
+    pub recent_qualifications: VecDeque<bool>,
     pub last_pulse: u64,
     pub last_buy_volume_5m: f64,
     pub last_num_buys_5m: Option<u64>,
+    pub cooldown_until: Option<DateTime<Utc>>,
 }
 
 #[derive(Clone, Debug)]
@@ -87,6 +91,10 @@ pub struct Candidate {
     pub high_price: f64,
     /// Replay-only confirmation gate. Live candidates leave this unset.
     pub recent_min_buy_share: Option<(u64, f64)>,
+    /// Built while a promoted candidate is under Helius investigation, then
+    /// carried into the position so HA exits are not cold-started at entry.
+    pub heikin_ashi_5m: HeikinAshiState,
+    pub heikin_ashi_1m: HeikinAshiState,
     pub latest: TokenSnapshot,
 }
 
@@ -101,16 +109,52 @@ pub struct Position {
     pub peak_rolling_buy_usd: f64,
     pub adverse_flow_started_at: Option<DateTime<Utc>>,
     pub exhaustion_started_at: Option<DateTime<Utc>>,
+    pub profit_guard_started_at: Option<DateTime<Utc>>,
     pub probe_scale_started_at: Option<DateTime<Utc>>,
+    pub scale_stage: u8,
+    pub last_scale_at: DateTime<Utc>,
+    pub last_scale_price: f64,
+    pub full_scale_armed_at: Option<DateTime<Utc>>,
+    pub full_scale_armed_high_price: f64,
+    pub full_scale_pullback_seen: bool,
     pub deployed_fraction: f64,
     pub deployed_notional_usd: f64,
     pub scaled_in: bool,
     pub remaining_fraction: f64,
     pub realized_proceeds_multiple: f64,
     pub runner_scaled_out: bool,
+    pub profit_guard_scaled_out: bool,
     pub last_flow_check_second: Option<i64>,
+    pub heikin_ashi_5m: HeikinAshiState,
+    pub heikin_ashi_1m: HeikinAshiState,
+    pub consecutive_red_1m_heikin_ashi: u32,
     pub last_persisted_at: Option<DateTime<Utc>>,
     pub latest: TokenSnapshot,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct HeikinAshiState {
+    pub raw: Option<RawCandle>,
+    pub previous: Option<HeikinAshiCandle>,
+    pub processed_signatures: HashSet<String>,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct RawCandle {
+    pub start_ts: i64,
+    pub open: f64,
+    pub high: f64,
+    pub low: f64,
+    pub close: f64,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct HeikinAshiCandle {
+    pub start_ts: i64,
+    pub open: f64,
+    pub high: f64,
+    pub low: f64,
+    pub close: f64,
 }
 
 #[derive(Clone, Debug)]

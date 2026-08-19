@@ -1,10 +1,12 @@
 /.env
+/.env.strategy5
 /data/
 /target/
 /watcher/target/
 /.venv/
 /secrets/
 /analysis/artifacts/
+/ml_lab/out/
 __pycache__/
 *.pyc
 *.sqlite

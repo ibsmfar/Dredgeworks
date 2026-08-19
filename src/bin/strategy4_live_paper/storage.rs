@@ -564,6 +564,19 @@ impl Storage {
             .optional()?
             .context("totals query returned no row")
     }
+
+    pub fn latest_trade_exit_reason(&self, mint: &str) -> Result<Option<String>> {
+        self.connection
+            .query_row(
+                "SELECT exit_reason FROM paper_trades
+                 WHERE run_id=?1 AND mint=?2 AND status='closed'
+                 ORDER BY closed_at DESC, id DESC LIMIT 1",
+                params![self.run_id, mint],
+                |row| row.get(0),
+            )
+            .optional()
+            .context("failed to load latest trade exit reason")
+    }
 }
 
 const SCHEMA: &str = r#"

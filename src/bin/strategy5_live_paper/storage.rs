@@ -1,0 +1,798 @@
+use std::path::Path;
+
+use anyhow::{Context, Result};
+use chrono::{DateTime, Utc};
+use rusqlite::{Connection, OptionalExtension, params};
+
+use crate::{engine::FlowMetrics, helius::ExactFlowEvent, model::TokenSnapshot};
+
+pub struct Storage {
+    connection: Connection,
+    pub run_id: i64,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct PaperAccount {
+    pub starting_balance_usd: f64,
+    pub realized_pnl_usd: f64,
+    pub open_deployed_usd: f64,
+}
+
+impl PaperAccount {
+    pub fn available_cash_usd(self) -> f64 {
+        self.starting_balance_usd + self.realized_pnl_usd - self.open_deployed_usd
+    }
+}
+
+pub struct ClosedTrade<'a> {
+    pub trade_id: i64,
+    pub closed_at: DateTime<Utc>,
+    pub exit_price: f64,
+    pub high_price: f64,
+    pub gross_return_pct: f64,
+    pub net_return_pct: f64,
+    pub pnl_usd: f64,
+    pub reason: &'a str,
+}
+
+pub struct EntryEvaluationRecord<'a> {
+    pub pulse: u64,
+    pub observed_at: DateTime<Utc>,
+    pub profile_id: u32,
+    pub profile_name: &'a str,
+    pub token: &'a TokenSnapshot,
+    pub qualifies: bool,
+    pub minimum_buy_usd: f64,
+    pub metrics: &'a FlowMetrics,
+    pub rejection_reasons: &'a [&'static str],
+}
+
+impl Storage {
+    pub(crate) fn connection(&self) -> &Connection {
+        &self.connection
+    }
+
+    pub fn open(path: &Path, config_description: &str, starting_balance_usd: f64) -> Result<Self> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)
+                .with_context(|| format!("failed to create {}", parent.display()))?;
+        }
+        let connection =
+            Connection::open(path).with_context(|| format!("failed to open {}", path.display()))?;
+        connection.pragma_update(None, "journal_mode", "WAL")?;
+        connection.pragma_update(None, "synchronous", "NORMAL")?;
+        connection.pragma_update(None, "foreign_keys", "ON")?;
+        connection.execute_batch(SCHEMA)?;
+        connection.execute(
+            "INSERT INTO runs(started_at, status, config) VALUES (?1, 'running', ?2)",
+            params![Utc::now().to_rfc3339(), config_description],
+        )?;
+        let run_id = connection.last_insert_rowid();
+        connection.execute(
+            "INSERT INTO paper_accounts(run_id, starting_balance_usd) VALUES (?1, ?2)",
+            params![run_id, starting_balance_usd],
+        )?;
+        Ok(Self { connection, run_id })
+    }
+
+    pub fn paper_account(&self) -> Result<PaperAccount> {
+        self.connection
+            .query_row(
+                "SELECT pa.starting_balance_usd,
+                        COALESCE(SUM(CASE WHEN pt.status='closed' THEN pt.pnl_usd ELSE 0 END),0),
+                        COALESCE(SUM(CASE WHEN pt.status='open' THEN pt.notional_usd ELSE 0 END),0)
+                 FROM paper_accounts pa
+                 LEFT JOIN paper_trades pt ON pt.run_id=pa.run_id
+                 WHERE pa.run_id=?1
+                 GROUP BY pa.run_id,pa.starting_balance_usd",
+                params![self.run_id],
+                |row| {
+                    Ok(PaperAccount {
+                        starting_balance_usd: row.get(0)?,
+                        realized_pnl_usd: row.get(1)?,
+                        open_deployed_usd: row.get(2)?,
+                    })
+                },
+            )
+            .context("paper account is missing for current run")
+    }
+
+    pub fn record_radar_pulse(
+        &mut self,
+        pulse: u64,
+        captured_at: DateTime<Utc>,
+        tokens: &[TokenSnapshot],
+    ) -> Result<()> {
+        let transaction = self.connection.transaction()?;
+        transaction.execute(
+            "INSERT INTO radar_pulses(run_id, pulse, captured_at, token_count)
+             VALUES (?1, ?2, ?3, ?4)",
+            params![
+                self.run_id,
+                pulse as i64,
+                captured_at.to_rfc3339(),
+                tokens.len() as i64
+            ],
+        )?;
+        let pulse_id = transaction.last_insert_rowid();
+        {
+            let mut statement = transaction.prepare_cached(
+                "INSERT INTO radar_observations(
+                    pulse_id, rank, mint, symbol, price_usd, mcap_usd, fdv_usd,
+                    liquidity_usd, organic_score, is_sus, price_change_5m_pct,
+                    volume_change_5m_pct, buy_volume_5m_usd, sell_volume_5m_usd,
+                    buy_organic_volume_5m_usd, sell_organic_volume_5m_usd,
+                    traders_5m, organic_buyers_5m, net_buyers_5m
+                 ) VALUES (
+                    ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12,
+                    ?13, ?14, ?15, ?16, ?17, ?18, ?19
+                 )",
+            )?;
+            for (index, token) in tokens.iter().enumerate() {
+                let stats = token.stats5m.as_ref();
+                statement.execute(params![
+                    pulse_id,
+                    (index + 1) as i64,
+                    token.id,
+                    token.symbol,
+                    token.usd_price,
+                    token.mcap,
+                    token.fdv,
+                    token.liquidity,
+                    token.organic_score,
+                    token.audit.as_ref().and_then(|audit| audit.is_sus),
+                    stats.and_then(|stats| stats.price_change),
+                    stats.and_then(|stats| stats.volume_change),
+                    stats.and_then(|stats| stats.buy_volume),
+                    stats.and_then(|stats| stats.sell_volume),
+                    stats.and_then(|stats| stats.buy_organic_volume),
+                    stats.and_then(|stats| stats.sell_organic_volume),
+                    stats
+                        .and_then(|stats| stats.num_traders)
+                        .map(|value| value as i64),
+                    stats
+                        .and_then(|stats| stats.num_organic_buyers)
+                        .map(|value| value as i64),
+                    stats.and_then(|stats| stats.num_net_buyers),
+                ])?;
+            }
+        }
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn record_coin_observations(
+        &mut self,
+        captured_at: DateTime<Utc>,
+        source: &str,
+        tokens: &[TokenSnapshot],
+    ) -> Result<()> {
+        if tokens.is_empty() {
+            return Ok(());
+        }
+        let transaction = self.connection.transaction()?;
+        {
+            let mut statement = transaction.prepare_cached(
+                "INSERT INTO coin_observations(
+                    run_id, observed_at, source, mint, symbol, price_usd, mcap_usd,
+                    liquidity_usd, buy_volume_5m_usd, sell_volume_5m_usd,
+                    price_change_5m_pct
+                 ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+            )?;
+            for token in tokens {
+                let stats = token.stats5m.as_ref();
+                statement.execute(params![
+                    self.run_id,
+                    captured_at.to_rfc3339(),
+                    source,
+                    token.id,
+                    token.symbol,
+                    token.usd_price,
+                    token.mcap.or(token.fdv),
+                    token.liquidity,
+                    stats.and_then(|stats| stats.buy_volume),
+                    stats.and_then(|stats| stats.sell_volume),
+                    stats.and_then(|stats| stats.price_change),
+                ])?;
+            }
+        }
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn helius_observation(
+        &self,
+        captured_at: DateTime<Utc>,
+        token: &TokenSnapshot,
+    ) -> Result<()> {
+        self.connection.execute(
+            "INSERT INTO coin_observations(
+                run_id, observed_at, source, mint, symbol, price_usd, mcap_usd,
+                liquidity_usd, buy_volume_5m_usd, sell_volume_5m_usd,
+                price_change_5m_pct
+             ) VALUES (?1, ?2, 'helius', ?3, ?4, ?5, ?6, ?7, NULL, NULL, NULL)",
+            params![
+                self.run_id,
+                captured_at.to_rfc3339(),
+                token.id,
+                token.symbol,
+                token.usd_price,
+                token.mcap.or(token.fdv),
+                token.liquidity,
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn event(
+        &self,
+        pulse: u64,
+        at: DateTime<Utc>,
+        window: u32,
+        token: &TokenSnapshot,
+        event: &str,
+        detail: &str,
+    ) -> Result<()> {
+        self.connection.execute(
+            "INSERT INTO worker_events(
+                run_id, pulse, observed_at, promotion_window, mint, symbol, event, detail
+             ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+            params![
+                self.run_id,
+                pulse as i64,
+                at.to_rfc3339(),
+                window as i64,
+                token.id,
+                token.symbol,
+                event,
+                detail,
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn open_candidate_episode(
+        &self,
+        pulse: u64,
+        promoted_at: DateTime<Utc>,
+        window: u32,
+        rank: usize,
+        token: &TokenSnapshot,
+    ) -> Result<i64> {
+        let stats = token.stats5m.as_ref();
+        let price = token.usd_price;
+        self.connection.execute(
+            "INSERT INTO candidate_episodes(
+                run_id, promotion_window, mint, symbol, promoted_pulse, promoted_at,
+                promotion_rank, promoted_price_usd, promoted_mcap_usd,
+                promoted_liquidity_usd, promoted_volume_5m_usd,
+                promoted_buy_sell_ratio, promoted_price_change_5m_pct,
+                status, observations, qualifying_observations, min_price_usd,
+                max_price_usd, max_mcap_usd, max_volume_5m_usd
+             ) VALUES (
+                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,
+                'active', 0, 0, ?8, ?8, ?9, ?11
+             )",
+            params![
+                self.run_id,
+                window as i64,
+                token.id,
+                token.symbol,
+                pulse as i64,
+                promoted_at.to_rfc3339(),
+                rank as i64,
+                price,
+                token.mcap.or(token.fdv),
+                token.liquidity,
+                token.total_volume_5m(),
+                finite_or_none(token.buy_sell_ratio()),
+                stats.and_then(|stats| stats.price_change),
+            ],
+        )?;
+        Ok(self.connection.last_insert_rowid())
+    }
+
+    pub fn update_candidate_episode(
+        &self,
+        episode_id: i64,
+        token: &TokenSnapshot,
+        qualifying: bool,
+    ) -> Result<()> {
+        self.connection.execute(
+            "UPDATE candidate_episodes SET
+                observations = observations + 1,
+                qualifying_observations = qualifying_observations + ?2,
+                min_price_usd = CASE
+                    WHEN ?3 IS NULL THEN min_price_usd
+                    WHEN min_price_usd IS NULL OR ?3 < min_price_usd THEN ?3
+                    ELSE min_price_usd END,
+                max_price_usd = CASE
+                    WHEN ?3 IS NULL THEN max_price_usd
+                    WHEN max_price_usd IS NULL OR ?3 > max_price_usd THEN ?3
+                    ELSE max_price_usd END,
+                max_mcap_usd = MAX(COALESCE(max_mcap_usd, 0), COALESCE(?4, 0)),
+                max_volume_5m_usd = MAX(COALESCE(max_volume_5m_usd, 0), ?5)
+             WHERE id = ?1",
+            params![
+                episode_id,
+                qualifying,
+                token.usd_price,
+                token.mcap.or(token.fdv),
+                token.total_volume_5m(),
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn finish_candidate_episode(
+        &self,
+        episode_id: i64,
+        status: &str,
+        ended_at: DateTime<Utc>,
+        trade_id: Option<i64>,
+    ) -> Result<()> {
+        self.connection.execute(
+            "UPDATE candidate_episodes
+             SET status = ?2, ended_at = ?3, trade_id = ?4
+             WHERE id = ?1",
+            params![episode_id, status, ended_at.to_rfc3339(), trade_id],
+        )?;
+        Ok(())
+    }
+
+    pub fn worker_observation(
+        &self,
+        pulse: u64,
+        at: DateTime<Utc>,
+        window: u32,
+        state: &str,
+        qualifying: bool,
+        token: &TokenSnapshot,
+    ) -> Result<()> {
+        let stats = token.stats5m.as_ref();
+        self.connection.execute(
+            "INSERT INTO worker_observations(
+                run_id, pulse, observed_at, promotion_window, state, qualifying,
+                mint, symbol, price_usd, mcap_usd, fdv_usd, liquidity_usd,
+                organic_score, is_sus, price_change_5m_pct, volume_change_5m_pct,
+                buy_volume_5m_usd, sell_volume_5m_usd, buy_organic_volume_5m_usd,
+                sell_organic_volume_5m_usd, traders_5m, organic_buyers_5m,
+                net_buyers_5m
+             ) VALUES (
+                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,
+                ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23
+             )",
+            params![
+                self.run_id,
+                pulse as i64,
+                at.to_rfc3339(),
+                window as i64,
+                state,
+                qualifying,
+                token.id,
+                token.symbol,
+                token.usd_price,
+                token.mcap,
+                token.fdv,
+                token.liquidity,
+                token.organic_score,
+                token.audit.as_ref().and_then(|audit| audit.is_sus),
+                stats.and_then(|stats| stats.price_change),
+                stats.and_then(|stats| stats.volume_change),
+                stats.and_then(|stats| stats.buy_volume),
+                stats.and_then(|stats| stats.sell_volume),
+                stats.and_then(|stats| stats.buy_organic_volume),
+                stats.and_then(|stats| stats.sell_organic_volume),
+                stats
+                    .and_then(|stats| stats.num_traders)
+                    .map(|value| value as i64),
+                stats
+                    .and_then(|stats| stats.num_organic_buyers)
+                    .map(|value| value as i64),
+                stats.and_then(|stats| stats.num_net_buyers),
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn entry_evaluation(&self, record: EntryEvaluationRecord<'_>) -> Result<()> {
+        self.connection.execute(
+            "INSERT INTO entry_evaluations(
+                run_id, pulse, observed_at, profile_id, profile_name, mint, symbol,
+                qualifies, minimum_buy_usd, exact_buy_usd, exact_sell_usd,
+                buy_share, largest_buy_share, active_buckets, history_seconds,
+                price_return_pct, runup_from_low_pct, rejection_reasons
+             ) VALUES (
+                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,
+                ?14, ?15, ?16, ?17, ?18
+             )",
+            params![
+                self.run_id,
+                record.pulse as i64,
+                record.observed_at.to_rfc3339(),
+                record.profile_id as i64,
+                record.profile_name,
+                record.token.id,
+                record.token.symbol,
+                record.qualifies,
+                record.minimum_buy_usd,
+                record.metrics.buy_usd,
+                record.metrics.sell_usd,
+                record.metrics.buy_share,
+                record.metrics.largest_buy_share,
+                record.metrics.active_buckets as i64,
+                record.metrics.history_seconds,
+                record.metrics.price_return_pct,
+                record.metrics.runup_from_low_pct,
+                record.rejection_reasons.join("|"),
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn flow_status(&self, mint: &str, ready: bool, detail: &str) -> Result<()> {
+        self.connection.execute(
+            "INSERT INTO exact_flow_status(run_id, observed_at, mint, ready, detail)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![self.run_id, Utc::now().to_rfc3339(), mint, ready, detail],
+        )?;
+        Ok(())
+    }
+
+    pub fn exact_flow_event(&self, event: &ExactFlowEvent) -> Result<()> {
+        self.connection.execute(
+            "INSERT OR IGNORE INTO exact_flow_events(
+                run_id, observed_at, mint, signature, slot, side, token_amount,
+                price_usd, notional_usd
+             ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![
+                self.run_id,
+                event.observed_at.to_rfc3339(),
+                event.mint,
+                event.signature,
+                event.slot as i64,
+                if event.buy { "buy" } else { "sell" },
+                event.token_amount,
+                event.price_usd,
+                event.notional_usd,
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn open_trade(
+        &self,
+        pulse: u64,
+        opened_at: DateTime<Utc>,
+        window: u32,
+        token: &TokenSnapshot,
+        entry_price: f64,
+        notional_usd: f64,
+    ) -> Result<i64> {
+        self.connection.execute(
+            "INSERT INTO paper_trades(
+                run_id, promotion_window, mint, symbol, opened_pulse, opened_at,
+                entry_price, notional_usd, entry_mcap_usd, entry_liquidity_usd,
+                entry_volume_5m_usd, entry_organic_score, status
+             ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, 'open')",
+            params![
+                self.run_id,
+                window as i64,
+                token.id,
+                token.symbol,
+                pulse as i64,
+                opened_at.to_rfc3339(),
+                entry_price,
+                notional_usd,
+                token.mcap.or(token.fdv),
+                token.liquidity,
+                token.total_volume_5m(),
+                token.organic_score,
+            ],
+        )?;
+        Ok(self.connection.last_insert_rowid())
+    }
+
+    pub fn close_trade(&self, trade: ClosedTrade<'_>) -> Result<()> {
+        self.connection.execute(
+            "UPDATE paper_trades SET
+                status = 'closed', closed_at = ?2, exit_price = ?3, high_price = ?4,
+                gross_return_pct = ?5, net_return_pct = ?6, pnl_usd = ?7,
+                exit_reason = ?8
+             WHERE id = ?1",
+            params![
+                trade.trade_id,
+                trade.closed_at.to_rfc3339(),
+                trade.exit_price,
+                trade.high_price,
+                trade.gross_return_pct,
+                trade.net_return_pct,
+                trade.pnl_usd,
+                trade.reason,
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn scale_trade(&self, trade_id: i64, entry_price: f64, notional_usd: f64) -> Result<()> {
+        self.connection.execute(
+            "UPDATE paper_trades SET entry_price = ?2, notional_usd = ?3
+             WHERE id = ?1 AND status = 'open'",
+            params![trade_id, entry_price, notional_usd],
+        )?;
+        Ok(())
+    }
+
+    pub fn prune_radar_before(&self, cutoff: DateTime<Utc>) -> Result<usize> {
+        Ok(self.connection.execute(
+            "DELETE FROM radar_pulses WHERE captured_at < ?1",
+            params![cutoff.to_rfc3339()],
+        )?)
+    }
+
+    pub fn finish(&self, status: &str) -> Result<()> {
+        self.connection.execute(
+            "UPDATE runs SET stopped_at = ?2, status = ?3 WHERE id = ?1",
+            params![self.run_id, Utc::now().to_rfc3339(), status],
+        )?;
+        Ok(())
+    }
+
+    pub fn finish_error(&self, detail: &str) -> Result<()> {
+        let transaction = self.connection.unchecked_transaction()?;
+        transaction.execute(
+            "INSERT INTO run_errors(run_id, observed_at, detail) VALUES (?1, ?2, ?3)",
+            params![self.run_id, Utc::now().to_rfc3339(), detail],
+        )?;
+        transaction.execute(
+            "UPDATE runs SET stopped_at = ?2, status = 'error' WHERE id = ?1",
+            params![self.run_id, Utc::now().to_rfc3339()],
+        )?;
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn totals(&self, window: u32) -> Result<(u64, f64)> {
+        self.connection
+            .query_row(
+                "SELECT COUNT(*), COALESCE(SUM(pnl_usd), 0)
+                 FROM paper_trades
+                 WHERE run_id = ?1 AND promotion_window = ?2 AND status = 'closed'",
+                params![self.run_id, window as i64],
+                |row| Ok((row.get::<_, i64>(0)? as u64, row.get(1)?)),
+            )
+            .optional()?
+            .context("totals query returned no row")
+    }
+}
+
+const SCHEMA: &str = r#"
+CREATE TABLE IF NOT EXISTS runs (
+    id INTEGER PRIMARY KEY,
+    started_at TEXT NOT NULL,
+    stopped_at TEXT,
+    status TEXT NOT NULL,
+    config TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS paper_accounts (
+    run_id INTEGER PRIMARY KEY REFERENCES runs(id),
+    starting_balance_usd REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS run_errors (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    observed_at TEXT NOT NULL,
+    detail TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS radar_pulses (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    pulse INTEGER NOT NULL,
+    captured_at TEXT NOT NULL,
+    token_count INTEGER NOT NULL,
+    UNIQUE(run_id, pulse)
+);
+
+CREATE TABLE IF NOT EXISTS radar_observations (
+    pulse_id INTEGER NOT NULL REFERENCES radar_pulses(id) ON DELETE CASCADE,
+    rank INTEGER NOT NULL,
+    mint TEXT NOT NULL,
+    symbol TEXT,
+    price_usd REAL,
+    mcap_usd REAL,
+    fdv_usd REAL,
+    liquidity_usd REAL,
+    organic_score REAL,
+    is_sus INTEGER,
+    price_change_5m_pct REAL,
+    volume_change_5m_pct REAL,
+    buy_volume_5m_usd REAL,
+    sell_volume_5m_usd REAL,
+    buy_organic_volume_5m_usd REAL,
+    sell_organic_volume_5m_usd REAL,
+    traders_5m INTEGER,
+    organic_buyers_5m INTEGER,
+    net_buyers_5m INTEGER,
+    PRIMARY KEY(pulse_id, rank)
+);
+
+CREATE INDEX IF NOT EXISTS radar_observations_mint_idx
+    ON radar_observations(mint, pulse_id);
+
+CREATE TABLE IF NOT EXISTS coin_observations (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    observed_at TEXT NOT NULL,
+    source TEXT NOT NULL,
+    mint TEXT NOT NULL,
+    symbol TEXT,
+    price_usd REAL,
+    mcap_usd REAL,
+    liquidity_usd REAL,
+    buy_volume_5m_usd REAL,
+    sell_volume_5m_usd REAL,
+    price_change_5m_pct REAL
+);
+
+CREATE INDEX IF NOT EXISTS coin_observations_path_idx
+    ON coin_observations(run_id, mint, observed_at);
+
+CREATE TABLE IF NOT EXISTS worker_events (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    pulse INTEGER NOT NULL,
+    observed_at TEXT NOT NULL,
+    promotion_window INTEGER NOT NULL,
+    mint TEXT NOT NULL,
+    symbol TEXT,
+    event TEXT NOT NULL,
+    detail TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS worker_events_lookup_idx
+    ON worker_events(run_id, promotion_window, mint, pulse);
+
+CREATE TABLE IF NOT EXISTS worker_observations (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    pulse INTEGER NOT NULL,
+    observed_at TEXT NOT NULL,
+    promotion_window INTEGER NOT NULL,
+    state TEXT NOT NULL,
+    qualifying INTEGER NOT NULL,
+    mint TEXT NOT NULL,
+    symbol TEXT,
+    price_usd REAL,
+    mcap_usd REAL,
+    fdv_usd REAL,
+    liquidity_usd REAL,
+    organic_score REAL,
+    is_sus INTEGER,
+    price_change_5m_pct REAL,
+    volume_change_5m_pct REAL,
+    buy_volume_5m_usd REAL,
+    sell_volume_5m_usd REAL,
+    buy_organic_volume_5m_usd REAL,
+    sell_organic_volume_5m_usd REAL,
+    traders_5m INTEGER,
+    organic_buyers_5m INTEGER,
+    net_buyers_5m INTEGER
+);
+
+CREATE INDEX IF NOT EXISTS worker_observations_lookup_idx
+    ON worker_observations(run_id, promotion_window, mint, pulse);
+
+CREATE TABLE IF NOT EXISTS entry_evaluations (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    pulse INTEGER NOT NULL,
+    observed_at TEXT NOT NULL,
+    profile_id INTEGER NOT NULL,
+    profile_name TEXT NOT NULL,
+    mint TEXT NOT NULL,
+    symbol TEXT,
+    qualifies INTEGER NOT NULL,
+    minimum_buy_usd REAL NOT NULL,
+    exact_buy_usd REAL NOT NULL,
+    exact_sell_usd REAL NOT NULL,
+    buy_share REAL NOT NULL,
+    largest_buy_share REAL NOT NULL,
+    active_buckets INTEGER NOT NULL,
+    history_seconds REAL NOT NULL,
+    price_return_pct REAL NOT NULL,
+    runup_from_low_pct REAL NOT NULL,
+    rejection_reasons TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS entry_evaluations_lookup_idx
+    ON entry_evaluations(run_id, profile_id, mint, observed_at);
+
+CREATE TABLE IF NOT EXISTS exact_flow_status (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    observed_at TEXT NOT NULL,
+    mint TEXT NOT NULL,
+    ready INTEGER NOT NULL,
+    detail TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS exact_flow_events (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    observed_at TEXT NOT NULL,
+    mint TEXT NOT NULL,
+    signature TEXT NOT NULL,
+    slot INTEGER NOT NULL,
+    side TEXT NOT NULL,
+    token_amount REAL NOT NULL,
+    price_usd REAL NOT NULL,
+    notional_usd REAL NOT NULL,
+    UNIQUE(run_id, mint, signature)
+);
+
+CREATE INDEX IF NOT EXISTS exact_flow_events_window_idx
+    ON exact_flow_events(run_id, mint, observed_at);
+
+CREATE TABLE IF NOT EXISTS candidate_episodes (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    promotion_window INTEGER NOT NULL,
+    mint TEXT NOT NULL,
+    symbol TEXT,
+    promoted_pulse INTEGER NOT NULL,
+    promoted_at TEXT NOT NULL,
+    ended_at TEXT,
+    promotion_rank INTEGER NOT NULL,
+    promoted_price_usd REAL,
+    promoted_mcap_usd REAL,
+    promoted_liquidity_usd REAL,
+    promoted_volume_5m_usd REAL,
+    promoted_buy_sell_ratio REAL,
+    promoted_price_change_5m_pct REAL,
+    status TEXT NOT NULL,
+    observations INTEGER NOT NULL,
+    qualifying_observations INTEGER NOT NULL,
+    min_price_usd REAL,
+    max_price_usd REAL,
+    max_mcap_usd REAL,
+    max_volume_5m_usd REAL,
+    trade_id INTEGER REFERENCES paper_trades(id)
+);
+
+CREATE INDEX IF NOT EXISTS candidate_episodes_run_idx
+    ON candidate_episodes(run_id, promotion_window, status);
+
+CREATE TABLE IF NOT EXISTS paper_trades (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    promotion_window INTEGER NOT NULL,
+    mint TEXT NOT NULL,
+    symbol TEXT,
+    opened_pulse INTEGER NOT NULL,
+    opened_at TEXT NOT NULL,
+    closed_at TEXT,
+    entry_price REAL NOT NULL,
+    exit_price REAL,
+    high_price REAL,
+    notional_usd REAL NOT NULL,
+    entry_mcap_usd REAL,
+    entry_liquidity_usd REAL,
+    entry_volume_5m_usd REAL,
+    entry_organic_score REAL,
+    gross_return_pct REAL,
+    net_return_pct REAL,
+    pnl_usd REAL,
+    exit_reason TEXT,
+    status TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS paper_trades_run_idx
+    ON paper_trades(run_id, promotion_window, status);
+"#;
+
+fn finite_or_none(value: f64) -> Option<f64> {
+    value.is_finite().then_some(value)
+}

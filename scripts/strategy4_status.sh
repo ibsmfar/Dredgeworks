@@ -40,9 +40,10 @@ print_status() {
             (SELECT COUNT(*) FROM candidate_episodes WHERE run_id=$run_id AND status='active') AS active,
             (SELECT COUNT(*) FROM candidate_episodes WHERE run_id=$run_id AND status='expired') AS expired,
             (SELECT COUNT(*) FROM candidate_episodes WHERE run_id=$run_id AND status='unsupported') AS unsupported,
-            (SELECT COUNT(*) FROM paper_trades WHERE run_id=$run_id) AS trades,
-            (SELECT COUNT(*) FROM paper_trades WHERE run_id=$run_id AND status='open') AS open,
-            (SELECT COUNT(*) FROM paper_trades WHERE run_id=$run_id AND status='closed') AS closed,
+            (SELECT COUNT(*) FROM paper_trades WHERE run_id=$run_id AND notional_usd=0) AS virtual_probes,
+            (SELECT COUNT(*) FROM paper_trades WHERE run_id=$run_id AND notional_usd>0) AS funded_trades,
+            (SELECT COUNT(*) FROM paper_trades WHERE run_id=$run_id AND status='open' AND notional_usd>0) AS open,
+            (SELECT COUNT(*) FROM paper_trades WHERE run_id=$run_id AND status='closed' AND notional_usd>0) AS closed,
             (SELECT ROUND(COALESCE(SUM(pnl_usd),0),2) FROM paper_trades WHERE run_id=$run_id) AS pnl_usd;
     "
 
