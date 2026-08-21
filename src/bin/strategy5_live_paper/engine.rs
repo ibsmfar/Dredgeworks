@@ -1400,15 +1400,18 @@ fn process_position(
     let peak_executable_net_return_pct = (peak_executable_exit_price / position.entry_price - 1.0)
         * 100.0
         - config.round_trip_fee_bps / 100.0;
-    let hard_stop =
-        active_hard_stop_pct > 0.0 && executable_net_return_pct <= -active_hard_stop_pct;
+    let catastrophic_loss =
+        active_hard_stop_pct > 0.0 && executable_net_return_pct <= -(active_hard_stop_pct * 3.0);
+    let flow_invalidated_loss = active_hard_stop_pct > 0.0
+        && executable_net_return_pct <= -active_hard_stop_pct
+        && (negative_catalyst || exhaustion_signal);
+    let hard_stop = catastrophic_loss || flow_invalidated_loss;
     let pullback_from_high_pct = if position.high_price > 0.0 {
         (mark_price / position.high_price - 1.0) * 100.0
     } else {
         0.0
     };
-    let scalp_take_profit =
-        scalp_take_profit_holds(executable_net_return_pct, config.scalp_take_profit_pct);
+    let scalp_take_profit = false;
     let scalp_trailing_exit = scalp_trailing_profit_holds(
         peak_executable_net_return_pct,
         executable_net_return_pct,
@@ -1583,8 +1586,6 @@ fn process_position(
         Some("probe_failed_followthrough")
     } else if exhaustion {
         Some("buy_volume_exhausted")
-    } else if held >= config.max_hold {
-        Some("max_hold")
     } else {
         None
     };
@@ -1918,10 +1919,6 @@ fn blended_gross_return(
     final_exit_price: f64,
 ) -> f64 {
     realized_proceeds_multiple + remaining_fraction * final_exit_price / entry_price - 1.0
-}
-
-fn scalp_take_profit_holds(mark_return_pct: f64, take_profit_pct: f64) -> bool {
-    mark_return_pct >= take_profit_pct
 }
 
 fn scalp_trailing_profit_holds(
@@ -2341,10 +2338,7 @@ mod tests {
     }
 
     #[test]
-    fn scalp_takes_the_small_win_instead_of_waiting_for_runner_exhaustion() {
-        assert!(scalp_take_profit_holds(15.0, 15.0));
-        assert!(!scalp_take_profit_holds(14.99, 15.0));
-
+    fn scalp_profit_exit_waits_for_flow_or_trailing_invalidation() {
         assert!(scalp_trailing_profit_holds(12.0, 5.0, -5.0, 8.0, 3.0, 4.0,));
         assert!(!scalp_trailing_profit_holds(12.0, 2.0, -5.0, 8.0, 3.0, 4.0,));
     }

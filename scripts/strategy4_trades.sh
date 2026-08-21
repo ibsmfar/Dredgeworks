@@ -53,27 +53,137 @@ WITH latest_marks AS (
            ROW_NUMBER() OVER (PARTITION BY w.mint ORDER BY w.id DESC) AS position
     FROM worker_observations w
     WHERE w.run_id=$run_id AND w.state='position'
+), first_funded_event_candidates AS (
+    SELECT t.id AS trade_id,
+           e.observed_at AS funded_at,
+           CAST(substr(
+               e.detail,
+               instr(e.detail,'scale_price=')+length('scale_price='),
+               instr(substr(e.detail,instr(e.detail,'scale_price=')+length('scale_price=')),';')-1
+           ) AS REAL) AS funded_price,
+           ROW_NUMBER() OVER (
+               PARTITION BY t.id ORDER BY e.observed_at ASC,e.id ASC
+           ) AS position
+    FROM paper_trades t
+    JOIN worker_events e
+      ON e.run_id=t.run_id
+     AND e.promotion_window=t.promotion_window
+     AND e.mint=t.mint
+     AND e.event='paper_scale_in'
+     AND e.detail LIKE '%added_notional_usd=%'
+     AND e.observed_at>=t.opened_at
+     AND (t.closed_at IS NULL OR e.observed_at<=t.closed_at)
+    WHERE t.run_id=$run_id
+      AND t.notional_usd>0
+), first_funded_events AS (
+    SELECT trade_id,funded_at,funded_price
+    FROM first_funded_event_candidates
+    WHERE position=1
+), funded_entry_marks_after AS (
+    SELECT t.id AS trade_id,w.mcap_usd,w.price_usd,
+           ROW_NUMBER() OVER (
+               PARTITION BY t.id
+               ORDER BY w.observed_at ASC,w.id ASC
+           ) AS position
+    FROM paper_trades t
+    JOIN first_funded_events f ON f.trade_id=t.id
+    JOIN worker_observations w
+      ON w.run_id=t.run_id
+     AND w.promotion_window=t.promotion_window
+     AND w.mint=t.mint
+     AND w.state='position'
+     AND w.observed_at>=f.funded_at
+    WHERE t.run_id=$run_id
+), funded_entry_marks_before AS (
+    SELECT t.id AS trade_id,w.mcap_usd,w.price_usd,
+           ROW_NUMBER() OVER (
+               PARTITION BY t.id
+               ORDER BY w.observed_at DESC,w.id DESC
+           ) AS position
+    FROM paper_trades t
+    JOIN first_funded_events f ON f.trade_id=t.id
+    JOIN worker_observations w
+      ON w.run_id=t.run_id
+     AND w.promotion_window=t.promotion_window
+     AND w.mint=t.mint
+     AND w.state='position'
+     AND w.observed_at<f.funded_at
+    WHERE t.run_id=$run_id
+), close_marks_after AS (
+    SELECT t.id AS trade_id,w.mcap_usd,
+           ROW_NUMBER() OVER (
+               PARTITION BY t.id
+               ORDER BY w.observed_at ASC,w.id ASC
+           ) AS position
+    FROM paper_trades t
+    JOIN worker_observations w
+      ON w.run_id=t.run_id
+     AND w.promotion_window=t.promotion_window
+     AND w.mint=t.mint
+     AND w.state='position'
+     AND t.closed_at IS NOT NULL
+     AND w.observed_at>=t.closed_at
+    WHERE t.run_id=$run_id
+), close_marks_before AS (
+    SELECT t.id AS trade_id,w.mcap_usd,
+           ROW_NUMBER() OVER (
+               PARTITION BY t.id
+               ORDER BY w.observed_at DESC,w.id DESC
+           ) AS position
+    FROM paper_trades t
+    JOIN worker_observations w
+      ON w.run_id=t.run_id
+     AND w.promotion_window=t.promotion_window
+     AND w.mint=t.mint
+     AND w.state='position'
+     AND t.closed_at IS NOT NULL
+     AND w.observed_at<t.closed_at
+    WHERE t.run_id=$run_id
 )
 SELECT
-    COALESCE(t.symbol,'?') AS symbol,
+    substr(COALESCE(t.symbol,'?'),1,8) AS sym,
     t.mint,
-    strftime('%Y-%m-%d %H:%M:%S',t.opened_at,'-4 hours') AS entry_edt,
-    CASE WHEN t.closed_at IS NULL THEN 'OPEN'
-         ELSE strftime('%Y-%m-%d %H:%M:%S',t.closed_at,'-4 hours') END AS exit_edt,
-    printf('\$%,.0f',t.entry_mcap_usd) AS entry_mcap,
-    printf('\$%,.2f',t.notional_usd) AS size,
+    strftime('%H:%M:%S',t.opened_at,'-4 hours') || ' ' ||
+        printf('\$%.2fM',t.entry_mcap_usd/1000000.0) AS probe,
     CASE
-        WHEN t.exit_price IS NOT NULL
-            THEN printf('\$%,.0f',t.entry_mcap_usd*t.exit_price/t.entry_price)
-        WHEN m.mcap_usd IS NOT NULL THEN printf('\$%,.0f',m.mcap_usd)
+        WHEN f.funded_at IS NULL THEN '-'
+        WHEN fa.mcap_usd IS NOT NULL AND fa.price_usd>0 AND f.funded_price>0
+            THEN strftime('%H:%M:%S',f.funded_at,'-4 hours') || ' ' || printf('\$%.2fM',(fa.mcap_usd/fa.price_usd*f.funded_price)/1000000.0)
+        WHEN fb.mcap_usd IS NOT NULL AND fb.price_usd>0 AND f.funded_price>0
+            THEN strftime('%H:%M:%S',f.funded_at,'-4 hours') || ' ' || printf('\$%.2fM',(fb.mcap_usd/fb.price_usd*f.funded_price)/1000000.0)
+        ELSE strftime('%H:%M:%S',f.funded_at,'-4 hours') || ' ' || printf('\$%.2fM',t.entry_mcap_usd/1000000.0)
+    END AS first_entry,
+    CASE
+        WHEN fa.mcap_usd IS NOT NULL AND fa.price_usd IS NOT NULL AND fa.price_usd>0
+            THEN printf('\$%.2fM',(fa.mcap_usd/fa.price_usd*t.entry_price)/1000000.0)
+        WHEN fb.mcap_usd IS NOT NULL AND fb.price_usd IS NOT NULL AND fb.price_usd>0
+            THEN printf('\$%.2fM',(fb.mcap_usd/fb.price_usd*t.entry_price)/1000000.0)
+        ELSE printf('\$%.2fM',t.entry_mcap_usd/1000000.0)
+    END AS avg_entry,
+    printf('\$%.0f',t.notional_usd) AS size,
+    CASE
+        WHEN t.closed_at IS NULL AND m.mcap_usd IS NOT NULL THEN 'OPEN ' || printf('\$%.2fM',m.mcap_usd/1000000.0)
+        WHEN t.closed_at IS NULL THEN 'OPEN'
+        WHEN fa.mcap_usd IS NOT NULL AND fa.price_usd>0 AND t.exit_price IS NOT NULL
+            THEN strftime('%H:%M:%S',t.closed_at,'-4 hours') || ' ' || printf('\$%.2fM',(fa.mcap_usd/fa.price_usd*t.exit_price)/1000000.0)
+        WHEN fb.mcap_usd IS NOT NULL AND fb.price_usd>0 AND t.exit_price IS NOT NULL
+            THEN strftime('%H:%M:%S',t.closed_at,'-4 hours') || ' ' || printf('\$%.2fM',(fb.mcap_usd/fb.price_usd*t.exit_price)/1000000.0)
+        WHEN ca.mcap_usd IS NOT NULL THEN strftime('%H:%M:%S',t.closed_at,'-4 hours') || ' ' || printf('\$%.2fM',ca.mcap_usd/1000000.0)
+        WHEN cb.mcap_usd IS NOT NULL THEN strftime('%H:%M:%S',t.closed_at,'-4 hours') || ' ' || printf('\$%.2fM',cb.mcap_usd/1000000.0)
+        WHEN m.mcap_usd IS NOT NULL THEN strftime('%H:%M:%S',t.closed_at,'-4 hours') || ' ' || printf('\$%.2fM',m.mcap_usd/1000000.0)
         ELSE 'unknown'
-    END AS exit_or_current_mcap,
-    t.status,
+    END AS exit,
+    CASE WHEN t.status='closed' THEN 'cl' ELSE 'op' END AS st,
     COALESCE(t.exit_reason,'-') AS exit_reason,
     CASE WHEN t.net_return_pct IS NULL THEN '-'
-         ELSE printf('%+.2f%%',t.net_return_pct) END AS net_return
+         ELSE printf('%+.1f%%',t.net_return_pct) END AS ret
 FROM paper_trades t
 LEFT JOIN latest_marks m ON m.mint=t.mint AND m.position=1
+LEFT JOIN first_funded_events f ON f.trade_id=t.id
+LEFT JOIN funded_entry_marks_after fa ON fa.trade_id=t.id AND fa.position=1
+LEFT JOIN funded_entry_marks_before fb ON fb.trade_id=t.id AND fb.position=1
+LEFT JOIN close_marks_after ca ON ca.trade_id=t.id AND ca.position=1
+LEFT JOIN close_marks_before cb ON cb.trade_id=t.id AND cb.position=1
 WHERE t.run_id=$run_id AND t.notional_usd>0
 ORDER BY t.opened_at;
 "

@@ -77,6 +77,11 @@ pub struct RadarState {
     pub last_buy_volume_5m: f64,
     pub last_num_buys_5m: Option<u64>,
     pub cooldown_until: Option<DateTime<Utc>>,
+    /// A funded campaign has ended. Ordinary Jupiter qualification is locked
+    /// while the exact-flow re-entry watcher looks for renewed 5m HA strength.
+    pub awaiting_reentry_confirmation: bool,
+    /// One renewed leg is allowed; repeated re-entry loops are not.
+    pub reentry_used: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -107,26 +112,20 @@ pub struct Position {
     pub high_price: f64,
     pub peak_mark_return_pct: f64,
     pub peak_rolling_buy_usd: f64,
-    pub adverse_flow_started_at: Option<DateTime<Utc>>,
     pub exhaustion_started_at: Option<DateTime<Utc>>,
-    pub profit_guard_started_at: Option<DateTime<Utc>>,
+    /// When a funded position lacks enough cushion to safely wait for a 5m HA
+    /// close, this tracks how long intraminute flow has remained weak.
     pub probe_scale_started_at: Option<DateTime<Utc>>,
     pub scale_stage: u8,
     pub last_scale_at: DateTime<Utc>,
     pub last_scale_price: f64,
-    pub full_scale_armed_at: Option<DateTime<Utc>>,
-    pub full_scale_armed_high_price: f64,
-    pub full_scale_pullback_seen: bool,
-    pub deployed_fraction: f64,
     pub deployed_notional_usd: f64,
     pub scaled_in: bool,
-    pub remaining_fraction: f64,
-    pub realized_proceeds_multiple: f64,
-    pub runner_scaled_out: bool,
-    pub profit_guard_scaled_out: bool,
     pub last_flow_check_second: Option<i64>,
     pub heikin_ashi_5m: HeikinAshiState,
     pub heikin_ashi_1m: HeikinAshiState,
+    /// Green 5m HA closes completed after the current funded entry/scale.
+    pub consecutive_green_5m_heikin_ashi: u32,
     pub consecutive_red_1m_heikin_ashi: u32,
     pub last_persisted_at: Option<DateTime<Utc>>,
     pub latest: TokenSnapshot,
@@ -136,6 +135,10 @@ pub struct Position {
 pub struct HeikinAshiState {
     pub raw: Option<RawCandle>,
     pub previous: Option<HeikinAshiCandle>,
+    /// Body returns from the three most recent green candles. Red candles are
+    /// judged against the strength that immediately preceded them, rather
+    /// than against an arbitrary absolute price or market-cap percentage.
+    pub recent_green_body_returns: VecDeque<f64>,
     pub processed_signatures: HashSet<String>,
 }
 

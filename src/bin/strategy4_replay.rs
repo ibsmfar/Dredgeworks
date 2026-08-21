@@ -52,24 +52,18 @@ struct ReplayMethod {
     name: &'static str,
     entry_confirmation_seconds: u64,
     min_entry_mcap_usd: f64,
-    hard_stop_loss_pct: f64,
     probe_fraction: f64,
-    rearm_delay_seconds: u64,
+    virtual_rearm_delay_seconds: u64,
     exhaustion_confirmation_seconds: u64,
-    negative_confirmation_seconds: u64,
-    staged_runner: bool,
 }
 
 const REPLAY_METHOD: ReplayMethod = ReplayMethod {
     name: "current_live_strategy",
     entry_confirmation_seconds: 45,
     min_entry_mcap_usd: 150_000.0,
-    hard_stop_loss_pct: 15.0,
     probe_fraction: 0.0,
-    rearm_delay_seconds: 120,
+    virtual_rearm_delay_seconds: 120,
     exhaustion_confirmation_seconds: 90,
-    negative_confirmation_seconds: 30,
-    staged_runner: false,
 };
 
 #[derive(Clone, Debug, Deserialize)]
@@ -177,7 +171,9 @@ async fn main() -> Result<()> {
     } else {
         None
     };
-    let cache_path = replay_cache_path(&args, &pool.address);
+    let exact_cache_path = replay_cache_path(&args, &pool.address);
+    let cache_path = reusable_replay_cache_path(&args, &pool.address)
+        .unwrap_or_else(|| exact_cache_path.clone());
     let (cache, cache_hit) = if cache_path.exists() {
         (read_cache(&cache_path)?, true)
     } else {
@@ -206,7 +202,7 @@ async fn main() -> Result<()> {
             sol_prices,
             transactions,
         };
-        write_cache(&cache_path, &cache)?;
+        write_cache(&exact_cache_path, &cache)?;
         (cache, false)
     };
 
@@ -254,7 +250,10 @@ async fn main() -> Result<()> {
     println!("decoded_pool_swaps: {}", visible_decoded.events.len());
     println!(
         "warmup_swaps: {}",
-        decoded.events.len().saturating_sub(visible_decoded.events.len())
+        decoded
+            .events
+            .len()
+            .saturating_sub(visible_decoded.events.len())
     );
     println!(
         "estimated_helius_credits: {}",
@@ -299,26 +298,16 @@ fn run_replay_method(
     // its protective market-cap ceiling.
     config.max_entry_mcap_usd = f64::MAX;
     config.max_candidate_mcap_usd = f64::MAX;
-    config.hard_stop_loss_pct = method.hard_stop_loss_pct;
     config.probe_fraction = method.probe_fraction;
     config.compound_portfolio_after_probe = true;
-    config.compound_scale_requires_entry_gate = false;
     config.compound_scale_liquidity_fraction = 1.0;
     config.probe_scale_trigger_pct = 15.0;
     // Keep the live configuration value so internal corpus sweeps exercise
     // the same throttle timing that a live paper run would use.
     config.exit_exhaustion_confirmation =
         Duration::from_secs(method.exhaustion_confirmation_seconds);
-    config.exit_negative_confirmation = Duration::from_secs(method.negative_confirmation_seconds);
-    if method.staged_runner {
-        config.runner_scaleout_trigger_pct = 100.0;
-        config.runner_scaleout_fraction = 0.50;
-        config.runner_exhaustion_confirmation = Duration::from_secs(90);
-    } else {
-        config.runner_scaleout_trigger_pct = 0.0;
-    }
     let config_description = format!(
-        "strategy4_replay method={} mint={} pool={} start={} end={} entry_confirmation_seconds={} min_entry_mcap_usd={} max_entry_mcap_usd=unbounded hard_stop_loss_pct={} probe_fraction={} compound_portfolio_after_probe=true compound_scale_requires_entry_gate=true compound_scale_liquidity_fraction={} probe_scale_trigger_pct={} probe_scale_confirmation_seconds={} recurrent_rearming=true rearm_delay_seconds={} exhaustion_confirmation_seconds={} negative_confirmation_seconds={} staged_runner={} config={config:#?}",
+        "strategy4_replay method={} mint={} pool={} start={} end={} entry_confirmation_seconds={} min_entry_mcap_usd={} max_entry_mcap_usd=unbounded probe_fraction={} compound_portfolio_after_probe=true compound_scale_liquidity_fraction={} probe_scale_trigger_pct={} probe_scale_confirmation_seconds={} virtual_rearm_delay_seconds={} reentry_watch_seconds={} reentry_green_5m_candles={} exhaustion_confirmation_seconds={} config={config:#?}",
         method.name,
         args.mint,
         pool.address,
@@ -326,15 +315,14 @@ fn run_replay_method(
         format_edt(args.end),
         method.entry_confirmation_seconds,
         method.min_entry_mcap_usd,
-        method.hard_stop_loss_pct,
         method.probe_fraction,
         config.compound_scale_liquidity_fraction,
         config.probe_scale_trigger_pct,
         config.probe_scale_confirmation.as_secs(),
-        method.rearm_delay_seconds,
+        method.virtual_rearm_delay_seconds,
+        config.heikin_ashi_reentry_watch.as_secs(),
+        config.heikin_ashi_reentry_green_candles,
         method.exhaustion_confirmation_seconds,
-        method.negative_confirmation_seconds,
-        method.staged_runner,
     );
     let storage = Storage::open(
         &config.database_path,
@@ -362,19 +350,28 @@ fn run_replay_method(
     engine.inject_candidate(args.start, token.clone(), &storage)?;
 
     let mut was_active = true;
-    let mut rearm_attempts = 0_usize;
-    let mut dormant_since = None;
-    let mut dormant_exit_reason: Option<String> = None;
+    let mut virtual_dormant_since = None;
+    let mut virtual_rearms = 0_usize;
     let mut activation_events = VecDeque::new();
-    for event in decoded
+    let visible_events = decoded
         .events
         .iter()
         .filter(|event| event.observed_at >= args.start && event.observed_at < args.end)
-        .cloned()
-    {
-        let observed_at = event.observed_at;
-        let event_price = event.price_usd;
-        activation_events.push_back(event.clone());
+        .collect::<Vec<_>>();
+    let mut event_index = 0_usize;
+    while event_index < visible_events.len() {
+        let observed_at = visible_events[event_index].observed_at;
+        let mut event_price = visible_events[event_index].price_usd;
+        let mut updates = Vec::new();
+        while event_index < visible_events.len()
+            && visible_events[event_index].observed_at == observed_at
+        {
+            let event = visible_events[event_index].clone();
+            event_price = event.price_usd;
+            activation_events.push_back(event.clone());
+            updates.push(FlowUpdate::Event(event));
+            event_index += 1;
+        }
         let activation_cutoff = observed_at - chrono::Duration::seconds(120);
         while activation_events
             .front()
@@ -382,35 +379,39 @@ fn run_replay_method(
         {
             activation_events.pop_front();
         }
-        engine.ingest_flow_updates_at(observed_at, [FlowUpdate::Event(event)], &storage)?;
+        // Historical block timestamps are second-granular. Processing every
+        // swap individually repeats the same rolling-window scans many times
+        // without adding temporal information, making dense replays nearly
+        // quadratic. Ingest the complete second, then evaluate once.
+        engine.ingest_flow_updates_at(observed_at, updates, &storage)?;
         let mut active = engine.has_active_workers();
         if was_active && !active {
-            dormant_since = Some(observed_at);
-            dormant_exit_reason = storage.latest_trade_exit_reason(&args.mint)?;
+            let funded_exit = storage
+                .latest_closed_trade(&args.mint)?
+                .is_some_and(|trade| trade.notional_usd > f64::EPSILON);
+            virtual_dormant_since = if funded_exit { None } else { Some(observed_at) };
         }
-        let rearm_delay_seconds =
-            if dormant_exit_reason.as_deref() == Some("heikin_ashi_red_close") {
-                config.heikin_ashi_reentry_cooldown.as_secs()
-            } else {
-                method.rearm_delay_seconds
-            };
-        let rearm_ready = dormant_since.is_some_and(|started_at| {
-            observed_at.signed_duration_since(started_at).num_seconds() >= rearm_delay_seconds as i64
+        let virtual_rearm_ready = virtual_dormant_since.is_some_and(|started_at| {
+            observed_at.signed_duration_since(started_at).num_seconds()
+                >= method.virtual_rearm_delay_seconds as i64
         });
-        if !active && rearm_ready && replay_activation_qualifies(&activation_events, &config) {
+        if !active
+            && virtual_rearm_ready
+            && replay_activation_qualifies(&activation_events, &config)
+        {
             engine.inject_candidate(
                 observed_at,
                 snapshot_at_price(&token, event_price),
                 &storage,
             )?;
-            rearm_attempts += 1;
-            dormant_since = None;
-            dormant_exit_reason = None;
+            virtual_rearms += 1;
+            virtual_dormant_since = None;
             active = true;
         }
         was_active = active;
     }
     engine.process_maintenance(args.end, &storage)?;
+    let funded_reentries = engine.reentry_qualifications();
     storage.finish("replayed")?;
 
     print_report(
@@ -418,7 +419,9 @@ fn run_replay_method(
         run_id,
         visible_decoded,
         supply,
-        rearm_attempts,
+        virtual_rearms,
+        funded_reentries,
+        config.heikin_ashi_reentry_green_candles,
         method,
     )?;
     Ok(())
@@ -466,9 +469,6 @@ fn replay_activation_qualifies(events: &VecDeque<ExactFlowEvent>, config: &Confi
         0.0
     };
     let profile = &config.entry_profiles[0];
-    // Historical replay has no Jupiter rank or five-minute market-cap ratio.
-    // Approximate the live high-turnover exception with overwhelming exact
-    // buy flow plus advancing price; the normal directional path is unchanged.
     let normal_directional_flow = buy_share >= config.discovery_min_buy_share;
     let overwhelming_turnover = buy_share >= config.discovery_turnover_min_buy_share
         && buy_usd >= profile.buy_floor_usd * config.discovery_turnover_buy_multiple
@@ -1010,6 +1010,33 @@ fn replay_cache_path(args: &Args, pool: &str) -> PathBuf {
     ))
 }
 
+fn reusable_replay_cache_path(args: &Args, pool: &str) -> Option<PathBuf> {
+    let directory = PathBuf::from("./data/strategy4_replay_cache");
+    let prefix = format!("{}-{}-", args.mint, pool);
+    let desired_start = args.warmup_start;
+    let desired_end = args.end;
+
+    fs::read_dir(directory)
+        .ok()?
+        .filter_map(Result::ok)
+        .filter_map(|entry| {
+            let path = entry.path();
+            let name = path.file_name()?.to_str()?;
+            let interval = name.strip_prefix(&prefix)?.strip_suffix(".json.zst")?;
+            let (start, end) = interval.split_once('-')?;
+            let start = NaiveDateTime::parse_from_str(start, "%Y%m%dT%H%M%SZ")
+                .ok()?
+                .and_utc();
+            let end = NaiveDateTime::parse_from_str(end, "%Y%m%dT%H%M%SZ")
+                .ok()?
+                .and_utc();
+            (start <= desired_start && end >= desired_end)
+                .then_some(((end - start).num_seconds(), path))
+        })
+        .min_by_key(|(duration, _)| *duration)
+        .map(|(_, path)| path)
+}
+
 fn write_cache(path: &PathBuf, cache: &ReplayCache) -> Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
@@ -1082,7 +1109,9 @@ fn print_report(
     run_id: i64,
     decoded: &DecodedReplay,
     supply: f64,
-    rearm_attempts: usize,
+    virtual_rearms: usize,
+    funded_reentries: usize,
+    reentry_green_candles: usize,
     method: ReplayMethod,
 ) -> Result<()> {
     let connection = storage.connection();
@@ -1117,22 +1146,8 @@ fn print_report(
             0.0
         }
     );
-    let scale_outs: i64 = connection.query_row(
-        "SELECT COUNT(*) FROM worker_events WHERE run_id=?1 AND event='paper_scale_out'",
-        params![run_id],
-        |row| row.get(0),
-    )?;
     println!(
-        "staged_runner: {} (scale_outs={scale_outs})",
-        if method.staged_runner {
-            "enabled"
-        } else {
-            "disabled"
-        }
-    );
-    println!(
-        "recurrent_rearms: {rearm_attempts} (fresh-flow proxy; delay={}s)",
-        method.rearm_delay_seconds
+        "recurrent_rearms: virtual={virtual_rearms} funded={funded_reentries} (funded: 25m exact-flow watch; requires {reentry_green_candles} consecutive green 5m HA closes)"
     );
     let last_price = decoded.events.last().map(|event| event.price_usd);
     let peak_price = decoded
@@ -1171,7 +1186,8 @@ fn print_report(
         ))
     })?;
     for trade in trades {
-        let (symbol, opened, closed, status, entry, exit, mcap, gross, net, pnl, reason) = trade?;
+        let (symbol, opened, closed, status, entry, exit, _stored_mcap, gross, net, pnl, reason) =
+            trade?;
         let marked = last_price.map(|price| (price / entry - 1.0) * 100.0);
         let opened_at = parse_stored_time(&opened)?;
         let closed_at = closed.as_deref().map(parse_stored_time).transpose()?;
@@ -1195,7 +1211,7 @@ fn print_report(
             "trade: symbol={symbol} status={status} opened={opened_display} closed={closed_display} entry={entry:.12} exit={} entry_mcap=${:.0} exit_mcap={} gross={} net={} pnl={} reason={} mfe={:.3}% mae={:.3}% max_drawdown={:.3}% end_mark_return={}",
             exit.map(|value| format!("{value:.12}"))
                 .unwrap_or_else(|| "open".into()),
-            mcap.unwrap_or(0.0),
+            entry * supply,
             exit.map(|value| format!("${:.0}", value * supply))
                 .unwrap_or_else(|| "open".into()),
             gross

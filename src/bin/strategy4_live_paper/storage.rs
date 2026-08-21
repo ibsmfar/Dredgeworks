@@ -2,6 +2,7 @@ use std::path::Path;
 
 use anyhow::{Context, Result};
 use chrono::{DateTime, Utc};
+use kill_trenches::bundle_fingerprint::BundleFingerprint;
 use rusqlite::{Connection, OptionalExtension, params};
 
 use crate::{engine::FlowMetrics, helius::ExactFlowEvent, model::TokenSnapshot};
@@ -35,6 +36,13 @@ pub struct ClosedTrade<'a> {
     pub reason: &'a str,
 }
 
+#[derive(Clone, Debug)]
+pub struct LatestClosedTrade {
+    pub exit_reason: Option<String>,
+    pub high_price: Option<f64>,
+    pub notional_usd: f64,
+}
+
 pub struct EntryEvaluationRecord<'a> {
     pub pulse: u64,
     pub observed_at: DateTime<Utc>,
@@ -63,6 +71,7 @@ impl Storage {
         connection.pragma_update(None, "synchronous", "NORMAL")?;
         connection.pragma_update(None, "foreign_keys", "ON")?;
         connection.execute_batch(SCHEMA)?;
+        ensure_fingerprint_columns(&connection)?;
         connection.execute(
             "INSERT INTO runs(started_at, status, config) VALUES (?1, 'running', ?2)",
             params![Utc::now().to_rfc3339(), config_description],
@@ -268,10 +277,11 @@ impl Storage {
                 promoted_liquidity_usd, promoted_volume_5m_usd,
                 promoted_buy_sell_ratio, promoted_price_change_5m_pct,
                 status, observations, qualifying_observations, min_price_usd,
-                max_price_usd, max_mcap_usd, max_volume_5m_usd
+                max_price_usd, max_mcap_usd, max_volume_5m_usd,
+                fingerprint_status
              ) VALUES (
                 ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,
-                'active', 0, 0, ?8, ?8, ?9, ?11
+                'active', 0, 0, ?8, ?8, ?9, ?11, 'not_collected'
              )",
             params![
                 self.run_id,
@@ -290,6 +300,84 @@ impl Storage {
             ],
         )?;
         Ok(self.connection.last_insert_rowid())
+    }
+
+    pub fn mark_candidate_fingerprint_pending(&self, episode_id: i64) -> Result<()> {
+        self.connection.execute(
+            "UPDATE candidate_episodes SET
+                fingerprint_status='pending', fingerprint_error=NULL
+             WHERE id=?1 AND run_id=?2",
+            params![episode_id, self.run_id],
+        )?;
+        Ok(())
+    }
+
+    pub fn record_candidate_fingerprint(
+        &self,
+        episode_id: i64,
+        fingerprint: &BundleFingerprint,
+    ) -> Result<()> {
+        let runtime_ms = i64::try_from(fingerprint.runtime_ms).unwrap_or(i64::MAX);
+        let observed_seconds = fingerprint.early_window_observed_seconds;
+        let complete = i64::from(fingerprint.early_window_complete);
+        let truncated = i64::from(fingerprint.early_accounts_truncated);
+        let fingerprinted_at = Utc::now().to_rfc3339();
+        let transaction = self.connection.unchecked_transaction()?;
+        transaction.execute(
+            "UPDATE candidate_episodes SET
+                fingerprint_status='complete', fingerprint_error=NULL,
+                fingerprinted_at=?2, initial_bundled_supply_pct=?3,
+                early_cohort_supply_pct=?4, remaining_bundled_supply_pct=?5,
+                bundle_retention_pct=?6, fingerprint_runtime_ms=?7,
+                fingerprint_observed_seconds=?8, fingerprint_window_complete=?9,
+                fingerprint_accounts_truncated=?10
+             WHERE id=?1 AND run_id=?11",
+            params![
+                episode_id,
+                fingerprinted_at,
+                fingerprint.bundled_supply_pct,
+                fingerprint.early_cohort_supply_pct,
+                fingerprint.early_cohort_remaining_supply_pct,
+                fingerprint.early_cohort_retention_pct,
+                runtime_ms,
+                observed_seconds,
+                complete,
+                truncated,
+                self.run_id,
+            ],
+        )?;
+        transaction.execute(
+            "UPDATE paper_trades SET
+                initial_bundled_supply_pct=?2, early_cohort_supply_pct=?3,
+                remaining_bundled_supply_pct=?4, bundle_retention_pct=?5,
+                fingerprint_runtime_ms=?6, fingerprint_window_complete=?7,
+                fingerprint_accounts_truncated=?8
+             WHERE candidate_episode_id=?1 AND run_id=?9",
+            params![
+                episode_id,
+                fingerprint.bundled_supply_pct,
+                fingerprint.early_cohort_supply_pct,
+                fingerprint.early_cohort_remaining_supply_pct,
+                fingerprint.early_cohort_retention_pct,
+                runtime_ms,
+                complete,
+                truncated,
+                self.run_id,
+            ],
+        )?;
+        transaction.commit()?;
+        Ok(())
+    }
+
+    pub fn record_candidate_fingerprint_error(&self, episode_id: i64, detail: &str) -> Result<()> {
+        self.connection.execute(
+            "UPDATE candidate_episodes SET
+                fingerprint_status='error', fingerprint_error=?2,
+                fingerprinted_at=?3
+             WHERE id=?1 AND run_id=?4",
+            params![episode_id, detail, Utc::now().to_rfc3339(), self.run_id],
+        )?;
+        Ok(())
     }
 
     pub fn update_candidate_episode(
@@ -469,12 +557,46 @@ impl Storage {
         entry_price: f64,
         notional_usd: f64,
     ) -> Result<i64> {
+        let fingerprint = self
+            .connection
+            .query_row(
+                "SELECT id, initial_bundled_supply_pct, early_cohort_supply_pct,
+                        remaining_bundled_supply_pct, bundle_retention_pct,
+                        fingerprint_runtime_ms, fingerprint_window_complete,
+                        fingerprint_accounts_truncated
+                 FROM candidate_episodes
+                 WHERE run_id=?1 AND mint=?2
+                 ORDER BY id DESC LIMIT 1",
+                params![self.run_id, token.id],
+                |row| {
+                    Ok((
+                        row.get::<_, i64>(0)?,
+                        row.get::<_, Option<f64>>(1)?,
+                        row.get::<_, Option<f64>>(2)?,
+                        row.get::<_, Option<f64>>(3)?,
+                        row.get::<_, Option<f64>>(4)?,
+                        row.get::<_, Option<i64>>(5)?,
+                        row.get::<_, Option<i64>>(6)?,
+                        row.get::<_, Option<i64>>(7)?,
+                    ))
+                },
+            )
+            .optional()?;
+        let (episode_id, initial, cohort, remaining, retention, runtime, complete, truncated) =
+            fingerprint.unwrap_or((0, None, None, None, None, None, None, None));
         self.connection.execute(
             "INSERT INTO paper_trades(
                 run_id, promotion_window, mint, symbol, opened_pulse, opened_at,
                 entry_price, notional_usd, entry_mcap_usd, entry_liquidity_usd,
-                entry_volume_5m_usd, entry_organic_score, status
-             ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, 'open')",
+                entry_volume_5m_usd, entry_organic_score, status,
+                candidate_episode_id, initial_bundled_supply_pct,
+                early_cohort_supply_pct, remaining_bundled_supply_pct,
+                bundle_retention_pct, fingerprint_runtime_ms,
+                fingerprint_window_complete, fingerprint_accounts_truncated
+             ) VALUES (
+                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, 'open',
+                ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20
+             )",
             params![
                 self.run_id,
                 window as i64,
@@ -488,6 +610,14 @@ impl Storage {
                 token.liquidity,
                 token.total_volume_5m(),
                 token.organic_score,
+                (episode_id > 0).then_some(episode_id),
+                initial,
+                cohort,
+                remaining,
+                retention,
+                runtime,
+                complete,
+                truncated,
             ],
         )?;
         Ok(self.connection.last_insert_rowid())
@@ -576,6 +706,25 @@ impl Storage {
             )
             .optional()
             .context("failed to load latest trade exit reason")
+    }
+
+    pub fn latest_closed_trade(&self, mint: &str) -> Result<Option<LatestClosedTrade>> {
+        self.connection
+            .query_row(
+                "SELECT exit_reason, high_price, notional_usd FROM paper_trades
+                 WHERE run_id=?1 AND mint=?2 AND status='closed'
+                 ORDER BY closed_at DESC, id DESC LIMIT 1",
+                params![self.run_id, mint],
+                |row| {
+                    Ok(LatestClosedTrade {
+                        exit_reason: row.get(0)?,
+                        high_price: row.get(1)?,
+                        notional_usd: row.get(2)?,
+                    })
+                },
+            )
+            .optional()
+            .context("failed to load latest closed trade")
     }
 }
 
@@ -772,6 +921,17 @@ CREATE TABLE IF NOT EXISTS candidate_episodes (
     max_price_usd REAL,
     max_mcap_usd REAL,
     max_volume_5m_usd REAL,
+    fingerprint_status TEXT NOT NULL DEFAULT 'not_collected',
+    fingerprint_error TEXT,
+    fingerprinted_at TEXT,
+    initial_bundled_supply_pct REAL,
+    early_cohort_supply_pct REAL,
+    remaining_bundled_supply_pct REAL,
+    bundle_retention_pct REAL,
+    fingerprint_runtime_ms INTEGER,
+    fingerprint_observed_seconds INTEGER,
+    fingerprint_window_complete INTEGER,
+    fingerprint_accounts_truncated INTEGER,
     trade_id INTEGER REFERENCES paper_trades(id)
 );
 
@@ -799,6 +959,14 @@ CREATE TABLE IF NOT EXISTS paper_trades (
     net_return_pct REAL,
     pnl_usd REAL,
     exit_reason TEXT,
+    candidate_episode_id INTEGER REFERENCES candidate_episodes(id),
+    initial_bundled_supply_pct REAL,
+    early_cohort_supply_pct REAL,
+    remaining_bundled_supply_pct REAL,
+    bundle_retention_pct REAL,
+    fingerprint_runtime_ms INTEGER,
+    fingerprint_window_complete INTEGER,
+    fingerprint_accounts_truncated INTEGER,
     status TEXT NOT NULL
 );
 
@@ -808,4 +976,156 @@ CREATE INDEX IF NOT EXISTS paper_trades_run_idx
 
 fn finite_or_none(value: f64) -> Option<f64> {
     value.is_finite().then_some(value)
+}
+
+fn ensure_fingerprint_columns(connection: &Connection) -> Result<()> {
+    const COLUMNS: &[(&str, &str, &str)] = &[
+        (
+            "candidate_episodes",
+            "fingerprint_status",
+            "TEXT NOT NULL DEFAULT 'not_collected'",
+        ),
+        ("candidate_episodes", "fingerprint_error", "TEXT"),
+        ("candidate_episodes", "fingerprinted_at", "TEXT"),
+        ("candidate_episodes", "initial_bundled_supply_pct", "REAL"),
+        ("candidate_episodes", "early_cohort_supply_pct", "REAL"),
+        ("candidate_episodes", "remaining_bundled_supply_pct", "REAL"),
+        ("candidate_episodes", "bundle_retention_pct", "REAL"),
+        ("candidate_episodes", "fingerprint_runtime_ms", "INTEGER"),
+        (
+            "candidate_episodes",
+            "fingerprint_observed_seconds",
+            "INTEGER",
+        ),
+        (
+            "candidate_episodes",
+            "fingerprint_window_complete",
+            "INTEGER",
+        ),
+        (
+            "candidate_episodes",
+            "fingerprint_accounts_truncated",
+            "INTEGER",
+        ),
+        (
+            "paper_trades",
+            "candidate_episode_id",
+            "INTEGER REFERENCES candidate_episodes(id)",
+        ),
+        ("paper_trades", "initial_bundled_supply_pct", "REAL"),
+        ("paper_trades", "early_cohort_supply_pct", "REAL"),
+        ("paper_trades", "remaining_bundled_supply_pct", "REAL"),
+        ("paper_trades", "bundle_retention_pct", "REAL"),
+        ("paper_trades", "fingerprint_runtime_ms", "INTEGER"),
+        ("paper_trades", "fingerprint_window_complete", "INTEGER"),
+        ("paper_trades", "fingerprint_accounts_truncated", "INTEGER"),
+    ];
+    for &(table, column, definition) in COLUMNS {
+        let mut statement = connection.prepare(&format!("PRAGMA table_info({table})"))?;
+        let exists = statement
+            .query_map([], |row| row.get::<_, String>(1))?
+            .collect::<rusqlite::Result<Vec<_>>>()?
+            .iter()
+            .any(|name| name == column);
+        if !exists {
+            connection.execute_batch(&format!(
+                "ALTER TABLE {table} ADD COLUMN {column} {definition};"
+            ))?;
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod fingerprint_tests {
+    use chrono::Utc;
+    use kill_trenches::bundle_fingerprint::BundleFingerprint;
+    use tempfile::NamedTempFile;
+
+    use super::Storage;
+    use crate::model::TokenSnapshot;
+
+    #[test]
+    fn candidacy_fingerprint_backfills_a_trade_opened_before_the_rpc_result() {
+        let database = NamedTempFile::new().expect("temporary database");
+        let storage =
+            Storage::open(database.path(), "fingerprint-test", 500.0).expect("open storage");
+        let token = TokenSnapshot {
+            id: "FingerprintMint".into(),
+            name: None,
+            symbol: Some("FP".into()),
+            usd_price: Some(0.001),
+            mcap: Some(1_000_000.0),
+            fdv: Some(1_000_000.0),
+            liquidity: Some(100_000.0),
+            organic_score: None,
+            audit: None,
+            stats5m: None,
+        };
+        let now = Utc::now();
+        let episode_id = storage
+            .open_candidate_episode(1, now, 1, 1, &token)
+            .expect("open candidate");
+        storage
+            .mark_candidate_fingerprint_pending(episode_id)
+            .expect("mark fingerprint pending");
+        let trade_id = storage
+            .open_trade(1, now, 1, &token, 0.001, 150.0)
+            .expect("open trade");
+        let fingerprint = BundleFingerprint {
+            mint: token.id.clone(),
+            creation_slot: 1,
+            creation_signature: "signature".into(),
+            creation_block_time: now.timestamp(),
+            total_supply: 1_000_000_000.0,
+            creation_buy_supply_pct: 20.0,
+            bundled_supply_pct: 37.0,
+            bundled_tokens: 370_000_000.0,
+            bundled_transactions: 2,
+            bundled_buyers: 3,
+            buys: Vec::new(),
+            early_window_seconds: 120,
+            early_window_observed_seconds: 120,
+            early_window_complete: true,
+            early_cohort_supply_pct: 42.0,
+            early_cohort_tokens: 420_000_000.0,
+            early_cohort_remaining_supply_pct: 13.0,
+            early_cohort_remaining_tokens: 130_000_000.0,
+            early_cohort_retention_pct: 30.952,
+            early_cohort_transactions: 20,
+            early_cohort_buyers: 10,
+            early_accounts_checked: 10,
+            early_accounts_truncated: false,
+            early_buyers: Vec::new(),
+            runtime_ms: 450,
+        };
+        storage
+            .record_candidate_fingerprint(episode_id, &fingerprint)
+            .expect("record fingerprint");
+
+        let recorded = storage
+            .connection()
+            .query_row(
+                "SELECT candidate_episode_id, initial_bundled_supply_pct,
+                        early_cohort_supply_pct, remaining_bundled_supply_pct,
+                        bundle_retention_pct
+                 FROM paper_trades WHERE id=?1",
+                [trade_id],
+                |row| {
+                    Ok((
+                        row.get::<_, i64>(0)?,
+                        row.get::<_, f64>(1)?,
+                        row.get::<_, f64>(2)?,
+                        row.get::<_, f64>(3)?,
+                        row.get::<_, f64>(4)?,
+                    ))
+                },
+            )
+            .expect("load trade fingerprint");
+        assert_eq!(recorded.0, episode_id);
+        assert_eq!(recorded.1, 37.0);
+        assert_eq!(recorded.2, 42.0);
+        assert_eq!(recorded.3, 13.0);
+        assert_eq!(recorded.4, 30.952);
+    }
 }

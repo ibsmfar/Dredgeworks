@@ -11,10 +11,18 @@ use chrono::{Duration as ChronoDuration, Utc};
 use config::Config;
 use engine::Engine;
 use jupiter::JupiterClient;
+use kill_trenches::bundle_fingerprint::{BundleFingerprint, fetch_bundle_fingerprint};
 use storage::Storage;
+use tokio::sync::mpsc;
 use tokio::time::{MissedTickBehavior, interval};
 use tracing::{error, info, warn};
 use tracing_subscriber::EnvFilter;
+
+struct FingerprintUpdate {
+    episode_id: i64,
+    mint: String,
+    result: std::result::Result<BundleFingerprint, String>,
+}
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -46,6 +54,11 @@ async fn run() -> Result<()> {
         config.starting_balance_usd,
     )?;
     let client = JupiterClient::new(&config)?;
+    let fingerprint_http = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(5))
+        .build()
+        .context("failed to build bundle-fingerprint HTTP client")?;
+    let (fingerprint_tx, mut fingerprint_updates) = mpsc::unbounded_channel::<FingerprintUpdate>();
     let mut engine = Engine::new(config.clone());
     let (flow_controller, mut flow_updates) = helius::spawn(&config);
     let mut radar_ticker = interval(config.poll_interval);
@@ -71,7 +84,6 @@ async fn run() -> Result<()> {
         notional_usd = config.notional_usd,
         starting_balance_usd = config.starting_balance_usd,
         compound_portfolio_after_probe = config.compound_portfolio_after_probe,
-        compound_scale_requires_entry_gate = config.compound_scale_requires_entry_gate,
         compound_scale_liquidity_fraction = config.compound_scale_liquidity_fraction,
         max_candidates = config.max_exact_candidates,
         "starting Strategy 4 HELIUS-EVENT LIVE PAPER ONLY"
@@ -98,6 +110,28 @@ async fn run() -> Result<()> {
                 engine.ingest_flow_updates(updates, &storage)?;
                 flow_controller.sync_candidates(engine.active_candidate_specs());
             }
+            update = fingerprint_updates.recv() => {
+                let Some(update) = update else {
+                    bail!("bundle-fingerprint result channel closed unexpectedly");
+                };
+                match update.result {
+                    Ok(fingerprint) => {
+                        storage.record_candidate_fingerprint(update.episode_id, &fingerprint)?;
+                        info!(
+                            mint = update.mint,
+                            initial_bundled_supply_pct = fingerprint.bundled_supply_pct,
+                            early_cohort_supply_pct = fingerprint.early_cohort_supply_pct,
+                            remaining_bundled_supply_pct = fingerprint.early_cohort_remaining_supply_pct,
+                            runtime_ms = fingerprint.runtime_ms,
+                            "candidate bundle fingerprint recorded"
+                        );
+                    }
+                    Err(detail) => {
+                        storage.record_candidate_fingerprint_error(update.episode_id, &detail)?;
+                        warn!(mint = update.mint, error = %detail, "candidate bundle fingerprint failed");
+                    }
+                }
+            }
             _ = radar_ticker.tick() => {
                 let trending = match client.trending(config.radar_limit).await {
                     Ok(trending) => trending,
@@ -119,6 +153,21 @@ async fn run() -> Result<()> {
                 engine
                     .process_radar(now, &trending, &storage)
                     .context("paper engine failed to process radar pulse")?;
+                for request in engine.drain_fingerprint_requests() {
+                    let http = fingerprint_http.clone();
+                    let rpc_url = config.helius_rpc_url.clone();
+                    let updates = fingerprint_tx.clone();
+                    tokio::spawn(async move {
+                        let result = fetch_bundle_fingerprint(&http, &rpc_url, &request.mint)
+                            .await
+                            .map_err(|error| format!("{error:#}"));
+                        let _ = updates.send(FingerprintUpdate {
+                            episode_id: request.episode_id,
+                            mint: request.mint,
+                            result,
+                        });
+                    });
+                }
                 flow_controller.sync_candidates(engine.active_candidate_specs());
                 if let Err(error) = report::write_live_status(
                     &storage, &config, pulse, now, flow_controller.telemetry()

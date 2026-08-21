@@ -207,19 +207,21 @@ S4_MAX_HOLD_SECONDS                default 10800
 S4_NOTIONAL_USD                    default 100
 S4_COMPOUND_PORTFOLIO_AFTER_PROBE  default false (enabled in the current experiment)
 S4_COMPOUND_SCALE_REQUIRES_ENTRY_GATE default false
-S4_COMPOUND_SCALE_LIQUIDITY_FRACTION default 0.01
-S4_PROBE_FRACTION                  default 0 (virtual probe; first funding is $50)
-S4_SCALE_STAGE_ONE_USD             default 50
-S4_SCALE_STAGE_TWO_USD             default 100
+S4_COMPOUND_SCALE_LIQUIDITY_FRACTION default 1.0 (no liquidity-percentage cap)
+S4_PROBE_FRACTION                  default 0 (virtual probe; first funding is $100)
+S4_SCALE_STAGE_ONE_USD             default 100
+S4_SCALE_STAGE_TWO_USD             default 300
+S4_SCALE_STAGE_THREE_USD           default 300 (no late third add)
 S4_SCALE_STAGE_FRESH_WINDOW_SECONDS default 30
-S4_SCALE_STAGE_MIN_BUY_SHARE       default 0.52
+S4_SCALE_STAGE_MIN_BUY_SHARE       default 0.55
 S4_SCALE_STAGE_MIN_ACTIVE_BUCKETS  default 2
 S4_SCALE_STAGE_MIN_PRICE_RETURN_PCT default 2
 S4_SCALE_STAGE_TWO_MIN_RETURN_PCT  default 10
+S4_SCALE_STAGE_MAX_PRE_SCALE_RETURN_PCT default 30
 S4_FULL_SCALE_MIN_RETURN_PCT       default 20
 S4_FULL_SCALE_REARM_PULLBACK_PCT  default 0 (disabled)
 S4_PROBE_SCALE_MIN_AGE_SECONDS       default 45
-S4_PROBE_SCALE_MAX_RUNUP_PCT         default 75
+S4_PROBE_SCALE_MAX_RUNUP_PCT         default 40
 S4_PROBE_SCALE_MIN_BUY_SHARE         default 0.515
 S4_PROBE_HARD_STOP_LOSS_PCT          default 50
 S4_PROBE_PROFIT_GUARD_TRIGGER_PCT    default 20
