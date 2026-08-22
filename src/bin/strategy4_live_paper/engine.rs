@@ -92,8 +92,8 @@ pub struct Engine {
 
 const HEIKIN_ASHI_5M_CANDLE_SECONDS: i64 = 300;
 const HEIKIN_ASHI_1M_CANDLE_SECONDS: i64 = 60;
-const RAW_PRICE_SHOCK_WINDOW_SECONDS: i64 = 60;
-const RAW_PRICE_SHOCK_DRAWDOWN_PCT: f64 = 35.0;
+const CATASTROPHIC_COLLAPSE_WINDOW_SECONDS: i64 = 5;
+const CATASTROPHIC_COLLAPSE_DRAWDOWN_PCT: f64 = 50.0;
 
 impl Engine {
     pub fn new(config: Config) -> Self {
@@ -684,7 +684,7 @@ impl Engine {
             ReentryWatch {
                 // Continue the exact same HA series across the exit. Starting
                 // a fresh HA chart here can turn ordinary post-exit chop into
-                // a false two-green reset.
+                // a false green reset.
                 started_at: ended.heikin_ashi_started_at,
                 expires_at,
                 qualifying_from_candle_ts: first_full_candle_start_after(
@@ -750,7 +750,7 @@ impl Engine {
                     self.config.entry_profiles[0].id,
                     &watch.latest,
                     "reentry_watch_expired",
-                    "25-minute exact-flow watch ended without two consecutive green 5m HA closes",
+                    "25-minute exact-flow watch ended without the required green 5m HA close",
                 )?;
             }
         }
@@ -782,7 +782,7 @@ impl Engine {
                     self.config.entry_profiles[0].id,
                     &watch.latest,
                     "reentry_watch_no_price",
-                    "two green 5m HA closes qualified, but no executable mark price was available",
+                    "green 5m HA re-entry qualified, but no executable mark price was available",
                 )?;
                 continue;
             };
@@ -805,7 +805,7 @@ impl Engine {
                 self.config.entry_profiles[0].id,
                 &watch.latest,
                 "reentry_watch_qualified",
-                "two consecutive completed green 5m HA candles within 25 minutes; funded re-entry opened immediately",
+                "completed green 5m HA candle within 25 minutes; funded re-entry opened immediately",
             )?;
             for variant in &mut self.variants {
                 let entry_price = mark_price * (1.0 + self.config.entry_slippage_bps / 10_000.0);
@@ -824,7 +824,7 @@ impl Engine {
                     &watch.latest,
                     "paper_reentry_buy",
                     &format!(
-                        "profile={}; entry_price={entry_price:.12}; notional_usd={desired_notional_usd:.2}; trigger=two_consecutive_green_5m_ha_within_25m",
+                        "profile={}; entry_price={entry_price:.12}; notional_usd={desired_notional_usd:.2}; trigger=completed_green_5m_ha_within_25m",
                         variant.profile.name,
                     ),
                 )?;
@@ -834,19 +834,29 @@ impl Engine {
                         trade_id,
                         opened_at: now,
                         probe_entry_price: entry_price,
+                        probe_signal_buy_usd: 0.0,
+                        probe_signal_buy_share: 0.0,
+                        probe_signal_price_return_pct: 0.0,
                         entry_price,
                         high_price: mark_price,
                         peak_mark_return_pct: 0.0,
                         peak_rolling_buy_usd: 0.0,
                         exhaustion_started_at: None,
                         probe_scale_started_at: None,
+                        probe_scale_anchor_price: 0.0,
+                        scale_breakout_started_at: None,
+                        scale_breakout_anchor_price: 0.0,
                         // A renewed leg receives one $150 tranche only. It is
-                        // already ten minutes into HA confirmation, so adding
+                        // already into HA confirmation, so adding
                         // again would chase the move and raise cost basis.
                         scale_stage: 2,
                         last_scale_at: now,
                         last_scale_price: entry_price,
                         deployed_notional_usd: desired_notional_usd,
+                        gross_deployed_notional_usd: desired_notional_usd,
+                        realized_partial_gross_pnl_usd: 0.0,
+                        realized_partial_pnl_usd: 0.0,
+                        profit_shock_deleveraged: false,
                         scaled_in: true,
                         last_flow_check_second: None,
                         heikin_ashi_5m: watch.heikin_ashi_5m.clone(),
@@ -1244,16 +1254,26 @@ fn process_candidate(
             trade_id,
             opened_at: now,
             probe_entry_price: entry_price,
+            probe_signal_buy_usd: evaluation.metrics.buy_usd,
+            probe_signal_buy_share: evaluation.metrics.buy_share,
+            probe_signal_price_return_pct: evaluation.metrics.price_return_pct,
             entry_price,
             high_price: mark_price,
             peak_mark_return_pct: 0.0,
             peak_rolling_buy_usd: evaluation.metrics.buy_usd,
             exhaustion_started_at: None,
             probe_scale_started_at: None,
+            probe_scale_anchor_price: 0.0,
+            scale_breakout_started_at: None,
+            scale_breakout_anchor_price: 0.0,
             scale_stage: if config.probe_fraction >= 1.0 { 2 } else { 0 },
             last_scale_at: now,
             last_scale_price: entry_price,
             deployed_notional_usd: initial_notional_usd,
+            gross_deployed_notional_usd: initial_notional_usd,
+            realized_partial_gross_pnl_usd: 0.0,
+            realized_partial_pnl_usd: 0.0,
+            profit_shock_deleveraged: false,
             scaled_in: config.probe_fraction >= 1.0,
             last_flow_check_second: None,
             heikin_ashi_5m: candidate.heikin_ashi_5m,
@@ -1309,6 +1329,7 @@ fn process_position(
         );
         return Ok(Some(Worker::Position(position)));
     };
+    let previous_high_price = position.high_price;
     position.high_price = position.high_price.max(mark_price);
     let closed_heikin_ashi_5m = update_heikin_ashi_state(
         &mut position.heikin_ashi_5m,
@@ -1404,6 +1425,13 @@ fn process_position(
         config.exit_fast_window.as_secs(),
         config.exit_fast_bucket.as_secs(),
     );
+    let continuation_metrics = flow_metrics(
+        history,
+        exact_events,
+        flow_now,
+        config.continuation_hold.as_secs(),
+        config.exit_fast_bucket.as_secs(),
+    );
     position.peak_rolling_buy_usd = position.peak_rolling_buy_usd.max(metrics.buy_usd);
 
     let total_flow = metrics.buy_usd + metrics.sell_usd;
@@ -1432,14 +1460,20 @@ fn process_position(
         .signed_duration_since(position.opened_at)
         .to_std()
         .unwrap_or_default();
-    let probe_flow_holds = !exhaustion_signal && buy_share >= profile.min_buy_share;
     let next_scale_stage = position.scale_stage + 1;
     let fresh_stage_metrics = FlowMetrics::default();
     let fresh_stage_minimum_buy_usd = 0.0;
-    let probe_scale_ready = position.scale_stage == 0
-        && mark_return_pct > 0.0
-        && probe_age >= config.probe_scale_min_age
-        && probe_flow_holds;
+    // The violent lane uses the already-qualified rolling signal and funds
+    // immediately when price response itself is overwhelming. The ordinary
+    // lane observes one fixed window; individual weak ticks never reset it.
+    let probe_signal = FlowMetrics {
+        buy_usd: position.probe_signal_buy_usd,
+        buy_share: position.probe_signal_buy_share,
+        price_return_pct: position.probe_signal_price_return_pct,
+        ..FlowMetrics::default()
+    };
+    let overwhelming_flow = overwhelming_flow_qualifies(config, &probe_signal);
+    let renewed_positive_flow = renewed_positive_flow_qualifies(config, &fast_metrics);
     let breadth_gate = BreadthGate {
         available: false,
         qualifies: true,
@@ -1450,26 +1484,70 @@ fn process_position(
         required_traders: 0,
         required_net_buyers: 0,
     };
-    let scale_in_now = if position.scale_stage == 0 {
-        if probe_scale_ready {
-            let started_at = position.probe_scale_started_at.get_or_insert(flow_now);
-            flow_now
-                .signed_duration_since(*started_at)
-                .to_std()
-                .is_ok_and(|duration| duration >= config.probe_scale_confirmation)
-        } else {
+    let (scale_in_now, scale_trigger) = if position.scale_stage == 0 {
+        position.scale_breakout_started_at = None;
+        position.scale_breakout_anchor_price = 0.0;
+        if overwhelming_flow {
             position.probe_scale_started_at = None;
-            false
+            position.probe_scale_anchor_price = 0.0;
+            (true, "overwhelming_flow")
+        } else {
+            if position.probe_scale_started_at.is_none() {
+                position.probe_scale_started_at = Some(flow_now);
+                position.probe_scale_anchor_price = position.probe_entry_price;
+            }
+            let started_at = position.probe_scale_started_at.unwrap();
+            let held = flow_now
+                .signed_duration_since(started_at)
+                .to_std()
+                .is_ok_and(|duration| duration >= config.continuation_hold);
+            let qualifies = held
+                && continuation_quality_qualifies(
+                    config,
+                    &continuation_metrics,
+                    mark_price,
+                    position.high_price,
+                    position.probe_scale_anchor_price,
+                );
+            (qualifies, "retained_displacement")
         }
     } else {
         position.probe_scale_started_at = None;
-        position.scale_stage == 1
-            && position.consecutive_green_5m_heikin_ashi >= 1
-            && funded_scale_is_accretive(
-                mark_price,
-                position.entry_price,
-                position.last_scale_price,
-            )
+        position.probe_scale_anchor_price = 0.0;
+        if position.scale_stage != 1 {
+            position.scale_breakout_started_at = None;
+            position.scale_breakout_anchor_price = 0.0;
+            (false, "none")
+        } else {
+            if position.scale_breakout_started_at.is_none()
+                && renewed_positive_flow
+                && mark_price > previous_high_price
+            {
+                position.scale_breakout_started_at = Some(flow_now);
+                position.scale_breakout_anchor_price = mark_price;
+            }
+            let breakout_holds = position.scale_breakout_started_at.is_some()
+                && renewed_positive_flow
+                && mark_price
+                    >= position.scale_breakout_anchor_price
+                        * (1.0 - config.scale_breakout_max_pullback_pct / 100.0);
+            if !breakout_holds {
+                position.scale_breakout_started_at = None;
+                position.scale_breakout_anchor_price = 0.0;
+                (false, "none")
+            } else {
+                let held = flow_now
+                    .signed_duration_since(position.scale_breakout_started_at.unwrap())
+                    .to_std()
+                    .is_ok_and(|duration| duration >= config.scale_breakout_hold)
+                    && funded_scale_is_accretive(
+                        mark_price,
+                        position.entry_price,
+                        position.last_scale_price,
+                    );
+                (held, "renewed_flow_breakout")
+            }
+        }
     };
     if scale_in_now {
         let available_cash_usd = storage.paper_account()?.available_cash_usd().max(0.0);
@@ -1507,12 +1585,16 @@ fn process_position(
                 + added_notional_usd / scale_price;
             position.entry_price = total_notional_usd / weighted_units;
             position.deployed_notional_usd = total_notional_usd;
+            position.gross_deployed_notional_usd += added_notional_usd;
             position.scaled_in = true;
             position.scale_stage = next_stage;
             position.last_scale_at = flow_now;
             position.last_scale_price = scale_price;
             position.consecutive_green_5m_heikin_ashi = 0;
             position.probe_scale_started_at = None;
+            position.probe_scale_anchor_price = 0.0;
+            position.scale_breakout_started_at = None;
+            position.scale_breakout_anchor_price = 0.0;
             mark_return_pct = (mark_price / position.entry_price - 1.0) * 100.0;
             position.high_price = mark_price;
             position.peak_mark_return_pct = mark_return_pct;
@@ -1528,13 +1610,16 @@ fn process_position(
                 &position.latest,
                 "paper_scale_in",
                 &format!(
-                    "profile={}; stage={next_stage}; scale_price={scale_price:.12}; added_notional_usd={:.2}; total_notional_usd={:.2}; weighted_entry_price={:.12}; probe_runup_pct={probe_runup_pct:.4}; probe_age_seconds={:.1}; pre_scale_return_pct={pre_scale_return_pct:.4}; mark_return_pct={mark_return_pct:.4}; five_minute_buy_usd={:.2}; five_minute_buy_share={buy_share:.4}; breadth_available={}; buy_transactions_5m={}; traders_5m={}; net_buyers_5m={}; required_buy_transactions_5m={}; required_traders_5m={}; required_net_buyers_5m={}; fresh_buy_usd={:.2}; fresh_minimum_buy_usd={fresh_stage_minimum_buy_usd:.2}; fresh_buy_share={:.4}; fresh_active_buckets={}; fresh_price_return_pct={:.4}",
+                    "profile={}; stage={next_stage}; trigger={scale_trigger}; scale_price={scale_price:.12}; added_notional_usd={:.2}; total_notional_usd={:.2}; weighted_entry_price={:.12}; probe_runup_pct={probe_runup_pct:.4}; probe_age_seconds={:.1}; pre_scale_return_pct={pre_scale_return_pct:.4}; mark_return_pct={mark_return_pct:.4}; five_minute_buy_usd={:.2}; five_minute_buy_share={buy_share:.4}; overwhelming_buy_usd={:.2}; overwhelming_buy_share={:.4}; overwhelming_price_return_pct={:.4}; breadth_available={}; buy_transactions_5m={}; traders_5m={}; net_buyers_5m={}; required_buy_transactions_5m={}; required_traders_5m={}; required_net_buyers_5m={}; fresh_buy_usd={:.2}; fresh_minimum_buy_usd={fresh_stage_minimum_buy_usd:.2}; fresh_buy_share={:.4}; fresh_active_buckets={}; fresh_price_return_pct={:.4}",
                     profile.name,
                     added_notional_usd,
                     position.deployed_notional_usd,
                     position.entry_price,
                     probe_age.as_secs_f64(),
                     metrics.buy_usd,
+                    metrics.buy_usd,
+                    metrics.buy_share,
+                    metrics.price_return_pct,
                     breadth_gate.available,
                     breadth_gate.buy_transactions,
                     breadth_gate.traders,
@@ -1582,12 +1667,21 @@ fn process_position(
         false
     };
     let exhaustion_exit = exhaustion && virtual_probe;
-    let projected_guard_price =
-        mark_price * (1.0 - config.heikin_ashi_projected_guard_drift_pct / 100.0);
-    let projected_guard_return_pct = (projected_guard_price / position.entry_price - 1.0) * 100.0;
-    let projected_5m_red =
-        project_heikin_ashi_candle(&position.heikin_ashi_5m, projected_guard_price)
-            .is_some_and(|candle| candle.close < candle.open);
+    // Calculate the exact raw-price boundary at which the currently forming
+    // 5m HA candle would turn red. This replaces the old arbitrary "another
+    // 7.5% down" forecast and tells us what waiting for HA confirmation would
+    // actually mean for this candle and this cost basis.
+    let projected_ha_red_price =
+        heikin_ashi_red_close_boundary(&position.heikin_ashi_5m, mark_price);
+    let projected_ha_exit_price = projected_ha_red_price.map(|boundary| mark_price.min(boundary));
+    let projected_ha_exit_return_pct = projected_ha_exit_price.map(|exit_mark| {
+        projected_exit_net_return_pct(
+            position.entry_price,
+            exit_mark,
+            config.exit_slippage_bps,
+            config.round_trip_fee_bps,
+        )
+    });
     let closed_1m_meaningful_red = closed_heikin_ashi_1m.is_some_and(|candle| {
         meaningful_red_heikin_ashi(
             candle,
@@ -1597,52 +1691,133 @@ fn process_position(
             config.heikin_ashi_red_max_upper_wick_body_ratio,
         )
     });
-    let cost_basis_flow_weak = exhaustion_signal || weak_flow_for_cost_basis;
-    // Before the weighted entry has a real cushion, do not wait for a 5m HA
-    // close—but also do not treat every red 1m pause as a reversal. A
-    // meaningful red needs contemporaneous weak flow. Require two completed
-    // meaningful reds in succession; an unfinished candle cannot bypass this.
-    let projected_cost_basis_guard = cost_basis_guard_holds(
-        position.scaled_in,
-        projected_guard_return_pct,
-        config.heikin_ashi_cost_basis_min_projected_return_pct,
-        projected_5m_red,
-        position.consecutive_red_1m_heikin_ashi >= 2,
-        cost_basis_flow_weak,
-    );
-    // HA deliberately smooths noise, which also means it can hide a genuine
-    // vertical collapse. Treat a sufficiently violent raw-price break as its
-    // own regime: price alone is enough, without waiting for flow confirmation
-    // or for the position to surrender its profit cushion first.
+    let unabsorbed_selling = fast_sell_share >= config.exit_min_sell_share
+        && fast_metrics.price_return_pct < 0.0
+        && fast_metrics.sell_active_buckets >= 2;
+    let cost_basis_flow_weak = weak_flow_for_cost_basis && unabsorbed_selling;
     let trailing_raw_high = trailing_high_price(
         exact_events,
         flow_now,
-        RAW_PRICE_SHOCK_WINDOW_SECONDS,
+        config.exit_fast_window.as_secs() as i64,
         mark_price,
     );
-    let trailing_raw_drawdown_pct = (mark_price / trailing_raw_high - 1.0) * 100.0;
-    let raw_price_shock = raw_price_shock_holds(
-        position.scaled_in,
+    let raw_deterioration_drawdown_pct = (mark_price / trailing_raw_high - 1.0) * 100.0;
+    let raw_deterioration = raw_deterioration_holds(
         mark_price,
         trailing_raw_high,
-        RAW_PRICE_SHOCK_DRAWDOWN_PCT,
+        config.exit_raw_deterioration_drawdown_pct,
+    );
+    let projected_exit_has_safe_cushion = projected_ha_exit_return_pct
+        .is_some_and(|value| value >= config.heikin_ashi_safe_exit_return_pct);
+    // Regime one owns every inadequately cushioned position. It exits only
+    // when unabsorbed selling accompanies either confirmed lower-timeframe HA
+    // deterioration or a material raw-price break. Raw price alone is never a
+    // fifth exit guard.
+    let projected_cost_basis_guard = cost_basis_guard_holds(
+        position.scaled_in,
+        projected_ha_red_price.is_some(),
+        projected_exit_has_safe_cushion,
+        position.consecutive_red_1m_heikin_ashi >= 2,
+        raw_deterioration,
+        cost_basis_flow_weak,
+        heikin_ashi_5m_red_close,
+    );
+    // Regime zero: a near-instant 50% collapse is not ordinary volatility and
+    // gets no HA or flow grace period.
+    let catastrophic_trailing_high = trailing_high_price(
+        exact_events,
+        flow_now,
+        CATASTROPHIC_COLLAPSE_WINDOW_SECONDS,
+        mark_price,
+    );
+    let catastrophic_drawdown_pct = (mark_price / catastrophic_trailing_high - 1.0) * 100.0;
+    let catastrophic_collapse = catastrophic_collapse_holds(
+        position.scaled_in,
+        mark_price,
+        catastrophic_trailing_high,
+        CATASTROPHIC_COLLAPSE_DRAWDOWN_PCT,
     );
     let funded_exit_reason = funded_position_exit_reason(
         position.scaled_in,
-        raw_price_shock,
+        catastrophic_collapse,
         projected_cost_basis_guard,
         heikin_ashi_5m_red_close,
     );
 
-    if raw_price_shock {
+    // Regime two owns every adequately cushioned position. If waiting for 5m
+    // HA would surrender most MFE, unabsorbed selling plus either a defended
+    // structure break or material raw deterioration cuts risk in half once.
+    // The remainder keeps riding under normal HA management.
+    let defended_green_5m_low = position
+        .heikin_ashi_5m
+        .previous
+        .filter(|candle| candle.close >= candle.open)
+        .map(|candle| candle.low);
+    let mfe_retention_ratio = projected_ha_exit_return_pct
+        .filter(|_| position.peak_mark_return_pct > 0.0)
+        .map(|value| value.max(0.0) / position.peak_mark_return_pct);
+    let profit_shock_now = funded_exit_reason.is_none()
+        && profit_shock_holds(
+            position.scaled_in,
+            position.profit_shock_deleveraged,
+            projected_exit_has_safe_cushion,
+            mfe_retention_ratio,
+            config.profit_shock_min_retention_ratio,
+            defended_green_5m_low,
+            mark_price,
+            raw_deterioration,
+            unabsorbed_selling,
+            heikin_ashi_5m_red_close,
+        );
+
+    if profit_shock_now {
+        let trim_cost_usd = position.deployed_notional_usd * config.profit_shock_exit_fraction;
+        let trim_price = mark_price * (1.0 - config.exit_slippage_bps / 10_000.0);
+        let trim_gross_return = trim_price / position.entry_price - 1.0;
+        let trim_net_return = trim_gross_return - config.round_trip_fee_bps / 10_000.0;
+        let trim_gross_pnl_usd = trim_cost_usd * trim_gross_return;
+        let trim_pnl_usd = trim_cost_usd * trim_net_return;
+        position.deployed_notional_usd -= trim_cost_usd;
+        position.realized_partial_gross_pnl_usd += trim_gross_pnl_usd;
+        position.realized_partial_pnl_usd += trim_pnl_usd;
+        position.profit_shock_deleveraged = true;
+        storage.record_partial_exit(
+            position.trade_id,
+            position.deployed_notional_usd,
+            position.realized_partial_gross_pnl_usd,
+            position.realized_partial_pnl_usd,
+            now,
+            trim_price,
+        )?;
         storage.event(
             pulse,
             now,
             profile.id,
             &position.latest,
-            "paper_raw_price_shock",
+            "paper_profit_shock_deleveraging",
             &format!(
-                "profile={}; mark_price={mark_price:.12}; trailing_60s_high={trailing_raw_high:.12}; trailing_60s_drawdown_pct={trailing_raw_drawdown_pct:.4}; threshold_pct={RAW_PRICE_SHOCK_DRAWDOWN_PCT:.4}",
+                "profile={}; exit_fraction={:.4}; exit_cost_usd={trim_cost_usd:.2}; exit_price={trim_price:.12}; exit_net_return_pct={:.4}; exit_pnl_usd={trim_pnl_usd:.4}; remaining_notional_usd={:.2}; peak_mark_return_pct={:.4}; projected_ha_exit_return_pct={:.4}; mfe_retention_ratio={:.4}; defended_green_5m_low={:.12}",
+                profile.name,
+                config.profit_shock_exit_fraction,
+                trim_net_return * 100.0,
+                position.deployed_notional_usd,
+                position.peak_mark_return_pct,
+                projected_ha_exit_return_pct.unwrap_or_default(),
+                mfe_retention_ratio.unwrap_or_default(),
+                defended_green_5m_low.unwrap_or_default(),
+            ),
+        )?;
+    }
+
+    if catastrophic_collapse {
+        storage.event(
+            pulse,
+            now,
+            profile.id,
+            &position.latest,
+            "paper_catastrophic_collapse",
+            &format!(
+                "profile={}; mark_price={mark_price:.12}; trailing_5s_high={catastrophic_trailing_high:.12}; trailing_5s_drawdown_pct={catastrophic_drawdown_pct:.4}; threshold_pct={CATASTROPHIC_COLLAPSE_DRAWDOWN_PCT:.4}",
                 profile.name,
             ),
         )?;
@@ -1656,11 +1831,16 @@ fn process_position(
             &position.latest,
             "paper_heikin_ashi_cost_basis_guard",
             &format!(
-                "profile={}; weighted_entry_price={:.12}; mark_price={mark_price:.12}; mark_return_pct={mark_return_pct:.4}; projected_guard_price={projected_guard_price:.12}; projected_guard_return_pct={projected_guard_return_pct:.4}; required_projected_cushion_pct={:.4}; projected_5m_red={projected_5m_red}; closed_1m_meaningful_red={closed_1m_meaningful_red}; consecutive_meaningful_red_1m={}; weak_flow_now={cost_basis_flow_weak}; five_minute_buy_share={buy_share:.4}; fast_sell_share={fast_sell_share:.4}",
+                "profile={}; weighted_entry_price={:.12}; mark_price={mark_price:.12}; mark_return_pct={mark_return_pct:.4}; projected_ha_red_price={:.12}; projected_ha_exit_price={:.12}; projected_ha_exit_return_pct={:.4}; required_safe_exit_return_pct={:.4}; closed_1m_meaningful_red={closed_1m_meaningful_red}; consecutive_meaningful_red_1m={}; raw_deterioration={raw_deterioration}; trailing_raw_high={trailing_raw_high:.12}; raw_deterioration_drawdown_pct={raw_deterioration_drawdown_pct:.4}; weak_flow_now={cost_basis_flow_weak}; five_minute_buy_share={buy_share:.4}; fast_sell_share={fast_sell_share:.4}; fast_price_return_pct={:.4}; fast_sell_active_buckets={}",
                 profile.name,
                 position.entry_price,
-                config.heikin_ashi_cost_basis_min_projected_return_pct,
+                projected_ha_red_price.unwrap_or_default(),
+                projected_ha_exit_price.unwrap_or_default(),
+                projected_ha_exit_return_pct.unwrap_or_default(),
+                config.heikin_ashi_safe_exit_return_pct,
                 position.consecutive_red_1m_heikin_ashi,
+                fast_metrics.price_return_pct,
+                fast_metrics.sell_active_buckets,
             ),
         )?;
     }
@@ -1704,7 +1884,20 @@ fn process_position(
     let exit_price = mark_price * (1.0 - config.exit_slippage_bps / 10_000.0);
     let realized_gross = exit_price / position.entry_price - 1.0;
     let realized_net = realized_gross - config.round_trip_fee_bps / 10_000.0;
-    let pnl_usd = position.deployed_notional_usd * realized_net;
+    let remaining_gross_pnl_usd = position.deployed_notional_usd * realized_gross;
+    let remaining_pnl_usd = position.deployed_notional_usd * realized_net;
+    let total_gross_pnl_usd = position.realized_partial_gross_pnl_usd + remaining_gross_pnl_usd;
+    let pnl_usd = position.realized_partial_pnl_usd + remaining_pnl_usd;
+    let realized_gross = if position.gross_deployed_notional_usd > f64::EPSILON {
+        total_gross_pnl_usd / position.gross_deployed_notional_usd
+    } else {
+        realized_gross
+    };
+    let realized_net = if position.gross_deployed_notional_usd > f64::EPSILON {
+        pnl_usd / position.gross_deployed_notional_usd
+    } else {
+        realized_net
+    };
     storage.close_trade(ClosedTrade {
         trade_id: position.trade_id,
         closed_at: now,
@@ -1743,6 +1936,27 @@ fn process_position(
         "paper sell"
     );
     Ok(None)
+}
+
+fn profit_shock_holds(
+    funded: bool,
+    already_completed: bool,
+    safe_ha_exit_cushion: bool,
+    mfe_retention_ratio: Option<f64>,
+    minimum_retention_ratio: f64,
+    defended_green_5m_low: Option<f64>,
+    mark_price: f64,
+    raw_deterioration: bool,
+    unabsorbed_selling: bool,
+    completed_red_5m_heikin_ashi: bool,
+) -> bool {
+    funded
+        && !already_completed
+        && safe_ha_exit_cushion
+        && mfe_retention_ratio.is_some_and(|ratio| ratio < minimum_retention_ratio)
+        && (raw_deterioration || defended_green_5m_low.is_some_and(|low| mark_price < low))
+        && unabsorbed_selling
+        && !completed_red_5m_heikin_ashi
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1838,6 +2052,36 @@ fn funded_scale_is_accretive(
     mark_price >= weighted_entry_price && mark_price >= last_scale_price
 }
 
+fn overwhelming_flow_qualifies(config: &Config, metrics: &FlowMetrics) -> bool {
+    metrics.buy_usd >= config.overwhelming_flow_min_buy_usd
+        && metrics.buy_share >= config.overwhelming_flow_min_buy_share
+        && metrics.price_return_pct >= config.overwhelming_flow_min_price_return_pct
+}
+
+fn continuation_quality_qualifies(
+    config: &Config,
+    metrics: &FlowMetrics,
+    mark_price: f64,
+    high_price: f64,
+    anchor_price: f64,
+) -> bool {
+    if anchor_price <= 0.0 || high_price <= anchor_price || mark_price <= anchor_price {
+        return false;
+    }
+    let peak_advance = high_price / anchor_price - 1.0;
+    let retained_advance = mark_price / anchor_price - 1.0;
+    let retention_ratio = retained_advance / peak_advance;
+    metrics.buy_share >= config.continuation_min_buy_share
+        && retained_advance * 100.0 >= config.continuation_min_price_return_pct
+        && retention_ratio >= config.continuation_min_high_retention_ratio
+}
+
+fn renewed_positive_flow_qualifies(config: &Config, metrics: &FlowMetrics) -> bool {
+    metrics.buy_usd > metrics.sell_usd
+        && metrics.buy_share >= config.continuation_min_buy_share
+        && metrics.price_return_pct > 0.0
+}
+
 fn scale_breadth_gate(
     config: &Config,
     next_stage: u8,
@@ -1927,19 +2171,19 @@ fn scale_breadth_gate(
 
 fn funded_position_exit_reason(
     funded: bool,
-    raw_price_shock: bool,
+    catastrophic_collapse: bool,
     cost_basis_at_risk: bool,
     completed_red_5m_heikin_ashi: bool,
 ) -> Option<&'static str> {
     if !funded {
         return None;
     }
-    if raw_price_shock {
-        Some("raw_price_shock")
-    } else if cost_basis_at_risk {
-        Some("heikin_ashi_cost_basis_guard")
+    if catastrophic_collapse {
+        Some("catastrophic_collapse")
     } else if completed_red_5m_heikin_ashi {
         Some("heikin_ashi_5m_red_close")
+    } else if cost_basis_at_risk {
+        Some("heikin_ashi_cost_basis_guard")
     } else {
         None
     }
@@ -1961,7 +2205,7 @@ fn trailing_high_price(
         .fold(fallback_price, f64::max)
 }
 
-fn raw_price_shock_holds(
+fn catastrophic_collapse_holds(
     funded: bool,
     mark_price: f64,
     trailing_high_price: f64,
@@ -1970,6 +2214,17 @@ fn raw_price_shock_holds(
     funded
         && mark_price > 0.0
         && trailing_high_price > 0.0
+        && (mark_price / trailing_high_price - 1.0) * 100.0 <= -maximum_drawdown_pct
+}
+
+fn raw_deterioration_holds(
+    mark_price: f64,
+    trailing_high_price: f64,
+    maximum_drawdown_pct: f64,
+) -> bool {
+    mark_price > 0.0
+        && trailing_high_price > 0.0
+        && maximum_drawdown_pct > 0.0
         && (mark_price / trailing_high_price - 1.0) * 100.0 <= -maximum_drawdown_pct
 }
 
@@ -2315,23 +2570,81 @@ fn project_heikin_ashi_candle(
     })
 }
 
+/// Exact raw close at which the active 5m HA candle changes from red to green.
+/// Prices below the returned boundary project red; prices above it project
+/// green. This is intentionally candle-state-derived rather than a fixed
+/// percentage forecast.
+fn heikin_ashi_red_close_boundary(state: &HeikinAshiState, reference_price: f64) -> Option<f64> {
+    let raw = state.raw?;
+    if !reference_price.is_finite() || reference_price <= 0.0 {
+        return None;
+    }
+    let epsilon = (raw.low.min(reference_price) * 1e-9).max(f64::MIN_POSITIVE);
+    let is_red = |price: f64| {
+        project_heikin_ashi_candle(state, price).is_some_and(|candle| candle.close < candle.open)
+    };
+    if !is_red(epsilon) {
+        // Even a near-zero close would leave this highly smoothed candle green.
+        // Waiting for this candle cannot protect the position at any positive
+        // price, so its effective executable boundary is zero—not "unknown."
+        return Some(0.0);
+    }
+    let mut high = reference_price
+        .max(raw.high)
+        .max(state.previous.map(|candle| candle.high).unwrap_or(0.0))
+        .max(epsilon * 2.0);
+    for _ in 0..32 {
+        if !is_red(high) {
+            break;
+        }
+        high *= 2.0;
+    }
+    if is_red(high) {
+        return None;
+    }
+    let mut low = epsilon;
+    for _ in 0..64 {
+        let midpoint = (low + high) / 2.0;
+        if is_red(midpoint) {
+            low = midpoint;
+        } else {
+            high = midpoint;
+        }
+    }
+    Some(high)
+}
+
+fn projected_exit_net_return_pct(
+    entry_price: f64,
+    projected_mark_price: f64,
+    exit_slippage_bps: f64,
+    round_trip_fee_bps: f64,
+) -> f64 {
+    if entry_price <= 0.0 || projected_mark_price <= 0.0 {
+        return f64::NEG_INFINITY;
+    }
+    let exit_price = projected_mark_price * (1.0 - exit_slippage_bps / 10_000.0);
+    ((exit_price / entry_price - 1.0) - round_trip_fee_bps / 10_000.0) * 100.0
+}
+
 fn candle_start_ts(timestamp: i64, candle_seconds: i64) -> i64 {
     timestamp.div_euclid(candle_seconds) * candle_seconds
 }
 
 fn cost_basis_guard_holds(
     funded: bool,
-    projected_return_pct: f64,
-    minimum_projected_cushion_pct: f64,
-    projected_5m_red: bool,
+    active_5m_has_red_boundary: bool,
+    projected_exit_has_safe_cushion: bool,
     two_consecutive_meaningful_red_1m: bool,
-    weak_flow_now: bool,
+    raw_deterioration: bool,
+    unabsorbed_weak_flow: bool,
+    completed_red_5m_heikin_ashi: bool,
 ) -> bool {
     funded
-        && projected_return_pct <= minimum_projected_cushion_pct
-        && projected_5m_red
-        && two_consecutive_meaningful_red_1m
-        && weak_flow_now
+        && !projected_exit_has_safe_cushion
+        && ((active_5m_has_red_boundary && two_consecutive_meaningful_red_1m) || raw_deterioration)
+        && unabsorbed_weak_flow
+        && !completed_red_5m_heikin_ashi
 }
 
 fn meaningful_red_heikin_ashi(
@@ -2604,14 +2917,14 @@ mod tests {
     }
 
     #[test]
-    fn funded_exit_hierarchy_prioritizes_actual_sell_control() {
+    fn funded_exit_hierarchy_keeps_regimes_distinct() {
         assert_eq!(
             funded_position_exit_reason(true, true, true, true),
-            Some("raw_price_shock")
+            Some("catastrophic_collapse")
         );
         assert_eq!(
             funded_position_exit_reason(true, false, true, true),
-            Some("heikin_ashi_cost_basis_guard")
+            Some("heikin_ashi_5m_red_close")
         );
         assert_eq!(
             funded_position_exit_reason(true, false, false, true),
@@ -2622,24 +2935,24 @@ mod tests {
     #[test]
     fn funded_exit_truth_table_covers_every_guard_combination() {
         for funded in [false, true] {
-            for raw_shock in [false, true] {
+            for collapse in [false, true] {
                 for cost_basis in [false, true] {
                     for red_5m in [false, true] {
                         let expected = if !funded {
                             None
-                        } else if raw_shock {
-                            Some("raw_price_shock")
-                        } else if cost_basis {
-                            Some("heikin_ashi_cost_basis_guard")
+                        } else if collapse {
+                            Some("catastrophic_collapse")
                         } else if red_5m {
                             Some("heikin_ashi_5m_red_close")
+                        } else if cost_basis {
+                            Some("heikin_ashi_cost_basis_guard")
                         } else {
                             None
                         };
                         assert_eq!(
-                            funded_position_exit_reason(funded, raw_shock, cost_basis, red_5m,),
+                            funded_position_exit_reason(funded, collapse, cost_basis, red_5m,),
                             expected,
-                            "funded={funded} raw={raw_shock} cost={cost_basis} red5m={red_5m}",
+                            "funded={funded} collapse={collapse} cost={cost_basis} red5m={red_5m}",
                         );
                     }
                 }
@@ -2648,36 +2961,188 @@ mod tests {
     }
 
     #[test]
-    fn raw_price_shock_uses_price_without_flow_confirmation() {
-        assert!(raw_price_shock_holds(true, 64.0, 100.0, 35.0));
-        assert!(!raw_price_shock_holds(true, 66.0, 100.0, 35.0));
-        assert!(!raw_price_shock_holds(false, 10.0, 100.0, 35.0));
-        assert!(raw_price_shock_holds(true, 65.0, 100.0, 35.0));
-        assert!(!raw_price_shock_holds(true, 65.000_001, 100.0, 35.0));
-        assert!(!raw_price_shock_holds(true, f64::NAN, 100.0, 35.0));
-        assert!(!raw_price_shock_holds(true, 65.0, 0.0, 35.0));
+    fn catastrophic_collapse_uses_price_without_flow_confirmation() {
+        assert!(catastrophic_collapse_holds(true, 50.0, 100.0, 50.0));
+        assert!(!catastrophic_collapse_holds(true, 50.1, 100.0, 50.0));
+        assert!(!catastrophic_collapse_holds(false, 1.0, 100.0, 50.0));
+        assert!(!catastrophic_collapse_holds(true, f64::NAN, 100.0, 50.0));
+    }
+
+    #[test]
+    fn profit_shock_requires_cushion_giveback_structure_and_selling() {
+        assert!(profit_shock_holds(
+            true,
+            false,
+            true,
+            Some(0.49),
+            0.50,
+            Some(90.0),
+            89.0,
+            false,
+            true,
+            false,
+        ));
+        assert!(!profit_shock_holds(
+            true,
+            false,
+            true,
+            Some(0.51),
+            0.50,
+            Some(90.0),
+            89.0,
+            false,
+            true,
+            false,
+        ));
+        assert!(!profit_shock_holds(
+            true,
+            false,
+            true,
+            Some(0.49),
+            0.50,
+            Some(90.0),
+            91.0,
+            false,
+            true,
+            false,
+        ));
+        assert!(!profit_shock_holds(
+            true,
+            false,
+            true,
+            Some(0.49),
+            0.50,
+            Some(90.0),
+            89.0,
+            false,
+            false,
+            false,
+        ));
+        assert!(!profit_shock_holds(
+            true,
+            true,
+            true,
+            Some(0.10),
+            0.50,
+            Some(90.0),
+            50.0,
+            false,
+            true,
+            false,
+        ));
+    }
+
+    #[test]
+    fn profit_shock_accepts_raw_deterioration_as_structure_confirmation() {
+        assert!(profit_shock_holds(
+            true,
+            false,
+            true,
+            Some(0.49),
+            0.50,
+            Some(90.0),
+            91.0,
+            true,
+            true,
+            false,
+        ));
+        assert!(!profit_shock_holds(
+            true,
+            false,
+            true,
+            Some(0.49),
+            0.50,
+            Some(90.0),
+            91.0,
+            true,
+            false,
+            false,
+        ));
     }
 
     #[test]
     fn cost_basis_guard_exits_on_completed_red_1m_before_5m_close() {
-        assert!(cost_basis_guard_holds(true, 4.9, 5.0, true, true, true));
+        assert!(cost_basis_guard_holds(
+            true, true, false, true, false, true, false
+        ));
     }
 
     #[test]
     fn cost_basis_guard_requires_two_meaningful_reds_and_weak_flow() {
-        assert!(!cost_basis_guard_holds(true, 4.9, 5.0, true, false, true));
-        assert!(!cost_basis_guard_holds(true, 4.9, 5.0, true, true, false));
+        assert!(!cost_basis_guard_holds(
+            true, true, false, false, false, true, false
+        ));
+        assert!(!cost_basis_guard_holds(
+            true, true, false, true, false, false, false
+        ));
     }
 
     #[test]
     fn cost_basis_guard_requires_projected_red_5m_structure() {
-        assert!(!cost_basis_guard_holds(true, 4.9, 5.0, false, true, true));
+        assert!(!cost_basis_guard_holds(
+            true, false, false, true, false, true, false
+        ));
+    }
+
+    #[test]
+    fn cost_basis_guard_accepts_raw_deterioration_without_projected_ha_boundary() {
+        assert!(cost_basis_guard_holds(
+            true, false, false, false, true, true, false
+        ));
+        assert!(!cost_basis_guard_holds(
+            true, false, false, false, true, false, false
+        ));
     }
 
     #[test]
     fn cost_basis_guard_defers_to_5m_ha_when_cushion_is_safe() {
-        assert!(!cost_basis_guard_holds(true, 5.1, 5.0, true, true, true));
-        assert!(!cost_basis_guard_holds(false, -20.0, 5.0, true, true, true));
+        assert!(!cost_basis_guard_holds(
+            true, true, true, true, true, true, false
+        ));
+        assert!(!cost_basis_guard_holds(
+            false, true, false, true, true, true, false
+        ));
+        assert!(!cost_basis_guard_holds(
+            true, true, false, true, true, true, true
+        ));
+    }
+
+    #[test]
+    fn raw_deterioration_is_context_evidence() {
+        assert!(raw_deterioration_holds(75.0, 100.0, 25.0));
+        assert!(!raw_deterioration_holds(75.1, 100.0, 25.0));
+        assert!(!raw_deterioration_holds(f64::NAN, 100.0, 25.0));
+    }
+
+    #[test]
+    fn active_ha_red_boundary_is_derived_from_candle_state() {
+        let state = HeikinAshiState {
+            raw: Some(RawCandle {
+                start_ts: 0,
+                open: 100.0,
+                high: 120.0,
+                low: 90.0,
+                close: 110.0,
+            }),
+            previous: Some(HeikinAshiCandle {
+                start_ts: -300,
+                open: 100.0,
+                high: 115.0,
+                low: 95.0,
+                close: 110.0,
+            }),
+            ..HeikinAshiState::default()
+        };
+        let boundary = heikin_ashi_red_close_boundary(&state, 110.0).unwrap();
+        assert!((boundary - 110.0).abs() < 1e-6, "boundary={boundary}");
+        assert!(
+            project_heikin_ashi_candle(&state, boundary * 0.99)
+                .is_some_and(|candle| candle.close < candle.open)
+        );
+        assert!(
+            project_heikin_ashi_candle(&state, boundary * 1.01)
+                .is_some_and(|candle| candle.close >= candle.open)
+        );
     }
 
     #[test]
@@ -3378,6 +3843,71 @@ mod tests {
     }
 
     #[test]
+    fn overwhelming_flow_funds_immediately_without_a_fixed_wait() {
+        let mut harness = ScenarioHarness::new();
+        harness.inject_candidate(1.0);
+        for (seconds, price) in [(0, 1.00), (15, 1.05), (30, 1.10), (45, 1.25)] {
+            harness.tick(seconds, price, 3_500.0, 500.0);
+        }
+        // The next completed second processes the exact signal that created
+        // the probe; later inherited five-minute flow is not consulted.
+        harness.tick(46, 1.25, 1.0, 0.0);
+        assert!((harness.latest_trade().unwrap().notional_usd - 150.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn high_volume_without_price_displacement_stays_virtual() {
+        let mut harness = ScenarioHarness::new();
+        harness.qualify_virtual_probe();
+        harness.tick(50, 1.06, 25_000.0, 500.0);
+        harness.tick(51, 1.06, 1.0, 0.0);
+        harness.tick(70, 1.06, 1_000.0, 500.0);
+        assert_eq!(harness.latest_trade().unwrap().notional_usd, 0.0);
+    }
+
+    #[test]
+    fn violent_lane_accepts_large_displacement_but_not_volume_alone() {
+        let config = &ScenarioHarness::new().engine.config;
+        let runner = FlowMetrics {
+            buy_usd: 10_500.0,
+            buy_share: 0.615,
+            price_return_pct: 22.9,
+            ..FlowMetrics::default()
+        };
+        let churn = FlowMetrics {
+            price_return_pct: 8.0,
+            ..runner.clone()
+        };
+        assert!(overwhelming_flow_qualifies(config, &runner));
+        assert!(!overwhelming_flow_qualifies(config, &churn));
+    }
+
+    #[test]
+    fn ordinary_lane_requires_retained_advance_not_tick_by_tick_perfection() {
+        let config = &ScenarioHarness::new().engine.config;
+        let flow = FlowMetrics {
+            buy_usd: 4_000.0,
+            sell_usd: 3_700.0,
+            buy_share: 0.519,
+            ..FlowMetrics::default()
+        };
+        assert!(continuation_quality_qualifies(
+            config, &flow, 1.07, 1.10, 1.00
+        ));
+        assert!(!continuation_quality_qualifies(
+            config, &flow, 1.02, 1.10, 1.00
+        ));
+    }
+
+    #[test]
+    fn green_heikin_ashi_alone_cannot_authorize_the_second_tranche() {
+        let mut harness = ScenarioHarness::new();
+        harness.fund_first_tranche();
+        harness.tick(300, 1.30, 0.0, 0.0);
+        assert!((harness.latest_trade().unwrap().notional_usd - 150.0).abs() < 1e-6);
+    }
+
+    #[test]
     fn end_to_end_false_impulse_dies_as_virtual_probe_without_capital_loss() {
         let mut harness = ScenarioHarness::new();
         harness.qualify_virtual_probe();
@@ -3391,6 +3921,9 @@ mod tests {
     #[test]
     fn end_to_end_virtual_probe_banks_no_imaginary_profit_after_a_round_trip() {
         let mut harness = ScenarioHarness::new();
+        // This test isolates virtual-ledger accounting rather than the violent
+        // funding lane exercised above.
+        harness.engine.config.overwhelming_flow_min_buy_usd = 1_000_000.0;
         harness.qualify_virtual_probe();
         harness.tick(60, 1.40, 5_000.0, 500.0);
         harness.tick(61, 1.08, 0.0, 10_000.0);
@@ -3409,6 +3942,9 @@ mod tests {
         harness.fund_first_tranche();
         for (seconds, price) in [
             (105, 1.25),
+            (106, 1.27),
+            (107, 1.29),
+            (123, 1.32),
             (135, 1.38),
             (165, 1.52),
             (195, 1.68),
@@ -3424,13 +3960,15 @@ mod tests {
             harness.tick(seconds, price, 4_000.0, 700.0);
         }
         assert!((harness.latest_trade().unwrap().notional_usd - 300.0).abs() < 1e-6);
-        // A violent break bypasses HA smoothing, but the early cost basis
-        // leaves the campaign strongly profitable.
-        harness.tick(421, 3.10, 0.0, 15_000.0);
+        // A genuine five-second collapse bypasses HA smoothing, but the early
+        // cost basis leaves the campaign strongly profitable.
+        harness.tick(421, 2.40, 0.0, 15_000.0);
         let trade = harness.latest_trade().unwrap();
-        // A 200%+ opportunity must yield at least an 80% trade and preserve
-        // at least 40% of the available MFE.
-        assert_winner_quality(&trade, 200.0, 80.0, 0.40);
+        // Even after a deliberately catastrophic 52% one-second crash, an
+        // early entry must still bank at least an 80% winner. MFE capture is
+        // necessarily lower here because the scenario itself gaps through
+        // roughly half the peak; ordinary trend exits are covered separately.
+        assert_winner_quality(&trade, 200.0, 80.0, 0.30);
     }
 
     #[test]
@@ -3472,6 +4010,9 @@ mod tests {
             (390, 0.95, 0.0, 3_000.0),
             (419, 0.96, 0.0, 3_000.0),
             (420, 0.96, 0.0, 3_000.0),
+            // Price stabilized briefly, so the contextual cost guard correctly
+            // stayed out. The completed red 5m HA owns the eventual exit.
+            (600, 0.96, 0.0, 1.0),
         ] {
             harness.tick(seconds, price, buys, sells);
             if harness.latest_trade().unwrap().status == "closed" {
@@ -3483,15 +4024,15 @@ mod tests {
     }
 
     #[test]
-    fn end_to_end_reentry_requires_two_fresh_green_5m_candles_and_uses_one_tranche() {
+    fn end_to_end_reentry_requires_one_fresh_green_5m_candle_and_uses_one_tranche() {
         let mut harness = ScenarioHarness::new();
         harness.fund_first_tranche();
         harness.tick(77, 0.40, 0.0, 30_000.0);
         assert_eq!(harness.latest_trade().unwrap().status, "closed");
 
         // The watcher starts after the exit. The first post-collapse candle
-        // may remain red because HA carries its prior state; only two actually
-        // closed green candles count.
+        // may remain red because HA carries its prior state. The first fresh
+        // completed green candle after that opens exactly one tranche.
         for (seconds, price) in [
             (300, 0.42),
             (450, 0.55),
@@ -3505,10 +4046,6 @@ mod tests {
         assert_eq!(harness.latest_trade().unwrap().status, "closed");
 
         harness.tick(900, 1.12, 4_000.0, 500.0);
-        assert_eq!(harness.latest_trade().unwrap().status, "closed");
-        harness.tick(1050, 1.30, 4_000.0, 500.0);
-        harness.tick(1199, 1.50, 4_000.0, 500.0);
-        harness.tick(1200, 1.52, 4_000.0, 500.0);
         let reentry = harness.latest_trade().unwrap();
         assert_eq!(reentry.status, "open");
         assert!((reentry.notional_usd - 150.0).abs() < 1e-6);
@@ -3535,7 +4072,7 @@ mod tests {
             ] {
                 harness.tick(seconds, price, 4_000.0, 700.0);
             }
-            harness.tick(421, 3.10, 0.0, 15_000.0);
+            harness.tick(421, 2.40, 0.0, 15_000.0);
             harness.realized_pnl()
         };
         let rug = {

@@ -50,6 +50,22 @@ pub struct Config {
     pub probe_scale_min_age: Duration,
     pub probe_scale_max_runup_pct: f64,
     pub probe_scale_min_buy_share: f64,
+    /// Bypass ordinary continuation confirmation when exact rolling flow is
+    /// already overwhelming and price is responding to it.
+    pub overwhelming_flow_window: Duration,
+    pub overwhelming_flow_min_buy_usd: f64,
+    pub overwhelming_flow_min_buy_share: f64,
+    pub overwhelming_flow_min_price_return_pct: f64,
+    /// Ordinary flow must keep producing and retaining displacement for this
+    /// long before the virtual probe receives its first funded tranche.
+    pub continuation_hold: Duration,
+    pub continuation_min_buy_share: f64,
+    pub continuation_min_price_return_pct: f64,
+    pub continuation_min_high_retention_ratio: f64,
+    /// A later tranche requires a fresh post-entry high that survives this
+    /// long with renewed positive flow.
+    pub scale_breakout_hold: Duration,
+    pub scale_breakout_max_pullback_pct: f64,
     pub scale_stage_one_usd: f64,
     pub scale_stage_two_usd: f64,
     pub scale_stage_fresh_window: Duration,
@@ -72,6 +88,10 @@ pub struct Config {
     pub exit_min_sell_share: f64,
     pub exit_min_net_sell_usd: f64,
     pub exit_min_net_sell_liquidity_ratio: f64,
+    /// A raw-price decline of this size from the trailing fast-window high is
+    /// material deterioration. It is confirmation evidence inside the
+    /// cost-basis/profit regimes, never an independent exit.
+    pub exit_raw_deterioration_drawdown_pct: f64,
     pub exit_buy_exhaustion_ratio: f64,
     pub exit_exhaustion_max_buy_share: f64,
     pub exit_exhaustion_confirmation: Duration,
@@ -80,16 +100,22 @@ pub struct Config {
     /// looking for a genuinely renewed HA campaign.
     pub heikin_ashi_reentry_watch: Duration,
     pub heikin_ashi_reentry_green_candles: usize,
-    pub heikin_ashi_projected_guard_drift_pct: f64,
-    /// The fast cost-basis guard remains active while projected deterioration
-    /// would leave less than this return over the weighted entry.
-    pub heikin_ashi_cost_basis_min_projected_return_pct: f64,
+    /// The exact active-5m-HA red boundary must still leave at least this net
+    /// return before the position has enough cushion to use ordinary HA trend
+    /// management. Below it, confirmed lower-timeframe deterioration protects
+    /// cost basis instead.
+    pub heikin_ashi_safe_exit_return_pct: f64,
     /// A red 1m HA body is meaningful when it is at least this fraction of
     /// the median body return of the three latest green 1m HA candles.
     pub heikin_ashi_red_body_vs_green_ratio: f64,
     /// A red HA candle with an upper wick no larger than this multiple of its
     /// body is independently meaningful (classic strong bearish HA shape).
     pub heikin_ashi_red_max_upper_wick_body_ratio: f64,
+    /// If waiting for the active 5m HA to turn red would retain less than this
+    /// fraction of peak MFE, a confirmed unabsorbed structure break may reduce
+    /// the position once by the configured fraction.
+    pub profit_shock_min_retention_ratio: f64,
+    pub profit_shock_exit_fraction: f64,
     pub metric_persist_interval: Duration,
     pub candidate_timeout: Duration,
     pub radar_retention: Duration,
@@ -201,6 +227,31 @@ impl Config {
             )?),
             probe_scale_max_runup_pct: parse_f64("S4_PROBE_SCALE_MAX_RUNUP_PCT", 40.0)?,
             probe_scale_min_buy_share: parse_f64("S4_PROBE_SCALE_MIN_BUY_SHARE", 0.515)?,
+            overwhelming_flow_window: Duration::from_secs(parse_u64(
+                "S4_OVERWHELMING_FLOW_WINDOW_SECONDS",
+                30,
+            )?),
+            overwhelming_flow_min_buy_usd: parse_f64("S4_OVERWHELMING_FLOW_MIN_BUY_USD", 10_000.0)?,
+            overwhelming_flow_min_buy_share: parse_f64("S4_OVERWHELMING_FLOW_MIN_BUY_SHARE", 0.60)?,
+            overwhelming_flow_min_price_return_pct: parse_f64(
+                "S4_OVERWHELMING_FLOW_MIN_PRICE_RETURN_PCT",
+                20.0,
+            )?,
+            continuation_hold: Duration::from_secs(parse_u64("S4_CONTINUATION_HOLD_SECONDS", 15)?),
+            continuation_min_buy_share: parse_f64("S4_CONTINUATION_MIN_BUY_SHARE", 0.50)?,
+            continuation_min_price_return_pct: parse_f64(
+                "S4_CONTINUATION_MIN_PRICE_RETURN_PCT",
+                3.0,
+            )?,
+            continuation_min_high_retention_ratio: parse_f64(
+                "S4_CONTINUATION_MIN_HIGH_RETENTION_RATIO",
+                0.60,
+            )?,
+            scale_breakout_hold: Duration::from_secs(parse_u64(
+                "S4_SCALE_BREAKOUT_HOLD_SECONDS",
+                15,
+            )?),
+            scale_breakout_max_pullback_pct: parse_f64("S4_SCALE_BREAKOUT_MAX_PULLBACK_PCT", 2.0)?,
             scale_stage_one_usd: parse_f64("S4_SCALE_STAGE_ONE_USD", 150.0)?,
             scale_stage_two_usd: parse_f64("S4_SCALE_STAGE_TWO_USD", 300.0)?,
             scale_stage_fresh_window: Duration::from_secs(parse_u64(
@@ -253,6 +304,10 @@ impl Config {
                 "S4_EXIT_MIN_NET_SELL_LIQUIDITY_RATIO",
                 0.05,
             )?,
+            exit_raw_deterioration_drawdown_pct: parse_f64(
+                "S4_EXIT_RAW_DETERIORATION_DRAWDOWN_PCT",
+                25.0,
+            )?,
             exit_buy_exhaustion_ratio: parse_f64("S4_EXIT_BUY_EXHAUSTION_RATIO", 0.70)?,
             exit_exhaustion_max_buy_share: parse_f64("S4_EXIT_EXHAUSTION_MAX_BUY_SHARE", 0.50)?,
             exit_exhaustion_confirmation: Duration::from_secs(parse_nonnegative_u64(
@@ -269,23 +324,21 @@ impl Config {
             )?),
             heikin_ashi_reentry_green_candles: parse_usize_range(
                 "S4_HEIKIN_ASHI_REENTRY_GREEN_CANDLES",
-                2,
+                1,
                 1,
                 10,
             )?,
-            heikin_ashi_projected_guard_drift_pct: parse_f64(
-                "S4_HA_PROJECTED_GUARD_DRIFT_PCT",
-                7.5,
-            )?,
-            heikin_ashi_cost_basis_min_projected_return_pct: parse_f64(
-                "S4_HA_COST_BASIS_MIN_PROJECTED_RETURN_PCT",
-                5.0,
-            )?,
+            heikin_ashi_safe_exit_return_pct: parse_f64("S4_HA_SAFE_EXIT_RETURN_PCT", 10.0)?,
             heikin_ashi_red_body_vs_green_ratio: parse_f64("S4_HA_RED_BODY_VS_GREEN_RATIO", 0.75)?,
             heikin_ashi_red_max_upper_wick_body_ratio: parse_f64(
                 "S4_HA_RED_MAX_UPPER_WICK_BODY_RATIO",
                 0.25,
             )?,
+            profit_shock_min_retention_ratio: parse_f64(
+                "S4_PROFIT_SHOCK_MIN_RETENTION_RATIO",
+                0.50,
+            )?,
+            profit_shock_exit_fraction: parse_f64("S4_PROFIT_SHOCK_EXIT_FRACTION", 0.50)?,
             metric_persist_interval: Duration::from_secs(parse_u64(
                 "S4_METRIC_PERSIST_SECONDS",
                 5,
@@ -314,6 +367,9 @@ impl Config {
             || config.exit_exhaustion_max_buy_share > 1.0
             || config.compound_scale_liquidity_fraction > 1.0
             || config.probe_scale_min_buy_share > 1.0
+            || config.overwhelming_flow_min_buy_share > 1.0
+            || config.continuation_min_buy_share > 1.0
+            || config.continuation_min_high_retention_ratio > 1.0
             || config.scale_stage_min_buy_share > 1.0
         {
             bail!("Strategy 4 exit ratios and shares cannot exceed 1.0");
@@ -329,6 +385,18 @@ impl Config {
         }
         if config.probe_scale_trigger_pct < 0.0 {
             bail!("S4_PROBE_SCALE_TRIGGER_PCT cannot be negative");
+        }
+        if config.overwhelming_flow_min_buy_usd <= 0.0
+            || config.overwhelming_flow_min_price_return_pct <= 0.0
+            || config.continuation_min_price_return_pct <= 0.0
+        {
+            bail!("overwhelming-flow thresholds must be greater than zero");
+        }
+        if config.continuation_min_high_retention_ratio <= 0.0 {
+            bail!("S4_CONTINUATION_MIN_HIGH_RETENTION_RATIO must be greater than zero");
+        }
+        if !(0.0..=100.0).contains(&config.scale_breakout_max_pullback_pct) {
+            bail!("S4_SCALE_BREAKOUT_MAX_PULLBACK_PCT must be between 0 and 100");
         }
         if config.probe_hard_stop_loss_pct > 100.0 {
             bail!("S4_PROBE_HARD_STOP_LOSS_PCT cannot exceed 100");
@@ -353,8 +421,15 @@ impl Config {
         if config.scale_stage_max_pre_scale_return_pct < config.scale_stage_two_min_return_pct {
             bail!("scale-stage maximum return must not be below the stage-two minimum");
         }
-        if config.heikin_ashi_projected_guard_drift_pct > 100.0 {
-            bail!("S4_HA_PROJECTED_GUARD_DRIFT_PCT cannot exceed 100");
+        if !(0.0..=1.0).contains(&config.profit_shock_min_retention_ratio)
+            || !(0.0..1.0).contains(&config.profit_shock_exit_fraction)
+        {
+            bail!("invalid Strategy 4 profit-shock configuration");
+        }
+        if !(0.0..=100.0).contains(&config.exit_raw_deterioration_drawdown_pct)
+            || config.exit_raw_deterioration_drawdown_pct == 0.0
+        {
+            anyhow::bail!("S4_EXIT_RAW_DETERIORATION_DRAWDOWN_PCT must be in (0, 100]");
         }
         if config.heikin_ashi_reentry_watch.as_secs()
             < config.heikin_ashi_reentry_green_candles as u64 * 300
@@ -427,6 +502,16 @@ impl Config {
             probe_scale_min_age: Duration::from_secs(30),
             probe_scale_max_runup_pct: 40.0,
             probe_scale_min_buy_share: 0.515,
+            overwhelming_flow_window: Duration::from_secs(30),
+            overwhelming_flow_min_buy_usd: 10_000.0,
+            overwhelming_flow_min_buy_share: 0.60,
+            overwhelming_flow_min_price_return_pct: 20.0,
+            continuation_hold: Duration::from_secs(15),
+            continuation_min_buy_share: 0.50,
+            continuation_min_price_return_pct: 3.0,
+            continuation_min_high_retention_ratio: 0.60,
+            scale_breakout_hold: Duration::from_secs(15),
+            scale_breakout_max_pullback_pct: 2.0,
             scale_stage_one_usd: 150.0,
             scale_stage_two_usd: 300.0,
             scale_stage_fresh_window: Duration::from_secs(30),
@@ -447,16 +532,18 @@ impl Config {
             exit_min_sell_share: 0.53,
             exit_min_net_sell_usd: 2_000.0,
             exit_min_net_sell_liquidity_ratio: 0.05,
+            exit_raw_deterioration_drawdown_pct: 25.0,
             exit_buy_exhaustion_ratio: 0.70,
             exit_exhaustion_max_buy_share: 0.50,
             exit_exhaustion_confirmation: Duration::from_secs(90),
             heikin_ashi_warmup: Duration::from_secs(1_800),
             heikin_ashi_reentry_watch: Duration::from_secs(1_500),
-            heikin_ashi_reentry_green_candles: 2,
-            heikin_ashi_projected_guard_drift_pct: 7.5,
-            heikin_ashi_cost_basis_min_projected_return_pct: 5.0,
+            heikin_ashi_reentry_green_candles: 1,
+            heikin_ashi_safe_exit_return_pct: 10.0,
             heikin_ashi_red_body_vs_green_ratio: 0.75,
             heikin_ashi_red_max_upper_wick_body_ratio: 0.25,
+            profit_shock_min_retention_ratio: 0.50,
+            profit_shock_exit_fraction: 0.50,
             metric_persist_interval: Duration::from_secs(5),
             candidate_timeout: Duration::from_secs(300),
             radar_retention: Duration::from_secs(3 * 86_400),

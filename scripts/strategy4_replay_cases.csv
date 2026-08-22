@@ -1,0 +1,24 @@
+label,cohort,regime,mint,start_edt,end_edt,expected_funding,min_pnl_usd
+CLUG,good,fresh_runner,7g2xyrq9Fk1TvFiqqcmLJAQ9jAtfHobmrdzzM9Dp2SpV,2026-08-18 21:36:00,2026-08-18 22:10:00,required,0
+K-HOME,good,fresh_runner,EUB1eZBt4m3X4FbperWnKGJdvLsuLMu2YmJix5yjpump,2026-08-13 03:15:00,2026-08-13 06:20:00,required,0
+GUNICORN,good,fresh_runner,4xMegMRMd2TFQEXxv39vtMP1r5fFVuA7VcaSmAhLpump,2026-08-15 15:33:00,2026-08-15 16:10:00,required,0
+BILLY,good,fresh_runner,2WDjdDj6W1PJpQ8ea4nXZ95VFKNko18DtGYzqUuipump,2026-08-17 01:00:00,2026-08-17 02:35:00,required,0
+PLANSEM,good,reactivation_runner,j8RdRQ8tQRbx62cr46e5LM8ekRDZr1opqmbgsobpump,2026-08-13 17:45:00,2026-08-13 20:15:00,required,0
+RADON,good,reactivation_runner,GnwoFdLNPZw9etvTAxPstSvQNHA5msqiQLNU9U78pump,2026-08-16 20:00:00,2026-08-16 20:45:00,required,0
+LAYOOO early,good,reactivation_runner,9sfCHMLWSVy6MD6zr7pR1gD3qbT7C6K1E3dMf2ZBpump,2026-08-16 12:20:00,2026-08-16 14:00:00,required,0
+LAYOOO late,good,reactivation_runner,9sfCHMLWSVy6MD6zr7pR1gD3qbT7C6K1E3dMf2ZBpump,2026-08-16 15:30:00,2026-08-16 17:00:00,required,0
+67coin,good,fresh_runner,DLYQBXkRo43Ct96fd9Cr7y5tZP5yQKUBLMTZU92epump,2026-08-18 08:00:00,2026-08-18 09:15:00,required,0
+CATALYST,good,fresh_runner,5mH155ePpNWJb2GktpftLJbcTvoxFaUrv7XkZPDtpump,2026-08-20 18:37:00,2026-08-20 19:45:00,required,0
+CRASHIUS,bad,failed_impulse,9KcrdRf26ZA71VHp3Lc7BgxgT3PVhXnbPXHMmCNREZVc,2026-08-16 19:51:00,2026-08-16 20:21:00,optional,-50
+HOPE,bad,failed_impulse,FsFVoqydZ8iHupxPz7VS6s5c9HJmsikyaQkdunCHpump,2026-08-19 05:10:00,2026-08-19 06:10:00,optional,-50
+BULLSHIT,bad,failed_impulse,zj1jpp7QMveWHLs61vL9KMZf254KvW7j4AAmBF8ry2k,2026-08-19 01:20:00,2026-08-19 02:00:00,optional,-50
+TJR,bad,poor_performance,4U4U8oXwDyVXGeTffMXds4NAgBgLFwq3wNvTCRTSpump,2026-08-18 16:25:00,2026-08-18 17:00:00,optional,-50
+GROKTIMUS,bad,failed_impulse,7Sq1zL56jap3KY9u5h3kYQQvqwsP4BaKJmRiDAjhpump,2026-08-20 17:10:00,2026-08-20 17:40:00,optional,-50
+ABDUL,bad,failed_impulse,44fdbhCgwE4vKnhmEhgTfG11iAMfhg2eqWJMtzEupump,2026-08-19 19:58:00,2026-08-19 20:30:00,optional,-50
+HYPERWORLD,bad,failed_impulse,B2LzKgXFkDCEnoNcfsAyFEgZWCehYvQMi1u5SgDtpump,2026-08-19 19:35:00,2026-08-19 20:15:00,optional,-50
+BEPE,bad,failed_impulse,61qNX1UoKDMypgDJzNGFra3Mb6DQPyUmf6zDayZ7bonk,2026-08-19 19:18:00,2026-08-19 19:50:00,optional,-50
+YESDOG,bad,failed_impulse,H11sRQprA2Z7Ur8gdYSVgWqsdueFAgCpM5fXx46GVvrn,2026-08-20 14:00:00,2026-08-20 14:30:00,optional,-50
+BARRON,bad,failed_impulse,ECY31gWwxy4s2VnMkYhmqDkrV75KrwR2yTtsnrnSpump,2026-08-22 00:00:00,2026-08-22 01:25:00,optional,-50
+MEMEFI,churn,high_volume_no_followthrough,86JF1S58ZNT7rHhpgjzDuNxcC1PMYkECDuoRQoj5Scy5,2026-08-21 04:35:00,2026-08-21 05:30:00,avoid,-10
+AMM,churn,high_volume_no_followthrough,3NQcporBGYhuBRF7fX4hiNvDUcgQZSca85bFS65Fpump,2026-08-21 02:25:00,2026-08-21 04:45:00,avoid,-10
+PAYROLL,churn,low_ceiling_chop,2VVBKWfWTpAwdkDFLCz5SsAeZDxFrzmsKHvchLc5pump,2026-08-21 00:50:00,2026-08-21 01:30:00,avoid,-10

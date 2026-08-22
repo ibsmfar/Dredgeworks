@@ -72,6 +72,7 @@ impl Storage {
         connection.pragma_update(None, "foreign_keys", "ON")?;
         connection.execute_batch(SCHEMA)?;
         ensure_fingerprint_columns(&connection)?;
+        ensure_partial_trade_columns(&connection)?;
         connection.execute(
             "INSERT INTO runs(started_at, status, config) VALUES (?1, 'running', ?2)",
             params![Utc::now().to_rfc3339(), config_description],
@@ -88,8 +89,8 @@ impl Storage {
         self.connection
             .query_row(
                 "SELECT pa.starting_balance_usd,
-                        COALESCE(SUM(CASE WHEN pt.status='closed' THEN pt.pnl_usd ELSE 0 END),0),
-                        COALESCE(SUM(CASE WHEN pt.status='open' THEN pt.notional_usd ELSE 0 END),0)
+                        COALESCE(SUM(CASE WHEN pt.status='closed' THEN pt.pnl_usd ELSE pt.partial_realized_pnl_usd END),0),
+                        COALESCE(SUM(CASE WHEN pt.status='open' THEN pt.open_notional_usd ELSE 0 END),0)
                  FROM paper_accounts pa
                  LEFT JOIN paper_trades pt ON pt.run_id=pa.run_id
                  WHERE pa.run_id=?1
@@ -587,14 +588,14 @@ impl Storage {
         self.connection.execute(
             "INSERT INTO paper_trades(
                 run_id, promotion_window, mint, symbol, opened_pulse, opened_at,
-                entry_price, notional_usd, entry_mcap_usd, entry_liquidity_usd,
+                entry_price, notional_usd, open_notional_usd, entry_mcap_usd, entry_liquidity_usd,
                 entry_volume_5m_usd, entry_organic_score, status,
                 candidate_episode_id, initial_bundled_supply_pct,
                 early_cohort_supply_pct, remaining_bundled_supply_pct,
                 bundle_retention_pct, fingerprint_runtime_ms,
                 fingerprint_window_complete, fingerprint_accounts_truncated
              ) VALUES (
-                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, 'open',
+                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8, ?9, ?10, ?11, ?12, 'open',
                 ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20
              )",
             params![
@@ -628,7 +629,7 @@ impl Storage {
             "UPDATE paper_trades SET
                 status = 'closed', closed_at = ?2, exit_price = ?3, high_price = ?4,
                 gross_return_pct = ?5, net_return_pct = ?6, pnl_usd = ?7,
-                exit_reason = ?8
+                exit_reason = ?8, open_notional_usd = 0
              WHERE id = ?1",
             params![
                 trade.trade_id,
@@ -646,9 +647,37 @@ impl Storage {
 
     pub fn scale_trade(&self, trade_id: i64, entry_price: f64, notional_usd: f64) -> Result<()> {
         self.connection.execute(
-            "UPDATE paper_trades SET entry_price = ?2, notional_usd = ?3
+            "UPDATE paper_trades SET entry_price = ?2, notional_usd = ?3,
+                    open_notional_usd = ?3
              WHERE id = ?1 AND status = 'open'",
             params![trade_id, entry_price, notional_usd],
+        )?;
+        Ok(())
+    }
+
+    pub fn record_partial_exit(
+        &self,
+        trade_id: i64,
+        open_notional_usd: f64,
+        partial_gross_pnl_usd: f64,
+        partial_pnl_usd: f64,
+        trimmed_at: DateTime<Utc>,
+        trim_price: f64,
+    ) -> Result<()> {
+        self.connection.execute(
+            "UPDATE paper_trades SET open_notional_usd=?2,
+                    partial_realized_gross_pnl_usd=?3,
+                    partial_realized_pnl_usd=?4,
+                    profit_trimmed_at=?5, profit_trim_price=?6
+             WHERE id=?1 AND status='open'",
+            params![
+                trade_id,
+                open_notional_usd,
+                partial_gross_pnl_usd,
+                partial_pnl_usd,
+                trimmed_at.to_rfc3339(),
+                trim_price,
+            ],
         )?;
         Ok(())
     }
@@ -951,6 +980,11 @@ CREATE TABLE IF NOT EXISTS paper_trades (
     exit_price REAL,
     high_price REAL,
     notional_usd REAL NOT NULL,
+    open_notional_usd REAL NOT NULL DEFAULT 0,
+    partial_realized_gross_pnl_usd REAL NOT NULL DEFAULT 0,
+    partial_realized_pnl_usd REAL NOT NULL DEFAULT 0,
+    profit_trimmed_at TEXT,
+    profit_trim_price REAL,
     entry_mcap_usd REAL,
     entry_liquidity_usd REAL,
     entry_volume_5m_usd REAL,
@@ -1033,6 +1067,37 @@ fn ensure_fingerprint_columns(connection: &Connection) -> Result<()> {
             ))?;
         }
     }
+    Ok(())
+}
+
+fn ensure_partial_trade_columns(connection: &Connection) -> Result<()> {
+    const COLUMNS: &[(&str, &str)] = &[
+        ("open_notional_usd", "REAL NOT NULL DEFAULT 0"),
+        ("partial_realized_gross_pnl_usd", "REAL NOT NULL DEFAULT 0"),
+        ("partial_realized_pnl_usd", "REAL NOT NULL DEFAULT 0"),
+        ("profit_trimmed_at", "TEXT"),
+        ("profit_trim_price", "REAL"),
+    ];
+    for &(column, definition) in COLUMNS {
+        let mut statement = connection.prepare("PRAGMA table_info(paper_trades)")?;
+        let exists = statement
+            .query_map([], |row| row.get::<_, String>(1))?
+            .collect::<rusqlite::Result<Vec<_>>>()?
+            .iter()
+            .any(|name| name == column);
+        if !exists {
+            connection.execute_batch(&format!(
+                "ALTER TABLE paper_trades ADD COLUMN {column} {definition};"
+            ))?;
+        }
+    }
+    // Existing open rows predate open_notional_usd and must retain their cash
+    // reservation after migration.
+    connection.execute(
+        "UPDATE paper_trades SET open_notional_usd=notional_usd
+         WHERE status='open' AND open_notional_usd=0 AND notional_usd>0",
+        [],
+    )?;
     Ok(())
 }
 

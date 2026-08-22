@@ -108,6 +108,11 @@ pub struct Position {
     pub trade_id: i64,
     pub opened_at: DateTime<Utc>,
     pub probe_entry_price: f64,
+    /// Exact-flow signal that created the virtual probe. This prevents the
+    /// violent funding lane from borrowing stale displacement later.
+    pub probe_signal_buy_usd: f64,
+    pub probe_signal_buy_share: f64,
+    pub probe_signal_price_return_pct: f64,
     pub entry_price: f64,
     pub high_price: f64,
     pub peak_mark_return_pct: f64,
@@ -116,10 +121,20 @@ pub struct Position {
     /// When a funded position lacks enough cushion to safely wait for a 5m HA
     /// close, this tracks how long intraminute flow has remained weak.
     pub probe_scale_started_at: Option<DateTime<Utc>>,
+    pub probe_scale_anchor_price: f64,
+    /// First fresh post-entry breakout awaiting confirmation for the next
+    /// tranche. The anchor does not chase every subsequent tick upward.
+    pub scale_breakout_started_at: Option<DateTime<Utc>>,
+    pub scale_breakout_anchor_price: f64,
     pub scale_stage: u8,
     pub last_scale_at: DateTime<Utc>,
     pub last_scale_price: f64,
     pub deployed_notional_usd: f64,
+    /// Total cost deployed before any partial profit protection.
+    pub gross_deployed_notional_usd: f64,
+    pub realized_partial_gross_pnl_usd: f64,
+    pub realized_partial_pnl_usd: f64,
+    pub profit_shock_deleveraged: bool,
     pub scaled_in: bool,
     pub last_flow_check_second: Option<i64>,
     pub heikin_ashi_5m: HeikinAshiState,

@@ -306,7 +306,7 @@ fn variant_summary(
 
     let open_mark_pnl_usd: f64 = connection.query_row(
         "SELECT COALESCE(SUM(
-            pt.notional_usd * (((
+            pt.open_notional_usd * (((
                 SELECT wo.price_usd FROM worker_observations wo
                 WHERE wo.run_id = pt.run_id
                   AND wo.promotion_window = pt.promotion_window

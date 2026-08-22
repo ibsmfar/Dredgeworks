@@ -7,12 +7,13 @@ import re
 import sqlite3
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 
 PROJECT_DIR = Path("/Users/ibrahim/anon_code/kill_trenches")
-DEFAULT_LIST = PROJECT_DIR / "data" / "strategy4_benchmark.csv"
+DEFAULT_LIST = PROJECT_DIR / "scripts" / "strategy4_replay_cases.csv"
 DEFAULT_OUT = PROJECT_DIR / "data" / "strategy4_benchmark_runs"
 BINARY = PROJECT_DIR / "target" / "release" / "strategy4_replay"
 
@@ -43,11 +44,16 @@ def parse_args():
     parser.add_argument("--jobs", type=int, default=4, help="parallel replay jobs")
     parser.add_argument("--cohort", action="append", help="only run cohort, e.g. good or bad")
     parser.add_argument("--label", action="append", help="only run specific label")
+    parser.add_argument(
+        "--exclude-label",
+        action="append",
+        help="skip a specific label; may be repeated",
+    )
     parser.add_argument("--out-dir", default=str(DEFAULT_OUT), help="output directory root")
     return parser.parse_args()
 
 
-def load_cases(path, cohorts, labels):
+def load_cases(path, cohorts, labels, excluded_labels):
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
     if cohorts:
@@ -56,6 +62,9 @@ def load_cases(path, cohorts, labels):
     if labels:
         keep = set(labels)
         rows = [row for row in rows if row["label"] in keep]
+    if excluded_labels:
+        excluded = set(excluded_labels)
+        rows = [row for row in rows if row["label"] not in excluded]
     return rows
 
 
@@ -79,13 +88,17 @@ def run_case(case, raw_dir):
         "--database",
         str(database_path),
     ]
-    proc = subprocess.run(
-        cmd,
-        cwd=PROJECT_DIR,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
+    for attempt in range(3):
+        proc = subprocess.run(
+            cmd,
+            cwd=PROJECT_DIR,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+        if proc.returncode == 0 or "429 Too Many Requests" not in proc.stdout:
+            break
+        time.sleep(2 ** attempt)
     raw_path.write_text(proc.stdout)
     parsed = parse_output(case, proc.returncode, proc.stdout, raw_path, database_path)
     return parsed
@@ -99,6 +112,8 @@ def parse_output(case, returncode, text, raw_path, database_path):
         "mint": case["mint"],
         "start_edt": case["start_edt"],
         "end_edt": case["end_edt"],
+        "expected_funding": case.get("expected_funding", "optional"),
+        "min_pnl_usd": case.get("min_pnl_usd", ""),
         "returncode": returncode,
         "run_id": "",
         "trades": "",
@@ -132,7 +147,23 @@ def parse_output(case, returncode, text, raw_path, database_path):
             row["funded_trades"] = str(funded)
         except Exception:
             row["funded_trades"] = ""
+    row["verdict"], row["verdict_reason"] = evaluate_case(row)
     return row
+
+
+def evaluate_case(row):
+    if row["status"] != "ok":
+        return "FAIL", "replay_error"
+    funded = int(row["funded_trades"] or 0) > 0
+    expected = row["expected_funding"] or "optional"
+    if expected == "required" and not funded:
+        return "FAIL", "runner_not_funded"
+    if expected == "avoid" and funded:
+        return "FAIL", "churn_funded"
+    minimum = row["min_pnl_usd"]
+    if minimum not in (None, "") and float(row["pnl"] or 0) < float(minimum):
+        return "FAIL", "loss_budget_exceeded"
+    return "PASS", ""
 
 
 def parse_trades(summary_row):
@@ -170,6 +201,8 @@ def write_cohort_summary(path, summaries, trades):
                 "cases": 0,
                 "successful_cases": 0,
                 "errors": 0,
+                "passed_cases": 0,
+                "failed_cases": 0,
                 "funded_cases": 0,
                 "profitable_cases": 0,
                 "total_deployed": 0.0,
@@ -184,6 +217,8 @@ def write_cohort_summary(path, summaries, trades):
             bucket["errors"] += 1
             continue
         bucket["successful_cases"] += 1
+        bucket["passed_cases"] += int(row["verdict"] == "PASS")
+        bucket["failed_cases"] += int(row["verdict"] == "FAIL")
         funded = int(row["funded_trades"] or 0) > 0
         pnl_value = float(row["pnl"] or 0)
         deployed_value = float(row["deployed"] or 0)
@@ -215,7 +250,8 @@ def write_cohort_summary(path, summaries, trades):
         bucket["worst_trade_return_pct"] = min(trade_returns) if trade_returns else 0.0
         rows.append(bucket)
     fields = [
-        "cohort", "regime", "cases", "successful_cases", "errors", "funded_cases", "funded_rate_pct", "profitable_cases",
+        "cohort", "regime", "cases", "successful_cases", "errors", "passed_cases", "failed_cases",
+        "funded_cases", "funded_rate_pct", "profitable_cases",
         "total_deployed", "total_pnl", "total_return_on_deployed_pct", "worst_case_pnl",
         "worst_trade_return_pct", "avg_funded_hold_seconds",
     ]
@@ -244,7 +280,7 @@ def pct(value):
 
 
 def print_table(rows):
-    headers = ["label", "cohort", "regime", "trades", "funded", "deployed", "pnl", "return", "peak"]
+    headers = ["label", "cohort", "regime", "verdict", "trades", "funded", "deployed", "pnl", "return", "peak"]
     data = []
     for row in rows:
         data.append(
@@ -252,6 +288,7 @@ def print_table(rows):
                 row["label"],
                 row["cohort"],
                 row["regime"],
+                row["verdict"],
                 row["trades"],
                 row["funded_trades"],
                 money(row["deployed"]),
@@ -271,7 +308,7 @@ def print_table(rows):
 
 def main():
     args = parse_args()
-    cases = load_cases(args.list, args.cohort, args.label)
+    cases = load_cases(args.list, args.cohort, args.label, args.exclude_label)
     if not cases:
         print("no benchmark cases selected", file=sys.stderr)
         return 2
@@ -296,6 +333,10 @@ def main():
         "mint",
         "start_edt",
         "end_edt",
+        "expected_funding",
+        "min_pnl_usd",
+        "verdict",
+        "verdict_reason",
         "status",
         "returncode",
         "run_id",
