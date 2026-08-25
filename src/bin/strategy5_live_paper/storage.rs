@@ -514,15 +514,6 @@ impl Storage {
         Ok(())
     }
 
-    pub fn scale_trade(&self, trade_id: i64, entry_price: f64, notional_usd: f64) -> Result<()> {
-        self.connection.execute(
-            "UPDATE paper_trades SET entry_price = ?2, notional_usd = ?3
-             WHERE id = ?1 AND status = 'open'",
-            params![trade_id, entry_price, notional_usd],
-        )?;
-        Ok(())
-    }
-
     pub fn prune_radar_before(&self, cutoff: DateTime<Utc>) -> Result<usize> {
         Ok(self.connection.execute(
             "DELETE FROM radar_pulses WHERE captured_at < ?1",

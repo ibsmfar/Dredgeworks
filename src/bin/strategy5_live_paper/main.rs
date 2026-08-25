@@ -70,11 +70,6 @@ async fn run() -> Result<()> {
         discovery_min_buy_mcap_ratio = config.discovery_min_buy_mcap_ratio,
         notional_usd = config.notional_usd,
         starting_balance_usd = config.starting_balance_usd,
-        scalp_use_entire_balance = config.scalp_use_entire_balance,
-        compound_portfolio_after_probe = config.compound_portfolio_after_probe,
-        compound_scale_requires_entry_gate = config.compound_scale_requires_entry_gate,
-        compound_scale_liquidity_fraction = config.compound_scale_liquidity_fraction,
-        max_candidates = config.max_exact_candidates,
         "starting Strategy 5 HELIUS-EVENT LIVE PAPER ONLY"
     );
 

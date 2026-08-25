@@ -82,6 +82,9 @@ pub struct RadarState {
     pub awaiting_reentry_confirmation: bool,
     /// One renewed leg is allowed; repeated re-entry loops are not.
     pub reentry_used: bool,
+    /// Failed starts are cheap resets, but only a bounded number are allowed
+    /// inside one volume campaign so chop cannot create an entry loop.
+    pub failed_start_resets: u8,
 }
 
 #[derive(Clone, Debug)]
@@ -136,6 +139,14 @@ pub struct Position {
     pub realized_partial_pnl_usd: f64,
     pub profit_shock_deleveraged: bool,
     pub scaled_in: bool,
+    /// The most recent change to funded weighted cost starts a short probation:
+    /// price must separate from cost quickly or the start is abandoned.
+    pub funded_probation_started_at: Option<DateTime<Utc>>,
+    pub funded_probation_graduated: bool,
+    /// One immediate, one-tranche reset is allowed after a cost-basis exit.
+    /// If that reset also fails, the campaign must wait for the slower green
+    /// 5m HA re-entry instead of repeatedly chopping itself up.
+    pub cost_basis_reset_used: bool,
     pub last_flow_check_second: Option<i64>,
     pub heikin_ashi_5m: HeikinAshiState,
     pub heikin_ashi_1m: HeikinAshiState,

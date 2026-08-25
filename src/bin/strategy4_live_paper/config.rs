@@ -82,6 +82,12 @@ pub struct Config {
     pub probe_hard_stop_loss_pct: f64,
     pub probe_profit_guard_trigger_pct: f64,
     pub probe_profit_guard_max_pullback_pct: f64,
+    pub failed_start_probation: Duration,
+    pub failed_start_grace: Duration,
+    pub failed_start_residence_window: Duration,
+    pub failed_start_max_at_or_below_entry: Duration,
+    pub failed_start_cushion_pct: f64,
+    pub failed_start_max_resets: u8,
     pub cost_basis_require_both_flow_signals: bool,
     pub exit_fast_window: Duration,
     pub exit_fast_bucket: Duration,
@@ -292,6 +298,26 @@ impl Config {
                 "S4_PROBE_PROFIT_GUARD_MAX_PULLBACK_PCT",
                 20.0,
             )?,
+            failed_start_probation: Duration::from_secs(parse_u64(
+                "S4_FAILED_START_PROBATION_SECONDS",
+                90,
+            )?),
+            failed_start_grace: Duration::from_secs(parse_u64(
+                "S4_FAILED_START_GRACE_SECONDS",
+                30,
+            )?),
+            failed_start_residence_window: Duration::from_secs(parse_u64(
+                "S4_FAILED_START_RESIDENCE_WINDOW_SECONDS",
+                30,
+            )?),
+            failed_start_max_at_or_below_entry: Duration::from_secs(parse_u64(
+                "S4_FAILED_START_MAX_AT_OR_BELOW_ENTRY_SECONDS",
+                20,
+            )?),
+            failed_start_cushion_pct: parse_f64("S4_FAILED_START_CUSHION_PCT", 10.0)?,
+            failed_start_max_resets: parse_u64("S4_FAILED_START_MAX_RESETS", 2)?
+                .try_into()
+                .map_err(|_| anyhow::anyhow!("S4_FAILED_START_MAX_RESETS cannot exceed 255"))?,
             cost_basis_require_both_flow_signals: parse_bool(
                 "S4_COST_BASIS_REQUIRE_BOTH_FLOW_SIGNALS",
                 false,
@@ -406,6 +432,13 @@ impl Config {
         }
         if config.probe_profit_guard_max_pullback_pct > 100.0 {
             bail!("S4_PROBE_PROFIT_GUARD_MAX_PULLBACK_PCT cannot exceed 100");
+        }
+        if config.failed_start_probation < config.failed_start_grace
+            || config.failed_start_residence_window > config.failed_start_probation
+            || config.failed_start_max_at_or_below_entry > config.failed_start_residence_window
+            || config.failed_start_cushion_pct <= 0.0
+        {
+            bail!("invalid Strategy 4 failed-start configuration");
         }
         if config.probe_scale_max_runup_pct < config.probe_scale_trigger_pct {
             bail!("S4_PROBE_SCALE_MAX_RUNUP_PCT cannot be below the scale trigger");
@@ -526,6 +559,12 @@ impl Config {
             probe_hard_stop_loss_pct: 50.0,
             probe_profit_guard_trigger_pct: 20.0,
             probe_profit_guard_max_pullback_pct: 20.0,
+            failed_start_probation: Duration::from_secs(90),
+            failed_start_grace: Duration::from_secs(30),
+            failed_start_residence_window: Duration::from_secs(30),
+            failed_start_max_at_or_below_entry: Duration::from_secs(20),
+            failed_start_cushion_pct: 10.0,
+            failed_start_max_resets: 2,
             cost_basis_require_both_flow_signals: false,
             exit_fast_window: Duration::from_secs(30),
             exit_fast_bucket: Duration::from_secs(5),

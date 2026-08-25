@@ -45,6 +45,14 @@ struct Args {
     pool: Option<String>,
     sol_usd: Option<f64>,
     database: PathBuf,
+    forced_entry: Option<ForcedEntry>,
+}
+
+#[derive(Clone, Debug)]
+struct ForcedEntry {
+    at: DateTime<Utc>,
+    price: f64,
+    notional_usd: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -347,7 +355,9 @@ fn run_replay_method(
         }],
         &storage,
     )?;
-    engine.inject_candidate(args.start, token.clone(), &storage)?;
+    if args.forced_entry.is_none() {
+        engine.inject_candidate(args.start, token.clone(), &storage)?;
+    }
 
     let mut was_active = true;
     let mut virtual_dormant_since = None;
@@ -359,8 +369,23 @@ fn run_replay_method(
         .filter(|event| event.observed_at >= args.start && event.observed_at < args.end)
         .collect::<Vec<_>>();
     let mut event_index = 0_usize;
+    let mut forced_entry_pending = args.forced_entry.clone();
     while event_index < visible_events.len() {
         let observed_at = visible_events[event_index].observed_at;
+        if let Some(forced) = forced_entry_pending.as_ref()
+            && forced.at <= observed_at
+        {
+            let mark_price = forced.price / (1.0 + config.entry_slippage_bps / 10_000.0);
+            engine.inject_funded_position(
+                forced.at,
+                snapshot_at_price(token, mark_price),
+                forced.price,
+                forced.notional_usd,
+                &storage,
+            )?;
+            forced_entry_pending = None;
+            was_active = true;
+        }
         let mut event_price = visible_events[event_index].price_usd;
         let mut updates = Vec::new();
         while event_index < visible_events.len()
@@ -395,7 +420,8 @@ fn run_replay_method(
             observed_at.signed_duration_since(started_at).num_seconds()
                 >= method.virtual_rearm_delay_seconds as i64
         });
-        if !active
+        if args.forced_entry.is_none()
+            && !active
             && virtual_rearm_ready
             && replay_activation_qualifies(&activation_events, &config)
         {
@@ -483,7 +509,7 @@ fn parse_args() -> Result<Args> {
     let values = env::args().skip(1).collect::<Vec<_>>();
     if values.len() < 3 || values[0] == "--help" || values[0] == "-h" {
         bail!(
-            "usage: strategy4_replay MINT \"YYYY-MM-DD HH:MM:SS\" \"YYYY-MM-DD HH:MM:SS\" [--pool ADDRESS] [--sol-usd PRICE] [--database PATH]"
+            "usage: strategy4_replay MINT \"YYYY-MM-DD HH:MM:SS\" \"YYYY-MM-DD HH:MM:SS\" [--pool ADDRESS] [--sol-usd PRICE] [--database PATH] [--forced-entry-at \"YYYY-MM-DD HH:MM:SS\" --forced-entry-price PRICE --forced-entry-notional USD]"
         );
     }
     let mint = values[0].clone();
@@ -495,6 +521,9 @@ fn parse_args() -> Result<Args> {
     let mut pool = None;
     let mut sol_usd = None;
     let mut database = PathBuf::from("./data/strategy4_replay.sqlite");
+    let mut forced_entry_at = None;
+    let mut forced_entry_price = None;
+    let mut forced_entry_notional = None;
     let mut index = 3;
     while index < values.len() {
         let option = &values[index];
@@ -511,10 +540,43 @@ fn parse_args() -> Result<Args> {
                 sol_usd = Some(price);
             }
             "--database" => database = PathBuf::from(value),
+            "--forced-entry-at" => forced_entry_at = Some(parse_time(value)?),
+            "--forced-entry-price" => {
+                forced_entry_price = Some(
+                    value
+                        .parse::<f64>()
+                        .context("invalid --forced-entry-price")?,
+                )
+            }
+            "--forced-entry-notional" => {
+                forced_entry_notional = Some(
+                    value
+                        .parse::<f64>()
+                        .context("invalid --forced-entry-notional")?,
+                )
+            }
             _ => bail!("unknown option: {option}"),
         }
         index += 2;
     }
+    let forced_entry = match (forced_entry_at, forced_entry_price, forced_entry_notional) {
+        (None, None, None) => None,
+        (Some(at), Some(price), Some(notional_usd))
+            if at >= start && at < end && price > 0.0 && notional_usd > 0.0 =>
+        {
+            Some(ForcedEntry {
+                at,
+                price,
+                notional_usd,
+            })
+        }
+        (Some(_), Some(_), Some(_)) => {
+            bail!("forced entry must be inside the replay window with positive price and notional")
+        }
+        _ => bail!(
+            "--forced-entry-at, --forced-entry-price, and --forced-entry-notional must be supplied together"
+        ),
+    };
     Ok(Args {
         mint,
         start,
@@ -523,6 +585,7 @@ fn parse_args() -> Result<Args> {
         pool,
         sol_usd,
         database,
+        forced_entry,
     })
 }
 

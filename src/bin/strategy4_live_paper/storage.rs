@@ -39,6 +39,7 @@ pub struct ClosedTrade<'a> {
 #[derive(Clone, Debug)]
 pub struct LatestClosedTrade {
     pub exit_reason: Option<String>,
+    pub entry_price: f64,
     pub high_price: Option<f64>,
     pub notional_usd: f64,
 }
@@ -740,15 +741,16 @@ impl Storage {
     pub fn latest_closed_trade(&self, mint: &str) -> Result<Option<LatestClosedTrade>> {
         self.connection
             .query_row(
-                "SELECT exit_reason, high_price, notional_usd FROM paper_trades
+                "SELECT exit_reason, entry_price, high_price, notional_usd FROM paper_trades
                  WHERE run_id=?1 AND mint=?2 AND status='closed'
                  ORDER BY closed_at DESC, id DESC LIMIT 1",
                 params![self.run_id, mint],
                 |row| {
                     Ok(LatestClosedTrade {
                         exit_reason: row.get(0)?,
-                        high_price: row.get(1)?,
-                        notional_usd: row.get(2)?,
+                        entry_price: row.get(1)?,
+                        high_price: row.get(2)?,
+                        notional_usd: row.get(3)?,
                     })
                 },
             )

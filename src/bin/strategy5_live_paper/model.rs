@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 
 use chrono::{DateTime, Utc};
 use serde::Deserialize;
@@ -70,19 +70,17 @@ impl TokenSnapshot {
 #[derive(Clone, Debug)]
 pub struct RadarState {
     pub streak: u32,
+    /// Recent determinate radar decisions. Cached Jupiter samples are neutral
+    /// and do not erase an otherwise valid Strategy 4 qualification sequence.
+    pub recent_qualifications: VecDeque<bool>,
     pub last_pulse: u64,
     pub last_buy_volume_5m: f64,
     pub last_num_buys_5m: Option<u64>,
-    /// A completed scalp cannot re-arm from the same still-elevated five-minute
-    /// counters. A sustained series of non-qualifying/missing pulses is needed.
-    pub requires_lull: bool,
-    pub lull_pulses: usize,
 }
 
 #[derive(Clone, Debug)]
 pub struct Candidate {
     pub episode_id: i64,
-    pub promotion_rank: usize,
     pub promoted_at: DateTime<Utc>,
     pub promoted_pulse: u64,
     pub evaluation_count: u64,
@@ -99,29 +97,19 @@ pub struct Candidate {
 pub struct Position {
     pub trade_id: i64,
     pub opened_at: DateTime<Utc>,
-    pub probe_entry_price: f64,
     pub entry_price: f64,
     pub high_price: f64,
     pub peak_mark_return_pct: f64,
     pub peak_rolling_buy_usd: f64,
-    pub adverse_flow_started_at: Option<DateTime<Utc>>,
-    pub exhaustion_started_at: Option<DateTime<Utc>>,
-    pub profit_guard_started_at: Option<DateTime<Utc>>,
-    pub scalp_flow_decay_started_at: Option<DateTime<Utc>>,
-    pub probe_scale_started_at: Option<DateTime<Utc>>,
-    pub scale_stage: u8,
-    pub last_scale_at: DateTime<Utc>,
-    pub last_scale_price: f64,
-    pub full_scale_armed_at: Option<DateTime<Utc>>,
-    pub full_scale_armed_high_price: f64,
-    pub full_scale_pullback_seen: bool,
-    pub deployed_fraction: f64,
     pub deployed_notional_usd: f64,
-    pub scaled_in: bool,
-    pub remaining_fraction: f64,
-    pub realized_proceeds_multiple: f64,
-    pub runner_scaled_out: bool,
-    pub profit_guard_scaled_out: bool,
+    pub last_flow_check_second: Option<i64>,
+    pub last_persisted_at: Option<DateTime<Utc>>,
+    pub latest: TokenSnapshot,
+}
+
+#[derive(Clone, Debug)]
+pub struct ReentryWatch {
+    pub started_at: DateTime<Utc>,
     pub last_flow_check_second: Option<i64>,
     pub last_persisted_at: Option<DateTime<Utc>>,
     pub latest: TokenSnapshot,
@@ -131,6 +119,7 @@ pub struct Position {
 pub enum Worker {
     Candidate(Candidate),
     Position(Position),
+    ReentryWatch(ReentryWatch),
 }
 
 #[derive(Clone, Debug)]

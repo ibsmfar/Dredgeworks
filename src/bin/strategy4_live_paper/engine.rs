@@ -29,6 +29,17 @@ struct ReentryWatch {
     heikin_ashi_5m: HeikinAshiState,
     heikin_ashi_1m: HeikinAshiState,
     latest: TokenSnapshot,
+    kind: ReentryKind,
+    reclaim_started_at: Option<DateTime<Utc>>,
+    post_reclaim_high_price: f64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum ReentryKind {
+    Mature,
+    FailedStart { failed_entry_price: f64 },
+    CostBasisReset { reclaim_price: f64 },
+    FreshHighReset { reclaim_price: f64 },
 }
 
 #[derive(Clone, Debug)]
@@ -378,6 +389,108 @@ impl Engine {
         self.inject_candidate_with_recent_gate(promoted_at, token, None, storage)
     }
 
+    /// Replay-only position-management hook. This deliberately bypasses the
+    /// candidate/entry gate so a historical live fill can be replayed through
+    /// the current sizing and exit logic without entry drift contaminating the
+    /// comparison.
+    pub fn inject_funded_position(
+        &mut self,
+        opened_at: DateTime<Utc>,
+        token: TokenSnapshot,
+        entry_price: f64,
+        notional_usd: f64,
+        storage: &Storage,
+    ) -> Result<()> {
+        if self.pulse == 0 {
+            self.pulse = 1;
+        }
+        let mark_price = token.usd_price.unwrap_or(entry_price);
+        let warmup_start = opened_at
+            - ChronoDuration::from_std(self.config.heikin_ashi_warmup)
+                .unwrap_or(ChronoDuration::zero());
+        let exact_events = self.exact_flow.get(&token.id);
+        let mut heikin_ashi_5m = HeikinAshiState::default();
+        let mut heikin_ashi_1m = HeikinAshiState::default();
+        let _ = update_heikin_ashi_state(
+            &mut heikin_ashi_5m,
+            exact_events,
+            warmup_start,
+            opened_at,
+            HEIKIN_ASHI_5M_CANDLE_SECONDS,
+        );
+        let _ = update_heikin_ashi_state(
+            &mut heikin_ashi_1m,
+            exact_events,
+            warmup_start,
+            opened_at,
+            HEIKIN_ASHI_1M_CANDLE_SECONDS,
+        );
+        self.push_price_sample(opened_at, &token);
+        for variant in &mut self.variants {
+            let trade_id = storage.open_trade(
+                self.pulse,
+                opened_at,
+                variant.profile.id,
+                &token,
+                entry_price,
+                notional_usd,
+            )?;
+            storage.event(
+                self.pulse,
+                opened_at,
+                variant.profile.id,
+                &token,
+                "paper_forced_replay_buy",
+                &format!(
+                    "profile={}; entry_price={entry_price:.12}; notional_usd={notional_usd:.2}; source=historical_live_fill",
+                    variant.profile.name,
+                ),
+            )?;
+            variant.workers.insert(
+                token.id.clone(),
+                Worker::Position(Position {
+                    trade_id,
+                    opened_at,
+                    probe_entry_price: entry_price,
+                    probe_signal_buy_usd: 0.0,
+                    probe_signal_buy_share: 0.0,
+                    probe_signal_price_return_pct: 0.0,
+                    entry_price,
+                    high_price: mark_price,
+                    peak_mark_return_pct: 0.0,
+                    peak_rolling_buy_usd: 0.0,
+                    exhaustion_started_at: None,
+                    probe_scale_started_at: None,
+                    probe_scale_anchor_price: 0.0,
+                    scale_breakout_started_at: None,
+                    scale_breakout_anchor_price: 0.0,
+                    // Reproduce the live first funded tranche. The ordinary
+                    // second-tranche rule remains available afterward.
+                    scale_stage: 1,
+                    last_scale_at: opened_at,
+                    last_scale_price: entry_price,
+                    deployed_notional_usd: notional_usd,
+                    gross_deployed_notional_usd: notional_usd,
+                    realized_partial_gross_pnl_usd: 0.0,
+                    realized_partial_pnl_usd: 0.0,
+                    profit_shock_deleveraged: false,
+                    scaled_in: true,
+                    funded_probation_started_at: Some(opened_at),
+                    funded_probation_graduated: false,
+                    cost_basis_reset_used: false,
+                    last_flow_check_second: None,
+                    heikin_ashi_5m: heikin_ashi_5m.clone(),
+                    heikin_ashi_1m: heikin_ashi_1m.clone(),
+                    consecutive_green_5m_heikin_ashi: 0,
+                    consecutive_red_1m_heikin_ashi: 0,
+                    last_persisted_at: Some(opened_at),
+                    latest: token.clone(),
+                }),
+            );
+        }
+        Ok(())
+    }
+
     pub fn inject_reentry_candidate(
         &mut self,
         promoted_at: DateTime<Utc>,
@@ -551,6 +664,7 @@ impl Engine {
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
+                failed_start_resets: 0,
             });
             if state.awaiting_reentry_confirmation {
                 state.streak = 0;
@@ -662,23 +776,30 @@ impl Engine {
 
     fn apply_ended_worker_state(&mut self, ended: EndedWorker, now: DateTime<Utc>) {
         apply_ended_worker_radar_state(&mut self.radar, &ended, self.pulse, now);
-        let funded_exit = ended
-            .latest_closed_trade
-            .as_ref()
-            .is_some_and(|trade| trade.notional_usd > f64::EPSILON);
+        let closed_trade = ended.latest_closed_trade.as_ref();
+        let funded_exit = closed_trade.is_some_and(|trade| trade.notional_usd > f64::EPSILON);
         if !funded_exit {
             return;
         }
-        if self
-            .radar
-            .get(&ended.mint)
-            .is_some_and(|state| state.reentry_used)
-        {
+        let failed_start = closed_trade.and_then(|trade| trade.exit_reason.as_deref())
+            == Some("failed_start_no_cushion");
+        let radar_state = self.radar.get(&ended.mint);
+        if failed_start {
+            if radar_state.is_some_and(|state| {
+                state.failed_start_resets + u8::from(state.reentry_used)
+                    > self.config.failed_start_max_resets
+            }) {
+                return;
+            }
+        } else if radar_state.is_some_and(|state| {
+            state.reentry_used || state.failed_start_resets >= self.config.failed_start_max_resets
+        }) {
             return;
         }
         let expires_at = now
             + ChronoDuration::from_std(self.config.heikin_ashi_reentry_watch)
                 .unwrap_or(ChronoDuration::minutes(25));
+        let exit_price = ended.latest.usd_price.unwrap_or(0.0);
         self.reentry_watches.insert(
             ended.mint,
             ReentryWatch {
@@ -695,6 +816,21 @@ impl Engine {
                 heikin_ashi_5m: ended.heikin_ashi_5m,
                 heikin_ashi_1m: ended.heikin_ashi_1m,
                 latest: ended.latest,
+                kind: reentry_kind_for_exit(
+                    closed_trade.and_then(|trade| trade.exit_reason.as_deref()),
+                    closed_trade
+                        .map(|trade| trade.entry_price)
+                        .unwrap_or(exit_price),
+                    exit_price,
+                )
+                .and_then_cost_basis_reset_available(
+                    !ended.cost_basis_reset_used,
+                    closed_trade
+                        .and_then(|trade| trade.high_price)
+                        .unwrap_or(exit_price),
+                ),
+                reclaim_started_at: None,
+                post_reclaim_high_price: 0.0,
             },
         );
     }
@@ -718,6 +854,61 @@ impl Engine {
                 now,
                 HEIKIN_ASHI_5M_CANDLE_SECONDS,
             );
+            update_heikin_ashi_state(
+                &mut watch.heikin_ashi_1m,
+                self.exact_flow.get(&mint),
+                watch.started_at,
+                now,
+                HEIKIN_ASHI_1M_CANDLE_SECONDS,
+            );
+            let immediate_reclaim_anchor = match watch.kind {
+                ReentryKind::FailedStart { failed_entry_price } => Some(failed_entry_price),
+                ReentryKind::CostBasisReset { reclaim_price } => Some(reclaim_price),
+                ReentryKind::FreshHighReset { reclaim_price } => Some(reclaim_price),
+                ReentryKind::Mature => None,
+            };
+            if let Some(reclaim_anchor) = immediate_reclaim_anchor {
+                let mark = watch.latest.usd_price.unwrap_or(0.0);
+                if mark < reclaim_anchor {
+                    watch.reclaim_started_at = None;
+                    watch.post_reclaim_high_price = 0.0;
+                    continue;
+                }
+                let reclaim_started_at = *watch.reclaim_started_at.get_or_insert(now);
+                watch.post_reclaim_high_price = watch.post_reclaim_high_price.max(mark);
+                let reclaim_age = now
+                    .signed_duration_since(reclaim_started_at)
+                    .num_seconds()
+                    .max(0) as u64;
+                if reclaim_age < self.config.continuation_hold.as_secs() {
+                    continue;
+                }
+                let has_new_event = self.exact_flow.get(&mint).is_some_and(|events| {
+                    events
+                        .iter()
+                        .any(|event| event.observed_at >= reclaim_started_at)
+                });
+                let renewed = flow_metrics(
+                    self.flow_history.get(&mint),
+                    self.exact_flow.get(&mint),
+                    now,
+                    self.config.continuation_hold.as_secs().max(1),
+                    self.config.exit_fast_bucket.as_secs(),
+                );
+                if has_new_event
+                    && renewed.buy_usd > renewed.sell_usd
+                    && continuation_quality_qualifies(
+                        &self.config,
+                        &renewed,
+                        mark,
+                        watch.post_reclaim_high_price,
+                        reclaim_anchor,
+                    )
+                {
+                    qualified.push(mint);
+                }
+                continue;
+            }
             let Some(candle) = closed else {
                 continue;
             };
@@ -767,9 +958,16 @@ impl Engine {
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
+                failed_start_resets: 0,
             });
             state.awaiting_reentry_confirmation = false;
-            state.reentry_used = true;
+            let preserves_two_tranches = matches!(watch.kind, ReentryKind::FailedStart { .. });
+            if matches!(
+                watch.kind,
+                ReentryKind::Mature | ReentryKind::FreshHighReset { .. }
+            ) {
+                state.reentry_used = true;
+            }
             state.cooldown_until = None;
             state.streak = 0;
             state.recent_qualifications.clear();
@@ -805,10 +1003,21 @@ impl Engine {
                 self.config.entry_profiles[0].id,
                 &watch.latest,
                 "reentry_watch_qualified",
-                "completed green 5m HA candle within 25 minutes; funded re-entry opened immediately",
+                match watch.kind {
+                    ReentryKind::Mature => "completed green 5m HA candle within 25 minutes; funded re-entry opened immediately",
+                    ReentryKind::FailedStart { .. } => "failed entry reclaimed and retained with fresh positive flow; funded reset opened immediately",
+                    ReentryKind::CostBasisReset { .. } => "cost-basis defensive exit reclaimed and retained with fresh positive flow; one-tranche funded reset opened immediately",
+                    ReentryKind::FreshHighReset { .. } => "the one immediate cost-basis reset failed; its actual high was reclaimed and retained with fresh positive flow; final one-tranche funded reset opened",
+                },
             )?;
             for variant in &mut self.variants {
                 let entry_price = mark_price * (1.0 + self.config.entry_slippage_bps / 10_000.0);
+                let trigger = match watch.kind {
+                    ReentryKind::Mature => "completed_green_5m_ha_within_25m",
+                    ReentryKind::FailedStart { .. } => "failed_start_retained_reclaim",
+                    ReentryKind::CostBasisReset { .. } => "cost_basis_retained_reclaim",
+                    ReentryKind::FreshHighReset { .. } => "cost_basis_fresh_high_reclaim",
+                };
                 let trade_id = storage.open_trade(
                     self.pulse,
                     now,
@@ -824,7 +1033,7 @@ impl Engine {
                     &watch.latest,
                     "paper_reentry_buy",
                     &format!(
-                        "profile={}; entry_price={entry_price:.12}; notional_usd={desired_notional_usd:.2}; trigger=completed_green_5m_ha_within_25m",
+                        "profile={}; entry_price={entry_price:.12}; notional_usd={desired_notional_usd:.2}; trigger={trigger}",
                         variant.profile.name,
                     ),
                 )?;
@@ -846,10 +1055,9 @@ impl Engine {
                         probe_scale_anchor_price: 0.0,
                         scale_breakout_started_at: None,
                         scale_breakout_anchor_price: 0.0,
-                        // A renewed leg receives one $150 tranche only. It is
-                        // already into HA confirmation, so adding
-                        // again would chase the move and raise cost basis.
-                        scale_stage: 2,
+                        // Only a failed-start reset preserves both tranches.
+                        // Cost-basis and mature re-entries remain one tranche.
+                        scale_stage: if preserves_two_tranches { 1 } else { 2 },
                         last_scale_at: now,
                         last_scale_price: entry_price,
                         deployed_notional_usd: desired_notional_usd,
@@ -858,6 +1066,12 @@ impl Engine {
                         realized_partial_pnl_usd: 0.0,
                         profit_shock_deleveraged: false,
                         scaled_in: true,
+                        funded_probation_started_at: Some(now),
+                        funded_probation_graduated: false,
+                        cost_basis_reset_used: matches!(
+                            watch.kind,
+                            ReentryKind::CostBasisReset { .. }
+                        ),
                         last_flow_check_second: None,
                         heikin_ashi_5m: watch.heikin_ashi_5m.clone(),
                         heikin_ashi_1m: watch.heikin_ashi_1m.clone(),
@@ -968,19 +1182,25 @@ fn process_workers(
             Worker::Candidate(candidate) => candidate.latest.clone(),
             Worker::Position(position) => position.latest.clone(),
         };
-        let (ended_heikin_ashi_5m, ended_heikin_ashi_1m, ended_heikin_ashi_started_at) =
-            match &worker {
-                Worker::Candidate(candidate) => (
-                    candidate.heikin_ashi_5m.clone(),
-                    candidate.heikin_ashi_1m.clone(),
-                    candidate.promoted_at,
-                ),
-                Worker::Position(position) => (
-                    position.heikin_ashi_5m.clone(),
-                    position.heikin_ashi_1m.clone(),
-                    position.opened_at,
-                ),
-            };
+        let (
+            ended_heikin_ashi_5m,
+            ended_heikin_ashi_1m,
+            ended_heikin_ashi_started_at,
+            ended_cost_basis_reset_used,
+        ) = match &worker {
+            Worker::Candidate(candidate) => (
+                candidate.heikin_ashi_5m.clone(),
+                candidate.heikin_ashi_1m.clone(),
+                candidate.promoted_at,
+                false,
+            ),
+            Worker::Position(position) => (
+                position.heikin_ashi_5m.clone(),
+                position.heikin_ashi_1m.clone(),
+                position.opened_at,
+                position.cost_basis_reset_used,
+            ),
+        };
         let next = match worker {
             Worker::Candidate(candidate) => process_candidate(
                 config,
@@ -1017,6 +1237,7 @@ fn process_workers(
                 heikin_ashi_5m: ended_heikin_ashi_5m,
                 heikin_ashi_1m: ended_heikin_ashi_1m,
                 heikin_ashi_started_at: ended_heikin_ashi_started_at,
+                cost_basis_reset_used: ended_cost_basis_reset_used,
             });
         }
     }
@@ -1030,6 +1251,7 @@ struct EndedWorker {
     heikin_ashi_5m: HeikinAshiState,
     heikin_ashi_1m: HeikinAshiState,
     heikin_ashi_started_at: DateTime<Utc>,
+    cost_basis_reset_used: bool,
 }
 
 fn apply_ended_worker_radar_state(
@@ -1057,9 +1279,13 @@ fn apply_ended_worker_radar_state(
             cooldown_until: None,
             awaiting_reentry_confirmation: true,
             reentry_used: false,
+            failed_start_resets: 0,
         });
         state.awaiting_reentry_confirmation = true;
         state.cooldown_until = None;
+        if exit_reason == Some("failed_start_no_cushion") {
+            state.failed_start_resets = state.failed_start_resets.saturating_add(1);
+        }
     } else if exit_reason.as_deref().is_some_and(collapse_style_exit) {
         // Virtual/candidate collapse gets the ordinary radar reset. Funded
         // exits are handled only by the 25-minute exact-flow HA watcher.
@@ -1076,6 +1302,37 @@ fn collapse_style_exit(reason: &str) -> bool {
             | "virtual_probe_invalidated"
             | "virtual_probe_expired"
     )
+}
+
+fn reentry_kind_for_exit(
+    exit_reason: Option<&str>,
+    entry_price: f64,
+    exit_price: f64,
+) -> ReentryKind {
+    match exit_reason {
+        Some("failed_start_no_cushion") => ReentryKind::FailedStart {
+            failed_entry_price: entry_price,
+        },
+        // A defensive cost-basis exit is intentionally reversible. Reclaim
+        // whichever is higher—the old cost basis or the defensive exit—then
+        // prove that the reclaim is retained.
+        Some("heikin_ashi_cost_basis_guard") => ReentryKind::CostBasisReset {
+            reclaim_price: entry_price.max(exit_price),
+        },
+        _ => ReentryKind::Mature,
+    }
+}
+
+impl ReentryKind {
+    fn and_then_cost_basis_reset_available(self, available: bool, prior_trade_high: f64) -> Self {
+        if !available && matches!(self, Self::CostBasisReset { .. }) {
+            Self::FreshHighReset {
+                reclaim_price: prior_trade_high,
+            }
+        } else {
+            self
+        }
+    }
 }
 
 fn next_reentry_green_count(previous: usize, green: bool) -> usize {
@@ -1275,6 +1532,9 @@ fn process_candidate(
             realized_partial_pnl_usd: 0.0,
             profit_shock_deleveraged: false,
             scaled_in: config.probe_fraction >= 1.0,
+            funded_probation_started_at: (config.probe_fraction >= 1.0).then_some(now),
+            funded_probation_graduated: false,
+            cost_basis_reset_used: false,
             last_flow_check_second: None,
             heikin_ashi_5m: candidate.heikin_ashi_5m,
             heikin_ashi_1m: candidate.heikin_ashi_1m,
@@ -1455,6 +1715,37 @@ fn process_position(
     let exhaustion_signal = buy_exhausted && buy_share <= config.exit_exhaustion_max_buy_share;
     let mut mark_return_pct = (mark_price / position.entry_price - 1.0) * 100.0;
     position.peak_mark_return_pct = position.peak_mark_return_pct.max(mark_return_pct);
+    if position.scaled_in
+        && !position.funded_probation_graduated
+        && mark_return_pct >= config.failed_start_cushion_pct
+    {
+        position.funded_probation_graduated = true;
+    }
+    let funded_probation_age = position
+        .funded_probation_started_at
+        .and_then(|started| flow_now.signed_duration_since(started).to_std().ok());
+    let seconds_at_or_below_entry = position
+        .funded_probation_started_at
+        .map(|started| {
+            seconds_at_or_below_price(
+                exact_events,
+                flow_now,
+                started,
+                config.failed_start_residence_window,
+                position.entry_price,
+                mark_price,
+            )
+        })
+        .unwrap_or_default();
+    let failed_start_no_cushion = position.scaled_in
+        && !position.funded_probation_graduated
+        && funded_probation_age.is_some_and(|age| {
+            age >= config.failed_start_probation
+                || (age >= config.failed_start_grace
+                    && mark_price <= position.entry_price
+                    && seconds_at_or_below_entry
+                        >= config.failed_start_max_at_or_below_entry.as_secs_f64())
+        });
     let probe_runup_pct = (mark_price / position.probe_entry_price - 1.0) * 100.0;
     let probe_age = flow_now
         .signed_duration_since(position.opened_at)
@@ -1484,7 +1775,7 @@ fn process_position(
         required_traders: 0,
         required_net_buyers: 0,
     };
-    let (scale_in_now, scale_trigger) = if position.scale_stage == 0 {
+    let (mut scale_in_now, scale_trigger) = if position.scale_stage == 0 {
         position.scale_breakout_started_at = None;
         position.scale_breakout_anchor_price = 0.0;
         if overwhelming_flow {
@@ -1549,6 +1840,9 @@ fn process_position(
             }
         }
     };
+    if failed_start_no_cushion {
+        scale_in_now = false;
+    }
     if scale_in_now {
         let available_cash_usd = storage.paper_account()?.available_cash_usd().max(0.0);
         let next_stage = if config.compound_portfolio_after_probe {
@@ -1587,6 +1881,10 @@ fn process_position(
             position.deployed_notional_usd = total_notional_usd;
             position.gross_deployed_notional_usd += added_notional_usd;
             position.scaled_in = true;
+            // Every material change to weighted cost gets its own short proof
+            // period. This prevents a late add from inheriting an old cushion.
+            position.funded_probation_started_at = Some(flow_now);
+            position.funded_probation_graduated = false;
             position.scale_stage = next_stage;
             position.last_scale_at = flow_now;
             position.last_scale_price = scale_price;
@@ -1709,10 +2007,12 @@ fn process_position(
     );
     let projected_exit_has_safe_cushion = projected_ha_exit_return_pct
         .is_some_and(|value| value >= config.heikin_ashi_safe_exit_return_pct);
-    // Regime one owns every inadequately cushioned position. It exits only
-    // when unabsorbed selling accompanies either confirmed lower-timeframe HA
-    // deterioration or a material raw-price break. Raw price alone is never a
-    // fifth exit guard.
+    // Regime one dynamically owns every inadequately cushioned position. A
+    // trade that once graduated from failed-start probation can return here if
+    // its cushion later disappears; graduation is not permanent immunity from
+    // cost-basis protection. It exits only when unabsorbed selling accompanies
+    // either confirmed lower-timeframe HA deterioration or a material raw-price
+    // break. Raw price alone is never a fifth exit guard.
     let projected_cost_basis_guard = cost_basis_guard_holds(
         position.scaled_in,
         projected_ha_red_price.is_some(),
@@ -1740,6 +2040,7 @@ fn process_position(
     let funded_exit_reason = funded_position_exit_reason(
         position.scaled_in,
         catastrophic_collapse,
+        failed_start_no_cushion,
         projected_cost_basis_guard,
         heikin_ashi_5m_red_close,
     );
@@ -1819,6 +2120,23 @@ fn process_position(
             &format!(
                 "profile={}; mark_price={mark_price:.12}; trailing_5s_high={catastrophic_trailing_high:.12}; trailing_5s_drawdown_pct={catastrophic_drawdown_pct:.4}; threshold_pct={CATASTROPHIC_COLLAPSE_DRAWDOWN_PCT:.4}",
                 profile.name,
+            ),
+        )?;
+    }
+
+    if failed_start_no_cushion {
+        storage.event(
+            pulse,
+            now,
+            profile.id,
+            &position.latest,
+            "paper_failed_start_exit",
+            &format!(
+                "profile={}; weighted_entry_price={:.12}; mark_price={mark_price:.12}; mark_return_pct={mark_return_pct:.4}; probation_age_seconds={:.1}; seconds_at_or_below_entry={seconds_at_or_below_entry:.1}; required_cushion_pct={:.4}",
+                profile.name,
+                position.entry_price,
+                funded_probation_age.map(|age| age.as_secs_f64()).unwrap_or_default(),
+                config.failed_start_cushion_pct,
             ),
         )?;
     }
@@ -2172,6 +2490,7 @@ fn scale_breadth_gate(
 fn funded_position_exit_reason(
     funded: bool,
     catastrophic_collapse: bool,
+    failed_start_no_cushion: bool,
     cost_basis_at_risk: bool,
     completed_red_5m_heikin_ashi: bool,
 ) -> Option<&'static str> {
@@ -2180,6 +2499,8 @@ fn funded_position_exit_reason(
     }
     if catastrophic_collapse {
         Some("catastrophic_collapse")
+    } else if failed_start_no_cushion {
+        Some("failed_start_no_cushion")
     } else if completed_red_5m_heikin_ashi {
         Some("heikin_ashi_5m_red_close")
     } else if cost_basis_at_risk {
@@ -2187,6 +2508,46 @@ fn funded_position_exit_reason(
     } else {
         None
     }
+}
+
+fn seconds_at_or_below_price(
+    exact_events: Option<&VecDeque<ExactFlowEvent>>,
+    now: DateTime<Utc>,
+    probation_started_at: DateTime<Utc>,
+    window: std::time::Duration,
+    threshold_price: f64,
+    fallback_price: f64,
+) -> f64 {
+    let cutoff =
+        (now - ChronoDuration::from_std(window).unwrap_or_default()).max(probation_started_at);
+    let mut cursor = cutoff;
+    let mut price = exact_events
+        .into_iter()
+        .flatten()
+        .filter(|event| event.observed_at <= cutoff && event.price_usd > 0.0)
+        .next_back()
+        .map(|event| event.price_usd)
+        .unwrap_or(fallback_price);
+    let mut below_seconds = 0.0;
+    for event in exact_events.into_iter().flatten().filter(|event| {
+        event.observed_at > cutoff && event.observed_at <= now && event.price_usd > 0.0
+    }) {
+        if price <= threshold_price {
+            below_seconds += event
+                .observed_at
+                .signed_duration_since(cursor)
+                .num_milliseconds()
+                .max(0) as f64
+                / 1_000.0;
+        }
+        cursor = event.observed_at;
+        price = event.price_usd;
+    }
+    if price <= threshold_price {
+        below_seconds +=
+            now.signed_duration_since(cursor).num_milliseconds().max(0) as f64 / 1_000.0;
+    }
+    below_seconds
 }
 
 fn trailing_high_price(
@@ -2913,21 +3274,24 @@ mod tests {
 
     #[test]
     fn virtual_probe_cannot_be_closed_by_funded_exit_guards() {
-        assert_eq!(funded_position_exit_reason(false, true, true, true), None);
+        assert_eq!(
+            funded_position_exit_reason(false, true, true, true, true),
+            None
+        );
     }
 
     #[test]
     fn funded_exit_hierarchy_keeps_regimes_distinct() {
         assert_eq!(
-            funded_position_exit_reason(true, true, true, true),
+            funded_position_exit_reason(true, true, true, true, true),
             Some("catastrophic_collapse")
         );
         assert_eq!(
-            funded_position_exit_reason(true, false, true, true),
-            Some("heikin_ashi_5m_red_close")
+            funded_position_exit_reason(true, false, true, true, true),
+            Some("failed_start_no_cushion")
         );
         assert_eq!(
-            funded_position_exit_reason(true, false, false, true),
+            funded_position_exit_reason(true, false, false, false, true),
             Some("heikin_ashi_5m_red_close")
         );
     }
@@ -2936,24 +3300,34 @@ mod tests {
     fn funded_exit_truth_table_covers_every_guard_combination() {
         for funded in [false, true] {
             for collapse in [false, true] {
-                for cost_basis in [false, true] {
-                    for red_5m in [false, true] {
-                        let expected = if !funded {
-                            None
-                        } else if collapse {
-                            Some("catastrophic_collapse")
-                        } else if red_5m {
-                            Some("heikin_ashi_5m_red_close")
-                        } else if cost_basis {
-                            Some("heikin_ashi_cost_basis_guard")
-                        } else {
-                            None
-                        };
-                        assert_eq!(
-                            funded_position_exit_reason(funded, collapse, cost_basis, red_5m,),
-                            expected,
-                            "funded={funded} collapse={collapse} cost={cost_basis} red5m={red_5m}",
-                        );
+                for failed_start in [false, true] {
+                    for cost_basis in [false, true] {
+                        for red_5m in [false, true] {
+                            let expected = if !funded {
+                                None
+                            } else if collapse {
+                                Some("catastrophic_collapse")
+                            } else if failed_start {
+                                Some("failed_start_no_cushion")
+                            } else if red_5m {
+                                Some("heikin_ashi_5m_red_close")
+                            } else if cost_basis {
+                                Some("heikin_ashi_cost_basis_guard")
+                            } else {
+                                None
+                            };
+                            assert_eq!(
+                                funded_position_exit_reason(
+                                    funded,
+                                    collapse,
+                                    failed_start,
+                                    cost_basis,
+                                    red_5m,
+                                ),
+                                expected,
+                                "funded={funded} collapse={collapse} failed={failed_start} cost={cost_basis} red5m={red_5m}",
+                            );
+                        }
                     }
                 }
             }
@@ -3386,6 +3760,7 @@ mod tests {
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
+                failed_start_resets: 0,
             },
         )]);
 
@@ -3404,6 +3779,7 @@ mod tests {
             mint: "mint".to_owned(),
             latest_closed_trade: Some(LatestClosedTrade {
                 exit_reason: Some("heikin_ashi_cost_basis_guard".to_owned()),
+                entry_price: 1.0,
                 high_price: Some(1.5),
                 notional_usd: 20.0,
             }),
@@ -3411,6 +3787,7 @@ mod tests {
             heikin_ashi_5m: HeikinAshiState::default(),
             heikin_ashi_1m: HeikinAshiState::default(),
             heikin_ashi_started_at: now - ChronoDuration::minutes(5),
+            cost_basis_reset_used: false,
         };
         let mut radar = HashMap::from([(
             "mint".to_owned(),
@@ -3423,6 +3800,7 @@ mod tests {
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
+                failed_start_resets: 0,
             },
         )]);
         apply_ended_worker_radar_state(&mut radar, &ended, 7, now);
@@ -3443,6 +3821,31 @@ mod tests {
         assert_eq!(next_reentry_green_count(second, false), 0);
         assert_eq!(first_full_candle_start_after(307, 300), 600);
         assert_eq!(first_full_candle_start_after(600, 300), 600);
+    }
+
+    #[test]
+    fn cost_basis_exit_uses_immediate_one_tranche_reset() {
+        assert_eq!(
+            reentry_kind_for_exit(Some("heikin_ashi_cost_basis_guard"), 1.0, 0.98),
+            ReentryKind::CostBasisReset { reclaim_price: 1.0 }
+        );
+        assert_eq!(
+            reentry_kind_for_exit(Some("heikin_ashi_cost_basis_guard"), 1.0, 1.20),
+            ReentryKind::CostBasisReset {
+                reclaim_price: 1.20
+            }
+        );
+        assert_eq!(
+            reentry_kind_for_exit(Some("heikin_ashi_5m_red_close"), 1.0, 1.20),
+            ReentryKind::Mature
+        );
+        assert_eq!(
+            ReentryKind::CostBasisReset { reclaim_price: 1.0 }
+                .and_then_cost_basis_reset_available(false, 1.35),
+            ReentryKind::FreshHighReset {
+                reclaim_price: 1.35
+            }
+        );
     }
 
     #[test]

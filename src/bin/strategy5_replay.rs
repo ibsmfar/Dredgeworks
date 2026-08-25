@@ -51,22 +51,14 @@ struct ReplayMethod {
     name: &'static str,
     entry_confirmation_seconds: u64,
     min_entry_mcap_usd: f64,
-    probe_fraction: f64,
     rearm_delay_seconds: u64,
-    exhaustion_confirmation_seconds: u64,
-    negative_confirmation_seconds: u64,
-    staged_runner: bool,
 }
 
 const REPLAY_METHOD: ReplayMethod = ReplayMethod {
     name: "current_live_strategy",
-    entry_confirmation_seconds: 75,
+    entry_confirmation_seconds: 15,
     min_entry_mcap_usd: 150_000.0,
-    probe_fraction: 1.0,
     rearm_delay_seconds: 120,
-    exhaustion_confirmation_seconds: 90,
-    negative_confirmation_seconds: 3,
-    staged_runner: false,
 };
 
 #[derive(Clone, Debug, Deserialize)]
@@ -286,27 +278,9 @@ fn run_replay_method(
     // its protective market-cap ceiling.
     config.max_entry_mcap_usd = f64::MAX;
     config.max_candidate_mcap_usd = f64::MAX;
-    config.probe_fraction = method.probe_fraction;
     config.notional_usd = 50.0;
-    config.scalp_use_entire_balance = false;
-    config.compound_portfolio_after_probe = false;
-    config.compound_scale_requires_entry_gate = false;
-    config.compound_scale_liquidity_fraction = 0.01;
-    config.probe_scale_trigger_pct = 20.0;
-    // Keep the live configuration value so internal corpus sweeps exercise
-    // the same throttle timing that a live paper run would use.
-    config.exit_exhaustion_confirmation =
-        Duration::from_secs(method.exhaustion_confirmation_seconds);
-    config.exit_negative_confirmation = Duration::from_secs(method.negative_confirmation_seconds);
-    if method.staged_runner {
-        config.runner_scaleout_trigger_pct = 100.0;
-        config.runner_scaleout_fraction = 0.50;
-        config.runner_exhaustion_confirmation = Duration::from_secs(90);
-    } else {
-        config.runner_scaleout_trigger_pct = 0.0;
-    }
     let config_description = format!(
-        "strategy5_replay method={} mint={} pool={} start={} end={} entry_confirmation_seconds={} min_entry_mcap_usd={} max_entry_mcap_usd=unbounded hard_stop_loss_pct={} fixed_notional_usd=50 probe_fraction={} compound_portfolio_after_probe=false recurrent_rearming=true rearm_delay_seconds={} exhaustion_confirmation_seconds={} negative_confirmation_seconds={} staged_runner={} config={config:#?}",
+        "strategy5_replay method={} mint={} pool={} start={} end={} entry_confirmation_seconds={} min_entry_mcap_usd={} max_entry_mcap_usd=unbounded fixed_notional_usd=50 same_campaign_ha_reentry=true rearm_delay_seconds={} config={config:#?}",
         method.name,
         args.mint,
         pool.address,
@@ -314,12 +288,7 @@ fn run_replay_method(
         format_edt(args.end),
         method.entry_confirmation_seconds,
         method.min_entry_mcap_usd,
-        config.hard_stop_loss_pct,
-        method.probe_fraction,
         method.rearm_delay_seconds,
-        method.exhaustion_confirmation_seconds,
-        method.negative_confirmation_seconds,
-        method.staged_runner,
     );
     let storage = Storage::open(
         &config.database_path,
@@ -365,8 +334,7 @@ fn run_replay_method(
         let activation_qualifies = replay_activation_qualifies(&activation_events, &config);
         if !active && !activation_qualifies {
             let started_at = *lull_started_at.get_or_insert(observed_at);
-            let lull_seconds = (config.rearm_lull_pulses as u64)
-                .saturating_mul(config.poll_interval.as_secs().max(1));
+            let lull_seconds = method.rearm_delay_seconds;
             if observed_at.signed_duration_since(started_at).num_seconds() >= lull_seconds as i64 {
                 lull_observed = true;
             }
@@ -1076,14 +1044,7 @@ fn print_report(
         params![run_id],
         |row| row.get(0),
     )?;
-    println!(
-        "staged_runner: {} (scale_outs={scale_outs})",
-        if method.staged_runner {
-            "enabled"
-        } else {
-            "disabled"
-        }
-    );
+    println!("staged_runner: disabled (scale_outs={scale_outs})",);
     println!(
         "recurrent_rearms: {rearm_attempts} (fresh-flow proxy; delay={}s)",
         method.rearm_delay_seconds
