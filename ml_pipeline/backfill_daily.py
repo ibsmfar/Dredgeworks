@@ -9,9 +9,11 @@ Days are processed newest-first and use half-open local calendar intervals:
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
+import os
+import ssl
 import sqlite3
-import subprocess
 import sys
 import threading
 import time
@@ -84,11 +86,46 @@ def default_start_date(timezone_name: str) -> date:
 
 class RpcClient:
     def __init__(self, api_key: str, timeout: float, retries: int) -> None:
-        self.url = f"https://mainnet.helius-rpc.com/?api-key={urllib.parse.quote(api_key)}"
+        self.host = "mainnet.helius-rpc.com"
+        self.path = f"/?api-key={urllib.parse.quote(api_key)}"
         self.timeout = timeout
         self.retries = retries
         self._ids = 0
         self._lock = threading.Lock()
+        self._connections = threading.local()
+        self._ssl_context = self._create_ssl_context()
+
+    @staticmethod
+    def _create_ssl_context() -> ssl.SSLContext:
+        candidates = [
+            os.environ.get("SSL_CERT_FILE"),
+            ssl.get_default_verify_paths().cafile,
+            "/etc/ssl/cert.pem",
+            "/opt/homebrew/etc/openssl@3/cert.pem",
+        ]
+        for candidate in candidates:
+            if candidate and Path(candidate).is_file():
+                return ssl.create_default_context(cafile=candidate)
+        return ssl.create_default_context()
+
+    def _connection(self) -> http.client.HTTPSConnection:
+        connection = getattr(self._connections, "connection", None)
+        if connection is None:
+            connection = http.client.HTTPSConnection(
+                self.host,
+                timeout=self.timeout,
+                context=self._ssl_context,
+            )
+            self._connections.connection = connection
+        return connection
+
+    def _drop_connection(self) -> None:
+        connection = getattr(self._connections, "connection", None)
+        if connection is not None:
+            try:
+                connection.close()
+            finally:
+                self._connections.connection = None
 
     def call(self, method: str, params: list[Any]) -> Any:
         with self._lock:
@@ -96,35 +133,52 @@ class RpcClient:
             request_id = self._ids
         payload = json.dumps(
             {"jsonrpc": "2.0", "id": f"ml-backfill-{request_id}", "method": method, "params": params}
-        )
+        ).encode()
         for attempt in range(self.retries + 1):
-            result = subprocess.run(
-                [
-                    "curl",
-                    "--fail-with-body",
-                    "--silent",
-                    "--show-error",
-                    "--max-time",
-                    str(self.timeout),
-                    "--header",
-                    "Content-Type: application/json",
-                    "--data-binary",
-                    "@-",
-                    self.url,
-                ],
-                input=payload,
-                capture_output=True,
-                text=True,
-            )
-            if result.returncode == 0:
-                body = json.loads(result.stdout)
+            try:
+                connection = self._connection()
+                connection.request(
+                    "POST",
+                    self.path,
+                    body=payload,
+                    headers={"Content-Type": "application/json"},
+                )
+                response = connection.getresponse()
+                status = response.status
+                raw_body = response.read()
+            except (OSError, TimeoutError, http.client.HTTPException) as exc:
+                self._drop_connection()
+                if attempt >= self.retries:
+                    raise RuntimeError(f"RPC transport failure: {exc}") from exc
+                time.sleep(min(2**attempt, 16))
+                continue
+
+            if status == 200:
+                try:
+                    body = json.loads(raw_body)
+                except json.JSONDecodeError:
+                    self._drop_connection()
+                    if attempt >= self.retries:
+                        raise RuntimeError("RPC returned malformed JSON")
+                    time.sleep(min(2**attempt, 16))
+                    continue
                 if body.get("error"):
-                    raise RuntimeError(f"RPC error: {body['error']}")
+                    error = body["error"]
+                    error_text = json.dumps(error, sort_keys=True)
+                    retryable_rpc = any(
+                        marker in error_text.lower()
+                        for marker in ("429", "rate limit", "timeout", "temporarily unavailable")
+                    )
+                    if not retryable_rpc or attempt >= self.retries:
+                        raise RuntimeError(f"RPC error: {error}")
+                    time.sleep(min(2**attempt, 16))
+                    continue
                 return body.get("result")
-            detail = (result.stdout + result.stderr).strip()
-            retryable = "429" in detail or "HTTP 5" in detail or result.returncode == 28
+            detail = raw_body.decode(errors="replace").strip()
+            retryable = status == 429 or status >= 500
             if not retryable or attempt >= self.retries:
-                raise RuntimeError(detail or f"curl failed with exit code {result.returncode}")
+                raise RuntimeError(f"RPC HTTP {status}: {detail}".rstrip())
+            self._drop_connection()
             time.sleep(min(2**attempt, 16))
         raise RuntimeError("RPC retry loop exhausted")
 
@@ -502,13 +556,21 @@ def scan_pool_activity(
         conn.close()
 
 
-def graduates_for_day(conn: sqlite3.Connection, window: DayWindow, max_pools: int | None) -> list[sqlite3.Row]:
+def graduates_for_day(
+    conn: sqlite3.Connection,
+    window: DayWindow,
+    max_pools: int | None,
+    incomplete_only: bool = False,
+) -> list[sqlite3.Row]:
     sql = """
-        SELECT mint, pool, migrated_epoch FROM graduated_mints
-        WHERE migrated_epoch >= ? AND migrated_epoch < ?
-        ORDER BY migrated_epoch ASC
+        SELECT g.mint, g.pool, g.migrated_epoch FROM graduated_mints g
+        LEFT JOIN pool_activity_scans s ON s.mint=g.mint
+        WHERE g.migrated_epoch >= ? AND g.migrated_epoch < ?
     """
     params: list[Any] = [window.start_epoch, window.end_epoch_exclusive]
+    if incomplete_only:
+        sql += " AND (s.status IS NULL OR s.status != 'complete')"
+    sql += " ORDER BY g.migrated_epoch ASC"
     if max_pools is not None:
         sql += " LIMIT ?"
         params.append(max_pools)
@@ -659,8 +721,8 @@ def main() -> int:
     rpc = RpcClient(api_key, args.timeout, args.retries)
     scan_upper_epoch = int(datetime.now(UTC).timestamp())
 
-    for window in windows:
-        if "migrations" in phases:
+    if "migrations" in phases:
+        for window in windows:
             try:
                 fetch_migrations_for_day(
                     conn,
@@ -680,18 +742,27 @@ def main() -> int:
                         (str(exc), window.local_date.isoformat(), window.timezone_name),
                     )
                 raise
-        if "activity" not in phases:
-            continue
-        day_row = conn.execute(
-            "SELECT migration_status FROM daily_backfills WHERE local_date=? AND timezone_name=?",
-            (window.local_date.isoformat(), window.timezone_name),
-        ).fetchone()
-        if day_row["migration_status"] != "complete":
-            print(f"skip activity for {window.local_date}: migration scan is incomplete", file=sys.stderr)
-            continue
-        graduates = graduates_for_day(conn, window, args.max_pools)
+    if "activity" in phases:
+        targets: list[tuple[DayWindow, sqlite3.Row]] = []
+        failed_by_day: dict[DayWindow, int] = defaultdict(int)
+        for window in windows:
+            day_row = conn.execute(
+                "SELECT migration_status FROM daily_backfills WHERE local_date=? AND timezone_name=?",
+                (window.local_date.isoformat(), window.timezone_name),
+            ).fetchone()
+            if day_row["migration_status"] != "complete":
+                print(f"skip activity for {window.local_date}: migration scan is incomplete", file=sys.stderr)
+                continue
+            graduates = graduates_for_day(
+                conn,
+                window,
+                args.max_pools,
+                incomplete_only=args.resume_deferred,
+            )
+            targets.extend((window, row) for row in graduates)
+
         with ThreadPoolExecutor(max_workers=args.workers) as executor:
-            futures = [
+            futures = {
                 executor.submit(
                     scan_pool_activity,
                     args.ml_db,
@@ -704,15 +775,15 @@ def main() -> int:
                     args.signature_page_limit,
                     args.max_signature_pages_per_pool,
                     args.resume_deferred,
-                )
-                for row in graduates
-            ]
-            failed_pools = 0
+                ): window
+                for window, row in targets
+            }
             for future in as_completed(futures):
+                window = futures[future]
                 try:
                     result = future.result()
                 except Exception as exc:
-                    failed_pools += 1
+                    failed_by_day[window] += 1
                     print(
                         json.dumps(
                             {
@@ -727,12 +798,14 @@ def main() -> int:
                     )
                     continue
                 print(json.dumps({"day": window.local_date.isoformat(), "phase": "activity", **result}), flush=True)
-        update_day_activity_summary(conn, window)
-        if failed_pools:
-            print(
-                f"{window.local_date}: {failed_pools} pool scan(s) failed; rerun resumes only incomplete pools",
-                file=sys.stderr,
-            )
+        for window in windows:
+            update_day_activity_summary(conn, window)
+            if failed_by_day[window]:
+                print(
+                    f"{window.local_date}: {failed_by_day[window]} pool scan(s) failed; "
+                    "rerun resumes only incomplete pools",
+                    file=sys.stderr,
+                )
 
     rows = conn.execute(
         """

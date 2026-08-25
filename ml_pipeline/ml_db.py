@@ -148,6 +148,101 @@ CREATE INDEX IF NOT EXISTS activity_campaigns_mint_time_idx
 
 CREATE INDEX IF NOT EXISTS activity_campaigns_peak_idx
     ON activity_campaigns (peak_bucket_transactions, transaction_count);
+
+CREATE TABLE IF NOT EXISTS enrichment_windows (
+    id                      INTEGER PRIMARY KEY AUTOINCREMENT,
+    policy_version          TEXT NOT NULL,
+    mint                    TEXT NOT NULL,
+    pool                    TEXT NOT NULL,
+    campaign_ordinal        INTEGER,
+    trigger_epoch           INTEGER NOT NULL,
+    start_epoch             INTEGER NOT NULL,
+    end_epoch_exclusive     INTEGER NOT NULL,
+    decision_eligible_epoch INTEGER NOT NULL,
+    selection_reason        TEXT NOT NULL,
+    estimated_transactions  INTEGER NOT NULL,
+    max_transactions        INTEGER NOT NULL,
+    priority                INTEGER NOT NULL DEFAULT 0,
+    status                  TEXT NOT NULL DEFAULT 'planned',
+    created_at_utc          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+    updated_at_utc          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+    UNIQUE (policy_version, mint, trigger_epoch),
+    CHECK (start_epoch < end_epoch_exclusive),
+    CHECK (decision_eligible_epoch >= start_epoch),
+    CHECK (decision_eligible_epoch < end_epoch_exclusive),
+    CHECK (max_transactions > 0),
+    FOREIGN KEY (mint) REFERENCES graduated_mints(mint)
+);
+
+CREATE INDEX IF NOT EXISTS enrichment_windows_status_idx
+    ON enrichment_windows (policy_version, status, priority DESC, trigger_epoch);
+
+CREATE INDEX IF NOT EXISTS enrichment_windows_mint_time_idx
+    ON enrichment_windows (mint, start_epoch, end_epoch_exclusive);
+
+CREATE TABLE IF NOT EXISTS enrichment_window_scans (
+    window_id               INTEGER PRIMARY KEY,
+    pagination_token        TEXT,
+    pages                   INTEGER NOT NULL DEFAULT 0,
+    transactions_fetched    INTEGER NOT NULL DEFAULT 0,
+    decoded_swaps           INTEGER NOT NULL DEFAULT 0,
+    rpc_credits             INTEGER NOT NULL DEFAULT 0,
+    status                  TEXT NOT NULL DEFAULT 'pending',
+    last_error              TEXT,
+    started_at_utc          TEXT,
+    completed_at_utc        TEXT,
+    updated_at_utc          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+    FOREIGN KEY (window_id) REFERENCES enrichment_windows(id)
+);
+
+CREATE TABLE IF NOT EXISTS exact_transactions (
+    signature               TEXT PRIMARY KEY,
+    mint                    TEXT NOT NULL,
+    pool                    TEXT NOT NULL,
+    block_time              INTEGER NOT NULL,
+    slot                    INTEGER NOT NULL,
+    succeeded               INTEGER NOT NULL,
+    raw_codec               TEXT NOT NULL,
+    raw_bytes               INTEGER NOT NULL,
+    compressed_bytes        INTEGER NOT NULL,
+    raw_blob                BLOB NOT NULL,
+    fetched_at_utc          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+    FOREIGN KEY (mint) REFERENCES graduated_mints(mint)
+);
+
+CREATE INDEX IF NOT EXISTS exact_transactions_mint_time_idx
+    ON exact_transactions (mint, block_time, slot);
+
+CREATE TABLE IF NOT EXISTS enrichment_window_transactions (
+    window_id               INTEGER NOT NULL,
+    signature               TEXT NOT NULL,
+    PRIMARY KEY (window_id, signature),
+    FOREIGN KEY (window_id) REFERENCES enrichment_windows(id),
+    FOREIGN KEY (signature) REFERENCES exact_transactions(signature)
+);
+
+CREATE TABLE IF NOT EXISTS exact_swaps (
+    signature               TEXT NOT NULL,
+    mint                    TEXT NOT NULL,
+    pool                    TEXT NOT NULL,
+    block_time              INTEGER NOT NULL,
+    slot                    INTEGER NOT NULL,
+    side                    TEXT NOT NULL,
+    token_amount            REAL NOT NULL,
+    quote_mint              TEXT NOT NULL,
+    quote_amount            REAL NOT NULL,
+    execution_price_quote   REAL NOT NULL,
+    pool_price_quote        REAL,
+    trader                  TEXT,
+    decoder_version         TEXT NOT NULL,
+    PRIMARY KEY (signature, mint, decoder_version),
+    CHECK (side IN ('buy', 'sell')),
+    FOREIGN KEY (signature) REFERENCES exact_transactions(signature),
+    FOREIGN KEY (mint) REFERENCES graduated_mints(mint)
+);
+
+CREATE INDEX IF NOT EXISTS exact_swaps_mint_time_idx
+    ON exact_swaps (mint, block_time, slot);
 """
 
 

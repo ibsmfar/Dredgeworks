@@ -1,5 +1,186 @@
 # ML data pipeline
 
+## End-to-end approach
+
+The objective is a causal, rolling model of post-graduation price trajectory.
+At every observation time, the model may use the history available at that
+instant and must estimate what is likely to happen next. It is not a one-time
+"good coin / bad coin" classifier, and it does not assume that a handcrafted
+entry or exit branch remains stable as the strategy changes.
+
+### 1. Define the historical universe
+
+- Include every Pump.fun coin that completed migration from the bonding curve.
+- Do not select coins by eventual market cap, profitability, survival, or
+  whether Jupiter surfaced them.
+- Retain rugs, low-ceiling launches, quiet failures, ordinary launches,
+  runners, and later reactivation campaigns. These are all necessary examples.
+- Store this work separately from live Strategy 4/5 and replay databases.
+
+### 2. Build a cheap lifetime activity map
+
+- Page through each migrated pool's signatures once.
+- Store five-minute transaction counts and slot bounds, not full parsed
+  transactions.
+- Skip calendar-time dead zones naturally: no transaction means no stored
+  activity bucket.
+- Checkpoint every pool so interrupted or deferred work resumes from the exact
+  cursor and historical upper boundary.
+
+This coarse pass finds when activity existed without spending parsed-transaction
+credits on every dead coin and every inactive hour.
+
+### 3. Cluster activity into campaigns
+
+- Split on hard inactivity gaps.
+- Also split when a quiet valley is followed by material reacceleration.
+- Preserve the algorithm version so campaign definitions can be regenerated and
+  compared without corrupting older results.
+- Treat the initial post-migration move and later resurgences as separate
+  campaigns of the same coin.
+
+### 4. Validate collection and campaign boundaries
+
+Run local, read-only validation before expensive enrichment:
+
+- Every requested day exists and reports completed migration/activity phases.
+- Every graduate has one pool and the expected scan state.
+- No duplicate pool ownership, orphaned records, pool mismatches, invalid scan
+  bounds, or buckets outside the scan range.
+- Campaign ordinals and time ranges are valid and non-overlapping.
+- Stored campaign counts reconcile with their underlying activity buckets.
+- Long, sparse, extremely active, and unusually close campaign boundaries are
+  reported as bounded inspection samples.
+
+The validator does not call Helius and does not mutate the database:
+
+```bash
+python3 ml_pipeline/validate_campaigns.py \
+  --start-date 2026-08-22 \
+  --days 10 \
+  --output data/ml_universe/validation_aug13_aug22.json
+```
+
+Only explicitly selected follow-up investigations should spend RPC credits.
+
+### 5. Decode exact campaign transactions
+
+- Decode every campaign under one consistent policy; do not enrich only known
+  winners or visually interesting coins.
+- Begin five minutes before the coarse campaign start. This pre-roll captures
+  the final quiet bucket and the true onset of acceleration despite the coarse
+  five-minute boundary.
+- Stop after the campaign's activity terminates, with a small bounded post-roll
+  if required for outcome measurement.
+- Jump over the dead gap to the next campaign rather than decoding empty time.
+- Store raw decoded swaps compactly so features can be regenerated without
+  paying Helius again.
+
+Implementation is deliberately split into planning and execution:
+
+```bash
+# Zero-credit preview. Reads the coarse five-minute activity map only.
+python3 ml_pipeline/plan_enrichment_windows.py \
+  --start-date 2026-08-24 --days 1
+
+# Persist the versioned plan, still with zero network/RPC usage.
+python3 ml_pipeline/plan_enrichment_windows.py \
+  --start-date 2026-08-24 --days 1 --write-plan
+
+# Zero-credit fetch preview for the stored plan.
+python3 ml_pipeline/decode_enrichment_windows.py \
+  --policy-version causal_enrichment_v1
+
+# Actual fetching requires both --execute and an explicit hard credit bound.
+python3 ml_pipeline/decode_enrichment_windows.py \
+  --policy-version causal_enrichment_v1 \
+  --workers 4 --max-rpc-credits 10000 --execute
+```
+
+The planner always opens a bounded launch window. A later window opens only
+when a completed coarse bucket would have causally revealed renewed activity.
+Its preceding five minutes are stored as context, while
+`decision_eligible_epoch` marks the point at which a simulated live model may
+act. Overlapping windows are merged, transaction caps are explicit, and the
+same policy is applied to every graduate rather than known winners.
+
+The executor pages exact Helius transactions in ascending time order, stores
+compressed raw JSON, derives normalized pool-balance swaps, and checkpoints
+after every page. It is idempotent and resumable. Transactions which cannot be
+normalized remain in `exact_transactions`, allowing decode coverage and
+unsupported cases to be audited instead of silently disappearing.
+
+New tables:
+
+- `enrichment_windows`: causal selection, pre-roll boundary, action boundary,
+  estimated volume, and hard transaction budget.
+- `enrichment_window_scans`: cursor, credit, retry, and completion state.
+- `exact_transactions`: compressed raw transaction source of truth.
+- `enrichment_window_transactions`: overlap-safe window membership.
+- `exact_swaps`: normalized buy/sell flow in the pool quote asset.
+
+### 6. Construct causal rolling observations
+
+At each time slice, compute features using only transactions at or before that
+time. Candidate feature families include:
+
+- price, market cap, liquidity, returns, drawdowns, and distance from highs;
+- buy/sell volume, net flow, buy share, and acceleration over several windows;
+- transaction, buyer, seller, and net-buyer counts;
+- wallet/batch concentration and initial/remaining bundled-supply estimates;
+- 1m/5m Heikin Ashi state and candle structure;
+- campaign age, time since migration, prior-campaign context, and activity
+  regime.
+
+Future data must never enter an observation row.
+
+### 7. Define trajectory targets
+
+Targets describe concrete future paths over several horizons rather than a
+vague profitable-coin label: future upside/downside, ordering of barriers,
+continuation versus churn, rug/collapse risk, and time to those outcomes. Exact
+targets are versioned separately from raw observations so they can change
+without re-fetching transactions.
+
+### 8. Train and evaluate chronologically
+
+- Use walk-forward splits: train on earlier days and evaluate on later unseen
+  days.
+- Never randomly mix future campaigns into the training history.
+- Evaluate action outcomes such as fund, wait, reject, hold, and exit—not merely
+  classifier accuracy.
+- Track runner-MFE capture, average/total loss, drawdown, calibration, turnover,
+  and simulated portfolio growth across winners and the much larger loser set.
+
+### 9. Integrate decisions without discarding safety
+
+- ML supplies dynamic probabilities and trade-action decisions.
+- Deterministic code retains accounting, position limits, execution mechanics,
+  and narrowly defined catastrophic safeguards.
+- Existing handcrafted indicators remain available as model inputs; they should
+  not simultaneously act as an overlapping maze of decision guards.
+
+### 10. Keep discovery separate from trajectory prediction
+
+- Graduation monitoring provides complete new-pair coverage.
+- Jupiter, Fomo-router activity, and other radars can surface attention and old
+  resurgences.
+- Jupiter is an input, not ground truth for the tradable universe.
+- Historical Jupiter/Fomo discovery timestamps generally cannot be reconstructed
+  exactly. Do not claim that the trajectory model measures missed-discovery
+  performance unless the wake-up source and timestamp were actually recorded.
+
+### Cost discipline
+
+1. Migrations and signature-only activity maps are the inexpensive exploration
+   layer.
+2. Campaign clustering and structural validation are local and cost zero Helius
+   credits.
+3. Exact transaction decoding is the expensive layer and runs only over
+   campaign windows plus bounded pre/post-roll.
+4. Raw decoded data is retained until feature generation and auditability are
+   secure; derived artifacts may be regenerated or compressed later.
+
 Purpose: build the Strategy 4/5 ML training universe without touching live paper
 trading state.
 

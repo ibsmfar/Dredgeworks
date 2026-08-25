@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""Fetch, compress, and normalize exact transactions for planned windows.
+
+Safety defaults:
+
+* Without ``--execute`` this performs no network calls or database writes.
+* Execution requires an explicit positive ``--max-rpc-credits``.
+* Progress is checkpointed after every page and can be resumed idempotently.
+* Worker count is bounded and one process-wide credit budget gates requests.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sqlite3
+import threading
+import zlib
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from backfill_daily import RpcClient
+from ml_db import connect
+from probe_pump_migrations_helius import get_api_key
+
+
+DEFAULT_DB = Path("data/ml_universe/universe.sqlite")
+DECODER_VERSION = "pool_balance_delta_v1"
+WSOL_MINT = "So11111111111111111111111111111111111111112"
+MAX_WORKERS = 8
+PAGE_LIMIT = 1_000
+UTC = timezone.utc
+DB_WRITE_LOCK = threading.Lock()
+
+
+@dataclass(frozen=True)
+class PlannedWindow:
+    id: int
+    mint: str
+    pool: str
+    quote_mint: str
+    start_epoch: int
+    end_epoch_exclusive: int
+    max_transactions: int
+    priority: int
+    pagination_token: str | None
+    transactions_fetched: int
+
+
+@dataclass(frozen=True)
+class Swap:
+    signature: str
+    mint: str
+    pool: str
+    block_time: int
+    slot: int
+    side: str
+    token_amount: float
+    quote_mint: str
+    quote_amount: float
+    execution_price_quote: float
+    pool_price_quote: float | None
+    trader: str | None
+
+
+class CreditBudget:
+    def __init__(self, maximum: int) -> None:
+        self.maximum = maximum
+        self.reserved = 0
+        self.spent = 0
+        self._lock = threading.Lock()
+
+    def reserve(self, amount: int) -> bool:
+        with self._lock:
+            if self.spent + self.reserved + amount > self.maximum:
+                return False
+            self.reserved += amount
+            return True
+
+    def settle(self, reserved: int, actual: int) -> None:
+        with self._lock:
+            self.reserved -= reserved
+            self.spent += actual
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ml-db", type=Path, default=DEFAULT_DB)
+    parser.add_argument("--policy-version", required=True)
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--max-windows", type=int)
+    parser.add_argument("--max-rpc-credits", type=int)
+    parser.add_argument("--timeout", type=float, default=30.0)
+    parser.add_argument("--retries", type=int, default=5)
+    parser.add_argument("--execute", action="store_true")
+    return parser.parse_args()
+
+
+def amount(balance: dict[str, Any]) -> float | None:
+    token = balance.get("uiTokenAmount") or {}
+    text = token.get("uiAmountString")
+    if text is not None:
+        try:
+            return float(text)
+        except (TypeError, ValueError):
+            return None
+    raw = token.get("amount")
+    decimals = token.get("decimals")
+    try:
+        return int(raw) / (10 ** int(decimals))
+    except (TypeError, ValueError):
+        return None
+
+
+def account_keys(transaction: dict[str, Any]) -> list[str]:
+    keys: list[str] = []
+    raw_keys = (
+        transaction.get("transaction", {}).get("message", {}).get("accountKeys") or []
+    )
+    for key in raw_keys:
+        value = key if isinstance(key, str) else key.get("pubkey")
+        if value:
+            keys.append(str(value))
+    loaded = transaction.get("meta", {}).get("loadedAddresses") or {}
+    keys.extend(str(value) for value in loaded.get("writable") or [])
+    keys.extend(str(value) for value in loaded.get("readonly") or [])
+    return keys
+
+
+def signer_keys(transaction: dict[str, Any]) -> set[str]:
+    result: set[str] = set()
+    for key in transaction.get("transaction", {}).get("message", {}).get("accountKeys") or []:
+        if isinstance(key, dict) and key.get("signer") and key.get("pubkey"):
+            result.add(str(key["pubkey"]))
+    if not result:
+        keys = account_keys(transaction)
+        if keys:
+            result.add(keys[0])
+    return result
+
+
+def token_deltas(transaction: dict[str, Any], mint: str) -> list[dict[str, Any]]:
+    keys = account_keys(transaction)
+    combined: dict[tuple[int, str | None], list[float]] = {}
+    for field, side in (("preTokenBalances", 0), ("postTokenBalances", 1)):
+        for row in transaction.get("meta", {}).get(field) or []:
+            if row.get("mint") != mint:
+                continue
+            index = row.get("accountIndex")
+            value = amount(row)
+            if index is None or value is None:
+                continue
+            owner = row.get("owner")
+            key = (int(index), str(owner) if owner else None)
+            combined.setdefault(key, [0.0, 0.0])[side] = value
+    result = []
+    for (index, owner), (pre, post) in combined.items():
+        result.append(
+            {
+                "index": index,
+                "address": keys[index] if index < len(keys) else None,
+                "owner": owner,
+                "pre": pre,
+                "post": post,
+                "delta": post - pre,
+            }
+        )
+    return result
+
+
+def choose_pool_leg(
+    rows: Sequence[dict[str, Any]], pool: str, signers: set[str]
+) -> dict[str, Any] | None:
+    changed = [row for row in rows if abs(float(row["delta"])) > 1e-15]
+    direct = [row for row in changed if row["owner"] == pool or row["address"] == pool]
+    if direct:
+        return max(direct, key=lambda row: abs(float(row["delta"])))
+    non_signer = [row for row in changed if row["owner"] not in signers]
+    return max(non_signer or changed, key=lambda row: abs(float(row["delta"])), default=None)
+
+
+def choose_quote_leg(
+    rows: Sequence[dict[str, Any]], token_leg: dict[str, Any], signers: set[str]
+) -> dict[str, Any] | None:
+    opposite = [
+        row
+        for row in rows
+        if float(row["delta"]) * float(token_leg["delta"]) < 0
+        and abs(float(row["delta"])) > 1e-15
+    ]
+    same_owner = [row for row in opposite if row["owner"] == token_leg["owner"]]
+    non_signer = [row for row in opposite if row["owner"] not in signers]
+    candidates = same_owner or non_signer or opposite
+    return max(candidates, key=lambda row: abs(float(row["delta"])), default=None)
+
+
+def transaction_signature(transaction: dict[str, Any]) -> str | None:
+    signatures = transaction.get("transaction", {}).get("signatures") or []
+    return str(signatures[0]) if signatures else transaction.get("signature")
+
+
+def trader_from_deltas(
+    transaction: dict[str, Any], mint: str, token_pool_delta: float, pool_owner: str | None
+) -> str | None:
+    desired_positive = token_pool_delta < 0
+    candidates = [
+        row
+        for row in token_deltas(transaction, mint)
+        if row["owner"] != pool_owner
+        and ((float(row["delta"]) > 0) == desired_positive)
+    ]
+    if candidates:
+        row = max(candidates, key=lambda value: abs(float(value["delta"])))
+        return row["owner"] or row["address"]
+    signers = signer_keys(transaction)
+    return sorted(signers)[0] if signers else None
+
+
+def decode_swap(
+    transaction: dict[str, Any], mint: str, pool: str, quote_mint: str
+) -> Swap | None:
+    signature = transaction_signature(transaction)
+    block_time = transaction.get("blockTime")
+    if not signature or block_time is None or transaction.get("meta", {}).get("err") is not None:
+        return None
+    signers = signer_keys(transaction)
+    token_leg = choose_pool_leg(token_deltas(transaction, mint), pool, signers)
+    if token_leg is None:
+        return None
+    quote_leg = choose_quote_leg(token_deltas(transaction, quote_mint), token_leg, signers)
+    if quote_leg is None:
+        return None
+    token_delta = float(token_leg["delta"])
+    quote_delta = float(quote_leg["delta"])
+    buy = token_delta < 0 and quote_delta > 0
+    sell = token_delta > 0 and quote_delta < 0
+    if not (buy or sell):
+        return None
+    token_amount = abs(token_delta)
+    quote_amount = abs(quote_delta)
+    if token_amount <= 0 or quote_amount <= 0:
+        return None
+    post_token = float(token_leg["post"])
+    post_quote = float(quote_leg["post"])
+    pool_price = post_quote / post_token if post_token > 0 and post_quote > 0 else None
+    return Swap(
+        signature=str(signature),
+        mint=mint,
+        pool=pool,
+        block_time=int(block_time),
+        slot=int(transaction.get("slot") or 0),
+        side="buy" if buy else "sell",
+        token_amount=token_amount,
+        quote_mint=quote_mint,
+        quote_amount=quote_amount,
+        execution_price_quote=quote_amount / token_amount,
+        pool_price_quote=pool_price,
+        trader=trader_from_deltas(transaction, mint, token_delta, token_leg["owner"]),
+    )
+
+
+def compress_transaction(transaction: dict[str, Any]) -> tuple[bytes, int]:
+    raw = json.dumps(transaction, separators=(",", ":"), sort_keys=True).encode()
+    return zlib.compress(raw, level=6), len(raw)
+
+
+def load_windows(conn: sqlite3.Connection, policy_version: str, limit: int | None) -> list[PlannedWindow]:
+    sql = """
+        SELECT w.id, w.mint, w.pool, COALESCE(g.quote_mint, ?) AS quote_mint,
+               w.start_epoch, w.end_epoch_exclusive, w.max_transactions, w.priority,
+               s.pagination_token, COALESCE(s.transactions_fetched, 0) AS transactions_fetched
+        FROM enrichment_windows w
+        JOIN graduated_mints g ON g.mint=w.mint
+        LEFT JOIN enrichment_window_scans s ON s.window_id=w.id
+        WHERE w.policy_version=?
+          AND COALESCE(s.status, 'pending') IN ('pending', 'running', 'retry')
+        ORDER BY w.priority DESC, w.trigger_epoch, w.id
+    """
+    params: list[Any] = [WSOL_MINT, policy_version]
+    if limit is not None:
+        sql += " LIMIT ?"
+        params.append(limit)
+    return [PlannedWindow(**dict(row)) for row in conn.execute(sql, params)]
+
+
+def initialize_scan(conn: sqlite3.Connection, window_id: int) -> None:
+    with conn:
+        conn.execute(
+            """
+            INSERT INTO enrichment_window_scans (window_id, status)
+            VALUES (?, 'pending') ON CONFLICT(window_id) DO NOTHING
+            """,
+            (window_id,),
+        )
+
+
+def store_page(
+    db_path: Path,
+    window: PlannedWindow,
+    transactions: Sequence[dict[str, Any]],
+    swaps: Sequence[Swap],
+    pagination_token: str | None,
+    credits: int,
+    complete: bool,
+    budget_limited: bool,
+) -> None:
+    conn = connect(db_path)
+    now = datetime.now(UTC).isoformat()
+    swap_by_signature = {row.signature: row for row in swaps}
+    with DB_WRITE_LOCK, conn:
+        for transaction in transactions:
+            signature = transaction_signature(transaction)
+            block_time = transaction.get("blockTime")
+            if not signature or block_time is None:
+                continue
+            blob, raw_size = compress_transaction(transaction)
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO exact_transactions (
+                    signature, mint, pool, block_time, slot, succeeded,
+                    raw_codec, raw_bytes, compressed_bytes, raw_blob
+                ) VALUES (?, ?, ?, ?, ?, ?, 'zlib-json-v1', ?, ?, ?)
+                """,
+                (
+                    signature,
+                    window.mint,
+                    window.pool,
+                    int(block_time),
+                    int(transaction.get("slot") or 0),
+                    int(transaction.get("meta", {}).get("err") is None),
+                    raw_size,
+                    len(blob),
+                    sqlite3.Binary(blob),
+                ),
+            )
+            conn.execute(
+                "INSERT OR IGNORE INTO enrichment_window_transactions (window_id, signature) VALUES (?, ?)",
+                (window.id, signature),
+            )
+            swap = swap_by_signature.get(str(signature))
+            if swap:
+                conn.execute(
+                    """
+                    INSERT OR REPLACE INTO exact_swaps (
+                        signature, mint, pool, block_time, slot, side,
+                        token_amount, quote_mint, quote_amount,
+                        execution_price_quote, pool_price_quote, trader, decoder_version
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        swap.signature, swap.mint, swap.pool, swap.block_time, swap.slot,
+                        swap.side, swap.token_amount, swap.quote_mint, swap.quote_amount,
+                        swap.execution_price_quote, swap.pool_price_quote, swap.trader,
+                        DECODER_VERSION,
+                    ),
+                )
+        status = "complete_budget" if budget_limited else ("complete" if complete else "running")
+        conn.execute(
+            """
+            UPDATE enrichment_window_scans SET
+                pagination_token=?, pages=pages+1,
+                transactions_fetched=transactions_fetched+?,
+                decoded_swaps=decoded_swaps+?, rpc_credits=rpc_credits+?,
+                status=?, started_at_utc=COALESCE(started_at_utc, ?),
+                completed_at_utc=CASE WHEN ? THEN ? ELSE completed_at_utc END,
+                last_error=NULL,
+                updated_at_utc=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+            WHERE window_id=?
+            """,
+            (
+                pagination_token,
+                len(transactions),
+                len(swaps),
+                credits,
+                status,
+                now,
+                int(complete or budget_limited),
+                now,
+                window.id,
+            ),
+        )
+        conn.execute(
+            "UPDATE enrichment_windows SET status=?, updated_at_utc=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?",
+            (status, window.id),
+        )
+    conn.close()
+
+
+def mark_error(db_path: Path, window_id: int, error: str) -> None:
+    conn = connect(db_path)
+    with DB_WRITE_LOCK, conn:
+        conn.execute(
+            """
+            UPDATE enrichment_window_scans SET status='retry', last_error=?,
+                updated_at_utc=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+            WHERE window_id=?
+            """,
+            (error[:2_000], window_id),
+        )
+        conn.execute("UPDATE enrichment_windows SET status='retry' WHERE id=?", (window_id,))
+    conn.close()
+
+
+def fetch_window(
+    db_path: Path,
+    rpc: RpcClient,
+    window: PlannedWindow,
+    budget: CreditBudget,
+) -> dict[str, Any]:
+    conn = connect(db_path)
+    initialize_scan(conn, window.id)
+    conn.close()
+    token = window.pagination_token
+    fetched = window.transactions_fetched
+    total_swaps = 0
+    pages = 0
+    try:
+        while fetched < window.max_transactions:
+            limit = min(PAGE_LIMIT, window.max_transactions - fetched)
+            reservation = math.ceil(max(1, limit) / 100) * 10
+            if not budget.reserve(reservation):
+                return {"window_id": window.id, "status": "global_budget", "transactions": fetched}
+            options: dict[str, Any] = {
+                "transactionDetails": "full",
+                "sortOrder": "asc",
+                "limit": limit,
+                "commitment": "finalized",
+                "encoding": "jsonParsed",
+                "maxSupportedTransactionVersion": 0,
+                "filters": {
+                    "blockTime": {
+                        "gte": window.start_epoch,
+                        "lt": window.end_epoch_exclusive,
+                    },
+                    "status": "succeeded",
+                    "tokenTransfer": {"mint": window.mint},
+                },
+            }
+            if token:
+                options["paginationToken"] = token
+            try:
+                result = rpc.call("getTransactionsForAddress", [window.pool, options]) or {}
+            except Exception:
+                budget.settle(reservation, reservation)
+                raise
+            transactions = result.get("data") or []
+            next_token = result.get("paginationToken") if transactions else None
+            actual_credits = math.ceil(max(1, len(transactions)) / 100) * 10
+            budget.settle(reservation, actual_credits)
+            swaps = [
+                swap
+                for transaction in transactions
+                if (swap := decode_swap(
+                    transaction, window.mint, window.pool, window.quote_mint
+                )) is not None
+            ]
+            fetched += len(transactions)
+            total_swaps += len(swaps)
+            pages += 1
+            hit_window_cap = fetched >= window.max_transactions and bool(next_token)
+            complete = next_token is None
+            store_page(
+                db_path,
+                window,
+                transactions,
+                swaps,
+                next_token,
+                actual_credits,
+                complete,
+                hit_window_cap,
+            )
+            token = next_token
+            if complete or hit_window_cap:
+                return {
+                    "window_id": window.id,
+                    "status": "complete_budget" if hit_window_cap else "complete",
+                    "transactions": fetched,
+                    "swaps": total_swaps,
+                    "pages": pages,
+                }
+        return {"window_id": window.id, "status": "complete_budget", "transactions": fetched}
+    except Exception as exc:
+        mark_error(db_path, window.id, str(exc))
+        return {"window_id": window.id, "status": "retry", "error": str(exc)}
+
+
+def dry_run_summary(windows: Sequence[PlannedWindow], policy_version: str) -> dict[str, Any]:
+    remaining = [max(0, row.max_transactions - row.transactions_fetched) for row in windows]
+    return {
+        "policy_version": policy_version,
+        "windows_ready": len(windows),
+        "bounded_remaining_transactions": sum(remaining),
+        "worst_case_rpc_credits": sum(math.ceil(value / 100) * 10 for value in remaining),
+        "execute": False,
+        "helius_credits_spent": 0,
+    }
+
+
+def main() -> int:
+    args = parse_args()
+    if not 1 <= args.workers <= MAX_WORKERS:
+        raise SystemExit(f"workers must be between 1 and {MAX_WORKERS}")
+    conn = connect(args.ml_db)
+    windows = load_windows(conn, args.policy_version, args.max_windows)
+    conn.close()
+    if not args.execute:
+        print(json.dumps(dry_run_summary(windows, args.policy_version), sort_keys=True))
+        return 0
+    if args.max_rpc_credits is None or args.max_rpc_credits <= 0:
+        raise SystemExit("--execute requires a positive --max-rpc-credits safety bound")
+    if not windows:
+        print(json.dumps({"windows": 0, "status": "nothing_to_do", "credits": 0}))
+        return 0
+
+    rpc = RpcClient(get_api_key(), timeout=args.timeout, retries=args.retries)
+    budget = CreditBudget(args.max_rpc_credits)
+    results: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        futures = [executor.submit(fetch_window, args.ml_db, rpc, row, budget) for row in windows]
+        for future in as_completed(futures):
+            result = future.result()
+            results.append(result)
+            print(json.dumps(result, sort_keys=True), flush=True)
+    summary = {
+        "policy_version": args.policy_version,
+        "windows_attempted": len(results),
+        "status_counts": {
+            status: sum(row.get("status") == status for row in results)
+            for status in sorted({str(row.get("status")) for row in results})
+        },
+        "transactions_fetched": sum(int(row.get("transactions", 0)) for row in results),
+        "decoded_swaps": sum(int(row.get("swaps", 0)) for row in results),
+        "rpc_credits_spent": budget.spent,
+        "rpc_credit_limit": budget.maximum,
+    }
+    print(json.dumps(summary, sort_keys=True))
+    return int(any(row.get("status") == "retry" for row in results))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

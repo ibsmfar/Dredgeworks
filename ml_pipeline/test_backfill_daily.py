@@ -9,9 +9,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from backfill_daily import (
+    DayWindow,
     aggregate_signature_page,
     day_window,
     descending_dates,
+    graduates_for_day,
     scan_pool_activity,
 )
 from ml_db import connect
@@ -73,6 +75,25 @@ class DailyBackfillTests(unittest.TestCase):
             self.assertIn("daily_backfills", names)
             self.assertIn("pool_activity_scans", names)
             self.assertIn("pool_activity_buckets", names)
+
+    def test_resume_selects_only_incomplete_pools(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "universe.sqlite"
+            self._seed_graduate(db_path, "complete-mint", "complete-pool")
+            self._seed_graduate(db_path, "pending-mint", "pending-pool")
+            conn = connect(db_path)
+            with conn:
+                conn.execute(
+                    """
+                    INSERT INTO pool_activity_scans (
+                        mint, pool, migrated_epoch, scan_upper_epoch, status
+                    ) VALUES ('complete-mint', 'complete-pool', 800, 1400, 'complete')
+                    """
+                )
+            window = DayWindow(date(1970, 1, 1), "UTC", 0, 1_000)
+            rows = graduates_for_day(conn, window, None, incomplete_only=True)
+            self.assertEqual([row["mint"] for row in rows], ["pending-mint"])
+            conn.close()
 
     def test_deferred_scan_resumes_to_same_result_as_uninterrupted_scan(self) -> None:
         class FakeRpc:

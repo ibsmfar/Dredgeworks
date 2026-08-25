@@ -29,6 +29,8 @@ from typing import Any
 PUMP_FUN_PROGRAM_ID = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
 PUMP_MIGRATION_ACCOUNT = "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg"
 MIGRATION_EVENT_DISCRIMINATOR = bytes([189, 233, 93, 185, 92, 148, 234, 148])
+MIGRATE_INSTRUCTION_DISCRIMINATOR = bytes([155, 234, 231, 146, 236, 158, 162, 30])
+MIGRATE_V2_INSTRUCTION_DISCRIMINATOR = bytes([187, 203, 18, 31, 206, 237, 254, 41])
 BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 
@@ -63,6 +65,14 @@ def b58encode(raw: bytes) -> str:
         else:
             break
     return "1" * pad + (out or "")
+
+
+def b58decode(value: str) -> bytes:
+    n = 0
+    for char in value:
+        n = n * 58 + BASE58_ALPHABET.index(char)
+    raw = n.to_bytes((n.bit_length() + 7) // 8, "big") if n else b""
+    return b"\x00" * (len(value) - len(value.lstrip("1"))) + raw
 
 
 def get_api_key() -> str | None:
@@ -215,42 +225,83 @@ def tx_signature(tx: dict[str, Any]) -> str:
     )
 
 
+def iter_all_instructions(tx: dict[str, Any]) -> Iterable[dict[str, Any]]:
+    """Yield top-level and CPI instructions from a full JSON transaction."""
+    message = tx.get("transaction", {}).get("message", {})
+    yield from message.get("instructions") or []
+    for group in tx.get("meta", {}).get("innerInstructions") or []:
+        yield from group.get("instructions") or []
+
+
+def resolve_instruction_accounts(ix: dict[str, Any], keys: list[str]) -> list[str]:
+    resolved: list[str] = []
+    for account in ix.get("accounts") or []:
+        if isinstance(account, int):
+            if account >= len(keys):
+                return []
+            resolved.append(keys[account])
+        elif isinstance(account, str):
+            resolved.append(account)
+        elif isinstance(account, dict) and isinstance(account.get("pubkey"), str):
+            resolved.append(account["pubkey"])
+        else:
+            return []
+    return resolved
+
+
+def instruction_program_id(ix: dict[str, Any], keys: list[str]) -> str | None:
+    if isinstance(ix.get("programId"), str):
+        return ix["programId"]
+    program_idx = ix.get("programIdIndex")
+    if isinstance(program_idx, int) and program_idx < len(keys):
+        return keys[program_idx]
+    return None
+
+
 def decode_migrate_instructions_from_tx(tx: dict[str, Any]) -> list[MigrationEvent]:
-    """Decode Pump.fun MigrateV2 instructions directly.
+    """Decode Pump.fun Migrate/MigrateV2 at any invocation depth.
 
     The migration event log is not always emitted in the Pump.fun logs we see via
-    Helius history. The narrow migration account captures the actual migration
-    instruction. MigrateV2 and the older Migrate layout place the pool at
-    different account positions, so handle both explicitly.
+    Helius history. Routers may also invoke Pump through CPI, so inspect both the
+    message and meta.innerInstructions. Identify instruction versions from their
+    Anchor discriminators rather than global log text.
     """
+    if tx.get("meta", {}).get("err") is not None:
+        return []
     keys = resolved_account_keys(tx)
     if not keys:
         return []
-    logs = "\n".join(tx.get("meta", {}).get("logMessages") or [])
     events: list[MigrationEvent] = []
-    for ix in tx.get("transaction", {}).get("message", {}).get("instructions") or []:
-        program_idx = ix.get("programIdIndex")
-        accounts = ix.get("accounts") or []
-        if program_idx is None or program_idx >= len(keys):
+    seen: set[tuple[str, str]] = set()
+    for ix in iter_all_instructions(tx):
+        if instruction_program_id(ix, keys) != PUMP_FUN_PROGRAM_ID:
             continue
-        if keys[program_idx] != PUMP_FUN_PROGRAM_ID:
-            continue
-        if len(accounts) <= 10:
-            continue
-        if "Bonding curve already migrated" in logs:
-            continue
-        is_v2 = "Instruction: MigrateV2" in logs
-        is_v1 = "Instruction: Migrate" in logs and not is_v2
-        if not is_v2 and not is_v1:
+        data = ix.get("data")
+        if not isinstance(data, str):
             continue
         try:
-            mint = keys[accounts[2]]
-            pool = keys[accounts[10 if is_v2 else 9]]
-            quote_mint = keys[accounts[3 if is_v2 else 14]]
-            bonding_curve = keys[accounts[4]]
-            user = keys[accounts[7 if is_v2 else 5]]
+            discriminator = b58decode(data)[:8]
+        except ValueError:
+            continue
+        accounts = resolve_instruction_accounts(ix, keys)
+        if discriminator == MIGRATE_V2_INSTRUCTION_DISCRIMINATOR:
+            layout = {"mint": 2, "quote": 3, "bonding": 4, "user": 7, "pool": 10}
+        elif discriminator == MIGRATE_INSTRUCTION_DISCRIMINATOR:
+            layout = {"mint": 2, "quote": 14, "bonding": 3, "user": 5, "pool": 9}
+        else:
+            continue
+        try:
+            mint = accounts[layout["mint"]]
+            pool = accounts[layout["pool"]]
+            quote_mint = accounts[layout["quote"]]
+            bonding_curve = accounts[layout["bonding"]]
+            user = accounts[layout["user"]]
         except IndexError:
             continue
+        identity = (mint, pool)
+        if identity in seen:
+            continue
+        seen.add(identity)
         events.append(
             MigrationEvent(
                 signature=tx_signature(tx),
