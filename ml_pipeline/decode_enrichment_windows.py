@@ -13,26 +13,32 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sqlite3
 import threading
 import zlib
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from backfill_daily import RpcClient
+from backfill_daily import RpcClient, day_window, descending_dates
 from ml_db import connect
 from probe_pump_migrations_helius import get_api_key
 
 
 DEFAULT_DB = Path("data/ml_universe/universe.sqlite")
-DECODER_VERSION = "pool_balance_delta_v1"
+DECODER_VERSION = "pool_balance_delta_v2_native_sol_normalized"
 WSOL_MINT = "So11111111111111111111111111111111111111112"
-MAX_WORKERS = 8
-PAGE_LIMIT = 1_000
+NATIVE_SOL_SENTINEL = "11111111111111111111111111111111"
+# Business-plan historical backfills are network-bound. Keep a generous CLI
+# ceiling so separate coin/window streams can overlap while each window still
+# paginates causally in order.
+MAX_WORKERS = 128
+# Helius permits at most 100 records when transactionDetails="full" and bills
+# getTransactionsForAddress per request, regardless of the number returned.
+PAGE_LIMIT = 100
+RPC_CREDITS_PER_REQUEST = 50
 UTC = timezone.utc
 DB_WRITE_LOCK = threading.Lock()
 
@@ -45,10 +51,11 @@ class PlannedWindow:
     quote_mint: str
     start_epoch: int
     end_epoch_exclusive: int
-    max_transactions: int
+    estimated_transactions: int
     priority: int
     pagination_token: str | None
     transactions_fetched: int
+    pages: int
 
 
 @dataclass(frozen=True)
@@ -68,31 +75,56 @@ class Swap:
 
 
 class CreditBudget:
-    def __init__(self, maximum: int) -> None:
+    def __init__(self, maximum: int | None) -> None:
         self.maximum = maximum
-        self.reserved = 0
         self.spent = 0
         self._lock = threading.Lock()
+        self._thread = threading.local()
 
-    def reserve(self, amount: int) -> bool:
-        with self._lock:
-            if self.spent + self.reserved + amount > self.maximum:
-                return False
-            self.reserved += amount
-            return True
+    def begin_request_group(self) -> None:
+        self._thread.group_credits = 0
 
-    def settle(self, reserved: int, actual: int) -> None:
+    def charge_attempt(self) -> None:
         with self._lock:
-            self.reserved -= reserved
-            self.spent += actual
+            if (
+                self.maximum is not None
+                and self.spent + RPC_CREDITS_PER_REQUEST > self.maximum
+            ):
+                raise RpcCreditBudgetExceeded
+            self.spent += RPC_CREDITS_PER_REQUEST
+        self._thread.group_credits = (
+            int(getattr(self._thread, "group_credits", 0)) + RPC_CREDITS_PER_REQUEST
+        )
+
+    def end_request_group(self) -> int:
+        value = int(getattr(self._thread, "group_credits", 0))
+        self._thread.group_credits = 0
+        return value
+
+
+class RpcCreditBudgetExceeded(RuntimeError):
+    pass
+
+
+def normalize_quote_mint(quote_mint: str) -> str:
+    """Map the discovery-layer native-SOL sentinel to its token-balance mint."""
+    return WSOL_MINT if quote_mint == NATIVE_SOL_SENTINEL else quote_mint
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ml-db", type=Path, default=DEFAULT_DB)
     parser.add_argument("--policy-version", required=True)
+    parser.add_argument("--start-date", type=date.fromisoformat)
+    parser.add_argument("--days", type=int, default=1)
+    parser.add_argument("--timezone", default="America/Toronto")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--max-windows", type=int)
+    parser.add_argument(
+        "--window-id",
+        type=int,
+        help="Restrict the run to one exact enrichment window (pilot/debug use).",
+    )
     parser.add_argument("--max-rpc-credits", type=int)
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--retries", type=int, default=5)
@@ -223,27 +255,43 @@ def trader_from_deltas(
 def decode_swap(
     transaction: dict[str, Any], mint: str, pool: str, quote_mint: str
 ) -> Swap | None:
+    return decode_swap_with_reason(transaction, mint, pool, quote_mint)[0]
+
+
+def decode_swap_with_reason(
+    transaction: dict[str, Any], mint: str, pool: str, quote_mint: str
+) -> tuple[Swap | None, str]:
+    # Upstream discovery represents native SOL pools with the System Program
+    # sentinel.  PumpSwap settles those legs through wrapped-SOL token
+    # accounts, so token-balance decoding must use the canonical WSOL mint.
+    # Keep this normalization at the decoder boundary so historical and live
+    # callers cannot accidentally diverge.
+    quote_mint = normalize_quote_mint(quote_mint)
     signature = transaction_signature(transaction)
     block_time = transaction.get("blockTime")
-    if not signature or block_time is None or transaction.get("meta", {}).get("err") is not None:
-        return None
+    if not signature:
+        return None, "missing_signature"
+    if block_time is None:
+        return None, "missing_block_time"
+    if transaction.get("meta", {}).get("err") is not None:
+        return None, "failed_transaction"
     signers = signer_keys(transaction)
     token_leg = choose_pool_leg(token_deltas(transaction, mint), pool, signers)
     if token_leg is None:
-        return None
+        return None, "missing_token_pool_leg"
     quote_leg = choose_quote_leg(token_deltas(transaction, quote_mint), token_leg, signers)
     if quote_leg is None:
-        return None
+        return None, "missing_quote_pool_leg"
     token_delta = float(token_leg["delta"])
     quote_delta = float(quote_leg["delta"])
     buy = token_delta < 0 and quote_delta > 0
     sell = token_delta > 0 and quote_delta < 0
     if not (buy or sell):
-        return None
+        return None, "non_swap_flow"
     token_amount = abs(token_delta)
     quote_amount = abs(quote_delta)
     if token_amount <= 0 or quote_amount <= 0:
-        return None
+        return None, "nonpositive_swap_amount"
     post_token = float(token_leg["post"])
     post_quote = float(quote_leg["post"])
     pool_price = post_quote / post_token if post_token > 0 and post_quote > 0 else None
@@ -260,7 +308,7 @@ def decode_swap(
         execution_price_quote=quote_amount / token_amount,
         pool_price_quote=pool_price,
         trader=trader_from_deltas(transaction, mint, token_delta, token_leg["owner"]),
-    )
+    ), "decoded_swap"
 
 
 def compress_transaction(transaction: dict[str, Any]) -> tuple[bytes, int]:
@@ -268,19 +316,37 @@ def compress_transaction(transaction: dict[str, Any]) -> tuple[bytes, int]:
     return zlib.compress(raw, level=6), len(raw)
 
 
-def load_windows(conn: sqlite3.Connection, policy_version: str, limit: int | None) -> list[PlannedWindow]:
+def load_windows(
+    conn: sqlite3.Connection,
+    policy_version: str,
+    limit: int | None,
+    migration_start_epoch: int | None = None,
+    migration_end_epoch_exclusive: int | None = None,
+    window_id: int | None = None,
+) -> list[PlannedWindow]:
     sql = """
         SELECT w.id, w.mint, w.pool, COALESCE(g.quote_mint, ?) AS quote_mint,
-               w.start_epoch, w.end_epoch_exclusive, w.max_transactions, w.priority,
-               s.pagination_token, COALESCE(s.transactions_fetched, 0) AS transactions_fetched
+               w.start_epoch, w.end_epoch_exclusive, w.estimated_transactions,
+               w.priority,
+               s.pagination_token, COALESCE(s.transactions_fetched, 0) AS transactions_fetched,
+               COALESCE(s.pages, 0) AS pages
         FROM enrichment_windows w
         JOIN graduated_mints g ON g.mint=w.mint
         LEFT JOIN enrichment_window_scans s ON s.window_id=w.id
         WHERE w.policy_version=?
-          AND COALESCE(s.status, 'pending') IN ('pending', 'running', 'retry')
-        ORDER BY w.priority DESC, w.trigger_epoch, w.id
+          AND COALESCE(s.status, 'pending') IN ('pending', 'running', 'retry', 'complete_budget')
     """
     params: list[Any] = [WSOL_MINT, policy_version]
+    if migration_start_epoch is not None:
+        sql += " AND g.migrated_epoch>=?"
+        params.append(migration_start_epoch)
+    if migration_end_epoch_exclusive is not None:
+        sql += " AND g.migrated_epoch<?"
+        params.append(migration_end_epoch_exclusive)
+    if window_id is not None:
+        sql += " AND w.id=?"
+        params.append(window_id)
+    sql += " ORDER BY w.priority DESC, w.trigger_epoch, w.id"
     if limit is not None:
         sql += " LIMIT ?"
         params.append(limit)
@@ -298,15 +364,31 @@ def initialize_scan(conn: sqlite3.Connection, window_id: int) -> None:
         )
 
 
+def prior_pagination_tokens(conn: sqlite3.Connection, window_id: int) -> set[str]:
+    """Return every persisted token so a resumed scan cannot enter a token loop."""
+    result: set[str] = set()
+    for row in conn.execute(
+        """
+        SELECT request_token, response_token
+        FROM enrichment_window_pages WHERE window_id=?
+        """,
+        (window_id,),
+    ):
+        result.update(str(value) for value in row if value)
+    return result
+
+
 def store_page(
     db_path: Path,
     window: PlannedWindow,
     transactions: Sequence[dict[str, Any]],
     swaps: Sequence[Swap],
+    decode_reasons: dict[str, str],
+    page_ordinal: int,
+    request_token: str | None,
     pagination_token: str | None,
     credits: int,
     complete: bool,
-    budget_limited: bool,
 ) -> None:
     conn = connect(db_path)
     now = datetime.now(UTC).isoformat()
@@ -316,14 +398,14 @@ def store_page(
             signature = transaction_signature(transaction)
             block_time = transaction.get("blockTime")
             if not signature or block_time is None:
-                continue
+                raise RuntimeError("validated transaction lost signature/blockTime before storage")
             blob, raw_size = compress_transaction(transaction)
             conn.execute(
                 """
                 INSERT OR IGNORE INTO exact_transactions (
-                    signature, mint, pool, block_time, slot, succeeded,
+                    signature, mint, pool, block_time, slot, transaction_index, succeeded,
                     raw_codec, raw_bytes, compressed_bytes, raw_blob
-                ) VALUES (?, ?, ?, ?, ?, ?, 'zlib-json-v1', ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 'zlib-json-v1', ?, ?, ?)
                 """,
                 (
                     signature,
@@ -331,15 +413,44 @@ def store_page(
                     window.pool,
                     int(block_time),
                     int(transaction.get("slot") or 0),
+                    (
+                        int(transaction["transactionIndex"])
+                        if transaction.get("transactionIndex") is not None
+                        else -1
+                    ),
                     int(transaction.get("meta", {}).get("err") is None),
                     raw_size,
                     len(blob),
                     sqlite3.Binary(blob),
                 ),
             )
-            conn.execute(
+            membership = conn.execute(
                 "INSERT OR IGNORE INTO enrichment_window_transactions (window_id, signature) VALUES (?, ?)",
                 (window.id, signature),
+            )
+            if membership.rowcount != 1:
+                raise RuntimeError(
+                    f"duplicate signature {signature} encountered across pages for window {window.id}"
+                )
+            reason = decode_reasons[str(signature)]
+            audit_status = (
+                "decoded_swap"
+                if reason == "decoded_swap"
+                else ("not_swap" if reason == "non_swap_flow" else "unsupported")
+            )
+            conn.execute(
+                """
+                INSERT OR REPLACE INTO exact_transaction_decode_audits (
+                    signature, mint, decoder_version, status, reason
+                ) VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    signature,
+                    window.mint,
+                    DECODER_VERSION,
+                    audit_status,
+                    reason,
+                ),
             )
             swap = swap_by_signature.get(str(signature))
             if swap:
@@ -358,7 +469,26 @@ def store_page(
                         DECODER_VERSION,
                     ),
                 )
-        status = "complete_budget" if budget_limited else ("complete" if complete else "running")
+        block_times = [int(row["blockTime"]) for row in transactions]
+        conn.execute(
+            """
+            INSERT INTO enrichment_window_pages (
+                window_id, page_ordinal, request_token, response_token,
+                transactions_received, first_block_time, last_block_time, rpc_credits
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                window.id,
+                page_ordinal,
+                request_token,
+                pagination_token,
+                len(transactions),
+                min(block_times) if block_times else None,
+                max(block_times) if block_times else None,
+                credits,
+            ),
+        )
+        status = "complete" if complete else "running"
         conn.execute(
             """
             UPDATE enrichment_window_scans SET
@@ -378,7 +508,7 @@ def store_page(
                 credits,
                 status,
                 now,
-                int(complete or budget_limited),
+                int(complete),
                 now,
                 window.id,
             ),
@@ -413,17 +543,17 @@ def fetch_window(
 ) -> dict[str, Any]:
     conn = connect(db_path)
     initialize_scan(conn, window.id)
+    seen_tokens = prior_pagination_tokens(conn, window.id)
     conn.close()
     token = window.pagination_token
     fetched = window.transactions_fetched
     total_swaps = 0
     pages = 0
+    if token:
+        seen_tokens.add(token)
     try:
-        while fetched < window.max_transactions:
-            limit = min(PAGE_LIMIT, window.max_transactions - fetched)
-            reservation = math.ceil(max(1, limit) / 100) * 10
-            if not budget.reserve(reservation):
-                return {"window_id": window.id, "status": "global_budget", "transactions": fetched}
+        while True:
+            limit = PAGE_LIMIT
             options: dict[str, Any] = {
                 "transactionDetails": "full",
                 "sortOrder": "asc",
@@ -442,59 +572,113 @@ def fetch_window(
             }
             if token:
                 options["paginationToken"] = token
+            budget.begin_request_group()
             try:
                 result = rpc.call("getTransactionsForAddress", [window.pool, options]) or {}
+            except RpcCreditBudgetExceeded:
+                budget.end_request_group()
+                return {"window_id": window.id, "status": "global_budget", "transactions": fetched}
             except Exception:
-                budget.settle(reservation, reservation)
+                budget.end_request_group()
                 raise
+            actual_credits = budget.end_request_group()
+            if not isinstance(result, dict):
+                raise RuntimeError("RPC result is not an object")
             transactions = result.get("data") or []
-            next_token = result.get("paginationToken") if transactions else None
-            actual_credits = math.ceil(max(1, len(transactions)) / 100) * 10
-            budget.settle(reservation, actual_credits)
-            swaps = [
-                swap
-                for transaction in transactions
-                if (swap := decode_swap(
+            if not isinstance(transactions, list):
+                raise RuntimeError("RPC data is not a transaction list")
+            if len(transactions) > limit:
+                raise RuntimeError(
+                    f"RPC returned {len(transactions)} transactions for limit {limit}"
+                )
+            next_token = result.get("paginationToken")
+            if not transactions and next_token:
+                raise RuntimeError("RPC returned an empty page with a continuation token")
+            if next_token and next_token in seen_tokens:
+                raise RuntimeError("RPC repeated a pagination token")
+            signatures: list[str] = []
+            order_keys: list[tuple[int, int, int]] = []
+            for transaction in transactions:
+                signature = transaction_signature(transaction)
+                block_time = transaction.get("blockTime")
+                if not signature or block_time is None:
+                    raise RuntimeError("RPC returned a transaction without signature/blockTime")
+                block_time = int(block_time)
+                if not window.start_epoch <= block_time < window.end_epoch_exclusive:
+                    raise RuntimeError(
+                        f"transaction {signature} blockTime {block_time} outside window"
+                    )
+                signatures.append(str(signature))
+                order_keys.append(
+                    (
+                        block_time,
+                        int(transaction.get("slot") or 0),
+                        (
+                            int(transaction["transactionIndex"])
+                            if transaction.get("transactionIndex") is not None
+                            else -1
+                        ),
+                    )
+                )
+            if len(signatures) != len(set(signatures)):
+                raise RuntimeError("RPC returned duplicate signatures within one page")
+            if order_keys != sorted(order_keys):
+                raise RuntimeError("RPC ascending page is not ordered causally")
+            swaps: list[Swap] = []
+            decode_reasons: dict[str, str] = {}
+            for transaction in transactions:
+                swap, reason = decode_swap_with_reason(
                     transaction, window.mint, window.pool, window.quote_mint
-                )) is not None
-            ]
+                )
+                signature = str(transaction_signature(transaction))
+                decode_reasons[signature] = reason
+                if swap is not None:
+                    swaps.append(swap)
             fetched += len(transactions)
             total_swaps += len(swaps)
             pages += 1
-            hit_window_cap = fetched >= window.max_transactions and bool(next_token)
             complete = next_token is None
             store_page(
                 db_path,
                 window,
                 transactions,
                 swaps,
+                decode_reasons,
+                window.pages + pages - 1,
+                token,
                 next_token,
                 actual_credits,
                 complete,
-                hit_window_cap,
             )
             token = next_token
-            if complete or hit_window_cap:
+            if token:
+                seen_tokens.add(token)
+            if complete:
                 return {
                     "window_id": window.id,
-                    "status": "complete_budget" if hit_window_cap else "complete",
+                    "status": "complete",
                     "transactions": fetched,
                     "swaps": total_swaps,
                     "pages": pages,
                 }
-        return {"window_id": window.id, "status": "complete_budget", "transactions": fetched}
     except Exception as exc:
         mark_error(db_path, window.id, str(exc))
         return {"window_id": window.id, "status": "retry", "error": str(exc)}
 
 
 def dry_run_summary(windows: Sequence[PlannedWindow], policy_version: str) -> dict[str, Any]:
-    remaining = [max(0, row.max_transactions - row.transactions_fetched) for row in windows]
+    remaining = [max(0, row.estimated_transactions - row.transactions_fetched) for row in windows]
+    remaining_requests = sum(
+        (value + PAGE_LIMIT - 1) // PAGE_LIMIT for value in remaining if value > 0
+    )
     return {
         "policy_version": policy_version,
         "windows_ready": len(windows),
-        "bounded_remaining_transactions": sum(remaining),
-        "worst_case_rpc_credits": sum(math.ceil(value / 100) * 10 for value in remaining),
+        "estimated_remaining_transactions": sum(remaining),
+        "estimated_rpc_requests": remaining_requests,
+        "rpc_credits_per_request": RPC_CREDITS_PER_REQUEST,
+        "estimated_rpc_credits": remaining_requests * RPC_CREDITS_PER_REQUEST,
+        "window_transaction_caps_enforced": False,
         "execute": False,
         "helius_credits_spent": 0,
     }
@@ -504,8 +688,26 @@ def main() -> int:
     args = parse_args()
     if not 1 <= args.workers <= MAX_WORKERS:
         raise SystemExit(f"workers must be between 1 and {MAX_WORKERS}")
+    if args.days <= 0:
+        raise SystemExit("--days must be positive")
+    migration_start_epoch: int | None = None
+    migration_end_epoch_exclusive: int | None = None
+    if args.start_date:
+        ranges = [
+            day_window(value, args.timezone)
+            for value in descending_dates(args.start_date, args.days)
+        ]
+        migration_start_epoch = min(row.start_epoch for row in ranges)
+        migration_end_epoch_exclusive = max(row.end_epoch_exclusive for row in ranges)
     conn = connect(args.ml_db)
-    windows = load_windows(conn, args.policy_version, args.max_windows)
+    windows = load_windows(
+        conn,
+        args.policy_version,
+        args.max_windows,
+        migration_start_epoch,
+        migration_end_epoch_exclusive,
+        args.window_id,
+    )
     conn.close()
     if not args.execute:
         print(json.dumps(dry_run_summary(windows, args.policy_version), sort_keys=True))
@@ -516,8 +718,18 @@ def main() -> int:
         print(json.dumps({"windows": 0, "status": "nothing_to_do", "credits": 0}))
         return 0
 
-    rpc = RpcClient(get_api_key(), timeout=args.timeout, retries=args.retries)
     budget = CreditBudget(args.max_rpc_credits)
+    api_key = get_api_key()
+    if not api_key:
+        raise SystemExit(
+            "HELIUS_API_KEY, HELIUS_RPC_URL, SOLANA_RPC_URL, or SOLANA_WSS_URL is required"
+        )
+    rpc = RpcClient(
+        api_key,
+        timeout=args.timeout,
+        retries=args.retries,
+        before_request=budget.charge_attempt,
+    )
     results: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = [executor.submit(fetch_window, args.ml_db, rpc, row, budget) for row in windows]
@@ -538,7 +750,8 @@ def main() -> int:
         "rpc_credit_limit": budget.maximum,
     }
     print(json.dumps(summary, sort_keys=True))
-    return int(any(row.get("status") == "retry" for row in results))
+    accepted = {"complete"}
+    return int(any(row.get("status") not in accepted for row in results))
 
 
 if __name__ == "__main__":

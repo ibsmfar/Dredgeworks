@@ -1,0 +1,8 @@
+# Dedicated research-model runtime. Exact resolved versions are recorded in each
+# model report so an experiment can be reproduced without coupling it to the
+# transaction-collection environment.
+joblib>=1.4,<2
+lightgbm>=4.5,<5
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+zstandard>=0.23,<1

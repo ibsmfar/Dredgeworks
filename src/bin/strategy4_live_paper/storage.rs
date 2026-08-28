@@ -1150,6 +1150,7 @@ mod fingerprint_tests {
             bundled_tokens: 370_000_000.0,
             bundled_transactions: 2,
             bundled_buyers: 3,
+            bundle_sequence_complete: true,
             buys: Vec::new(),
             early_window_seconds: 120,
             early_window_observed_seconds: 120,
@@ -1164,6 +1165,7 @@ mod fingerprint_tests {
             early_accounts_checked: 10,
             early_accounts_truncated: false,
             early_buyers: Vec::new(),
+            remaining_balances_refreshed: true,
             runtime_ms: 450,
         };
         storage

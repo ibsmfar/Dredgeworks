@@ -1,0 +1,25 @@
+[package]
+name = "ml-live-stream-collector"
+version = "0.1.0"
+edition = "2021"
+description = "Schema-compatible Helius LaserStream ingestion for the ML corpus"
+
+[dependencies]
+anyhow = "1"
+anchor-lang = "=1.1.2"
+base64 = "0.22"
+bs58 = "0.5"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dotenvy = "0.15"
+futures-util = "0.3"
+flate2 = "1"
+helius-laserstream = "0.6.3"
+pump-rust-client = { version = "=0.1.10", default-features = false }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+tempfile = "3"

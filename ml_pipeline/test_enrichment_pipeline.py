@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,18 +11,121 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from decode_enrichment_windows import CreditBudget, decode_swap
+from decode_enrichment_windows import (
+    CreditBudget,
+    PlannedWindow,
+    RpcCreditBudgetExceeded,
+    decode_swap,
+    decode_swap_with_reason,
+    fetch_window,
+    initialize_scan,
+    normalize_quote_mint,
+    store_page,
+)
 from ml_db import connect
-from plan_enrichment_windows import Bucket, Policy, plan_mint
+from plan_enrichment_windows import (
+    Bucket,
+    Policy,
+    plan_information_mint,
+    plan_mint,
+    selected_as_stable_control,
+)
 
 
 MINT = "Mint111111111111111111111111111111111111111"
 POOL = "Pool111111111111111111111111111111111111111"
 TRADER = "Trader1111111111111111111111111111111111111"
 WSOL = "So11111111111111111111111111111111111111112"
+NATIVE_SOL_SENTINEL = "11111111111111111111111111111111"
 
 
 class EnrichmentPlannerTests(unittest.TestCase):
+    def test_v4_keeps_launch_but_not_hours_of_dead_grind(self) -> None:
+        policy = Policy(
+            information_sampling=True,
+            stable_control_fraction=0.0,
+            expansion_continuation_fraction=1.0,
+        )
+        buckets = [
+            Bucket(1_000, 200), Bucket(1_300, 180),
+            Bucket(1_600, 180), Bucket(1_900, 80), Bucket(2_200, 20),
+        ] + [Bucket(2_500 + offset * 300, 3) for offset in range(20)]
+        windows = plan_information_mint(MINT, POOL, 1_000, buckets, [], policy)
+        self.assertEqual(windows[0].start_epoch, 1_000)
+        # The deceleration and five-minute outcome tail are retained, but the
+        # subsequent multi-hour three-transaction grind is not.
+        self.assertLessEqual(windows[-1].end_epoch_exclusive, 3_100)
+        self.assertLess(windows[-1].end_epoch_exclusive, buckets[-1].epoch)
+        self.assertIn("information_deceleration", windows[-1].selection_reason)
+
+    def test_v4_reopens_after_a_hard_gap_with_causal_preroll(self) -> None:
+        policy = Policy(information_sampling=True, stable_control_fraction=0.0)
+        buckets = [Bucket(1_000, 100), Bucket(1_300, 10), Bucket(5_000, 120)]
+        windows = plan_information_mint(MINT, POOL, 1_000, buckets, [], policy)
+        self.assertEqual(len(windows), 2)
+        reopened = windows[1]
+        self.assertEqual(reopened.start_epoch, 4_700)
+        self.assertEqual(reopened.trigger_epoch, 5_300)
+        self.assertEqual(reopened.decision_eligible_epoch, 5_300)
+        self.assertEqual(reopened.end_epoch_exclusive, 5_600)
+        self.assertEqual(reopened.selection_reason, "information_hard_gap_reactivation")
+
+    def test_v4_stable_controls_are_deterministic_and_outcome_independent(self) -> None:
+        first = [
+            selected_as_stable_control(MINT, 1_000 + index * 300, 0.10)
+            for index in range(1_000)
+        ]
+        second = [
+            selected_as_stable_control(MINT, 1_000 + index * 300, 0.10)
+            for index in range(1_000)
+        ]
+        self.assertEqual(first, second)
+        self.assertGreater(sum(first), 60)
+        self.assertLess(sum(first), 140)
+
+    def test_v4_post_trigger_data_is_never_marked_decision_eligible(self) -> None:
+        policy = Policy(information_sampling=True, stable_control_fraction=0.0)
+        buckets = [Bucket(1_000, 100), Bucket(1_300, 100), Bucket(4_000, 200)]
+        windows = plan_information_mint(MINT, POOL, 1_000, buckets, [], policy)
+        reopened = windows[-1]
+        self.assertLess(reopened.start_epoch, reopened.decision_eligible_epoch)
+        self.assertGreater(reopened.end_epoch_exclusive, reopened.decision_eligible_epoch)
+
+    def test_v4_normal_activity_noise_does_not_create_contraction_episode(self) -> None:
+        policy = Policy(information_sampling=True, stable_control_fraction=0.0)
+        buckets = [
+            Bucket(1_000, 40), Bucket(1_300, 25), Bucket(1_600, 45),
+            Bucket(1_900, 22), Bucket(2_200, 35), Bucket(2_500, 20),
+        ]
+        windows = plan_information_mint(MINT, POOL, 1_000, buckets, [], policy)
+        self.assertFalse(any(
+            "information_deceleration" in row.selection_reason for row in windows
+        ))
+
+    def test_v4_sustained_expansion_is_one_episode_until_real_contraction(self) -> None:
+        policy = Policy(information_sampling=True, stable_control_fraction=0.0)
+        buckets = [
+            Bucket(1_000, 20), Bucket(1_300, 25), Bucket(1_600, 200),
+            Bucket(1_900, 240), Bucket(2_200, 220), Bucket(2_500, 90),
+            Bucket(2_800, 70),
+        ]
+        windows = plan_information_mint(MINT, POOL, 1_000, buckets, [], policy)
+        reasons = "+".join(row.selection_reason for row in windows)
+        self.assertEqual(reasons.count("information_acceleration"), 1)
+        self.assertEqual(reasons.count("information_deceleration"), 1)
+
+    def test_v4_samples_sustained_expansion_middle_once(self) -> None:
+        policy = Policy(
+            information_sampling=True,
+            stable_control_fraction=0.0,
+            expansion_continuation_fraction=1.0,
+        )
+        buckets = [Bucket(1_000, 20), Bucket(1_300, 20), Bucket(1_600, 200)]
+        buckets.extend(Bucket(1_900 + index * 300, 180) for index in range(8))
+        windows = plan_information_mint(MINT, POOL, 1_000, buckets, [], policy)
+        reasons = "+".join(row.selection_reason for row in windows)
+        self.assertEqual(reasons.count("information_expansion_continuation"), 1)
+
     def test_launch_is_always_planned_and_small_noise_does_not_retrigger(self) -> None:
         policy = Policy(reactivation_min_transactions=50)
         buckets = [
@@ -57,6 +161,59 @@ class EnrichmentPlannerTests(unittest.TestCase):
         buckets = [Bucket(1_000, 100), Bucket(1_300, 1_000), Bucket(1_600, 900)]
         windows = plan_mint(MINT, POOL, 1_000, buckets, [], policy)
         self.assertEqual(len(windows), 1)
+
+    def test_v2_launch_runs_until_activity_becomes_quiet(self) -> None:
+        policy = Policy(
+            max_window_seconds=0,
+            launch_until_quiet=True,
+            max_reactivations_per_mint=0,
+        )
+        buckets = [Bucket(1_000 + offset * 300, 100) for offset in range(15)]
+        windows = plan_mint(MINT, POOL, 1_000, buckets, [], policy)
+        self.assertEqual(len(windows), 1)
+        self.assertGreater(windows[0].end_epoch_exclusive, 1_000 + 3_600)
+
+    def test_v2_stratification_spreads_budget_across_full_campaign(self) -> None:
+        policy = Policy(
+            max_window_seconds=0,
+            launch_until_quiet=True,
+            stratify_large_windows=True,
+            initial_max_transactions=500,
+            stratified_slice_transactions=100,
+            max_reactivations_per_mint=0,
+        )
+        buckets = [Bucket(1_000 + offset * 300, 1_000) for offset in range(12)]
+        windows = plan_mint(MINT, POOL, 1_000, buckets, [], policy)
+        self.assertEqual(len(windows), 5)
+        self.assertEqual(sum(row.max_transactions for row in windows), 500)
+        self.assertEqual(windows[0].start_epoch, 1_000)
+        self.assertGreaterEqual(windows[-1].start_epoch, 1_000 + 10 * 300)
+
+    def test_v2_can_reopen_more_than_four_later_campaigns(self) -> None:
+        policy = Policy(
+            max_window_seconds=0,
+            launch_until_quiet=True,
+            max_reactivations_per_mint=1_000_000,
+        )
+        buckets = [Bucket(1_000, 100)] + [
+            Bucket(4_000 + offset * 3_000, 100) for offset in range(6)
+        ]
+        windows = plan_mint(MINT, POOL, 1_000, buckets, [], policy)
+        self.assertEqual(len(windows), 7)
+
+    def test_v3_keeps_oversized_active_campaign_contiguous(self) -> None:
+        policy = Policy(
+            max_window_seconds=0,
+            launch_until_quiet=True,
+            stratify_large_windows=False,
+            initial_max_transactions=100,
+            max_reactivations_per_mint=1_000_000,
+        )
+        buckets = [Bucket(1_000 + offset * 300, 1_000) for offset in range(12)]
+        windows = plan_mint(MINT, POOL, 1_000, buckets, [], policy)
+        self.assertEqual(len(windows), 1)
+        self.assertEqual(windows[0].estimated_transactions, 12_000)
+        self.assertGreater(windows[0].estimated_transactions, windows[0].max_transactions)
 
 
 class DecoderTests(unittest.TestCase):
@@ -111,13 +268,134 @@ class DecoderTests(unittest.TestCase):
         self.assertEqual(swap.execution_price_quote, 0.01)
         self.assertEqual(swap.trader, TRADER)
 
-    def test_credit_budget_is_cumulative(self) -> None:
-        budget = CreditBudget(20)
-        self.assertTrue(budget.reserve(10))
-        budget.settle(10, 10)
-        self.assertTrue(budget.reserve(10))
-        budget.settle(10, 10)
-        self.assertFalse(budget.reserve(10))
+    def test_native_sol_sentinel_decodes_through_wsol_balances(self) -> None:
+        swap = decode_swap(
+            self.synthetic_buy(), MINT, POOL, NATIVE_SOL_SENTINEL
+        )
+        self.assertIsNotNone(swap)
+        assert swap is not None
+        self.assertEqual(swap.side, "buy")
+        self.assertEqual(swap.quote_mint, WSOL)
+        self.assertEqual(swap.quote_amount, 1)
+
+    def test_quote_normalization_is_narrow(self) -> None:
+        self.assertEqual(normalize_quote_mint(NATIVE_SOL_SENTINEL), WSOL)
+        self.assertEqual(normalize_quote_mint(WSOL), WSOL)
+        self.assertEqual(normalize_quote_mint("some-other-mint"), "some-other-mint")
+
+    def test_native_sol_sentinel_decodes_sell(self) -> None:
+        payload = self.synthetic_buy()
+        payload["transaction"]["signatures"] = ["sig-sell"]
+        payload["meta"]["preTokenBalances"], payload["meta"]["postTokenBalances"] = (
+            payload["meta"]["postTokenBalances"],
+            payload["meta"]["preTokenBalances"],
+        )
+        swap = decode_swap(payload, MINT, POOL, NATIVE_SOL_SENTINEL)
+        self.assertIsNotNone(swap)
+        assert swap is not None
+        self.assertEqual(swap.side, "sell")
+        self.assertEqual(swap.quote_mint, WSOL)
+
+    def test_native_sol_sentinel_without_wsol_remains_unsupported(self) -> None:
+        payload = self.synthetic_buy()
+        for field in ("preTokenBalances", "postTokenBalances"):
+            payload["meta"][field] = [
+                row for row in payload["meta"][field] if row["mint"] != WSOL
+            ]
+        swap, reason = decode_swap_with_reason(
+            payload, MINT, POOL, NATIVE_SOL_SENTINEL
+        )
+        self.assertIsNone(swap)
+        self.assertEqual(reason, "missing_quote_pool_leg")
+
+    def test_unsupported_transaction_gets_an_explicit_reason(self) -> None:
+        payload = self.synthetic_buy()
+        payload["meta"]["preTokenBalances"] = []
+        payload["meta"]["postTokenBalances"] = []
+        swap, reason = decode_swap_with_reason(payload, MINT, POOL, WSOL)
+        self.assertIsNone(swap)
+        self.assertEqual(reason, "missing_token_pool_leg")
+
+    def test_every_retry_attempt_is_charged_against_the_hard_cap(self) -> None:
+        budget = CreditBudget(100)
+        budget.begin_request_group()
+        budget.charge_attempt()
+        budget.charge_attempt()
+        self.assertEqual(budget.end_request_group(), 100)
+        budget.begin_request_group()
+        with self.assertRaises(RpcCreditBudgetExceeded):
+            budget.charge_attempt()
+
+    def test_complete_mode_exhausts_pagination_beyond_legacy_db_cap(self) -> None:
+        class FakeRpc:
+            def __init__(self, budget: CreditBudget, responses: list[dict]) -> None:
+                self.budget = budget
+                self.responses = responses
+
+            def call(self, method: str, params: list) -> dict:
+                self.budget.charge_attempt()
+                return self.responses.pop(0)
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ml.sqlite"
+            conn = connect(path)
+            conn.execute(
+                """
+                INSERT INTO graduated_mints (
+                    mint,pool,quote_mint,migrated_at_utc,migrated_epoch,source
+                ) VALUES (?,?,?,?,?,?)
+                """,
+                (MINT, POOL, WSOL, "1970-01-01T00:16:40Z", 1_000, "test"),
+            )
+            cursor = conn.execute(
+                """
+                INSERT INTO enrichment_windows (
+                    policy_version,mint,pool,trigger_epoch,start_epoch,
+                    end_epoch_exclusive,decision_eligible_epoch,selection_reason,
+                    estimated_transactions,max_transactions,priority
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+                """,
+                ("complete-test", MINT, POOL, 1_000, 1_000, 2_000, 1_000,
+                 "test", 2, 1, 1),
+            )
+            window_id = int(cursor.lastrowid)
+            conn.commit()
+            conn.close()
+            first = self.synthetic_buy()
+            first["blockTime"] = 1_100
+            first["transactionIndex"] = 0
+            second = self.synthetic_buy()
+            second["blockTime"] = 1_101
+            second["transactionIndex"] = 0
+            second["transaction"]["signatures"] = ["sig-buy-2"]
+            budget = CreditBudget(1_000)
+            rpc = FakeRpc(
+                budget,
+                [
+                    {"data": [first], "paginationToken": "next"},
+                    {"data": [second], "paginationToken": None},
+                ],
+            )
+            result = fetch_window(
+                path,
+                rpc,  # type: ignore[arg-type]
+                PlannedWindow(
+                    id=window_id, mint=MINT, pool=POOL, quote_mint=WSOL,
+                    start_epoch=1_000, end_epoch_exclusive=2_000,
+                    estimated_transactions=2, priority=1,
+                    pagination_token=None, transactions_fetched=0, pages=0,
+                ),
+                budget,
+            )
+            self.assertEqual(result["status"], "complete")
+            self.assertEqual(result["transactions"], 2)
+            check = connect(path)
+            scan = check.execute(
+                "SELECT status, transactions_fetched, pages FROM enrichment_window_scans "
+                "WHERE window_id=?", (window_id,),
+            ).fetchone()
+            self.assertEqual(tuple(scan), ("complete", 2, 2))
+            check.close()
 
     def test_schema_round_trips_compressed_transaction(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -130,9 +408,99 @@ class DecoderTests(unittest.TestCase):
             self.assertIn("enrichment_windows", names)
             self.assertIn("exact_transactions", names)
             self.assertIn("exact_swaps", names)
+            self.assertIn("enrichment_window_pages", names)
+            self.assertIn("exact_transaction_decode_audits", names)
             payload = json.dumps(self.synthetic_buy(), sort_keys=True).encode()
             compressed = zlib.compress(payload)
             self.assertEqual(zlib.decompress(compressed), payload)
+
+    def test_fail_closed_verifier_accepts_a_fully_reconciled_page(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ml.sqlite"
+            conn = connect(path)
+            migrated_epoch = 1_787_544_000  # 2026-08-24 EDT
+            conn.execute(
+                """
+                INSERT INTO graduated_mints (
+                    mint,pool,quote_mint,migrated_at_utc,migrated_epoch,source
+                ) VALUES (?,?,?,?,?,?)
+                """,
+                (MINT, POOL, WSOL, "2026-08-24T04:00:00Z", migrated_epoch, "test"),
+            )
+            cursor = conn.execute(
+                """
+                INSERT INTO enrichment_windows (
+                    policy_version,mint,pool,trigger_epoch,start_epoch,
+                    end_epoch_exclusive,decision_eligible_epoch,selection_reason,
+                    estimated_transactions,max_transactions,priority
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+                """,
+                (
+                    "test-policy", MINT, POOL, migrated_epoch, migrated_epoch,
+                    migrated_epoch + 300, migrated_epoch, "test", 1, 100, 1,
+                ),
+            )
+            window_id = int(cursor.lastrowid)
+            conn.commit()
+            conn.close()
+            initialize_conn = connect(path)
+            initialize_scan(initialize_conn, window_id)
+            initialize_conn.close()
+
+            payload = self.synthetic_buy()
+            payload["blockTime"] = migrated_epoch + 1
+            swap, reason = decode_swap_with_reason(payload, MINT, POOL, WSOL)
+            assert swap is not None
+            window = PlannedWindow(
+                id=window_id,
+                mint=MINT,
+                pool=POOL,
+                quote_mint=WSOL,
+                start_epoch=migrated_epoch,
+                end_epoch_exclusive=migrated_epoch + 300,
+                estimated_transactions=1,
+                priority=1,
+                pagination_token=None,
+                transactions_fetched=0,
+                pages=0,
+            )
+            store_page(
+                path, window, [payload], [swap], {"sig-buy": reason},
+                0, None, None, 50, True,
+            )
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).with_name("verify_enrichment_decode.py")),
+                    "--ml-db", str(path),
+                    "--policy-version", "test-policy",
+                    "--start-date", "2026-08-24",
+                    "--days", "1",
+                    "--verify-blobs", "all",
+                ],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertTrue(json.loads(result.stdout)["verified"])
+            tamper = connect(path)
+            tamper.execute(
+                """
+                UPDATE exact_transaction_decode_audits
+                SET status='unsupported', reason='test_parser_gap'
+                """
+            )
+            tamper.commit()
+            tamper.close()
+            failed = subprocess.run(
+                result.args,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("unsupported_decode_audits", failed.stdout)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ pub struct BundledBuy {
     pub transaction_index: u64,
     pub signature: String,
     pub buyer: String,
+    pub token_account: String,
     pub tokens_received: f64,
     pub supply_pct: f64,
     pub is_creation_transaction: bool,
@@ -45,6 +46,7 @@ pub struct BundleFingerprint {
     pub bundled_tokens: f64,
     pub bundled_transactions: usize,
     pub bundled_buyers: usize,
+    pub bundle_sequence_complete: bool,
     pub buys: Vec<BundledBuy>,
     pub early_window_seconds: i64,
     pub early_window_observed_seconds: i64,
@@ -59,6 +61,7 @@ pub struct BundleFingerprint {
     pub early_accounts_checked: usize,
     pub early_accounts_truncated: bool,
     pub early_buyers: Vec<EarlyBuyer>,
+    pub remaining_balances_refreshed: bool,
     pub runtime_ms: u128,
 }
 
@@ -117,6 +120,40 @@ pub async fn fetch_bundle_fingerprint(
     Ok(analysis.fingerprint)
 }
 
+pub async fn fetch_initial_bundle_fingerprint(
+    http: &Client,
+    rpc_url: &str,
+    mint: &str,
+) -> Result<BundleFingerprint> {
+    let started = Instant::now();
+    let response = http
+        .post(rpc_url)
+        .json(&json!({
+            "jsonrpc": "2.0", "id": 1,
+            "method": "getTransactionsForAddress",
+            "params": [mint, {
+                "transactionDetails": "full", "sortOrder": "asc",
+                "limit": MAX_LAUNCH_TRANSACTIONS, "commitment": "finalized",
+                "encoding": "jsonParsed", "maxSupportedTransactionVersion": 0,
+                "filters": { "status": "succeeded" }
+            }]
+        }))
+        .send()
+        .await
+        .context("Helius launch-fingerprint request failed")?
+        .error_for_status()
+        .context("Helius launch-fingerprint HTTP error")?
+        .json::<Value>()
+        .await
+        .context("Helius returned invalid launch-fingerprint JSON")?;
+    if let Some(error) = response.get("error") {
+        bail!("Helius getTransactionsForAddress error: {error}");
+    }
+    let mut analysis = analyze_launch_transactions(mint, &response)?;
+    analysis.fingerprint.runtime_ms = started.elapsed().as_millis();
+    Ok(analysis.fingerprint)
+}
+
 pub fn analyze_transactions(mint: &str, response: &Value) -> Result<BundleFingerprint> {
     Ok(analyze_launch_transactions(mint, response)?.fingerprint)
 }
@@ -150,20 +187,24 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
     let mut buys = Vec::new();
     let mut expected_index = creation_index;
     let mut processed_transactions = 0;
+    let mut bundle_sequence_complete = false;
     for transaction in transactions.iter().skip(creation_position) {
         if processed_transactions == MAX_BUNDLE_TRANSACTIONS {
             break;
         }
         if u64_field(transaction, "slot")? != creation_slot {
+            bundle_sequence_complete = true;
             break;
         }
         let transaction_index = u64_field(transaction, "transactionIndex")?;
         if transaction_index != expected_index || !has_instruction(transaction, "Instruction: Buy")
         {
+            bundle_sequence_complete = true;
             break;
         }
         let deltas = positive_signer_token_deltas(transaction, mint);
         if deltas.is_empty() {
+            bundle_sequence_complete = true;
             break;
         }
         let transaction_signature = signature(transaction)?.to_owned();
@@ -173,6 +214,7 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
                 transaction_index,
                 signature: transaction_signature.clone(),
                 buyer: delta.buyer,
+                token_account: delta.token_account,
                 tokens_received: delta.tokens_received,
                 supply_pct: delta.tokens_received / total_supply * 100.0,
                 is_creation_transaction: is_creation,
@@ -267,6 +309,7 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
         bundled_tokens,
         bundled_transactions,
         bundled_buyers,
+        bundle_sequence_complete,
         buys,
         early_window_seconds: EARLY_WINDOW_SECONDS,
         early_window_observed_seconds: (last_seen_block_time - creation_block_time)
@@ -282,6 +325,7 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
         early_accounts_checked: accounts.len(),
         early_accounts_truncated: accounts_truncated,
         early_buyers: Vec::new(),
+        remaining_balances_refreshed: false,
         runtime_ms: 0,
     };
     fingerprint.early_buyers = summarize_early_buyers(&accounts, &[], total_supply);
@@ -341,6 +385,7 @@ async fn refresh_remaining_balances(
         &remaining,
         analysis.fingerprint.total_supply,
     );
+    analysis.fingerprint.remaining_balances_refreshed = true;
     Ok(())
 }
 

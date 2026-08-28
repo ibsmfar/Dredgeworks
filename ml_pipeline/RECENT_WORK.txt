@@ -1,0 +1,233 @@
+RECENT PROJECT WORK
+Updated: 2026-08-26
+
+PURPOSE
+Build a causal, probability-driven trading model from historical Pump.fun
+graduates. The model observes an expanding sequence of information available at
+each moment and predicts trajectory/action outcomes without looking into the
+future. Handcrafted rules remain useful for execution and absolute safety, but
+should no longer carry most of the decision-making burden.
+
+
+1. STRATEGY 4 RESEARCH AND REPLAY WORK
+
+- Iterated Strategy 4 entry, sizing, re-entry, and exit behavior using historical
+  replays and live paper runs.
+- Built cohorts of good runners, bad trades/rugs, and high-volume churn coins.
+- Investigated late entries, excessive averaging upward, missed re-entries,
+  repeated re-entry chop, HA smoothing, profit giveback, and cost-basis losses.
+- Simplified exit reasoning into distinct regimes: failed start, cost-basis
+  protection, profitable-position deterioration, completed red 5m HA, and
+  emergency collapse behavior.
+- Added failed-start behavior: if price does not separate from entry and develop
+  a cushion quickly, exit cheaply and permit accessible renewed-strength re-entry.
+- Preserved the principle that good runners should retain substantial upside
+  while numerous losers must cause minimal portfolio damage.
+- Formalized replay benchmark work so changes can be compared across winners,
+  losers, churn, rugs, and unusual runners rather than hand-picked anecdotes.
+
+
+2. BUNDLE / CORNERED-SUPPLY ANALYSIS
+
+- Built a bounded bundle-fingerprint module for Pump.fun launches.
+- Focused on supply captured in the initial launch transactions rather than
+  trying to prove every wallet belongs to one operator.
+- Added the distinction between initial bundled supply and bundled supply still
+  retained when a coin becomes a candidate.
+- Added recording of these bundle statistics for promoted Strategy 4 candidates.
+- Established that bundled supply is useful context, not automatically a hard
+  rejection: heavily bundled coins can still run if demand overwhelms available
+  inventory.
+
+
+3. HISTORICAL PUMP.FUN UNIVERSE
+
+- Chose all Pump.fun graduates as the historical observable universe, including
+  failures, instead of selecting only coins known to reach a high market cap.
+- Implemented historical migration-event collection.
+- Fixed migration discovery to recognize both top-level and nested migration
+  event forms after two major runners exposed missing coverage.
+- Collected and organized approximately 32 days of graduated coins.
+- Kept migration days explicit so coverage can be audited and future daily
+  ingestion can continue chronologically.
+
+
+4. LIFETIME ACTIVITY AND CAMPAIGN CLUSTERING
+
+- Collected cheap pool-signature/activity histories before spending heavily on
+  full transaction decoding.
+- Built campaign clustering from transaction timestamps, allowing dead calendar
+  gaps to be skipped and later resurgences to reopen as new campaigns.
+- Parallelized across coins while preserving serial ordering within each coin.
+- Added retries, resumability, deferred-pool processing, and isolation so one
+  pathological pool does not terminate unrelated work.
+- Built limited campaign validation for missing pools, duplicates, suspiciously
+  fused campaigns, and extreme activity outliers.
+- Documented that campaign boundaries and historical coverage must be correct
+  before expensive decoding or model construction.
+
+
+5. ENRICHMENT-WINDOW DESIGN
+
+- Version 1 used arbitrary caps on campaign duration, transaction count, and the
+  number of resurgences. These could discard critical runner data.
+- Version 2 introduced selective sampling but raised concerns about censoring,
+  missing recoveries, and biased training examples.
+- Version 3 removed important-transition caps but decoded activity until coins
+  became almost completely dead, creating extreme cost and storage waste.
+- Version 4 uses causal information episodes:
+  * fully retain launch and major acceleration/parabolic behavior;
+  * retain contractions, reversals, collapses, and renewed activity;
+  * keep enough post-move chop to teach lack of follow-through;
+  * reduce repetitive sideways/baseline periods;
+  * reopen whenever meaningful activity returns;
+  * never select windows based on knowledge of the eventual winner or loser.
+- Core principle: dense around changing states, sparse while the state remains
+  repetitive, and dense again immediately when the state changes.
+- Recorded the history, concerns, compromises, and known information-loss risks
+  in ENRICHMENT_POLICY.md.
+
+
+6. TRANSACTION DECODER AND DATA CORRECTNESS
+
+- Built a resumable Helius full-transaction decoder.
+- Enforced finalized successful transactions, causal ascending order, valid
+  timestamps, unique signatures per page, cursor continuity, checksums, atomic
+  page commits, retries, and disk-space guards.
+- Made one RPC or transaction failure fail the affected stream closed rather
+  than silently leaving a hole, while unrelated coins/days may continue.
+- Built verification/import tooling so stored bytes are audited before being
+  admitted to model training.
+- Tested full decoding versus transaction thinning. One-in-three sampling may be
+  useful for repetitive chop, but full transition data remains the safer core.
+- Determined that coarse planner transaction estimates substantially overstate
+  actual filtered Helius results. Never treat those planner ceilings as expected
+  runtime or credit forecasts again.
+
+
+7. EXTERNAL ARCHIVE PIPELINE
+
+- Mounted a 1.5 TB NTFS Seagate drive through Paragon NTFS for Mac.
+- Created /Volumes/Seagate Backup Plus Drive/ML as the archive root.
+- Designed the intended daily lifecycle:
+  fetch -> verify -> import/features -> archive -> verify archive -> delete the
+  local raw copy only after every previous step succeeds.
+- Raw data is compressed and retained externally for reproducibility; derived
+  training tables and active working data remain on the Mac when practical.
+- Archive deletion must always be fail-closed: never delete local source data
+  based only on a copy command succeeding.
+
+
+8. ACTIVE 10-DAY FETCH BATCH
+
+- Active range: August 14 through August 23, 2026.
+- Policy: causal_enrichment_v4_information.
+- Ten day processes run concurrently with 16 window workers per day.
+- External spool: /Volumes/Seagate Backup Plus Drive/ML/raw_spool.
+- The job is resumable and currently reports no window errors.
+- Latest measured snapshot: 13,790 of 67,350 windows completed (about 20.5%).
+- User-reported Helius account usage: 4,282,434 total credits.
+- If the relevant pre-batch baseline was 2,491,350, observed usage is about
+  1,791,084 credits so far. Dashboard lag and unrelated calls must be considered.
+- Do not use the old 92.6M planner ceiling as a forecast. It was produced from
+  inflated coarse transaction estimates, not measured returned-page counts.
+- Current evidence-based completion estimate: roughly 7-12 additional hours,
+  with uncertainty from unusually large windows.
+
+
+9. NETWORK AND PERFORMANCE INVESTIGATION
+
+- Moved the Mac to Ethernet after Wi-Fi/browser contention concerns.
+- Ethernet is stable and has shown bursty download samples from roughly 159 Mbps
+  to 470 Mbps.
+- Ethernet did not by itself prove the formerly suggested 2-4x total job speedup;
+  that estimate was insufficiently validated and should not be reused.
+- Main bottlenecks: serial Helius pagination inside each window, compression,
+  thousands of small writes, external-drive synchronization, and expensive
+  restart verification.
+- Different windows/coins can run concurrently, but page N+1 of one window needs
+  the cursor returned by page N.
+
+
+10. FASTER CHECKPOINT / SHARDED-SPOOL PROTOTYPES
+
+- Added spool_checkpoint_v2.py for durable atomic checkpoints, clean-shutdown
+  markers, tail verification, idempotent retries, and full audits.
+- Added sharded_spool_v3.py for bounded compression queues and larger append-only
+  compressed shards.
+- Added 12 passing unit tests covering tail corruption, old-page corruption,
+  duplicate retries, conflicting duplicates, torn tails, clean markers, and
+  bounded concurrent compression/writing.
+- These prototypes are deliberately NOT connected to the active fetch job.
+- Audit found blockers before production adoption:
+  * enforce per-window ordinal/cursor ordering despite concurrent compression;
+  * avoid rescanning an entire shard on restart;
+  * validate uncertain post-checkpoint tails against the pagination chain;
+  * detect duplicates across shards;
+  * bind checkpoints to the full query/plan/configuration hash;
+  * fail closed on wrong/unmounted drive, disk-full, or writer failure;
+  * add process-kill fault-injection tests at every durability boundary.
+- Target after safe production integration:
+  graceful shutdown in roughly 30 seconds-3 minutes and active fetching again
+  within roughly 1-2 minutes. The first migration from the current spool format
+  will still require a one-time verified bootstrap.
+
+
+11. MODEL CONSTRUCTION PLAN
+
+- Begin with supervised non-parametric/tabular models, especially gradient-
+  boosted trees, before considering more complex sequence models.
+- At every causal time slice, features may include price/mcap, returns, flow,
+  buy share, transaction/wallet activity, acceleration/deceleration, distance
+  from highs, HA state, bundle state, campaign age/history, and broad market
+  regime context.
+- Predictions should be actionable and probabilistic: likely upside/downside
+  over several horizons, runner versus churn/failure, hold versus exit risk,
+  and confidence/calibration—not a vague profitable-coin label.
+- Market-regime context is essential because ceilings, volatility, liquidity,
+  and risk appetite change with SOL/BTC and overall market activity.
+- Use expanding/rolling walk-forward cross-validation and keep the newest days
+  as a genuinely untouched final test.
+- Absolute priority: prevent future leakage. Features at time T may contain only
+  information observable by T; labels may look forward but can never leak into
+  features, window selection, normalization, or split construction.
+- Evaluate probability calibration, ranking, simulated net PnL after costs,
+  drawdown, loss tails, winner-MFE capture, regime stability, and degradation
+  between paper and live shadow operation.
+- Keep model reports visible: feature definitions, split dates, sample counts,
+  calibration plots, feature importance/SHAP, cohort performance, and exact
+  assumptions should be inspectable rather than hidden in an opaque artifact.
+- Live inference must be blazing fast; tree-model scoring should be comfortably
+  sub-millisecond to a few milliseconds locally after features are available.
+
+
+12. IMMEDIATE NEXT ACTIONS
+
+- Let the healthy active 10-day batch continue uninterrupted.
+- Finish the correctness blockers and fault-injection suite for the faster spool.
+- Benchmark the new pipeline against a copied completed day before recommending
+  any disruptive handoff.
+- Verify the completed 10-day archive and calibrate actual runtime/Helius cost
+  from measured pages and dashboard deltas.
+- Do not launch the next 20 days until measured cost, storage, and throughput are
+  understood.
+- Build the causal feature-table generator and a transparent baseline model on
+  completed verified days.
+- Establish walk-forward evaluation, leakage tests, and model reporting before
+  allowing the model to influence Strategy 4 decisions.
+- Continue daily ingestion so the dataset expands and adapts to new market
+  regimes.
+
+
+OPERATING PRINCIPLES
+
+- Correctness over speed.
+- Causal information only; never peek into the future.
+- Measurements over planner estimates.
+- Clearly label observed values, forecasts, and worst-case ceilings.
+- Never silently skip, duplicate, reorder, or delete data.
+- Fail one affected stream without unnecessarily killing healthy independent
+  work.
+- Benchmark infrastructure changes before disrupting a healthy long-running job.
+- Preserve raw reproducibility until derived data and model construction are
+  verified.

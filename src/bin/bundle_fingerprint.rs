@@ -1,7 +1,9 @@
 use std::{env, time::Duration};
 
 use anyhow::{Context, Result, bail};
-use kill_trenches::bundle_fingerprint::fetch_bundle_fingerprint;
+use kill_trenches::bundle_fingerprint::{
+    fetch_bundle_fingerprint, fetch_initial_bundle_fingerprint,
+};
 use reqwest::Client;
 use url::Url;
 
@@ -17,7 +19,12 @@ async fn main() -> Result<()> {
         .timeout(Duration::from_secs(10))
         .build()
         .context("failed to build HTTP client")?;
-    let fingerprint = fetch_bundle_fingerprint(&http, &rpc_url, &mint).await?;
+    let initial_only = env::args().any(|argument| argument == "--initial-only");
+    let fingerprint = if initial_only {
+        fetch_initial_bundle_fingerprint(&http, &rpc_url, &mint).await?
+    } else {
+        fetch_bundle_fingerprint(&http, &rpc_url, &mint).await?
+    };
 
     if json_output {
         println!("{}", serde_json::to_string_pretty(&fingerprint)?);
@@ -36,6 +43,10 @@ async fn main() -> Result<()> {
         fingerprint.bundled_supply_pct,
         fingerprint.bundled_buyers,
         fingerprint.bundled_transactions
+    );
+    println!(
+        "bundle_sequence_complete: {}",
+        fingerprint.bundle_sequence_complete
     );
     println!(
         "early_launch_snapshot: {:.2}% ({} buyers, {} buy transactions; target={}s)",

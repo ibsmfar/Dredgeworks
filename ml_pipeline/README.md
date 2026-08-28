@@ -1,5 +1,47 @@
 # ML data pipeline
 
+## Trajectory-v3 USD model smoke comparison
+
+The current research artifact normalizes token price and quote flow to USD causally,
+exposes USD market cap without duplicating absolute token price, and compares the mandatory
+logistic baseline with a fixed LightGBM challenger on an identical chronological split:
+
+```bash
+PYTHONPATH=ml_pipeline .venv-ml/bin/python ml_pipeline/materialize_trajectory_v2.py --replace --workers 6
+PYTHONPATH=ml_pipeline .venv-ml/bin/python ml_pipeline/train_trajectory_logistic_v2.py --replace
+PYTHONPATH=ml_pipeline .venv-ml/bin/python ml_pipeline/train_trajectory_lightgbm_v3.py --replace
+PYTHONPATH=ml_pipeline .venv-ml/bin/python ml_pipeline/compare_trajectory_models.py
+```
+
+This is a one-day model-family smoke comparison, not evidence of deployable trading edge.
+
+## Live graduated-coin stream
+
+`live_stream_collector/` is an isolated Helius LaserStream ingestion crate. It
+subscribes globally to Pump migration and PumpSwap transaction traffic, imports
+the historical graduated-pool registry, and writes live records into the same
+canonical `exact_transactions` schema used by historical enrichment.
+
+Transport-only facts (`observed_at_ms`, commitment, replay state and filter
+labels) live in `live_transaction_provenance`; they are excluded from model
+inputs. This prevents the model from learning accidental differences between
+historical RPC collection and current gRPC collection. Window selection remains
+downstream: ingestion does not discard transactions based on today's policy.
+
+```bash
+# Compile plus a zero-network schema/config check.
+ml_pipeline/build_live_stream_collector.sh run -- --check
+ml_pipeline/test_live_stream_collector.sh
+
+# Continuous collection (HELIUS_API_KEY; EWR endpoint by default).
+ml_pipeline/run_live_stream_collector.sh
+ml_pipeline/status_live_stream_collector.sh
+```
+
+The live database defaults to `data/ml_universe/live_stream.sqlite`, separate
+from the actively backfilled historical database to avoid writer contention.
+Canonical records merge later through signature-keyed idempotent inserts.
+
 ## End-to-end approach
 
 The objective is a causal, rolling model of post-graduation price trajectory.
@@ -81,11 +123,11 @@ Implementation is deliberately split into planning and execution:
 ```bash
 # Zero-credit preview. Reads the coarse five-minute activity map only.
 python3 ml_pipeline/plan_enrichment_windows.py \
-  --start-date 2026-08-24 --days 1
+  --start-date 2026-08-24 --days 1 --workers 8
 
 # Persist the versioned plan, still with zero network/RPC usage.
 python3 ml_pipeline/plan_enrichment_windows.py \
-  --start-date 2026-08-24 --days 1 --write-plan
+  --start-date 2026-08-24 --days 1 --workers 8 --write-plan
 
 # Zero-credit fetch preview for the stored plan.
 python3 ml_pipeline/decode_enrichment_windows.py \
@@ -97,11 +139,72 @@ python3 ml_pipeline/decode_enrichment_windows.py \
   --workers 4 --max-rpc-credits 10000 --execute
 ```
 
-The planner always opens a bounded launch window. A later window opens only
-when a completed coarse bucket would have causally revealed renewed activity.
-Its preceding five minutes are stored as context, while
-`decision_eligible_epoch` marks the point at which a simulated live model may
-act. Overlapping windows are merged, transaction caps are explicit, and the
+The policy history is recorded in `ml_pipeline/ENRICHMENT_POLICY.md`. The paid
+pilot now uses v4: causal launch, expansion, contraction, resurgence and stable
+control episodes are complete and uncapped, while redundant baseline grinding
+is omitted.
+
+```bash
+python3 ml_pipeline/plan_enrichment_windows.py \
+  --start-date 2026-08-24 --days 32 --workers 8 \
+  --policy-version causal_enrichment_v4_information \
+  --write-plan --replace-policy
+```
+
+Run the August 24 one-day paid decoder pilot only after checking the dry-run
+credit estimate:
+
+```bash
+python3 ml_pipeline/decode_enrichment_windows.py \
+  --policy-version causal_enrichment_v4_information \
+  --start-date 2026-08-24 --days 1 --workers 16
+
+ml_pipeline/run_decoder_pilot.sh
+```
+
+The pilot wrapper defaults to 96 concurrent window workers and a fail-closed
+20M-credit ceiling. Running it without confirmation only creates and previews
+the local plan, spending zero RPC credits. Launch the paid pilot with:
+
+```bash
+CONFIRM_PAID_PILOT=YES ml_pipeline/run_decoder_pilot.sh
+```
+
+The pilot retries transient RPC failures, commits each page atomically, retains
+every raw transaction even when swap normalization is unsupported, and exits
+nonzero if any window remains incomplete. Its verifier reconciles page counts,
+pagination-token continuity, window membership, raw blobs, time bounds, decode
+audit coverage, normalized-swap coverage, SQLite integrity, and final exhausted
+state. Any unsupported normalization makes the
+pilot fail verification, but its raw transaction remains safely stored for
+parser diagnosis. A failed pilot is resumable and is never reported as complete.
+
+Before approving selective enrichment for the full dataset, prepare a paired
+ground-truth audit. The cohort is selected deterministically across transaction
+activity strata and includes the densest outlier; it never uses price or future
+profitability. Each selected mint receives one complete observed-history audit
+window. The selective view is later reconstructed locally from that single full
+fetch, so the comparison does not pay twice for the same transactions.
+
+```bash
+# Local setup only; records the supplied Helius dashboard baseline.
+CREDIT_BASELINE=2471991 ml_pipeline/run_paired_enrichment_audit.sh
+
+# Paid execution is separately and explicitly armed.
+CONFIRM_PAID_AUDIT=YES CREDIT_BASELINE=2471991 \
+  ml_pipeline/run_paired_enrichment_audit.sh
+```
+
+The wrapper has a fail-closed estimated and actual RPC-credit ceiling. Its
+manifest lives under `data/ml_universe/audit_manifests/`. Transaction coverage
+is only the first comparison: selective enrichment is not approved until later
+feature-state and transition comparisons also pass.
+
+The planner always opens a causal five-minute launch window. Later episodes
+open around completed activity expansion, contraction after expansion, hard-gap
+resurgence, or an outcome-independent stable control. Their preceding five
+minutes are context; `decision_eligible_epoch` marks when a simulated live model
+may act. Overlaps are merged, every selected episode is fully decoded, and the
 same policy is applied to every graduate rather than known winners.
 
 The executor pages exact Helius transactions in ascending time order, stores
@@ -113,7 +216,7 @@ unsupported cases to be audited instead of silently disappearing.
 New tables:
 
 - `enrichment_windows`: causal selection, pre-roll boundary, action boundary,
-  estimated volume, and hard transaction budget.
+  estimated volume, and a legacy transaction-budget field ignored by v3.
 - `enrichment_window_scans`: cursor, credit, retry, and completion state.
 - `exact_transactions`: compressed raw transaction source of truth.
 - `enrichment_window_transactions`: overlap-safe window membership.
@@ -133,6 +236,31 @@ time. Candidate feature families include:
   regime.
 
 Future data must never enter an observation row.
+
+The versioned trajectory-v2 contract and auditable reference implementation are
+in `model_contract.py` and `trajectory_features_v2.py`. They currently declare
+139 scalar inputs across coin state, price path, flow, participation, candles,
+bundle state, and experimental market context. A missing source produces an
+explicit missing value; it never changes the row shape or becomes zero.
+
+Bundle state is a separate two-stage process:
+
+```bash
+# Static launch evidence only. Does not query present-day token balances.
+python3 ml_pipeline/backfill_bundle_fingerprints.py \
+  --start-date 2026-08-24 --days 1 --dry-run
+
+# Dynamic known-owner history. Dry run unless --execute is supplied.
+python3 ml_pipeline/backfill_bundle_state.py \
+  --start-date 2026-08-24 --days 1
+```
+
+The dynamic value is a causal lower bound. It follows the initially identified
+owners and discovered token accounts through `t`. If wallet/token-account
+history is not complete through `t`, `bundle_state_available=0` and all dynamic
+bundle values remain missing. The pool archive alone is never treated as proof
+of historical ownership, and the current live balance is never backfilled into
+an older observation.
 
 ### 7. Define trajectory targets
 
@@ -180,6 +308,55 @@ without re-fetching transactions.
    campaign windows plus bounded pre/post-roll.
 4. Raw decoded data is retained until feature generation and auditability are
    secure; derived artifacts may be regenerated or compressed later.
+
+### Resume and shutdown design debt
+
+The current external spool is safe but expensive to resume. For every existing
+page it reopens the metadata and compressed payload, verifies size and SHA-256,
+decompresses JSON, recounts transactions, and checks the pagination-token chain.
+This makes restart verification linear in all previously written pages and is
+particularly slow across many small files on an external NTFS volume.
+
+Do not weaken the current verifier while a paid batch is running. Build the
+replacement alongside it and switch only after fixture and interruption tests
+pass:
+
+- atomically commit a compact per-window progress checkpoint after every page;
+- store next page ordinal, continuation token, cumulative transaction count,
+  last-page checksum, and a rolling chain digest;
+- atomically commit a completed-window marker only after the terminal Helius
+  page has been durably written;
+- on a clean shutdown, verify the checkpoint plus final committed page instead
+  of reopening every historical page;
+- on an unclean shutdown, validate the tail and resume from the last committed
+  checkpoint; an uncommitted page may be overwritten at its deterministic
+  ordinal and cannot create a duplicate;
+- retain an explicit full-audit mode that verifies every page independently of
+  normal restart;
+- implement graceful stop as supervisor quiesce, worker drain/checkpoint,
+  filesystem sync, no-open-writer verification, and volume unmount.
+
+Required tests include termination before/after payload write, termination
+before/after metadata/checkpoint commit, repeated resume, truncated/corrupt tail
+pages, stale locks/PIDs, unavailable archive volumes, and duplicate-free output.
+The existing live decoder and supervisor files must not be edited in place while
+a batch is using them; develop this as a separate version and activate it at a
+planned handoff.
+
+The isolated checkpoint implementation is in `spool_checkpoint_v2.py`, with
+fixture tests in `test_spool_checkpoint_v2.py`. Activation order is strict:
+
+1. Let the current v1 batch finish or pause it through its existing safe path.
+2. Run the existing exhaustive verifier over the v1 spool.
+3. Generate v2 checkpoints from that verified state as part of the same pass.
+4. Start the v2 fetcher with its clean marker absent; the marker is created only
+   after every worker has drained and all checkpoints have been synced.
+5. Permit fast restart only when the marker matches the exact job identity and
+   every window checkpoint passes tail verification.
+6. After a crash, forced kill, missing marker, mismatched job, or uncertain
+   volume state, fall back to exhaustive verification.
+7. Before import/training, always audit the complete page/checksum/token chain;
+   fast restart reduces downtime but never replaces dataset validation.
 
 Purpose: build the Strategy 4/5 ML training universe without touching live paper
 trading state.
@@ -311,6 +488,102 @@ python3 ml_pipeline/screen_peak_mcap.py \
 Without `--execute`, the screener prints planned requests and exits.
 
 The screener can read directly from the ML DB. The CSV input is optional.
+
+## ML development contract
+
+Model development must remain auditable and incremental. Profitability is not
+assumed, and additional complexity is justified only by strict out-of-sample
+evidence. Before every material step, document:
+
+The durable checklist and current model status live in `MODEL_DEVELOPMENT.md`.
+
+- **Purpose:** the problem being solved.
+- **Inputs:** exactly what information the step can observe.
+- **Outputs:** the artifact or decision it produces.
+- **Assumptions:** claims that remain unproven.
+- **Failure modes:** ways the result could mislead us.
+- **Proof:** tests or measurements required before proceeding.
+
+Keep facts, assumptions, hypotheses, and measured results explicitly separate.
+Start with simple baselines, then require more complex models to outperform them
+under purged roll-forward evaluation and an untouched final holdout. Feature
+construction must be causal: changing or deleting every transaction after an
+observation timestamp must not change that observation's features. Historical
+features must also be reproducible with the same availability and latency in
+live operation.
+
+The intended sequence is: validate causal observations, define narrowly scoped
+targets, train simple baselines, train the boosted-tree challenger, evaluate by
+time and market regime, test once on the untouched holdout, then run the
+surviving model in live shadow mode.
+
+### Inspectable trajectory baseline
+
+The first prediction baseline is intentionally visible rather than a black box:
+
+- `build_trajectory_dataset.py` emits causal five-second observations. Its
+  feature formulas are defined beside the code that calculates them.
+- `train_trajectory_baseline.py` trains boosted-tree probability and excursion
+  baselines with chronological, mint-disjoint splits and per-mint weighting.
+- Every artifact includes `MODEL_CARD.md`, full metrics/calibration in
+  `model_report.json`, and a versioned `model.joblib` bundle.
+- `inspect_trajectory_prediction.py` shows one mint/timestamp's probabilities,
+  realized research outcome, raw inputs, definitions, and local sensitivity.
+- A one-day fit is only a plumbing smoke test. It is never evidence of edge or
+  eligible for deployment; real evaluation requires multi-day roll-forward
+  folds plus a final untouched holdout.
+
+The trajectory-v2 baseline uses the finalized 139-feature declaration and
+keeps its 80 future targets physically separate:
+
+```bash
+PYTHONPATH=ml_pipeline .venv-ml/bin/python \
+  ml_pipeline/materialize_trajectory_v2.py --workers 6 --replace
+
+PYTHONPATH=ml_pipeline .venv-ml/bin/python \
+  ml_pipeline/train_trajectory_logistic_v2.py --replace
+```
+
+`materialize_trajectory_v2.py` parallelizes independently by mint and checks
+every produced row against the declared feature names. The trainer fits only
+the mandatory L2 logistic baseline: four multinomial terminal-return
+distributions and paired upside/downside path-event heads. It uses purged
+chronological campaign splits and campaign-balanced training weights. Features
+that are not causally available—such as historical bundle state before its
+backfill—remain explicit NaN in the dataset and are excluded from that fit.
+
+### Materialize the two completed ten-day archives
+
+The raw archive is not loaded permanently into the 12 GB universe database.
+Each calendar day follows a bounded, resumable sequence:
+
+1. Validate and stream either the legacy page spool or HSP3/hybrid day archive.
+2. Decode it into a temporary local SQLite source containing raw references,
+   audit rows, and normalized swaps.
+3. Build the causal five-second schedule and USD feature/target matrices.
+4. Validate the final daily artifact and publish it atomically.
+5. Delete only the reproducible temporary SQLite sources; retain external raw
+   archives and compact daily model shards.
+
+The dry run performs source discovery only:
+
+```bash
+PYTHONPATH=ml_pipeline .venv-ml/bin/python \
+  ml_pipeline/prepare_archived_model_days.py \
+  --universe-db data/ml_universe/universe.sqlite \
+  --archive-root '/Volumes/Seagate Backup Plus Drive/ML' \
+  --legacy-snapshot-dir data/ml_universe/completion_snapshots/aug14_through_aug23 \
+  --start-date 2026-08-04 --end-date 2026-08-23 \
+  --output-root data/ml_model/daily \
+  --scratch-root data/ml_model/archive_staging
+```
+
+Add `--execute` only when ready to perform the local decode/materialization.
+This stage makes no Helius requests. Completed days are independently
+checksummed and skipped safely on restart. The resulting
+`trajectory_daily_index.json` lets a trainer stream selected columns one day
+at a time through `trajectory_dataset_index.py`, avoiding a giant merged NPZ
+and preserving chronological day boundaries for walk-forward evaluation.
 
 ## Tables
 

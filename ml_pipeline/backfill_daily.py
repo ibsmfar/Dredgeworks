@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date, datetime, time as datetime_time, timedelta, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 from zoneinfo import ZoneInfo
 
 from ml_db import connect
@@ -85,7 +85,13 @@ def default_start_date(timezone_name: str) -> date:
 
 
 class RpcClient:
-    def __init__(self, api_key: str, timeout: float, retries: int) -> None:
+    def __init__(
+        self,
+        api_key: str,
+        timeout: float,
+        retries: int,
+        before_request: Callable[[], None] | None = None,
+    ) -> None:
         self.host = "mainnet.helius-rpc.com"
         self.path = f"/?api-key={urllib.parse.quote(api_key)}"
         self.timeout = timeout
@@ -94,6 +100,7 @@ class RpcClient:
         self._lock = threading.Lock()
         self._connections = threading.local()
         self._ssl_context = self._create_ssl_context()
+        self._before_request = before_request
 
     @staticmethod
     def _create_ssl_context() -> ssl.SSLContext:
@@ -136,6 +143,8 @@ class RpcClient:
         ).encode()
         for attempt in range(self.retries + 1):
             try:
+                if self._before_request is not None:
+                    self._before_request()
                 connection = self._connection()
                 connection.request(
                     "POST",
