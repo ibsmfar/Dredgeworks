@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.killtrenches.strategy4-entry-collector</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/ibrahim/anon_code/kill_trenches/scripts/run_strategy4_entry_collector.sh</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>15</integer>
+    <key>StandardOutPath</key>
+    <string>/Users/ibrahim/anon_code/kill_trenches/data/entry_evaluation_model_v1/live/collector.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/ibrahim/anon_code/kill_trenches/data/entry_evaluation_model_v1/live/collector.log</string>
+</dict>
+</plist>

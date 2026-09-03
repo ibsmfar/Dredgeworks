@@ -1,5 +1,11 @@
 # Master Codex Handoff — Kill Trenches Research and ML Pipeline
 
+> **Historical handoff; model direction superseded on 2026-09-02.** Read
+> [`RL_COIN_TRADING_DOSSIER_2026-09-02.md`](RL_COIN_TRADING_DOSSIER_2026-09-02.md)
+> first for all current ML/policy work. This document remains authoritative for
+> historical data provenance, raw collection, repair, and storage. Its directions
+> to continue the supervised LightGBM/fixed-horizon path are obsolete.
+
 **Prepared:** 2026-08-28  
 **Repository:** `/Users/ibrahim/anon_code/kill_trenches`  
 **Purpose:** exhaustive context transfer from a roughly two-week Codex thread into a fresh thread.  

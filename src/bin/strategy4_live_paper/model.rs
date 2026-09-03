@@ -18,6 +18,14 @@ pub struct TokenSnapshot {
     pub organic_score: Option<f64>,
     pub audit: Option<Audit>,
     pub stats5m: Option<WindowStats>,
+    pub stats1h: Option<WindowStats>,
+    pub stats24h: Option<WindowStats>,
+    #[serde(skip, default = "default_discovery_source")]
+    pub discovery_source: String,
+}
+
+fn default_discovery_source() -> String {
+    "jupiter".into()
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -55,6 +63,11 @@ impl TokenSnapshot {
             + stats.and_then(|s| s.sell_volume).unwrap_or(0.0)
     }
 
+    pub fn total_volume_24h(&self) -> Option<f64> {
+        let stats = self.stats24h.as_ref()?;
+        Some(stats.buy_volume.unwrap_or(0.0) + stats.sell_volume.unwrap_or(0.0))
+    }
+
     pub fn buy_sell_ratio(&self) -> f64 {
         let stats = self.stats5m.as_ref();
         let buys = stats.and_then(|s| s.buy_volume).unwrap_or(0.0);
@@ -76,6 +89,9 @@ pub struct RadarState {
     pub last_pulse: u64,
     pub last_buy_volume_5m: f64,
     pub last_num_buys_5m: Option<u64>,
+    pub last_mcap: Option<f64>,
+    pub last_liquidity: Option<f64>,
+    pub quarantine_reasons: Vec<String>,
     pub cooldown_until: Option<DateTime<Utc>>,
     /// A funded campaign has ended. Ordinary Jupiter qualification is locked
     /// while the exact-flow re-entry watcher looks for renewed 5m HA strength.

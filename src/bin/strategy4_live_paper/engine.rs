@@ -34,6 +34,14 @@ struct ReentryWatch {
     post_reclaim_high_price: f64,
 }
 
+#[derive(Clone, Debug)]
+struct CollectionCampaignLatch {
+    id: i64,
+    last_seen_at: DateTime<Utc>,
+    last_fresh_activity_at: DateTime<Utc>,
+    below_gate_since: Option<DateTime<Utc>>,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum ReentryKind {
     Mature,
@@ -99,12 +107,15 @@ pub struct Engine {
     reentry_watches: HashMap<String, ReentryWatch>,
     reentry_qualifications: usize,
     pending_fingerprints: Vec<FingerprintRequest>,
+    collection_campaigns: HashMap<String, CollectionCampaignLatch>,
 }
 
 const HEIKIN_ASHI_5M_CANDLE_SECONDS: i64 = 300;
 const HEIKIN_ASHI_1M_CANDLE_SECONDS: i64 = 60;
 const CATASTROPHIC_COLLAPSE_WINDOW_SECONDS: i64 = 5;
 const CATASTROPHIC_COLLAPSE_DRAWDOWN_PCT: f64 = 50.0;
+const COLLECTION_BELOW_GATE_RESET_SECONDS: i64 = 15 * 60;
+const COLLECTION_INACTIVITY_RESET_SECONDS: i64 = 30 * 60;
 
 impl Engine {
     pub fn new(config: Config) -> Self {
@@ -129,7 +140,43 @@ impl Engine {
             reentry_watches: HashMap::new(),
             reentry_qualifications: 0,
             pending_fingerprints: Vec::new(),
+            collection_campaigns: HashMap::new(),
         }
+    }
+
+    pub fn restore_collection_campaigns(&mut self, storage: &Storage) -> Result<()> {
+        if !self.config.collection_only {
+            return Ok(());
+        }
+        self.collection_campaigns = storage
+            .load_open_collection_campaigns()?
+            .into_iter()
+            .map(|campaign| {
+                (
+                    campaign.mint,
+                    CollectionCampaignLatch {
+                        id: campaign.id,
+                        last_seen_at: campaign.last_seen_at,
+                        last_fresh_activity_at: campaign.last_fresh_activity_at,
+                        below_gate_since: campaign.below_gate_since,
+                    },
+                )
+            })
+            .collect();
+        Ok(())
+    }
+
+    pub fn restore_outcome_watches(&mut self, now: DateTime<Utc>, storage: &Storage) -> Result<()> {
+        if !self.config.collection_only {
+            return Ok(());
+        }
+        for (mint, until) in storage.load_pending_outcome_watches(now)? {
+            if !self.observed_until.contains_key(&mint) {
+                self.observed_order.push(mint.clone());
+            }
+            self.observed_until.insert(mint, until);
+        }
+        Ok(())
     }
 
     pub fn drain_fingerprint_requests(&mut self) -> Vec<FingerprintRequest> {
@@ -594,6 +641,13 @@ impl Engine {
             return Vec::new();
         }
 
+        // Entry Evaluation collection has a dedicated outcome watchlist. Every
+        // completed candidate is refreshed on every one-minute observer tick;
+        // unrelated Jupiter radar coins never enter this list.
+        if self.config.collection_only {
+            return self.observed_order.clone();
+        }
+
         let active = self.active_mints().into_iter().collect::<HashSet<_>>();
         let mut output = Vec::with_capacity(limit);
         let mut inspected = 0;
@@ -615,28 +669,96 @@ impl Engine {
         trending: &[TokenSnapshot],
         storage: &Storage,
     ) -> Result<()> {
-        self.update_radar(now, trending)?;
+        self.update_radar(now, trending, storage)?;
         let pending_fingerprints = &mut self.pending_fingerprints;
+        let mut quarantined_mints = Vec::new();
         for variant in &mut self.variants {
-            promote_candidates(
+            quarantined_mints.extend(promote_candidates(
                 self.pulse,
                 now,
                 variant,
-                &self.radar,
+                &mut self.radar,
                 trending,
                 self.config.max_exact_candidates,
+                self.config.collection_only,
+                &mut self.collection_campaigns,
                 storage,
                 pending_fingerprints,
-            )?;
+            )?);
+        }
+        if self.config.collection_only {
+            let until = now + ChronoDuration::minutes(30);
+            for mint in quarantined_mints {
+                if !self.observed_until.contains_key(&mint) {
+                    self.observed_order.push(mint.clone());
+                }
+                self.observed_until.insert(mint, until);
+            }
         }
         Ok(())
+    }
+
+    pub fn apply_candidate_fingerprint_quarantine(
+        &mut self,
+        now: DateTime<Utc>,
+        episode_id: i64,
+        mint: &str,
+        fingerprint: &kill_trenches::bundle_fingerprint::BundleFingerprint,
+        storage: &Storage,
+    ) -> Result<bool> {
+        if !self.config.collection_only || fingerprint.early_cohort_remaining_supply_pct <= 20.0 {
+            return Ok(false);
+        }
+        let mut removed = false;
+        for variant in &mut self.variants {
+            let token = match variant.workers.get(mint) {
+                Some(Worker::Candidate(candidate)) if candidate.episode_id == episode_id => {
+                    candidate.latest.clone()
+                }
+                _ => continue,
+            };
+            let mcap = token.mcap.or(token.fdv).unwrap_or(0.0);
+            let liquidity = token.liquidity.unwrap_or(0.0);
+            if mcap > 0.0 && liquidity / mcap < 0.10 {
+                variant.workers.remove(mint);
+                let reason = format!(
+                    "early_cohort_remaining_supply_pct={:.3}>20; liquidity_mcap_ratio={:.4}<0.10",
+                    fingerprint.early_cohort_remaining_supply_pct,
+                    liquidity / mcap,
+                );
+                storage.quarantine_candidate_episode(episode_id, now, &reason)?;
+                storage.event(
+                    self.pulse,
+                    now,
+                    variant.profile.id,
+                    &token,
+                    "candidate_quarantined_obvious_churn",
+                    &reason,
+                )?;
+                removed = true;
+            }
+            break;
+        }
+        if removed {
+            let until = now + ChronoDuration::minutes(30);
+            if !self.observed_until.contains_key(mint) {
+                self.observed_order.push(mint.to_owned());
+            }
+            self.observed_until.insert(mint.to_owned(), until);
+        }
+        Ok(removed)
     }
 
     pub fn variant_profiles(&self) -> impl Iterator<Item = &EntryProfile> {
         self.variants.iter().map(|variant| &variant.profile)
     }
 
-    fn update_radar(&mut self, now: DateTime<Utc>, trending: &[TokenSnapshot]) -> Result<()> {
+    fn update_radar(
+        &mut self,
+        now: DateTime<Utc>,
+        trending: &[TokenSnapshot],
+        storage: &Storage,
+    ) -> Result<()> {
         let until = now + ChronoDuration::from_std(self.config.observer_retention)?;
         for (index, token) in trending.iter().enumerate() {
             let stats = token.stats5m.as_ref();
@@ -654,6 +776,7 @@ impl Engine {
             let buy_mcap_ratio = buy_volume_mcap_ratio(token);
             let candidate_universe = mcap > 0.0
                 && mcap <= self.config.max_candidate_mcap_usd
+                && (!self.config.collection_only || mcap >= self.config.min_entry_mcap_usd)
                 && buy_mcap_ratio >= self.config.discovery_min_buy_mcap_ratio;
             let state = self.radar.entry(token.id.clone()).or_insert(RadarState {
                 streak: 0,
@@ -661,6 +784,9 @@ impl Engine {
                 last_pulse: 0,
                 last_buy_volume_5m: 0.0,
                 last_num_buys_5m: None,
+                last_mcap: None,
+                last_liquidity: None,
+                quarantine_reasons: Vec::new(),
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
@@ -689,10 +815,13 @@ impl Engine {
                 .is_some_and(|(current, previous)| current > previous);
             let volume_advanced =
                 buy_volume >= state.last_buy_volume_5m + self.config.discovery_min_buy_delta_usd;
-            let fresh_activity = first_sample || counter_advanced || volume_advanced;
+            let campaign_locked = self.collection_campaigns.contains_key(&token.id);
+            let fresh_activity =
+                (first_sample && !campaign_locked) || counter_advanced || volume_advanced;
             let price_change_pct = stats.and_then(|stats| stats.price_change).unwrap_or(0.0);
             let normal_directional_flow = buy_share >= self.config.discovery_min_buy_share;
-            let overwhelming_turnover = index + 1 <= self.config.discovery_turnover_max_rank
+            let overwhelming_turnover = !self.config.collection_only
+                && index + 1 <= self.config.discovery_turnover_max_rank
                 && buy_share >= self.config.discovery_turnover_min_buy_share
                 && buy_volume >= minimum_buy * self.config.discovery_turnover_buy_multiple
                 && buy_mcap_ratio >= self.config.discovery_turnover_mcap_ratio
@@ -700,6 +829,23 @@ impl Engine {
             let base_qualifies = buy_volume >= minimum_buy
                 && (normal_directional_flow || overwhelming_turnover)
                 && candidate_universe;
+            if self.config.collection_only
+                && collection_campaign_is_locked(
+                    &mut self.collection_campaigns,
+                    &token.id,
+                    now,
+                    base_qualifies,
+                    fresh_activity,
+                    storage,
+                )?
+            {
+                state.streak = 0;
+                state.recent_qualifications.clear();
+                state.last_pulse = self.pulse;
+                state.last_buy_volume_5m = buy_volume;
+                state.last_num_buys_5m = stats.and_then(|stats| stats.num_buys);
+                continue;
+            }
             // A cached Jupiter sample is neither evidence for nor against the
             // move. Record only fresh activity or a genuine failed gate, then
             // promote on three positive decisions among the last four.
@@ -719,11 +865,20 @@ impl Engine {
             state.last_pulse = self.pulse;
             state.last_buy_volume_5m = buy_volume;
             state.last_num_buys_5m = stats.and_then(|stats| stats.num_buys);
+            state.quarantine_reasons = if self.config.collection_only {
+                obvious_churn_reasons(token, state.last_mcap, state.last_liquidity)
+            } else {
+                Vec::new()
+            };
+            state.last_mcap = token.mcap;
+            state.last_liquidity = token.liquidity;
 
-            if !self.observed_until.contains_key(&token.id) {
-                self.observed_order.push(token.id.clone());
+            if !self.config.collection_only {
+                if !self.observed_until.contains_key(&token.id) {
+                    self.observed_order.push(token.id.clone());
+                }
+                self.observed_until.insert(token.id.clone(), until);
             }
-            self.observed_until.insert(token.id.clone(), until);
         }
         Ok(())
     }
@@ -776,6 +931,14 @@ impl Engine {
 
     fn apply_ended_worker_state(&mut self, ended: EndedWorker, now: DateTime<Utc>) {
         apply_ended_worker_radar_state(&mut self.radar, &ended, self.pulse, now);
+        if self.config.collection_only {
+            if !self.observed_until.contains_key(&ended.mint) {
+                self.observed_order.push(ended.mint.clone());
+            }
+            self.observed_until
+                .insert(ended.mint, now + ChronoDuration::minutes(30));
+            return;
+        }
         let closed_trade = ended.latest_closed_trade.as_ref();
         let funded_exit = closed_trade.is_some_and(|trade| trade.notional_usd > f64::EPSILON);
         if !funded_exit {
@@ -955,6 +1118,9 @@ impl Engine {
                 last_pulse: self.pulse,
                 last_buy_volume_5m: 0.0,
                 last_num_buys_5m: None,
+                last_mcap: None,
+                last_liquidity: None,
+                quarantine_reasons: Vec::new(),
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
@@ -1092,22 +1258,59 @@ fn promote_candidates(
     pulse: u64,
     now: DateTime<Utc>,
     variant: &mut Variant,
-    radar: &HashMap<String, RadarState>,
+    radar: &mut HashMap<String, RadarState>,
     trending: &[TokenSnapshot],
     max_candidates: usize,
+    collection_only: bool,
+    collection_campaigns: &mut HashMap<String, CollectionCampaignLatch>,
     storage: &Storage,
     pending_fingerprints: &mut Vec<FingerprintRequest>,
-) -> Result<()> {
+) -> Result<Vec<String>> {
+    let mut quarantined = Vec::new();
     for (index, token) in trending.iter().enumerate() {
         if variant.workers.len() >= max_candidates {
             break;
         }
         let streak = radar.get(&token.id).map(|state| state.streak).unwrap_or(0);
-        if streak < variant.profile.discovery_pulses || variant.workers.contains_key(&token.id) {
+        if streak < variant.profile.discovery_pulses
+            || variant.workers.contains_key(&token.id)
+            || (collection_only && collection_campaigns.contains_key(&token.id))
+        {
             continue;
         }
         let episode_id =
             storage.open_candidate_episode(pulse, now, variant.profile.id, index + 1, token)?;
+        if collection_only {
+            let campaign_id = storage.open_collection_campaign(&token.id, now, episode_id)?;
+            collection_campaigns.insert(
+                token.id.clone(),
+                CollectionCampaignLatch {
+                    id: campaign_id,
+                    last_seen_at: now,
+                    last_fresh_activity_at: now,
+                    below_gate_since: None,
+                },
+            );
+        }
+        let quarantine_reasons = radar
+            .get(&token.id)
+            .map(|state| state.quarantine_reasons.clone())
+            .unwrap_or_default();
+        if collection_only && !quarantine_reasons.is_empty() {
+            let reason = quarantine_reasons.join("; ");
+            storage.quarantine_candidate_episode(episode_id, now, &reason)?;
+            storage.event(
+                pulse,
+                now,
+                variant.profile.id,
+                token,
+                "candidate_quarantined_obvious_churn",
+                &reason,
+            )?;
+            warn!(mint = token.id, %reason, "obvious manufactured-churn candidate quarantined");
+            quarantined.push(token.id.clone());
+            continue;
+        }
         storage.mark_candidate_fingerprint_pending(episode_id)?;
         pending_fingerprints.push(FingerprintRequest {
             episode_id,
@@ -1157,7 +1360,7 @@ fn promote_candidates(
             }),
         );
     }
-    Ok(())
+    Ok(quarantined)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1276,6 +1479,9 @@ fn apply_ended_worker_radar_state(
             last_pulse: pulse,
             last_buy_volume_5m: 0.0,
             last_num_buys_5m: None,
+            last_mcap: None,
+            last_liquidity: None,
+            quarantine_reasons: Vec::new(),
             cooldown_until: None,
             awaiting_reentry_confirmation: true,
             reentry_used: false,
@@ -1356,6 +1562,60 @@ fn reset_radar_streak(radar: &mut HashMap<String, RadarState>, mint: &str, pulse
         state.recent_qualifications.clear();
         state.last_pulse = pulse;
     }
+}
+
+fn collection_campaign_is_locked(
+    campaigns: &mut HashMap<String, CollectionCampaignLatch>,
+    mint: &str,
+    now: DateTime<Utc>,
+    base_qualifies: bool,
+    fresh_activity: bool,
+    storage: &Storage,
+) -> Result<bool> {
+    let Some(campaign) = campaigns.get_mut(mint) else {
+        return Ok(false);
+    };
+    let unseen_seconds = now
+        .signed_duration_since(campaign.last_seen_at)
+        .num_seconds();
+    let inactive_seconds = now
+        .signed_duration_since(campaign.last_fresh_activity_at)
+        .num_seconds();
+    let below_gate_seconds = campaign
+        .below_gate_since
+        .map(|started| now.signed_duration_since(started).num_seconds())
+        .unwrap_or(0);
+    let reset_reason = if unseen_seconds >= COLLECTION_INACTIVITY_RESET_SECONDS {
+        Some("not_seen_for_30m")
+    } else if inactive_seconds >= COLLECTION_INACTIVITY_RESET_SECONDS {
+        Some("no_fresh_activity_for_30m")
+    } else if below_gate_seconds >= COLLECTION_BELOW_GATE_RESET_SECONDS {
+        Some("below_observation_gate_for_15m")
+    } else {
+        None
+    };
+    if let Some(reason) = reset_reason {
+        storage.close_collection_campaign(campaign.id, now, reason)?;
+        campaigns.remove(mint);
+        return Ok(false);
+    }
+
+    campaign.last_seen_at = now;
+    if fresh_activity {
+        campaign.last_fresh_activity_at = now;
+    }
+    if base_qualifies {
+        campaign.below_gate_since = None;
+    } else if campaign.below_gate_since.is_none() {
+        campaign.below_gate_since = Some(now);
+    }
+    storage.update_collection_campaign(
+        campaign.id,
+        campaign.last_seen_at,
+        campaign.last_fresh_activity_at,
+        campaign.below_gate_since,
+    )?;
+    Ok(true)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1463,6 +1723,7 @@ fn process_candidate(
     }
 
     if evaluation.qualifies
+        && !config.collection_only
         && let Some(mark_price) = candidate.latest.usd_price.filter(|price| *price > 0.0)
     {
         let entry_price = mark_price * (1.0 + config.entry_slippage_bps / 10_000.0);
@@ -1546,13 +1807,22 @@ fn process_candidate(
     }
 
     if now.signed_duration_since(candidate.promoted_at).to_std()? >= config.candidate_timeout {
-        storage.finish_candidate_episode(candidate.episode_id, "expired", now, None)?;
+        let outcome = if config.collection_only {
+            "observation_complete"
+        } else {
+            "expired"
+        };
+        storage.finish_candidate_episode(candidate.episode_id, outcome, now, None)?;
         storage.event(
             pulse,
             now,
             profile.id,
             &candidate.latest,
-            "candidate_expired",
+            if config.collection_only {
+                "observation_complete"
+            } else {
+                "candidate_expired"
+            },
             &format!(
                 "profile={}; promoted_pulse={}; evaluations={}; last_rejections={}",
                 profile.name,
@@ -2686,6 +2956,74 @@ fn buy_volume_mcap_ratio(token: &TokenSnapshot) -> f64 {
         .unwrap_or(0.0)
 }
 
+/// Deliberately narrow sanitation for economically absurd activity. These are
+/// quarantines, not entry gates: plausible failures remain in the dataset.
+fn obvious_churn_reasons(
+    token: &TokenSnapshot,
+    previous_mcap: Option<f64>,
+    previous_liquidity: Option<f64>,
+) -> Vec<String> {
+    let mut reasons = Vec::new();
+    let mcap = token.mcap.or(token.fdv).unwrap_or(0.0);
+    let liquidity = token.liquidity.unwrap_or(0.0);
+    let volume_5m = token.total_volume_5m();
+    if liquidity > 0.0 && liquidity < 10_000.0 {
+        reasons.push(format!("liquidity_usd={liquidity:.2}<10000"));
+    }
+    if mcap > 0.0 && liquidity / mcap < 0.01 {
+        reasons.push(format!("liquidity_mcap_ratio={:.5}<0.01", liquidity / mcap));
+    }
+    if mcap > 0.0 && volume_5m / mcap > 3.0 {
+        reasons.push(format!("volume_5m_mcap_ratio={:.3}>3", volume_5m / mcap));
+    }
+    if liquidity > 0.0 && volume_5m / liquidity > 30.0 {
+        reasons.push(format!(
+            "volume_5m_liquidity_ratio={:.3}>30",
+            volume_5m / liquidity
+        ));
+    }
+    if let Some(volume_24h) = token.total_volume_24h()
+        && mcap > 0.0
+        && volume_24h / mcap > 100.0
+    {
+        reasons.push(format!(
+            "volume_24h_mcap_ratio={:.3}>100",
+            volume_24h / mcap
+        ));
+    }
+    if let Some(stats) = token.stats5m.as_ref() {
+        let organic_volume =
+            stats.buy_organic_volume.unwrap_or(0.0) + stats.sell_organic_volume.unwrap_or(0.0);
+        let organic_data_available =
+            stats.buy_organic_volume.is_some() || stats.sell_organic_volume.is_some();
+        if organic_data_available
+            && mcap > 0.0
+            && volume_5m / mcap > 1.0
+            && volume_5m > 0.0
+            && organic_volume / volume_5m < 0.01
+            && token.organic_score.is_some_and(|score| score < 20.0)
+        {
+            reasons.push(format!(
+                "extreme_turnover_with_organic_share={:.5}_and_score_below_20",
+                organic_volume / volume_5m
+            ));
+        }
+    }
+    if let (Some(previous_mcap), Some(previous_liquidity)) = (previous_mcap, previous_liquidity)
+        && previous_mcap > 0.0
+        && previous_liquidity > 0.0
+        && mcap / previous_mcap <= 0.60
+        && liquidity / previous_liquidity <= 0.60
+    {
+        reasons.push(format!(
+            "mcap_and_liquidity_collapsed_40pct;mcap_ratio={:.3};liquidity_ratio={:.3}",
+            mcap / previous_mcap,
+            liquidity / previous_liquidity
+        ));
+    }
+    reasons
+}
+
 fn flow_metrics(
     history: Option<&VecDeque<FlowSample>>,
     exact_events: Option<&VecDeque<ExactFlowEvent>>,
@@ -3124,6 +3462,9 @@ mod tests {
                     num_net_buyers: Some(self.next_signature as i64),
                     ..WindowStats::default()
                 }),
+                stats1h: None,
+                stats24h: None,
+                discovery_source: "jupiter".into(),
             }
         }
 
@@ -3602,7 +3943,68 @@ mod tests {
                 sell_volume: Some(sells),
                 ..WindowStats::default()
             }),
+            stats1h: None,
+            stats24h: None,
+            discovery_source: "jupiter".into(),
         }
+    }
+
+    #[test]
+    fn sanitation_quarantines_absurd_turnover_but_keeps_plausible_false_positives() {
+        let plausible = token(1.0, 70_000.0, 30_000.0, 100_000.0);
+        assert!(obvious_churn_reasons(&plausible, None, None).is_empty());
+
+        let manufactured = token(1.0, 3_500_000.0, 600_000.0, 50_000.0);
+        let reasons = obvious_churn_reasons(&manufactured, None, None).join(";");
+        assert!(reasons.contains("volume_5m_mcap_ratio"));
+        assert!(reasons.contains("volume_5m_liquidity_ratio"));
+    }
+
+    #[test]
+    fn first_discovery_source_owns_campaign_without_duplicate_observation() {
+        let database = NamedTempFile::new().expect("temporary strategy database");
+        let storage =
+            Storage::open(database.path(), "dual-source-test", 500.0).expect("temporary storage");
+        let mut config = Config::test_defaults();
+        config.collection_only = true;
+        let mut engine = Engine::new(config);
+        let started = Utc.with_ymd_and_hms(2026, 1, 1, 0, 0, 0).unwrap();
+
+        for pulse in 0..4 {
+            engine.next_pulse();
+            let mut snapshot = token(1.0, 20_000.0 + pulse as f64 * 1_000.0, 5_000.0, 100_000.0);
+            snapshot.discovery_source = "jupiter".into();
+            engine
+                .process_radar(
+                    started + ChronoDuration::seconds(pulse * 30),
+                    &[snapshot],
+                    &storage,
+                )
+                .unwrap();
+        }
+        for pulse in 4..8 {
+            engine.next_pulse();
+            let mut snapshot = token(1.0, 30_000.0 + pulse as f64 * 1_000.0, 5_000.0, 100_000.0);
+            snapshot.discovery_source = "pumpfun_laserstream_24h".into();
+            engine
+                .process_radar(
+                    started + ChronoDuration::seconds(pulse * 30),
+                    &[snapshot],
+                    &storage,
+                )
+                .unwrap();
+        }
+
+        let (episodes, source): (i64, String) = storage
+            .connection()
+            .query_row(
+                "SELECT COUNT(*), MIN(discovery_source) FROM candidate_episodes",
+                [],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(episodes, 1);
+        assert_eq!(source, "jupiter");
     }
 
     fn exact_event(signature: &str, timestamp: i64, price: f64) -> ExactFlowEvent {
@@ -3757,6 +4159,9 @@ mod tests {
                 last_pulse: 40,
                 last_buy_volume_5m: 50_000.0,
                 last_num_buys_5m: Some(100),
+                last_mcap: None,
+                last_liquidity: None,
+                quarantine_reasons: Vec::new(),
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
@@ -3797,6 +4202,9 @@ mod tests {
                 last_pulse: 6,
                 last_buy_volume_5m: 50_000.0,
                 last_num_buys_5m: Some(100),
+                last_mcap: None,
+                last_liquidity: None,
+                quarantine_reasons: Vec::new(),
                 cooldown_until: None,
                 awaiting_reentry_confirmation: false,
                 reentry_used: false,
@@ -3956,6 +4364,9 @@ mod tests {
     #[test]
     fn radar_rejects_every_candidate_universe_boundary_violation() {
         let mut engine = Engine::new(Config::test_defaults());
+        let database = NamedTempFile::new().expect("temporary strategy database");
+        let storage = Storage::open(database.path(), "radar-boundary-test", 500.0)
+            .expect("temporary storage");
         let now = Utc.with_ymd_and_hms(2026, 1, 1, 0, 0, 0).unwrap();
         let cases = [
             ("below-volume", 1_000_000.0, 9_999.0, 1_000.0),
@@ -3981,15 +4392,90 @@ mod tests {
                     num_buys: Some(1),
                     ..WindowStats::default()
                 }),
+                stats1h: None,
+                stats24h: None,
+                discovery_source: "jupiter".into(),
             };
             for pulse in 1..=4 {
                 engine.next_pulse();
                 engine
-                    .update_radar(now + ChronoDuration::seconds(pulse * 30), &[token.clone()])
+                    .update_radar(
+                        now + ChronoDuration::seconds(pulse * 30),
+                        &[token.clone()],
+                        &storage,
+                    )
                     .unwrap();
             }
             assert_eq!(engine.radar[id].streak, 0, "{id} must never qualify");
         }
+    }
+
+    #[test]
+    fn collection_campaign_stays_locked_until_fifteen_minutes_below_gate() {
+        let database = NamedTempFile::new().expect("temporary strategy database");
+        let storage = Storage::open(database.path(), "campaign-latch-test", 500.0)
+            .expect("temporary storage");
+        let started = Utc.with_ymd_and_hms(2026, 1, 1, 0, 0, 0).unwrap();
+        let snapshot = token(1.0, 20_000.0, 5_000.0, 100_000.0);
+        let episode_id = storage
+            .open_candidate_episode(1, started, 1, 1, &snapshot)
+            .expect("candidate episode");
+        let campaign_id = storage
+            .open_collection_campaign(&snapshot.id, started, episode_id)
+            .expect("collection campaign");
+        let mut campaigns = HashMap::from([(
+            snapshot.id.clone(),
+            CollectionCampaignLatch {
+                id: campaign_id,
+                last_seen_at: started,
+                last_fresh_activity_at: started,
+                below_gate_since: None,
+            },
+        )]);
+
+        assert!(
+            collection_campaign_is_locked(
+                &mut campaigns,
+                &snapshot.id,
+                started + ChronoDuration::minutes(1),
+                false,
+                false,
+                &storage,
+            )
+            .unwrap()
+        );
+        assert!(
+            collection_campaign_is_locked(
+                &mut campaigns,
+                &snapshot.id,
+                started + ChronoDuration::minutes(15),
+                false,
+                false,
+                &storage,
+            )
+            .unwrap()
+        );
+        assert!(
+            !collection_campaign_is_locked(
+                &mut campaigns,
+                &snapshot.id,
+                started + ChronoDuration::minutes(16),
+                false,
+                false,
+                &storage,
+            )
+            .unwrap()
+        );
+        assert!(!campaigns.contains_key(&snapshot.id));
+        let reason: String = storage
+            .connection()
+            .query_row(
+                "SELECT end_reason FROM collection_campaigns WHERE id=?1",
+                [campaign_id],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(reason, "below_observation_gate_for_15m");
     }
 
     #[test]
@@ -4233,6 +4719,57 @@ mod tests {
         assert!(harness.engine.active_mints().is_empty());
         assert!(harness.latest_trade().is_none());
         assert_eq!(harness.realized_pnl(), 0.0);
+    }
+
+    #[test]
+    fn collection_only_records_full_window_without_opening_a_trade() {
+        let mut config = Config::test_defaults();
+        config.collection_only = true;
+        config.candidate_timeout = std::time::Duration::from_secs(240);
+        let mut harness = ScenarioHarness::with_config(config);
+        harness.inject_candidate(1.0);
+        for (seconds, price) in [(0, 1.00), (15, 1.02), (30, 1.04), (45, 1.06)] {
+            harness.tick(seconds, price, 3_500.0, 500.0);
+        }
+
+        assert!(harness.engine.has_active_workers());
+        assert!(harness.latest_trade().is_none());
+
+        harness.tick(241, 1.08, 100.0, 100.0);
+        assert!(!harness.engine.has_active_workers());
+        assert!(harness.latest_trade().is_none());
+        assert_eq!(
+            harness
+                .engine
+                .observer_batch(harness.start + ChronoDuration::seconds(242), 100),
+            vec![harness.mint.clone()]
+        );
+        assert_eq!(
+            harness.engine.observer_batch(
+                harness.start + ChronoDuration::seconds(241) + ChronoDuration::minutes(29),
+                100,
+            ),
+            vec![harness.mint.clone()]
+        );
+        assert!(
+            harness
+                .engine
+                .observer_batch(
+                    harness.start + ChronoDuration::seconds(241) + ChronoDuration::minutes(31),
+                    100,
+                )
+                .is_empty()
+        );
+        let outcome: String = harness
+            .storage
+            .connection()
+            .query_row(
+                "SELECT status FROM candidate_episodes ORDER BY id DESC LIMIT 1",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(outcome, "observation_complete");
     }
 
     #[test]

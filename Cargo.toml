@@ -8,9 +8,11 @@ description = "Tiered Solana collector for Pump.fun behavioural research"
 anyhow = "1"
 anchor-lang = "=1.1.2"
 base64 = "0.22"
+bs58 = "0.5"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 dotenvy = "0.15"
 futures-util = "0.3"
+helius-laserstream = "0.6.3"
 pump-rust-client = { version = "=0.1.10", default-features = false }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 rusqlite = { version = "0.37", features = ["bundled"] }

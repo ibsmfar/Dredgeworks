@@ -5,7 +5,9 @@ use chrono::{DateTime, Utc};
 use kill_trenches::bundle_fingerprint::BundleFingerprint;
 use rusqlite::{Connection, OptionalExtension, params};
 
-use crate::{engine::FlowMetrics, helius::ExactFlowEvent, model::TokenSnapshot};
+use crate::{
+    engine::FlowMetrics, graduations::GraduateEvent, helius::ExactFlowEvent, model::TokenSnapshot,
+};
 
 pub struct Storage {
     connection: Connection,
@@ -56,6 +58,24 @@ pub struct EntryEvaluationRecord<'a> {
     pub rejection_reasons: &'a [&'static str],
 }
 
+#[derive(Clone, Debug)]
+pub struct OpenCollectionCampaign {
+    pub id: i64,
+    pub mint: String,
+    pub last_seen_at: DateTime<Utc>,
+    pub last_fresh_activity_at: DateTime<Utc>,
+    pub below_gate_since: Option<DateTime<Utc>>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ActivePumpfunGraduate {
+    pub mint: String,
+    pub pool: String,
+    pub quote_mint: String,
+    pub token_supply: f64,
+    pub expires_at: DateTime<Utc>,
+}
+
 impl Storage {
     pub(crate) fn connection(&self) -> &Connection {
         &self.connection
@@ -74,6 +94,9 @@ impl Storage {
         connection.execute_batch(SCHEMA)?;
         ensure_fingerprint_columns(&connection)?;
         ensure_partial_trade_columns(&connection)?;
+        ensure_candidate_campaign_columns(&connection)?;
+        ensure_discovery_columns(&connection)?;
+        ensure_quarantine_columns(&connection)?;
         connection.execute(
             "INSERT INTO runs(started_at, status, config) VALUES (?1, 'running', ?2)",
             params![Utc::now().to_rfc3339(), config_description],
@@ -129,14 +152,14 @@ impl Storage {
         {
             let mut statement = transaction.prepare_cached(
                 "INSERT INTO radar_observations(
-                    pulse_id, rank, mint, symbol, price_usd, mcap_usd, fdv_usd,
+                    pulse_id, rank, discovery_source, mint, symbol, price_usd, mcap_usd, fdv_usd,
                     liquidity_usd, organic_score, is_sus, price_change_5m_pct,
                     volume_change_5m_pct, buy_volume_5m_usd, sell_volume_5m_usd,
                     buy_organic_volume_5m_usd, sell_organic_volume_5m_usd,
                     traders_5m, organic_buyers_5m, net_buyers_5m
                  ) VALUES (
                     ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12,
-                    ?13, ?14, ?15, ?16, ?17, ?18, ?19
+                    ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20
                  )",
             )?;
             for (index, token) in tokens.iter().enumerate() {
@@ -144,6 +167,7 @@ impl Storage {
                 statement.execute(params![
                     pulse_id,
                     (index + 1) as i64,
+                    token.discovery_source,
                     token.id,
                     token.symbol,
                     token.usd_price,
@@ -274,7 +298,7 @@ impl Storage {
         let price = token.usd_price;
         self.connection.execute(
             "INSERT INTO candidate_episodes(
-                run_id, promotion_window, mint, symbol, promoted_pulse, promoted_at,
+                run_id, promotion_window, discovery_source, mint, symbol, promoted_pulse, promoted_at,
                 promotion_rank, promoted_price_usd, promoted_mcap_usd,
                 promoted_liquidity_usd, promoted_volume_5m_usd,
                 promoted_buy_sell_ratio, promoted_price_change_5m_pct,
@@ -282,12 +306,13 @@ impl Storage {
                 max_price_usd, max_mcap_usd, max_volume_5m_usd,
                 fingerprint_status
              ) VALUES (
-                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,
-                'active', 0, 0, ?8, ?8, ?9, ?11, 'not_collected'
+                ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14,
+                'active', 0, 0, ?9, ?9, ?10, ?12, 'not_collected'
              )",
             params![
                 self.run_id,
                 window as i64,
+                token.discovery_source,
                 token.id,
                 token.symbol,
                 pulse as i64,
@@ -302,6 +327,235 @@ impl Storage {
             ],
         )?;
         Ok(self.connection.last_insert_rowid())
+    }
+
+    pub fn open_collection_campaign(
+        &self,
+        mint: &str,
+        opened_at: DateTime<Utc>,
+        episode_id: i64,
+    ) -> Result<i64> {
+        let transaction = self.connection.unchecked_transaction()?;
+        transaction.execute(
+            "INSERT INTO collection_campaigns(
+                opening_run_id,mint,opening_source,opened_at,observation_episode_id,last_seen_at,
+                last_fresh_activity_at
+             ) SELECT ?1,?2,discovery_source,?3,?4,?3,?3
+               FROM candidate_episodes WHERE id=?4",
+            params![self.run_id, mint, opened_at.to_rfc3339(), episode_id],
+        )?;
+        let campaign_id = transaction.last_insert_rowid();
+        transaction.execute(
+            "UPDATE candidate_episodes SET collection_campaign_id=?2
+             WHERE id=?1",
+            params![episode_id, campaign_id],
+        )?;
+        transaction.commit()?;
+        Ok(campaign_id)
+    }
+
+    pub fn record_pumpfun_graduate(
+        &self,
+        event: &GraduateEvent,
+        observed_at: DateTime<Utc>,
+        watch_duration: std::time::Duration,
+        token_supply: f64,
+    ) -> Result<DateTime<Utc>> {
+        let graduated_at =
+            DateTime::from_timestamp(event.graduated_epoch, 0).unwrap_or(observed_at);
+        let expires_at = graduated_at
+            + chrono::Duration::from_std(watch_duration)
+                .unwrap_or_else(|_| chrono::Duration::hours(24));
+        self.connection.execute(
+            "INSERT INTO pumpfun_graduates(
+                mint,pool,bonding_curve,quote_mint,graduated_at,expires_at,
+                signature,slot,token_supply,first_seen_at,last_seen_at
+             ) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?10)
+             ON CONFLICT(mint) DO UPDATE SET
+                pool=excluded.pool,bonding_curve=excluded.bonding_curve,
+                quote_mint=excluded.quote_mint,graduated_at=excluded.graduated_at,
+                expires_at=excluded.expires_at,signature=excluded.signature,
+                slot=excluded.slot,token_supply=excluded.token_supply,
+                last_seen_at=excluded.last_seen_at",
+            params![
+                event.mint,
+                event.pool,
+                event.bonding_curve,
+                event.quote_mint,
+                graduated_at.to_rfc3339(),
+                expires_at.to_rfc3339(),
+                event.signature,
+                event.slot as i64,
+                token_supply,
+                observed_at.to_rfc3339(),
+            ],
+        )?;
+        Ok(expires_at)
+    }
+
+    pub fn load_active_pumpfun_graduates(
+        &self,
+        now: DateTime<Utc>,
+    ) -> Result<Vec<ActivePumpfunGraduate>> {
+        let mut statement = self.connection.prepare(
+            "SELECT mint,pool,quote_mint,token_supply,expires_at FROM pumpfun_graduates
+             WHERE expires_at>?1 ORDER BY graduated_at,mint",
+        )?;
+        statement
+            .query_map([now.to_rfc3339()], |row| {
+                let value: String = row.get(4)?;
+                let expires_at = DateTime::parse_from_rfc3339(&value)
+                    .map(|timestamp| timestamp.with_timezone(&Utc))
+                    .map_err(|error| {
+                        rusqlite::Error::FromSqlConversionFailure(
+                            value.len(),
+                            rusqlite::types::Type::Text,
+                            Box::new(error),
+                        )
+                    })?;
+                Ok(ActivePumpfunGraduate {
+                    mint: row.get(0)?,
+                    pool: row.get(1)?,
+                    quote_mint: row.get(2)?,
+                    token_supply: row.get(3)?,
+                    expires_at,
+                })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .context("failed to load active Pump.fun graduate watches")
+    }
+
+    pub fn record_graduate_gate_snapshot(
+        &self,
+        pulse: u64,
+        captured_at: DateTime<Utc>,
+        token: &TokenSnapshot,
+    ) -> Result<()> {
+        let stats = token.stats5m.as_ref();
+        self.connection.execute(
+            "INSERT INTO graduate_gate_snapshots(
+                run_id,pulse,captured_at,mint,price_usd,mcap_usd,liquidity_usd,
+                buy_volume_5m_usd,sell_volume_5m_usd,price_change_5m_pct,
+                buy_count_5m
+             ) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)",
+            params![
+                self.run_id,
+                pulse as i64,
+                captured_at.to_rfc3339(),
+                token.id,
+                token.usd_price,
+                token.mcap,
+                token.liquidity,
+                stats.and_then(|value| value.buy_volume),
+                stats.and_then(|value| value.sell_volume),
+                stats.and_then(|value| value.price_change),
+                stats
+                    .and_then(|value| value.num_buys)
+                    .map(|value| value as i64),
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn load_open_collection_campaigns(&self) -> Result<Vec<OpenCollectionCampaign>> {
+        let mut statement = self.connection.prepare(
+            "SELECT id,mint,last_seen_at,last_fresh_activity_at,below_gate_since
+             FROM collection_campaigns WHERE ended_at IS NULL ORDER BY id",
+        )?;
+        statement
+            .query_map([], |row| {
+                let parse = |value: String| {
+                    DateTime::parse_from_rfc3339(&value)
+                        .map(|timestamp| timestamp.with_timezone(&Utc))
+                        .map_err(|error| {
+                            rusqlite::Error::FromSqlConversionFailure(
+                                value.len(),
+                                rusqlite::types::Type::Text,
+                                Box::new(error),
+                            )
+                        })
+                };
+                let below: Option<String> = row.get(4)?;
+                Ok(OpenCollectionCampaign {
+                    id: row.get(0)?,
+                    mint: row.get(1)?,
+                    last_seen_at: parse(row.get(2)?)?,
+                    last_fresh_activity_at: parse(row.get(3)?)?,
+                    below_gate_since: below.map(parse).transpose()?,
+                })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .context("failed to load open collection campaigns")
+    }
+
+    pub fn load_pending_outcome_watches(
+        &self,
+        now: DateTime<Utc>,
+    ) -> Result<Vec<(String, DateTime<Utc>)>> {
+        let cutoff = now - chrono::Duration::minutes(30);
+        let mut statement = self.connection.prepare(
+            "SELECT mint, MAX(ended_at) FROM candidate_episodes
+             WHERE status IN ('observation_complete','quarantined_obvious_churn')
+               AND ended_at>?1
+             GROUP BY mint",
+        )?;
+        statement
+            .query_map([cutoff.to_rfc3339()], |row| {
+                let mint: String = row.get(0)?;
+                let value: String = row.get(1)?;
+                let ended_at = DateTime::parse_from_rfc3339(&value)
+                    .map(|timestamp| timestamp.with_timezone(&Utc))
+                    .map_err(|error| {
+                        rusqlite::Error::FromSqlConversionFailure(
+                            value.len(),
+                            rusqlite::types::Type::Text,
+                            Box::new(error),
+                        )
+                    })?;
+                Ok((mint, ended_at + chrono::Duration::minutes(30)))
+            })?
+            .filter_map(|row| match row {
+                Ok((mint, until)) if until > now => Some(Ok((mint, until))),
+                Ok(_) => None,
+                Err(error) => Some(Err(error)),
+            })
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .context("failed to load pending outcome watches")
+    }
+
+    pub fn update_collection_campaign(
+        &self,
+        campaign_id: i64,
+        last_seen_at: DateTime<Utc>,
+        last_fresh_activity_at: DateTime<Utc>,
+        below_gate_since: Option<DateTime<Utc>>,
+    ) -> Result<()> {
+        self.connection.execute(
+            "UPDATE collection_campaigns SET
+                last_seen_at=?2,last_fresh_activity_at=?3,below_gate_since=?4
+             WHERE id=?1 AND ended_at IS NULL",
+            params![
+                campaign_id,
+                last_seen_at.to_rfc3339(),
+                last_fresh_activity_at.to_rfc3339(),
+                below_gate_since.map(|value| value.to_rfc3339()),
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn close_collection_campaign(
+        &self,
+        campaign_id: i64,
+        ended_at: DateTime<Utc>,
+        reason: &str,
+    ) -> Result<()> {
+        self.connection.execute(
+            "UPDATE collection_campaigns SET ended_at=?2,end_reason=?3
+             WHERE id=?1 AND ended_at IS NULL",
+            params![campaign_id, ended_at.to_rfc3339(), reason],
+        )?;
+        Ok(())
     }
 
     pub fn mark_candidate_fingerprint_pending(&self, episode_id: i64) -> Result<()> {
@@ -426,6 +680,22 @@ impl Storage {
              SET status = ?2, ended_at = ?3, trade_id = ?4
              WHERE id = ?1",
             params![episode_id, status, ended_at.to_rfc3339(), trade_id],
+        )?;
+        Ok(())
+    }
+
+    pub fn quarantine_candidate_episode(
+        &self,
+        episode_id: i64,
+        ended_at: DateTime<Utc>,
+        reason: &str,
+    ) -> Result<()> {
+        self.connection.execute(
+            "UPDATE candidate_episodes
+             SET status='quarantined_obvious_churn', ended_at=?2,
+                 quarantine_reason=?3
+             WHERE id=?1",
+            params![episode_id, ended_at.to_rfc3339(), reason],
         )?;
         Ok(())
     }
@@ -792,6 +1062,7 @@ CREATE TABLE IF NOT EXISTS radar_pulses (
 CREATE TABLE IF NOT EXISTS radar_observations (
     pulse_id INTEGER NOT NULL REFERENCES radar_pulses(id) ON DELETE CASCADE,
     rank INTEGER NOT NULL,
+    discovery_source TEXT NOT NULL DEFAULT 'jupiter',
     mint TEXT NOT NULL,
     symbol TEXT,
     price_usd REAL,
@@ -933,6 +1204,7 @@ CREATE TABLE IF NOT EXISTS candidate_episodes (
     id INTEGER PRIMARY KEY,
     run_id INTEGER NOT NULL REFERENCES runs(id),
     promotion_window INTEGER NOT NULL,
+    discovery_source TEXT NOT NULL DEFAULT 'jupiter',
     mint TEXT NOT NULL,
     symbol TEXT,
     promoted_pulse INTEGER NOT NULL,
@@ -963,11 +1235,66 @@ CREATE TABLE IF NOT EXISTS candidate_episodes (
     fingerprint_observed_seconds INTEGER,
     fingerprint_window_complete INTEGER,
     fingerprint_accounts_truncated INTEGER,
+    collection_campaign_id INTEGER REFERENCES collection_campaigns(id),
+    duplicate_of_episode_id INTEGER REFERENCES candidate_episodes(id),
+    quarantine_reason TEXT,
     trade_id INTEGER REFERENCES paper_trades(id)
 );
 
 CREATE INDEX IF NOT EXISTS candidate_episodes_run_idx
     ON candidate_episodes(run_id, promotion_window, status);
+
+CREATE TABLE IF NOT EXISTS collection_campaigns (
+    id INTEGER PRIMARY KEY,
+    opening_run_id INTEGER NOT NULL REFERENCES runs(id),
+    mint TEXT NOT NULL,
+    opening_source TEXT NOT NULL DEFAULT 'jupiter',
+    opened_at TEXT NOT NULL,
+    observation_episode_id INTEGER NOT NULL REFERENCES candidate_episodes(id),
+    last_seen_at TEXT NOT NULL,
+    last_fresh_activity_at TEXT NOT NULL,
+    below_gate_since TEXT,
+    ended_at TEXT,
+    end_reason TEXT
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS collection_campaigns_one_open_idx
+    ON collection_campaigns(mint) WHERE ended_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS pumpfun_graduates (
+    mint TEXT PRIMARY KEY,
+    pool TEXT NOT NULL,
+    bonding_curve TEXT NOT NULL,
+    quote_mint TEXT NOT NULL,
+    graduated_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    signature TEXT NOT NULL,
+    slot INTEGER NOT NULL,
+    token_supply REAL NOT NULL,
+    first_seen_at TEXT NOT NULL,
+    last_seen_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS pumpfun_graduates_expiry_idx
+    ON pumpfun_graduates(expires_at);
+
+CREATE TABLE IF NOT EXISTS graduate_gate_snapshots (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES runs(id),
+    pulse INTEGER NOT NULL,
+    captured_at TEXT NOT NULL,
+    mint TEXT NOT NULL,
+    price_usd REAL NOT NULL,
+    mcap_usd REAL NOT NULL,
+    liquidity_usd REAL NOT NULL,
+    buy_volume_5m_usd REAL NOT NULL,
+    sell_volume_5m_usd REAL NOT NULL,
+    price_change_5m_pct REAL,
+    buy_count_5m INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS graduate_gate_snapshots_mint_time_idx
+    ON graduate_gate_snapshots(mint,captured_at);
 
 CREATE TABLE IF NOT EXISTS paper_trades (
     id INTEGER PRIMARY KEY,
@@ -1103,6 +1430,96 @@ fn ensure_partial_trade_columns(connection: &Connection) -> Result<()> {
     Ok(())
 }
 
+fn ensure_candidate_campaign_columns(connection: &Connection) -> Result<()> {
+    const COLUMNS: &[(&str, &str)] = &[
+        (
+            "collection_campaign_id",
+            "INTEGER REFERENCES collection_campaigns(id)",
+        ),
+        (
+            "duplicate_of_episode_id",
+            "INTEGER REFERENCES candidate_episodes(id)",
+        ),
+    ];
+    for &(column, definition) in COLUMNS {
+        let mut statement = connection.prepare("PRAGMA table_info(candidate_episodes)")?;
+        let exists = statement
+            .query_map([], |row| row.get::<_, String>(1))?
+            .collect::<rusqlite::Result<Vec<_>>>()?
+            .iter()
+            .any(|name| name == column);
+        if !exists {
+            connection.execute_batch(&format!(
+                "ALTER TABLE candidate_episodes ADD COLUMN {column} {definition};"
+            ))?;
+        }
+    }
+    connection.execute_batch(
+        "CREATE INDEX IF NOT EXISTS candidate_episodes_campaign_idx
+         ON candidate_episodes(collection_campaign_id, duplicate_of_episode_id);",
+    )?;
+    Ok(())
+}
+
+fn ensure_discovery_columns(connection: &Connection) -> Result<()> {
+    const COLUMNS: &[(&str, &str, &str)] = &[
+        (
+            "radar_observations",
+            "discovery_source",
+            "TEXT NOT NULL DEFAULT 'jupiter'",
+        ),
+        (
+            "candidate_episodes",
+            "discovery_source",
+            "TEXT NOT NULL DEFAULT 'jupiter'",
+        ),
+        (
+            "collection_campaigns",
+            "opening_source",
+            "TEXT NOT NULL DEFAULT 'jupiter'",
+        ),
+    ];
+    for &(table, column, definition) in COLUMNS {
+        let mut statement = connection.prepare(&format!("PRAGMA table_info({table})"))?;
+        let exists = statement
+            .query_map([], |row| row.get::<_, String>(1))?
+            .collect::<rusqlite::Result<Vec<_>>>()?
+            .iter()
+            .any(|name| name == column);
+        if !exists {
+            connection.execute_batch(&format!(
+                "ALTER TABLE {table} ADD COLUMN {column} {definition};"
+            ))?;
+        }
+    }
+    let mut statement = connection.prepare("PRAGMA table_info(pumpfun_graduates)")?;
+    let has_supply = statement
+        .query_map([], |row| row.get::<_, String>(1))?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+        .iter()
+        .any(|name| name == "token_supply");
+    if !has_supply {
+        connection.execute_batch(
+            "ALTER TABLE pumpfun_graduates ADD COLUMN token_supply REAL NOT NULL DEFAULT 1000000000;",
+        )?;
+    }
+    Ok(())
+}
+
+fn ensure_quarantine_columns(connection: &Connection) -> Result<()> {
+    let mut statement = connection.prepare("PRAGMA table_info(candidate_episodes)")?;
+    let exists = statement
+        .query_map([], |row| row.get::<_, String>(1))?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+        .iter()
+        .any(|name| name == "quarantine_reason");
+    if !exists {
+        connection
+            .execute_batch("ALTER TABLE candidate_episodes ADD COLUMN quarantine_reason TEXT;")?;
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod fingerprint_tests {
     use chrono::Utc;
@@ -1128,6 +1545,9 @@ mod fingerprint_tests {
             organic_score: None,
             audit: None,
             stats5m: None,
+            stats1h: None,
+            stats24h: None,
+            discovery_source: "jupiter".into(),
         };
         let now = Utc::now();
         let episode_id = storage

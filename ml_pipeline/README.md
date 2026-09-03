@@ -1,5 +1,11 @@
 # ML data pipeline
 
+> **Direction boundary (2026-09-02):** raw collection, causal decoding,
+> normalization, storage, and integrity tooling in this directory may be reused.
+> The former supervised LightGBM/logistic targets and fixed-horizon training path
+> are historical only and must not be treated as the current agent. Current
+> specification: [`../RL_COIN_TRADING_DOSSIER_2026-09-02.md`](../RL_COIN_TRADING_DOSSIER_2026-09-02.md).
+
 ## Trajectory-v3 USD model smoke comparison
 
 The current research artifact normalizes token price and quote flow to USD causally,

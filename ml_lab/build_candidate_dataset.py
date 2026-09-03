@@ -68,8 +68,18 @@ def table_exists(connection: sqlite3.Connection, table: str) -> bool:
     return row is not None
 
 
+def column_exists(connection: sqlite3.Connection, table: str, column: str) -> bool:
+    return any(row[1] == column for row in connection.execute(f"PRAGMA table_info({table})"))
+
+
 def load_candidates(connection: sqlite3.Connection) -> list[sqlite3.Row]:
-    query = """
+    duplicate_filter = (
+        "WHERE ce.duplicate_of_episode_id IS NULL "
+        "AND ce.status != 'quarantined_obvious_churn'"
+        if column_exists(connection, "candidate_episodes", "duplicate_of_episode_id")
+        else "WHERE ce.status != 'quarantined_obvious_churn'"
+    )
+    query = f"""
         SELECT
             ce.*,
             ro.traders_5m,
@@ -84,6 +94,7 @@ def load_candidates(connection: sqlite3.Connection) -> list[sqlite3.Row]:
             ON rp.run_id = ce.run_id AND rp.pulse = ce.promoted_pulse
         LEFT JOIN radar_observations ro
             ON ro.pulse_id = rp.id AND ro.mint = ce.mint
+        {duplicate_filter}
         ORDER BY ce.run_id, ce.id
     """
     return list(connection.execute(query))

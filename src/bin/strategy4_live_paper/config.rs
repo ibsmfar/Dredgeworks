@@ -4,6 +4,7 @@ use anyhow::{Context, Result, bail};
 
 #[derive(Clone, Debug)]
 pub struct Config {
+    pub collection_only: bool,
     pub api_base: String,
     pub api_key: Option<String>,
     pub helius_wss_url: String,
@@ -19,6 +20,9 @@ pub struct Config {
     pub request_spacing: Duration,
     pub radar_limit: usize,
     pub observer_batch_size: usize,
+    pub monitor_pumpfun_graduates: bool,
+    pub graduate_watch_duration: Duration,
+    pub graduate_evaluation_interval: Duration,
     pub entry_profiles: Vec<EntryProfile>,
     pub discovery_min_buy_share: f64,
     pub discovery_turnover_min_buy_share: f64,
@@ -162,6 +166,7 @@ impl Config {
         };
 
         let config = Self {
+            collection_only: parse_bool("S4_COLLECTION_ONLY", false)?,
             api_base: env::var("S4_JUPITER_API_BASE")
                 .unwrap_or_else(|_| "https://api.jup.ag/tokens/v2".into()),
             api_key,
@@ -183,7 +188,21 @@ impl Config {
             request_spacing: Duration::from_millis(request_spacing_ms),
             radar_limit: parse_usize_range("S4_RADAR_LIMIT", 100, 1, 100)?,
             observer_batch_size: parse_usize_range("S4_OBSERVER_BATCH_SIZE", 100, 1, 100)?,
-            entry_profiles: vec![default_profile()],
+            monitor_pumpfun_graduates: parse_bool("S4_MONITOR_PUMPFUN_GRADUATES", true)?,
+            graduate_watch_duration: Duration::from_secs(parse_u64(
+                "S4_GRADUATE_WATCH_SECONDS",
+                24 * 60 * 60,
+            )?),
+            graduate_evaluation_interval: Duration::from_secs(parse_u64(
+                "S4_GRADUATE_EVALUATION_SECONDS",
+                120,
+            )?),
+            entry_profiles: vec![EntryProfile {
+                discovery_pulses: parse_u64("S4_DISCOVERY_PULSES", 3)?
+                    .try_into()
+                    .context("S4_DISCOVERY_PULSES is too large")?,
+                ..default_profile()
+            }],
             discovery_min_buy_share: parse_f64("S4_DISCOVERY_MIN_BUY_SHARE", 0.55)?,
             discovery_turnover_min_buy_share: parse_f64(
                 "S4_DISCOVERY_TURNOVER_MIN_BUY_SHARE",
@@ -491,6 +510,7 @@ impl Config {
     /// this constructor fail to compile until the test fixture is updated.
     pub(crate) fn test_defaults() -> Self {
         Self {
+            collection_only: false,
             api_base: "https://example.invalid/tokens/v2".into(),
             api_key: None,
             helius_wss_url: "wss://example.invalid".into(),
@@ -506,6 +526,9 @@ impl Config {
             request_spacing: Duration::from_millis(1_100),
             radar_limit: 100,
             observer_batch_size: 100,
+            monitor_pumpfun_graduates: true,
+            graduate_watch_duration: Duration::from_secs(24 * 60 * 60),
+            graduate_evaluation_interval: Duration::from_secs(120),
             entry_profiles: vec![default_profile()],
             discovery_min_buy_share: 0.55,
             discovery_turnover_min_buy_share: 0.50,
