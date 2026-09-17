@@ -13,7 +13,9 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import threading
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -47,6 +49,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--retries", type=int, default=5)
     parser.add_argument("--mint")
+    parser.add_argument("--policy-version")
+    parser.add_argument("--candidate-manifest", type=Path)
+    parser.add_argument("--horizon-seconds", type=int, default=3_600)
+    parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--execute", action="store_true")
     return parser.parse_args()
 
@@ -145,8 +151,16 @@ def parse_bundle_transaction(
 
 
 def selected_mints(
-    connection: sqlite3.Connection, lower: int, upper: int, mint: str | None
+    connection: sqlite3.Connection,
+    lower: int,
+    upper: int,
+    mint: str | None,
+    policy_version: str | None,
 ) -> list[tuple[str, int]]:
+    policy_clause = "" if policy_version is None else " AND w.policy_version=?"
+    parameters: list[object] = [lower, upper, mint, mint]
+    if policy_version is not None:
+        parameters.append(policy_version)
     rows = connection.execute(
         """
         SELECT f.mint,MAX(w.end_epoch_exclusive) AS end_epoch
@@ -154,12 +168,57 @@ def selected_mints(
         JOIN graduated_mints g ON g.mint=f.mint
         JOIN enrichment_windows w ON w.mint=f.mint
         WHERE g.migrated_epoch>=? AND g.migrated_epoch<?
+          AND f.initial_bundled_supply_pct>0
+          AND EXISTS (
+              SELECT 1 FROM bundle_initial_accounts a WHERE a.mint=f.mint
+          )
           AND (? IS NULL OR f.mint=?)
+        """ + policy_clause + """
         GROUP BY f.mint ORDER BY g.migrated_epoch,f.mint
         """,
-        (lower, upper, mint, mint),
+        parameters,
     ).fetchall()
     return [(str(row["mint"]), int(row["end_epoch"])) for row in rows]
+
+
+def manifest_mints(
+    connection: sqlite3.Connection,
+    path: Path,
+    lower: int,
+    upper: int,
+    horizon_seconds: int,
+    mint: str | None,
+) -> list[tuple[str, int]]:
+    payload = json.loads(path.read_text())
+    end_by_mint = {
+        str(row["mint"]): int(row["trigger_epoch"]) + horizon_seconds
+        for row in payload["candidates_detail"]
+        if lower <= int(row["migrated_epoch"]) < upper
+        and (mint is None or str(row["mint"]) == mint)
+    }
+    if not end_by_mint:
+        return []
+    placeholders = ",".join("?" for _ in end_by_mint)
+    rows = connection.execute(
+        f"SELECT f.mint,c.status,c.complete_through_epoch "
+        f"FROM bundle_fingerprints f "
+        f"LEFT JOIN bundle_state_coverage c ON c.mint=f.mint "
+        f"WHERE f.mint IN ({placeholders}) AND f.initial_bundled_supply_pct>0 "
+        "AND EXISTS (SELECT 1 FROM bundle_initial_accounts a WHERE a.mint=f.mint)",
+        tuple(end_by_mint),
+    ).fetchall()
+    return sorted(
+        (
+            (str(row["mint"]), end_by_mint[str(row["mint"])])
+            for row in rows
+            if not (
+                str(row["status"] or "") == "complete"
+                and int(row["complete_through_epoch"] or 0)
+                >= end_by_mint[str(row["mint"])]
+            )
+        ),
+        key=lambda item: item[0],
+    )
 
 
 def fetch_address_history(
@@ -311,11 +370,29 @@ def reconstruct_mint(
 
 def main() -> int:
     args = parse_args()
+    if (
+        args.days <= 0
+        or not 1 <= args.workers <= 32
+        or args.horizon_seconds < 300
+    ):
+        raise SystemExit("invalid --days/--workers")
     windows = [day_window(value, args.timezone) for value in descending_dates(args.start_date, args.days)]
     lower = min(window.start_epoch for window in windows)
     upper = max(window.end_epoch_exclusive for window in windows)
     connection = connect(args.db)
-    work = selected_mints(connection, lower, upper, args.mint)
+    if args.candidate_manifest is not None:
+        work = manifest_mints(
+            connection,
+            args.candidate_manifest,
+            lower,
+            upper,
+            args.horizon_seconds,
+            args.mint,
+        )
+    else:
+        work = selected_mints(
+            connection, lower, upper, args.mint, args.policy_version
+        )
     if not args.execute:
         print(json.dumps({
             "execute": False, "mints": len(work),
@@ -323,15 +400,39 @@ def main() -> int:
         }, indent=2))
         connection.close()
         return 0
-    rpc = RpcClient(get_api_key(), args.timeout, args.retries)
+    api_key = get_api_key()
+    if not api_key:
+        raise SystemExit("HELIUS_API_KEY (or a Helius RPC URL) is required")
     results = []
     failures = []
-    for mint, end_epoch in work:
-        try:
-            results.append(reconstruct_mint(connection, rpc, mint, end_epoch))
-        except Exception as error:
-            failures.append({"mint": mint, "error": str(error)})
     connection.close()
+    output_lock = threading.Lock()
+
+    def worker(item: tuple[str, int]) -> dict[str, int | str]:
+        mint, end_epoch = item
+        worker_connection = connect(args.db)
+        worker_connection.execute("PRAGMA busy_timeout=60000")
+        try:
+            return reconstruct_mint(
+                worker_connection,
+                RpcClient(api_key, args.timeout, args.retries),
+                mint,
+                end_epoch,
+            )
+        finally:
+            worker_connection.close()
+
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        futures = {executor.submit(worker, item): item[0] for item in work}
+        for future in as_completed(futures):
+            mint = futures[future]
+            try:
+                result = future.result()
+                results.append(result)
+                with output_lock:
+                    print(json.dumps(result, separators=(",", ":")), flush=True)
+            except Exception as error:
+                failures.append({"mint": mint, "error": str(error)})
     print(json.dumps({
         "status": "complete" if not failures else "partial",
         "results": results, "failures": failures,

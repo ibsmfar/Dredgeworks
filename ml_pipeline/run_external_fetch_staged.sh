@@ -9,6 +9,7 @@ python_bin="${PYTHON_BIN:-$repo_dir/.venv/bin/python}"
 newest_date="${NEWEST_DATE:-2026-08-03}"
 days="${DAYS:-11}"
 policy="${POLICY_VERSION:-causal_enrichment_v4_information}"
+ml_db="${ML_DB:-$repo_dir/data/ml_universe/universe.sqlite}"
 archive_root="${ARCHIVE_ROOT:-/Volumes/Seagate Backup Plus Drive/ML}"
 legacy_completion_dir="${LEGACY_COMPLETION_DIR:-}"
 scratch_root="${SCRATCH_ROOT:-$repo_dir/data/ml_universe/staged_fetch_scratch}"
@@ -23,6 +24,7 @@ day_attempts="${DAY_ATTEMPTS:-5}"
 retry_delay="${RETRY_DELAY_SECONDS:-20}"
 job_name="${JOB_NAME:-external_fetch_staged_${newest_date}_${days}d_${policy}}"
 job_root="${JOB_ROOT:-$repo_dir/data/ml_universe/jobs}"
+skip_planning="${SKIP_PLANNING:-0}"
 job_dir="$job_root/$job_name"
 lock_dir="$job_dir/.running"
 
@@ -115,18 +117,42 @@ PY
 
 write_job planning
 plan_tmp="$job_dir/.plan.$$.tmp"
-"$python_bin" ml_pipeline/plan_enrichment_windows.py \
-  --start-date "$newest_date" --days "$days" --workers 8 \
-  --policy-version "$policy" --write-plan > "$plan_tmp" &
-active_pids=("$!")
-plan_result=0
-wait_for_pid "${active_pids[0]}" || plan_result=$?
-active_pids=()
-if [[ "$shutdown_requested" -ne 0 ]]; then
-  rm -f "$plan_tmp"; write_job interrupted 0 "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; exit 130
-fi
-if [[ "$plan_result" -ne 0 ]]; then
-  rm -f "$plan_tmp"; write_job partial 1 "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; die "window planning failed"
+if [[ "$skip_planning" == 1 ]]; then
+  "$python_bin" - "$ml_db" "$policy" "$newest_date" "$days" > "$plan_tmp" <<'PY'
+import json,sqlite3,sys
+from datetime import date,datetime,time,timedelta
+from zoneinfo import ZoneInfo
+db,policy,newest,days=sys.argv[1:]
+dates=[date.fromisoformat(newest)-timedelta(days=i) for i in range(int(days))]
+zone=ZoneInfo("America/Toronto")
+lower=int(datetime.combine(min(dates),time.min,tzinfo=zone).timestamp())
+upper=int(datetime.combine(max(dates)+timedelta(days=1),time.min,tzinfo=zone).timestamp())
+conn=sqlite3.connect(db)
+row=conn.execute(
+ "SELECT COUNT(*),COALESCE(SUM(w.estimated_transactions),0) "
+ "FROM enrichment_windows w JOIN graduated_mints g ON g.mint=w.mint "
+ "WHERE w.policy_version=? AND g.migrated_epoch>=? AND g.migrated_epoch<?",
+ (policy,lower,upper),
+).fetchone()
+conn.close()
+if not row[0]: raise SystemExit("SKIP_PLANNING requested but no stored windows matched")
+print(json.dumps({"policy_version":policy,"stored":True,"preplanned":True,
+ "windows":row[0],"estimated_transactions":row[1]},sort_keys=True))
+PY
+else
+  "$python_bin" ml_pipeline/plan_enrichment_windows.py \
+    --ml-db "$ml_db" --start-date "$newest_date" --days "$days" --workers 8 \
+    --policy-version "$policy" --write-plan > "$plan_tmp" &
+  active_pids=("$!")
+  plan_result=0
+  wait_for_pid "${active_pids[0]}" || plan_result=$?
+  active_pids=()
+  if [[ "$shutdown_requested" -ne 0 ]]; then
+    rm -f "$plan_tmp"; write_job interrupted 0 "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; exit 130
+  fi
+  if [[ "$plan_result" -ne 0 ]]; then
+    rm -f "$plan_tmp"; write_job partial 1 "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; die "window planning failed"
+  fi
 fi
 mv "$plan_tmp" "$job_dir/plan.json"
 [[ -f "$job_dir/processes.csv" ]] || printf '%s\n' 'date,pid,status,log' > "$job_dir/processes.csv"
@@ -152,6 +178,7 @@ run_day() {
     [[ "$stopped" -eq 0 ]] || return 130
     printf '{"batch_attempt":%s,"event":"attempt_started"}\n' "$attempt" >> "$log_path"
     if "$python_bin" ml_pipeline/archive_day_shard.py \
+      --ml-db "$ml_db" \
       --archive-root "$archive_root" --scratch-dir "$scratch_dir" \
       --policy-version "$policy" --date "$process_date" --verify-existing --delete-source \
       ${legacy_args[@]+"${legacy_args[@]}"} \
@@ -159,6 +186,7 @@ run_day() {
       printf '0\n' > "$exit_path.tmp"; mv "$exit_path.tmp" "$exit_path"; return 0
     fi
     "$python_bin" ml_pipeline/spool_enrichment_sharded.py \
+      --ml-db "$ml_db" \
       --spool-dir "$scratch_dir" --policy-version "$policy" \
       --start-date "$process_date" --days 1 --workers "$workers_per_day" \
       --compression-workers "$compression_workers" --queue-pages "$queue_pages" \
@@ -169,6 +197,7 @@ run_day() {
     [[ "$stopped" -eq 0 ]] || return 130
     if [[ "$result" -eq 0 ]]; then
       "$python_bin" ml_pipeline/archive_day_shard.py \
+        --ml-db "$ml_db" \
         --archive-root "$archive_root" --scratch-dir "$scratch_dir" \
         --policy-version "$policy" --date "$process_date" --delete-source \
         ${legacy_args[@]+"${legacy_args[@]}"} \

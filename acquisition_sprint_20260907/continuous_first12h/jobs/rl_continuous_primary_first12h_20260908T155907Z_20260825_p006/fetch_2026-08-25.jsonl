@@ -1,0 +1,16 @@
+{"batch_attempt":1,"event":"attempt_started"}
+Traceback (most recent call last):
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 319, in <module>
+    raise SystemExit(main())
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 239, in main
+    manifest = validate_existing(
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 75, in validate_existing
+    raise FileNotFoundError(path)
+FileNotFoundError: /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260825_p006/2026-08-25/archive.manifest.json
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 56, "window_id": 1239009}
+{"pages": 14, "resumed": false, "status": "spooled", "transactions": 1366, "window_id": 1239011}
+{"pages": 23, "resumed": false, "status": "spooled", "transactions": 2264, "window_id": 1239010}
+{"pages": 62, "resumed": false, "status": "spooled", "transactions": 6172, "window_id": 1239012}
+{"pages": 569, "resumed": false, "status": "spooled", "transactions": 56863, "window_id": 1239008}
+{"archive_format": "helius-sharded-page-v3", "archive_verified": true, "execute": true, "included_legacy_windows": 0, "legacy_completed_windows": 0, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p006", "rpc_credits_per_request": 50, "rpc_credits_spent": 33450, "status_counts": {"spooled": 5}, "verified_pages": 669, "verified_transactions": 66721, "windows": 5, "workers": 16}
+{"archive_format": "helius-sharded-page-v3", "checkpoint": {"bytes": 104, "file": "2026-08-25.checkpoint.json", "sha256": "5933d4866aec11bb2ca139624b95186d5acc00b7f755c12a97a0f71cf2cc9742"}, "date": "2026-08-25", "legacy_completed_windows": 0, "pages": 669, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p006", "records": 669, "shard": {"bytes": 165231892, "file": "2026-08-25.hsp3", "sha256": "f71f643fdfa2ed73c2cb6f75a325bc2caf24a978aa5759d11ddf596a05780766"}, "sharded_windows": 5, "status": "complete", "transactions": 66721, "verified_at_utc": "2026-09-09T03:52:31.216387+00:00", "version": "helius-day-archive-v1", "windows": 5}

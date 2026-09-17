@@ -1,0 +1,18 @@
+{
+  "archive_format": "helius-day-archive-v1",
+  "archive_root": "/Volumes/Seagate Backup Plus Drive/ML",
+  "compression_workers_per_day": 6,
+  "concurrent_days": 1,
+  "credit_cap": null,
+  "day_attempts": 1,
+  "days": 1,
+  "failed_days": 0,
+  "finished_at_utc": "2026-09-09T21:49:37Z",
+  "newest_date": "2026-08-14",
+  "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p003",
+  "scratch_dir": "/Users/ibrahim/anon_code/kill_trenches/acquisition_sprint_20260907/continuous_first12h/staging/raw_day_shards",
+  "started_at_utc": "2026-09-09T21:43:48Z",
+  "status": "complete",
+  "supervisor_pid": 56409,
+  "workers_per_day": 16
+}

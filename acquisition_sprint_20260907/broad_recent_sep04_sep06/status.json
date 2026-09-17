@@ -1,0 +1,14 @@
+{
+  "child_pid": null,
+  "completed": [
+    "2026-09-04",
+    "2026-09-05",
+    "2026-09-06"
+  ],
+  "date": "2026-09-04",
+  "log": "/Users/ibrahim/anon_code/kill_trenches/acquisition_sprint_20260907/broad_recent_sep04_sep06/2026-09-04-archiving.log",
+  "pid": 58892,
+  "policy": "rl_curve_source_v1",
+  "state": "complete",
+  "updated_at_utc": "2026-09-08T01:09:44.398828+00:00"
+}

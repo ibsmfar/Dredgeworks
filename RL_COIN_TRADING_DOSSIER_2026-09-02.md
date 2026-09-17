@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-09-02  
 **Repository:** `/Users/ibrahim/anon_code/kill_trenches`  
-**Status:** authoritative specification for the new ML direction; architecture defined, implementation not started  
+**Status:** authoritative specification; runnable paper-only v1 implemented 2026-09-03 under `rl_trader/` and `src/bin/rl_live_collector/`
 **Scope:** one-coin-at-a-time, long-only, paper/simulated reinforcement learning for Pump.fun post-graduation campaigns  
 
 > This document supersedes every earlier recommendation to make a supervised
@@ -686,9 +686,28 @@ teach the agent when trading improves value.
 ### 11.1 Live paper interaction
 
 The agent may act against the live feed, but all actions remain paper-only in
-phase 1. The live behaviour policy explores within the five exposure levels and
-records every state, proposed action, fill, reward, next state, recurrent
-checkpoint, and termination reason.
+phase 1. New live campaigns use a frozen **greedy** copy of the policy available
+at activation. Random exploration is not mixed into the reported live result.
+Every state, proposed action, fill, reward, next state, policy version, and
+termination reason is recorded. This makes each newly completed campaign an
+honest prequential test: the policy did not train on that campaign before acting.
+
+An active campaign is **pending evidence**, not training evidence. It must not
+enter the learner's replay buffer while it is still running. At retirement the
+complete market trajectory is first validated and durably materialized. Only
+then is the terminal policy episode committed to replay. A failed or
+interrupted campaign is quarantined before it can alter model weights.
+
+At retirement, deterministic fixed-exposure paths and seeded sticky-random
+paths are generated from the same exogenous market trajectory. These paths are
+calculated only after the live greedy result is frozen. The complete package is
+validated and admitted atomically. Every admission records the campaign,
+immutable trajectory hash, policy version, all episode IDs, optimizer step, and
+a recovery checkpoint taken before the package could first be sampled. Every
+optimizer step records the exact episode IDs sampled. If evidence is later
+invalidated, remove the whole campaign package, restore the newest checkpoint
+that predates its admission, and replay later valid evidence. Neural weights
+are never assumed to support surgical subtraction of one bad episode.
 
 ### 11.2 Durable campaign capture
 
@@ -703,6 +722,24 @@ Do not enumerate the impossible full action tree. Sample action trajectories,
 bootstrap future values, and reuse them through an off-policy replay buffer. At
 one decision state, evaluating all five Q-distributions is one network forward
 pass, not five separate market simulations.
+
+The implemented v1 package contains the observed live-greedy path, constant
+0%, 25%, 50%, 75%, and 100% exposure paths, and three deterministic seeded
+sticky-random paths operating at short, medium, and long holding cadences.
+Every path is retained; the system never selects only whichever path hindsight
+says was profitable. Future prices determine rewards but never enter an action
+policy's observation.
+
+Replay sampling first selects a campaign and then a path within that campaign.
+TD-error prioritization operates with importance correction at both levels.
+Therefore, generating eight alternatives for one coin cannot make that coin
+eight times more important than a coin with one path.
+
+Optimizer work is bounded at 25 updates per admitted campaign in live v1.
+Training catches up in local bursts and then stops until new campaigns arrive.
+It must not perform unlimited updates against a fixed replay buffer and call
+the resulting overfit “learning.” The 25-update value is an initial engineering
+budget, not a proven optimum; change it only from measured learning curves.
 
 ### 11.4 Rare-event sampling
 
@@ -807,6 +844,10 @@ it relies upon and what would falsify them.
 | No arbitrary churn penalty | Decided | Legitimate net-profitable scalping must remain possible. |
 | Actual execution costs only | Decided | Avoid invented latency/slippage assumptions. |
 | No missed-runner reward penalty | Decided | Use alternative replay trajectories and diagnostics instead. |
+| Greedy live paper policy | Decided | Separates honest forward behaviour from training exploration. |
+| Counterfactual exploration after retirement | Decided | Covers alternative actions without corrupting forward results. |
+| Campaign-first replay sampling | Decided | Extra paths must not make one market campaign more prevalent. |
+| 25 optimizer updates per campaign | Initial v1 decision | Prevents unlimited overfitting while allowing bounded reuse. |
 | $70K for five continuous minutes retirement | Decided | User-selected absolute structural floor. |
 | Thirty minutes without meaningful volume retirement | Decided | Meaningful means rolling five-minute total executable swap volume reaches max($10K, 0.5% of market cap). |
 | Resurgence requires new funnel activation | Decided | Retired coin cannot self-reactivate from a price tick. |
@@ -825,14 +866,12 @@ These are real ambiguities. A future agent must not silently invent answers.
    or revise them before full-campaign collection begins.
 2. **Bundle estimator implementation:** exact wallet/time/slot attribution and
    transfer tracking that produces the required causal point estimates.
-4. **Executable valuation:** exact conservative valuation when a token has a
+3. **Executable valuation:** exact conservative valuation when a token has a
    mark but no sellable route.
-5. **Discount factor:** exactly 1.0 for bounded episodes or a predeclared
+4. **Discount factor:** exactly 1.0 for bounded episodes or a predeclared
    time-aware value extremely close to one for numerical stability.
-6. **Exploration policy:** epsilon/noisy-network schedule for live paper versus
-   replay, and whether the live displayed policy is exploratory or greedy.
-8. **Recurrent replay parameters:** burn-in and learning sequence lengths.
-9. **Risk selection from quantiles:** choose by mean log return initially or use
+5. **Recurrent replay parameters:** burn-in and learning sequence lengths.
+6. **Risk selection from quantiles:** choose by mean log return initially or use
    a lower-tail-aware utility. Do not invent this after seeing test results.
 10. **Data retention:** how long full raw payloads remain internal before
     verified external archival; normalized swaps alone are not yet proven
@@ -929,6 +968,15 @@ compressed shards, their manifests/splits, and the training code. It does not
 need the full transaction payload archive. Raw payloads remain local or in the
 verified archive so features can be rebuilt when necessary.
 
+Pool state and trade flow are different facts. Every transaction that changes
+the watched pool's reserves updates price, liquidity, and executability, but it
+contributes to buy/sell flow only when token and quote reserves move in opposite
+directions as a swap. Liquidity additions, withdrawals, and drains must never
+be fabricated as trades. A zero-reserve drain produces a zero mark and no
+executable exit. Live causal heartbeats advance only when a confirmed Solana
+slot is delivered through LaserStream; process uptime alone cannot certify an
+interval while the stream is reconnecting.
+
 #### GPU data-portability invariant
 
 Raw Solana transaction payloads are never a required input to GPU training.
@@ -945,10 +993,10 @@ For example, 150 float32 features require about 2.2 MB per campaign-hour before
 compression, excluding small metadata overhead. Raw transactions remain an
 audit/re-materialization source rather than a repeatedly uploaded training set.
 
-During development, a paper-only live policy may explore and learn while the
-market runs. Every action records its policy/checkpoint version. Clean evidence
-of edge comes from a separately frozen greedy checkpoint on later campaigns;
-that evaluation copy receives neither exploration nor weight updates.
+During development, the paper-only live policy is a frozen greedy copy of the
+weights available when each campaign activates. It does not explore or update
+mid-campaign. After retirement, that unseen result is frozen before the
+campaign and its counterfactual paths may enter training.
 
 At replay reset, isolated equity is $500 and exposure is zero. The recurrent
 market state is advanced once per one-second frame. At every 30-second action
@@ -956,13 +1004,12 @@ boundary, the agent chooses one target exposure. The environment executes only
 the difference from current exposure at the first causally available price,
 then marks equity throughout the next interval. Selling does not end replay.
 
-At a visited decision state, the environment may calculate the immediate
-executable consequence of all five target exposures because the assumed trade
-does not alter the market. Each branch has a different next position/equity
-state but the same exogenous market continuation. This is one-step
-counterfactual augmentation, not enumeration of every possible lifetime action
-path. Longer action consequences are learned by bootstrapping and repeated
-sampled trajectories.
+After retirement, the environment replays all five constant-exposure paths and
+three seeded sticky-random paths over the unchanged exogenous market sequence.
+It retains every generated path rather than selecting the best one. This is
+bounded counterfactual augmentation, not enumeration of every possible
+lifetime action tree. Longer consequences are learned by bootstrapping and
+repeated sequence replay.
 
 ### 16.6 Initial v1 network and optimizer contract
 
@@ -986,13 +1033,17 @@ the final test:
 - target network: hard update every 2,000 optimizer steps;
 - replay: whole-campaign-balanced sequence sampling, mixed with TD-error
   prioritization and importance correction;
-- checkpoints: every 10,000 optimizer updates plus best development checkpoint;
+- recovery checkpoints: every 100 optimizer updates, plus a checkpoint before
+  each newly validated live episode is admitted; retain a rolling recovery set;
+- archival checkpoints: every 10,000 optimizer updates plus best development
+  checkpoint;
 - reproducibility: five final independent random seeds.
 
-Training replay exploration starts broad and decays to a small nonzero rate.
-The exact schedule is selected on development data. Evaluation is always greedy
-and deterministic. Never use reward clipping, a positive-trade bonus, a missed
-runner penalty, or future outcome labels as network inputs.
+Training action coverage comes from complete fixed-exposure and sticky-random
+counterfactual paths after each campaign retires. Live evaluation is always
+greedy and deterministic. Never use reward clipping, a positive-trade bonus, a
+missed-runner penalty, hindsight-selected replay paths, or future outcome labels
+as network inputs.
 
 ### 16.7 Staged training run
 
@@ -1426,3 +1477,100 @@ and unexecutable valuation. The agent begins cold at funnel activation; there is
 no fabricated ten-minute prehistory. Live paper runs may train the development
 policy through a persistent replay buffer, while frozen later campaigns provide
 the unbiased evaluation.
+
+---
+
+## 24. V2 implementation update — 2026-09-04
+
+The first v1 live paper agent was stopped. Its checkpoints and evidence remain
+preserved, but it is no longer making decisions or training. The independent
+collector remains live and continues adding causal market data to
+`data/rl_coin_agent_v1/live/collector.sqlite`.
+
+The v1 learning algorithm was not retained as the primary development path. Its
+diagnostic evidence showed that it often reduced losses versus permanent full
+exposure but missed every profitable full-hold campaign in the first honest
+sample. It also had raw unscaled inputs, excessive updates per newly admitted
+campaign, slowly refreshed targets, weak fixed/sticky counterfactuals, and
+automatic promotion of the newest checkpoint. Those are implementation flaws,
+not proof that the market contains or lacks edge.
+
+The isolated `rl_trader/v2/` learner uses recurrent PPO with a shared actor,
+critic, and future-path representation. It still makes one exposure decision
+every 30 seconds from continuously accumulated one-second state. Its only
+trading reward is log marked-equity change. Future 30-second, 2-minute, and
+5-minute terminal return, maximum upside, and maximum downside are auxiliary
+training targets; they are not labels that dictate actions and never enter the
+live input state. They depend only on recurrent market state, not the agent's
+position, and a horizon cut short by campaign retirement is excluded from that
+target's loss instead of being misrepresented as a complete future.
+
+V2 deliberately adds:
+
+- training-only robust feature scaling;
+- stored recurrent states so truncated training chunks retain the policy's
+  actual earlier campaign context;
+- early replay emphasis on rare high-upside and severe-loss campaigns, annealed
+  back to the natural campaign distribution;
+- immutable trajectory hashes and fresh run directories;
+- validation-only checkpoint selection;
+- equal initial action logits with deterministic ties resolving to flat, making
+  the untrained checkpoint an explicit always-flat baseline;
+- an explicitly locked final chronological test set;
+- reporting of policy return on campaigns that actually contained large
+  intraperiod upside, rather than calling only profitable buy-and-hold endings
+  “opportunities.”
+
+The first 100-iteration PPO development run did not beat flat. Its final policy
+selected 25% exposure at every validation decision and lost 17.34% on average.
+It captured none of five validation campaigns that contained an executable
+single-trade gain of at least 50%. The saved trading checkpoint therefore
+remained the iteration-zero flat policy.
+
+The same run's auxiliary market head did show limited causal ranking signal. On
+validation, its five-minute maximum-upside forecast had 0.63 Pearson correlation
+with the realized path and 14% lower absolute error than a zero forecast. The
+top predicted decile contained 22.3% average log-upside versus 5.8% across all
+decision states and recovered 51% of the actual top-upside decile. These are
+correlated within-campaign observations and are not independent evidence of
+edge, but they justify testing whether a fresh policy can use the learned
+forecasts directly. That follow-up transfers only the market encoder, recurrent
+state, and auxiliary head. Fresh actor/critic heads receive a detached causal
+market state and detached forecast values; trading gradients cannot rewrite the
+forecaster merely to justify their actions. The forecasting loss remains the
+only gradient into the market representation. Optimizer weight decay is set
+explicitly to zero so it cannot silently alter detached representation weights.
+
+That separated PPO follow-up was stopped at iteration 20. Probability-weighted
+exposure correlated -0.86 with predicted five-minute upside and -0.55 with
+realized upside, while validation remained negative. Continuing the run would
+have spent compute reinforcing the wrong mapping. The evidence now favors an
+off-policy value learner that repeatedly compares counterfactual action paths on
+each immutable exogenous campaign, while retaining the causal forecaster as a
+state representation. This is a proposed next learner, not a claim of solved
+edge.
+
+The initial frozen corpus contains 142 complete retired campaigns. Chronological
+and mint-disjoint partitioning retained 99 training, 14 validation, and 12
+provisional holdout campaigns; 17 later repeat-mint campaigns were excluded to prevent the
+same coin from crossing partitions. The validation slice contains three
+campaigns with at least 50% mark upside and one above 100%, although all 14 end
+negative under continuous full exposure. That is a legitimate dynamic timing
+challenge. It must not be “fixed” by moving winners into validation or balancing
+the evaluation distribution.
+
+This is a development experiment, not a deployable policy. The first preparation
+pass exposed aggregate future-outcome composition for the 12 holdout campaigns.
+No policy was tested on them, but they cannot honestly be called perfectly
+blind. The preparation code now suppresses all future-derived test audits, and
+later live campaigns will form the genuine final cohort after architecture,
+reward, action interval, and model-selection rules are frozen. Further collector
+campaigns should be synced into a later versioned corpus rather than silently
+changing this split.
+
+Post-audit status: this 142-campaign corpus is retained only as a development
+artifact because its source collector was `swap-only-v1`. It did not preserve
+reserve-only pool mutations and therefore cannot safely teach or evaluate rug
+execution. The replacement robust corpus is versioned separately under
+`data/rl_coin_agent_v3/` and requires pool-state-aware evidence before a
+trajectory is admitted. No result from the older corpus is evidence of edge.

@@ -1,0 +1,21 @@
+{"batch_attempt":1,"event":"attempt_started"}
+Traceback (most recent call last):
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 319, in <module>
+    raise SystemExit(main())
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 239, in main
+    manifest = validate_existing(
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 75, in validate_existing
+    raise FileNotFoundError(path)
+FileNotFoundError: /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260829_p007/2026-08-29/archive.manifest.json
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 57, "window_id": 1233416}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 92, "window_id": 1233418}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 78, "window_id": 1233420}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 162, "window_id": 1233424}
+{"pages": 71, "resumed": false, "status": "spooled", "transactions": 7003, "window_id": 1233423}
+{"pages": 72, "resumed": false, "status": "spooled", "transactions": 7148, "window_id": 1233417}
+{"pages": 141, "resumed": false, "status": "spooled", "transactions": 14096, "window_id": 1233419}
+{"pages": 150, "resumed": false, "status": "spooled", "transactions": 14965, "window_id": 1233422}
+{"pages": 175, "resumed": false, "status": "spooled", "transactions": 17426, "window_id": 1233421}
+{"pages": 1428, "resumed": false, "status": "spooled", "transactions": 142768, "window_id": 1233415}
+{"archive_format": "helius-sharded-page-v3", "archive_verified": true, "execute": true, "included_legacy_windows": 0, "legacy_completed_windows": 0, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p007", "rpc_credits_per_request": 50, "rpc_credits_spent": 102100, "status_counts": {"spooled": 10}, "verified_pages": 2042, "verified_transactions": 203795, "windows": 10, "workers": 16}
+{"archive_format": "helius-sharded-page-v3", "checkpoint": {"bytes": 105, "file": "2026-08-29.checkpoint.json", "sha256": "a25fc86935cd80722ea7b56deee26f564bdddb314246bd41b5019f6f1ef42cf7"}, "date": "2026-08-29", "legacy_completed_windows": 0, "pages": 2042, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p007", "records": 2042, "shard": {"bytes": 449166417, "file": "2026-08-29.hsp3", "sha256": "bd23ba1265964e82776edea334d10f429ea57c4328bb4c55991c05ac7bff783f"}, "sharded_windows": 10, "status": "complete", "transactions": 203795, "verified_at_utc": "2026-09-09T13:45:51.541090+00:00", "version": "helius-day-archive-v1", "windows": 10}

@@ -1,0 +1,6 @@
+# CPU/MPS development environment. Cloud CUDA hosts should install the matching
+# PyTorch wheel for their CUDA image before installing these pinned packages.
+numpy==2.2.6
+torch==2.8.0
+zstandard==0.25.0
+

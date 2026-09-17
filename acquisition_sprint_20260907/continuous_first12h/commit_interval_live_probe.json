@@ -1,0 +1,38 @@
+{
+  "version": "continuous-first12h-commit-interval-live-probe-v1",
+  "baseline": {
+    "source": "throughput_concurrency_probe.json two_part_live_sample",
+    "commit_interval_seconds": 0.5,
+    "elapsed_seconds": 55,
+    "pages": 1398,
+    "transactions": 138831,
+    "pages_per_second": 25.418181818181818,
+    "transactions_per_second": 2524.2
+  },
+  "candidate": {
+    "basis": "checkpoint committed-byte and record deltas; transaction counts read from only newly committed HSP3 headers",
+    "commit_interval_seconds": 0.05,
+    "started_at_utc": "2026-09-09T04:23:49Z",
+    "finished_at_utc": "2026-09-09T04:24:44Z",
+    "elapsed_seconds": 55.0308358669281,
+    "pages": 1780,
+    "transactions": 176831,
+    "pages_per_second": 32.345501789292776,
+    "transactions_per_second": 3213.307543203613,
+    "active_policies": [
+      "rl_continuous_primary_first12h_20260908T155907Z_20260901_p004",
+      "rl_continuous_primary_first12h_20260908T155907Z_20260812_p012"
+    ]
+  },
+  "observed_ratio": {
+    "pages": 1.272541,
+    "transactions": 1.273001
+  },
+  "excluded_initial_sample": {
+    "reason": "one of three parts completed or entered archive during the interval, so its delta could not be measured consistently",
+    "measured_remaining_parts": 2,
+    "pages_per_second": 22.57904306061529,
+    "transactions_per_second": 2245.742164509555
+  },
+  "interpretation": "The stable two-part live sample was about 27 percent faster than the recorded two-part baseline. This is an observed interval, not a guarantee; retain ongoing error and throughput monitoring."
+}

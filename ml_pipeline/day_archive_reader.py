@@ -12,7 +12,7 @@ from pathlib import Path
 
 import zstandard as zstd
 from archive_day_shard import archive_directory, validate_existing
-from sharded_spool_v3 import decode_record
+from sharded_spool_v3 import SUPPORTED_PAGE_VERSIONS, decode_record
 
 
 @dataclass(frozen=True)
@@ -42,7 +42,7 @@ def iter_archived_pages(
             keys.add(key)
             decoded = json.loads(zstd.ZstdDecompressor().decompress(payload))
             rows = decoded.get("transactions")
-            if decoded.get("version") != "helius-full-page-v1":
+            if decoded.get("version") not in SUPPORTED_PAGE_VERSIONS:
                 raise RuntimeError(f"unsupported page payload: {key}")
             if not isinstance(rows, list) or len(rows) != int(header["transactions"]):
                 raise RuntimeError(f"archive transaction count mismatch: {key}")

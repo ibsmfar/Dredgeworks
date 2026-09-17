@@ -29,7 +29,7 @@ import zstandard as zstd
 from archive_day_shard import manifest_path, validate_existing
 from day_archive_reader import iter_archived_pages
 from legacy_completion_snapshot import load_snapshot
-from sharded_spool_v3 import decode_record
+from sharded_spool_v3 import SUPPORTED_PAGE_VERSIONS, decode_record
 from spool_enrichment_pages import (
     PageMeta,
     load_meta,
@@ -219,7 +219,7 @@ def _cached_legacy_pages(
                 raise RuntimeError(f"cache pagination mismatch window={window_id}")
             payload = json.loads(decompressor.decompress(compressed))
             rows = payload.get("transactions")
-            if payload.get("version") != "helius-full-page-v1":
+            if payload.get("version") not in SUPPORTED_PAGE_VERSIONS:
                 raise RuntimeError("unsupported legacy cache payload version")
             if not isinstance(rows, list) or len(rows) != int(header["transactions"]):
                 raise RuntimeError("legacy cache transaction count mismatch")

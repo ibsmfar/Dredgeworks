@@ -1,0 +1,119 @@
+{"batch_attempt":1,"event":"attempt_started"}
+Traceback (most recent call last):
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 319, in <module>
+    raise SystemExit(main())
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 239, in main
+    manifest = validate_existing(
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 75, in validate_existing
+    raise FileNotFoundError(path)
+FileNotFoundError: /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260811_p008/2026-08-11/archive.manifest.json
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 129, "window_id": 1254154}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 197, "window_id": 1254152}
+{"pages": 5, "resumed": false, "status": "spooled", "transactions": 414, "window_id": 1254156}
+{"pages": 6, "resumed": false, "status": "spooled", "transactions": 593, "window_id": 1254158}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 116, "window_id": 1254162}
+{"pages": 5, "resumed": false, "status": "spooled", "transactions": 468, "window_id": 1254161}
+{"pages": 10, "resumed": false, "status": "spooled", "transactions": 995, "window_id": 1254159}
+{"pages": 12, "resumed": false, "status": "spooled", "transactions": 1170, "window_id": 1254147}
+{"pages": 22, "resumed": false, "status": "spooled", "transactions": 2119, "window_id": 1254148}
+{"pages": 19, "resumed": false, "status": "spooled", "transactions": 1896, "window_id": 1254160}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 80, "window_id": 1254168}
+{"pages": 24, "resumed": false, "status": "spooled", "transactions": 2375, "window_id": 1254150}
+{"pages": 29, "resumed": false, "status": "spooled", "transactions": 2801, "window_id": 1254143}
+{"pages": 28, "resumed": false, "status": "spooled", "transactions": 2730, "window_id": 1254149}
+{"pages": 9, "resumed": false, "status": "spooled", "transactions": 873, "window_id": 1254170}
+{"pages": 16, "resumed": false, "status": "spooled", "transactions": 1519, "window_id": 1254167}
+{"pages": 14, "resumed": false, "status": "spooled", "transactions": 1337, "window_id": 1254171}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 59, "window_id": 1254175}
+{"pages": 6, "resumed": false, "status": "spooled", "transactions": 525, "window_id": 1254174}
+{"pages": 49, "resumed": false, "status": "spooled", "transactions": 4884, "window_id": 1254151}
+{"pages": 31, "resumed": false, "status": "spooled", "transactions": 3005, "window_id": 1254166}
+{"pages": 50, "resumed": false, "status": "spooled", "transactions": 4949, "window_id": 1254157}
+{"pages": 38, "resumed": false, "status": "spooled", "transactions": 3702, "window_id": 1254163}
+{"pages": 25, "resumed": false, "status": "spooled", "transactions": 2419, "window_id": 1254169}
+{"pages": 53, "resumed": false, "status": "spooled", "transactions": 5235, "window_id": 1254144}
+{"pages": 3, "resumed": false, "status": "spooled", "transactions": 272, "window_id": 1254181}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 54, "window_id": 1254184}
+{"pages": 19, "resumed": false, "status": "spooled", "transactions": 1836, "window_id": 1254173}
+{"pages": 50, "resumed": false, "status": "spooled", "transactions": 4942, "window_id": 1254164}
+{"pages": 17, "resumed": false, "status": "spooled", "transactions": 1643, "window_id": 1254180}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 51, "window_id": 1254188}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 39, "window_id": 1254189}
+{"pages": 3, "resumed": false, "status": "spooled", "transactions": 245, "window_id": 1254187}
+{"pages": 19, "resumed": false, "status": "spooled", "transactions": 1868, "window_id": 1254185}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 19, "window_id": 1254192}
+{"pages": 69, "resumed": false, "status": "spooled", "transactions": 6885, "window_id": 1254155}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 135, "window_id": 1254194}
+{"pages": 10, "resumed": false, "status": "spooled", "transactions": 968, "window_id": 1254191}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 116, "window_id": 1254196}
+{"pages": 36, "resumed": false, "status": "spooled", "transactions": 3514, "window_id": 1254179}
+{"pages": 41, "resumed": false, "status": "spooled", "transactions": 4045, "window_id": 1254176}
+{"pages": 85, "resumed": false, "status": "spooled", "transactions": 8463, "window_id": 1254146}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 33, "window_id": 1254200}
+{"pages": 7, "resumed": false, "status": "spooled", "transactions": 698, "window_id": 1254197}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 158, "window_id": 1254199}
+{"pages": 18, "resumed": false, "status": "spooled", "transactions": 1720, "window_id": 1254195}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 163, "window_id": 1254204}
+{"pages": 11, "resumed": false, "status": "spooled", "transactions": 1029, "window_id": 1254201}
+{"pages": 113, "resumed": false, "status": "spooled", "transactions": 11247, "window_id": 1254153}
+{"pages": 18, "resumed": false, "status": "spooled", "transactions": 1704, "window_id": 1254203}
+{"pages": 3, "resumed": false, "status": "spooled", "transactions": 296, "window_id": 1254208}
+{"pages": 15, "resumed": false, "status": "spooled", "transactions": 1411, "window_id": 1254205}
+{"pages": 65, "resumed": false, "status": "spooled", "transactions": 6431, "window_id": 1254183}
+{"pages": 35, "resumed": false, "status": "spooled", "transactions": 3437, "window_id": 1254202}
+{"pages": 47, "resumed": false, "status": "spooled", "transactions": 4659, "window_id": 1254206}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 94, "window_id": 1254213}
+{"pages": 95, "resumed": false, "status": "spooled", "transactions": 9476, "window_id": 1254186}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 76, "window_id": 1254215}
+{"pages": 107, "resumed": false, "status": "spooled", "transactions": 10689, "window_id": 1254182}
+{"pages": 94, "resumed": false, "status": "spooled", "transactions": 9328, "window_id": 1254190}
+{"pages": 11, "resumed": false, "status": "spooled", "transactions": 1011, "window_id": 1254216}
+{"pages": 3, "resumed": false, "status": "spooled", "transactions": 248, "window_id": 1254218}
+{"pages": 5, "resumed": false, "status": "spooled", "transactions": 490, "window_id": 1254219}
+{"pages": 4, "resumed": false, "status": "spooled", "transactions": 309, "window_id": 1254220}
+{"pages": 114, "resumed": false, "status": "spooled", "transactions": 11344, "window_id": 1254178}
+{"pages": 31, "resumed": false, "status": "spooled", "transactions": 3090, "window_id": 1254214}
+{"pages": 16, "resumed": false, "status": "spooled", "transactions": 1556, "window_id": 1254221}
+{"pages": 16, "resumed": false, "status": "spooled", "transactions": 1589, "window_id": 1254223}
+{"pages": 13, "resumed": false, "status": "spooled", "transactions": 1296, "window_id": 1254224}
+{"pages": 35, "resumed": false, "status": "spooled", "transactions": 3497, "window_id": 1254217}
+{"pages": 27, "resumed": false, "status": "spooled", "transactions": 2648, "window_id": 1254222}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 15, "window_id": 1254229}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 60, "window_id": 1254230}
+{"pages": 131, "resumed": false, "status": "spooled", "transactions": 13004, "window_id": 1254193}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 17, "window_id": 1254232}
+{"pages": 92, "resumed": false, "status": "spooled", "transactions": 9164, "window_id": 1254207}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 27, "window_id": 1254233}
+{"pages": 5, "resumed": false, "status": "spooled", "transactions": 427, "window_id": 1254231}
+{"pages": 2, "resumed": false, "status": "spooled", "transactions": 151, "window_id": 1254234}
+{"pages": 4, "resumed": false, "status": "spooled", "transactions": 356, "window_id": 1254235}
+{"pages": 4, "resumed": false, "status": "spooled", "transactions": 309, "window_id": 1254236}
+{"pages": 81, "resumed": false, "status": "spooled", "transactions": 8056, "window_id": 1254211}
+{"pages": 93, "resumed": false, "status": "spooled", "transactions": 9289, "window_id": 1254210}
+{"pages": 111, "resumed": false, "status": "spooled", "transactions": 11079, "window_id": 1254209}
+{"pages": 27, "resumed": false, "status": "spooled", "transactions": 2646, "window_id": 1254226}
+{"pages": 12, "resumed": false, "status": "spooled", "transactions": 1173, "window_id": 1254238}
+{"pages": 12, "resumed": false, "status": "spooled", "transactions": 1120, "window_id": 1254239}
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 30, "window_id": 1254243}
+{"pages": 194, "resumed": false, "status": "spooled", "transactions": 19361, "window_id": 1254145}
+{"pages": 190, "resumed": false, "status": "spooled", "transactions": 18904, "window_id": 1254172}
+{"pages": 22, "resumed": false, "status": "spooled", "transactions": 2195, "window_id": 1254241}
+{"pages": 34, "resumed": false, "status": "spooled", "transactions": 3330, "window_id": 1254237}
+{"pages": 43, "resumed": false, "status": "spooled", "transactions": 4277, "window_id": 1254228}
+{"pages": 20, "resumed": false, "status": "spooled", "transactions": 1986, "window_id": 1254247}
+{"pages": 27, "resumed": false, "status": "spooled", "transactions": 2646, "window_id": 1254242}
+{"pages": 24, "resumed": false, "status": "spooled", "transactions": 2363, "window_id": 1254245}
+{"pages": 10, "resumed": false, "status": "spooled", "transactions": 902, "window_id": 1254249}
+{"pages": 44, "resumed": false, "status": "spooled", "transactions": 4396, "window_id": 1254240}
+{"pages": 62, "resumed": false, "status": "spooled", "transactions": 6189, "window_id": 1254227}
+{"pages": 38, "resumed": false, "status": "spooled", "transactions": 3743, "window_id": 1254246}
+{"pages": 108, "resumed": false, "status": "spooled", "transactions": 10797, "window_id": 1254225}
+{"pages": 78, "resumed": false, "status": "spooled", "transactions": 7745, "window_id": 1254244}
+{"pages": 228, "resumed": false, "status": "spooled", "transactions": 22735, "window_id": 1254198}
+{"pages": 192, "resumed": false, "status": "spooled", "transactions": 19115, "window_id": 1254212}
+{"pages": 384, "resumed": false, "status": "spooled", "transactions": 38332, "window_id": 1254177}
+{"pages": 221, "resumed": false, "status": "spooled", "transactions": 22015, "window_id": 1254248}
+{"pages": 485, "resumed": false, "status": "spooled", "transactions": 48401, "window_id": 1254142}
+{"pages": 953, "resumed": false, "status": "spooled", "transactions": 95206, "window_id": 1254165}
+{"archive_format": "helius-sharded-page-v3", "archive_verified": true, "execute": true, "included_legacy_windows": 0, "legacy_completed_windows": 0, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p008", "rpc_credits_per_request": 50, "rpc_credits_spent": 283250, "status_counts": {"spooled": 108}, "verified_pages": 5665, "verified_transactions": 560973, "windows": 108, "workers": 16}
+{"archive_format": "helius-sharded-page-v3", "checkpoint": {"bytes": 106, "file": "2026-08-11.checkpoint.json", "sha256": "1fba4719ddaa4c6aedd463d4f00832c37d5b5fe991c6e5e502c0c043decd492f"}, "date": "2026-08-11", "legacy_completed_windows": 0, "pages": 5665, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p008", "records": 5665, "shard": {"bytes": 1005696337, "file": "2026-08-11.hsp3", "sha256": "0feb875bbcffde8018f1728ffde7c4770296d1852f7f357a6c7c01954c5e52e3"}, "sharded_windows": 108, "status": "complete", "transactions": 560973, "verified_at_utc": "2026-09-09T20:57:03.587416+00:00", "version": "helius-day-archive-v1", "windows": 108}

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import threading
 import time
@@ -8,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import sharded_spool_v3
+import zstandard as zstd
 from sharded_spool_v3 import BoundedShardPipeline, ShardWriter, build_page
 
 
@@ -19,6 +21,20 @@ def transactions(ordinal: int, count: int = 3) -> list[dict]:
 
 
 class ShardedSpoolV3Tests(unittest.TestCase):
+    def test_projected_page_has_an_explicit_non_raw_payload_version(self) -> None:
+        rows = transactions(0)
+        for row in rows:
+            row["archiveProjection"] = "swap-decoder-input-v1"
+        page = build_page(
+            window_id=1,
+            ordinal=0,
+            request_token=None,
+            response_token=None,
+            transactions=rows,
+        )
+        payload = json.loads(zstd.ZstdDecompressor().decompress(page.payload))
+        self.assertEqual(payload["version"], "helius-swap-decoder-page-v1")
+
     def test_small_group_commits_on_timer_without_deadlock(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             pipeline = BoundedShardPipeline(

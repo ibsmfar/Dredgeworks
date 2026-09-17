@@ -9,6 +9,7 @@ Days are processed newest-first and use half-open local calendar intervals:
 from __future__ import annotations
 
 import argparse
+import gzip
 import http.client
 import json
 import os
@@ -150,12 +151,20 @@ class RpcClient:
                     "POST",
                     self.path,
                     body=payload,
-                    headers={"Content-Type": "application/json"},
+                    # The same machine also consumes the causal live stream.
+                    # Uncompressed full-transaction JSON can saturate its link
+                    # and turn live arrivals into a delayed backlog.
+                    headers={"Content-Type": "application/json", "Accept-Encoding": "gzip"},
                 )
                 response = connection.getresponse()
                 status = response.status
                 raw_body = response.read()
-            except (OSError, TimeoutError, http.client.HTTPException) as exc:
+                encoding = (response.getheader("Content-Encoding") or "identity").strip().lower()
+                if encoding == "gzip":
+                    raw_body = gzip.decompress(raw_body)
+                elif encoding != "identity":
+                    raise RuntimeError(f"unsupported RPC content encoding: {encoding}")
+            except (OSError, EOFError, TimeoutError, http.client.HTTPException) as exc:
                 self._drop_connection()
                 if attempt >= self.retries:
                     raise RuntimeError(f"RPC transport failure: {exc}") from exc

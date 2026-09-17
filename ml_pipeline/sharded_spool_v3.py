@@ -32,6 +32,9 @@ PREFIX = struct.Struct(">4sIQ")  # magic, header bytes, payload bytes
 DIGEST_BYTES = 32
 FORMAT_VERSION = "helius-sharded-page-v3"
 RESUME_INDEX_VERSION = "helius-sharded-resume-index-v1"
+FULL_PAGE_VERSION = "helius-full-page-v1"
+SWAP_DECODER_PAGE_VERSION = "helius-swap-decoder-page-v1"
+SUPPORTED_PAGE_VERSIONS = {FULL_PAGE_VERSION, SWAP_DECODER_PAGE_VERSION}
 
 
 @dataclass(frozen=True)
@@ -56,8 +59,15 @@ def page_key(window_id: int, ordinal: int) -> str:
 
 
 def encode_transactions(transactions: Sequence[Mapping[str, Any]]) -> bytes:
+    projected = [
+        row.get("archiveProjection") == "swap-decoder-input-v1"
+        for row in transactions
+    ]
+    if any(projected) and not all(projected):
+        raise ValueError("cannot mix full and projected transactions in one page")
+    payload_version = SWAP_DECODER_PAGE_VERSION if projected else FULL_PAGE_VERSION
     raw = json.dumps(
-        {"version": "helius-full-page-v1", "transactions": transactions},
+        {"version": payload_version, "transactions": transactions},
         sort_keys=True,
         separators=(",", ":"),
     ).encode()
@@ -458,7 +468,7 @@ class ShardWriter:
         if size != location.record_bytes or str(header["key"]) != key:
             raise RuntimeError(f"shard catalog mismatch: {key}")
         decoded = json.loads(zstd.ZstdDecompressor().decompress(payload))
-        if decoded.get("version") != "helius-full-page-v1":
+        if decoded.get("version") not in SUPPORTED_PAGE_VERSIONS:
             raise RuntimeError(f"unsupported sharded payload: {key}")
         transactions = decoded.get("transactions")
         if (

@@ -27,6 +27,8 @@ from decode_enrichment_windows import (
     RPC_CREDITS_PER_REQUEST,
     CreditBudget,
     RpcCreditBudgetExceeded,
+    SWAP_DECODER_PROJECTION_VERSION,
+    project_transaction_for_swap_decoder,
 )
 from ml_db import connect
 from probe_pump_migrations_helius import get_api_key
@@ -78,6 +80,14 @@ def parse_args() -> argparse.Namespace:
         "--refetch-complete",
         action="store_true",
         help="Pilot only: refetch one completed window from ordinal zero.",
+    )
+    parser.add_argument(
+        "--compact-decoder-fields",
+        action="store_true",
+        help=(
+            "Archive only the causal transaction fields required by the swap "
+            "decoder; this is not a generic raw-transaction archive."
+        ),
     )
     parser.add_argument("--execute", action="store_true")
     return parser.parse_args()
@@ -167,6 +177,7 @@ def fetch_window(
     rpc: RpcClient,
     budget: CreditBudget,
     stop: threading.Event,
+    compact_decoder_fields: bool = False,
 ) -> dict[str, Any]:
     try:
         ordinal, prior_transactions, token, complete = existing_shard_prefix(
@@ -229,6 +240,11 @@ def fetch_window(
             if next_token == token and next_token is not None:
                 raise RuntimeError("RPC repeated pagination token")
             validate_transactions(transactions, window)
+            archived_transactions = (
+                [project_transaction_for_swap_decoder(row) for row in transactions]
+                if compact_decoder_fields
+                else transactions
+            )
             # Waiting here is deliberate: the next cursor is not used until
             # this page is durably committed and checksummed.
             pipeline.submit(
@@ -236,7 +252,7 @@ def fetch_window(
                 ordinal=ordinal,
                 request_token=token,
                 response_token=next_token,
-                transactions=transactions,
+                transactions=archived_transactions,
                 rpc_credits=credits,
             ).result()
             fetched += len(transactions)
@@ -345,6 +361,11 @@ def main() -> int:
         windows = [selected]
     summary = {
         "archive_format": FORMAT_VERSION,
+        "payload_projection": (
+            SWAP_DECODER_PROJECTION_VERSION
+            if args.compact_decoder_fields
+            else "helius-full-transaction-v1"
+        ),
         "execute": args.execute,
         "policy_version": args.policy_version,
         "rpc_credits_per_request": RPC_CREDITS_PER_REQUEST,
@@ -387,7 +408,13 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=args.workers) as executor:
             futures = {
                 executor.submit(
-                    fetch_window, item, pipeline, rpc, budget, stop
+                    fetch_window,
+                    item,
+                    pipeline,
+                    rpc,
+                    budget,
+                    stop,
+                    args.compact_decoder_fields,
                 ): item.id
                 for item in windows
             }

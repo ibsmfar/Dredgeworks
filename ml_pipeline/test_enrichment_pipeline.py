@@ -15,11 +15,13 @@ from decode_enrichment_windows import (
     CreditBudget,
     PlannedWindow,
     RpcCreditBudgetExceeded,
+    decode_pool_state_with_reason,
     decode_swap,
     decode_swap_with_reason,
     fetch_window,
     initialize_scan,
     normalize_quote_mint,
+    project_transaction_for_swap_decoder,
     store_page,
 )
 from ml_db import connect
@@ -266,7 +268,22 @@ class DecoderTests(unittest.TestCase):
         self.assertEqual(swap.token_amount, 100)
         self.assertEqual(swap.quote_amount, 1)
         self.assertEqual(swap.execution_price_quote, 0.01)
+        self.assertAlmostEqual(swap.pool_mid_price_quote or 0.0, 0.011111111111111112)
+        self.assertEqual(swap.pool_token_reserve, 900)
+        self.assertEqual(swap.pool_quote_reserve, 11)
         self.assertEqual(swap.trader, TRADER)
+
+    def test_compact_projection_preserves_every_swap_decoder_output(self) -> None:
+        payload = self.synthetic_buy()
+        payload["transactionIndex"] = 7
+        payload["meta"]["logMessages"] = ["large irrelevant log payload"] * 100
+        original = decode_swap(payload, MINT, POOL, WSOL)
+        projected_payload = project_transaction_for_swap_decoder(payload)
+        projected = decode_swap(projected_payload, MINT, POOL, WSOL)
+        self.assertEqual(projected, original)
+        self.assertEqual(projected_payload["transactionIndex"], 7)
+        self.assertEqual(projected_payload["archiveProjection"], "swap-decoder-input-v1")
+        self.assertNotIn("logMessages", projected_payload["meta"])
 
     def test_native_sol_sentinel_decodes_through_wsol_balances(self) -> None:
         swap = decode_swap(
@@ -307,6 +324,21 @@ class DecoderTests(unittest.TestCase):
         )
         self.assertIsNone(swap)
         self.assertEqual(reason, "missing_quote_pool_leg")
+
+    def test_liquidity_removal_updates_pool_state_without_becoming_a_swap(self) -> None:
+        payload = self.synthetic_buy()
+        payload["transaction"]["signatures"] = ["sig-remove-liquidity"]
+        # Both reserves fall together: this is liquidity removal, not a sell.
+        payload["meta"]["postTokenBalances"][0]["uiTokenAmount"]["uiAmountString"] = "0"
+        payload["meta"]["postTokenBalances"][2]["uiTokenAmount"]["uiAmountString"] = "0"
+        swap, swap_reason = decode_swap_with_reason(payload, MINT, POOL, WSOL)
+        state, state_reason = decode_pool_state_with_reason(payload, MINT, POOL, WSOL)
+        self.assertIsNone(swap)
+        self.assertIn(swap_reason, {"non_swap_flow", "missing_quote_pool_leg"})
+        self.assertEqual(state_reason, "decoded_pool_state")
+        assert state is not None
+        self.assertEqual(state.token_reserve, 0.0)
+        self.assertEqual(state.quote_reserve, 0.0)
 
     def test_unsupported_transaction_gets_an_explicit_reason(self) -> None:
         payload = self.synthetic_buy()

@@ -37,6 +37,7 @@ POLICY_VERSION = "causal_enrichment_v1"
 V2_POLICY_VERSION = "causal_enrichment_v2"
 V3_POLICY_VERSION = "causal_enrichment_v3_complete"
 V4_POLICY_VERSION = "causal_enrichment_v4_information"
+RL_CURVE_POLICY_VERSION = "rl_curve_source_v1"
 DEFAULT_WORKERS = min(8, os.cpu_count() or 4)
 _THREAD_LOCAL = threading.local()
 
@@ -778,7 +779,7 @@ def main() -> int:
     args = parse_args()
     v2 = args.policy_version == V2_POLICY_VERSION
     v3 = args.policy_version == V3_POLICY_VERSION
-    v4 = args.policy_version == V4_POLICY_VERSION
+    v4 = args.policy_version in {V4_POLICY_VERSION, RL_CURVE_POLICY_VERSION}
     causal_until_quiet = v2 or v3
     policy = Policy(
         reactivation_min_transactions=args.reactivation_min_transactions,

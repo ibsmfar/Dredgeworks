@@ -1,0 +1,12 @@
+{"batch_attempt":1,"event":"attempt_started"}
+Traceback (most recent call last):
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 319, in <module>
+    raise SystemExit(main())
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 239, in main
+    manifest = validate_existing(
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 75, in validate_existing
+    raise FileNotFoundError(path)
+FileNotFoundError: /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260831_p002/2026-08-31/archive.manifest.json
+{"pages": 1168, "resumed": false, "status": "spooled", "transactions": 116747, "window_id": 1230276}
+{"archive_format": "helius-sharded-page-v3", "archive_verified": true, "execute": true, "included_legacy_windows": 0, "legacy_completed_windows": 0, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p002", "rpc_credits_per_request": 50, "rpc_credits_spent": 58400, "status_counts": {"spooled": 1}, "verified_pages": 1168, "verified_transactions": 116747, "windows": 1, "workers": 16}
+{"archive_format": "helius-sharded-page-v3", "checkpoint": {"bytes": 105, "file": "2026-08-31.checkpoint.json", "sha256": "44bba901af905c1f6a21e402f8703eaee08f44cfdbfe845cb1953d53f289961b"}, "date": "2026-08-31", "legacy_completed_windows": 0, "pages": 1168, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p002", "records": 1168, "shard": {"bytes": 276002227, "file": "2026-08-31.hsp3", "sha256": "33c8254af8a4a1f2694525d447a63c846330e727bbcbd84faf42088c79152480"}, "sharded_windows": 1, "status": "complete", "transactions": 116747, "verified_at_utc": "2026-09-09T16:59:52.348306+00:00", "version": "helius-day-archive-v1", "windows": 1}

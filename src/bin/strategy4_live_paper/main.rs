@@ -296,13 +296,23 @@ async fn run() -> Result<()> {
                             "new Pump.fun graduate added to 24-hour LaserStream watch"
                         );
                     }
-                    GraduateUpdate::Trade(trade) => {
+                    GraduateUpdate::Market(_, Some(trade)) => {
                         if let Some(watch) = graduate_watch.get_mut(&trade.mint)
                             && watch.expires_at > trade.observed_at
                         {
                             watch.dirty = true;
                             watch.trades.push_back(trade);
                         }
+                    }
+                    GraduateUpdate::Market(_, None) | GraduateUpdate::StreamHeartbeat { .. } => {}
+                    GraduateUpdate::StreamGap { mints, reason } => {
+                        for mint in mints {
+                            if let Some(watch) = graduate_watch.get_mut(&mint) {
+                                watch.trades.clear();
+                                watch.dirty = false;
+                            }
+                        }
+                        warn!(%reason, "graduate watch history cleared after stream gap");
                     }
                 }
             }

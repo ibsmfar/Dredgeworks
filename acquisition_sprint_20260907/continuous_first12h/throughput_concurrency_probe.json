@@ -1,0 +1,48 @@
+{
+  "version": "continuous-first12h-throughput-probe-v1",
+  "single_part_baseline": {
+    "basis": "sum of completed job wall times, including verified archive transfer",
+    "parts": 10,
+    "elapsed_seconds": 15872,
+    "pages": 185077,
+    "transactions": 18398964,
+    "pages_per_second": 11.660597278225806,
+    "transactions_per_second": 1159.2089213709678
+  },
+  "two_part_live_sample": {
+    "basis": "completed-window log deltas across both simultaneous fetchers",
+    "started_at_utc": "2026-09-08T20:36:08Z",
+    "finished_at_utc": "2026-09-08T20:37:03Z",
+    "elapsed_seconds": 55,
+    "pages": 1398,
+    "transactions": 138831,
+    "pages_per_second": 25.418181818181818,
+    "transactions_per_second": 2524.2,
+    "active_policies": [
+      "rl_continuous_primary_first12h_20260908T155907Z_20260906_p007",
+      "rl_continuous_primary_first12h_20260908T155907Z_20260905_p001"
+    ]
+  },
+  "observed_ratio": {
+    "pages": 2.179820,
+    "transactions": 2.177519
+  },
+  "three_part_live_samples": {
+    "basis": "completed-window log deltas across three simultaneous fetchers",
+    "samples": [
+      {"elapsed_seconds": 55, "pages": 2742, "transactions": 272811},
+      {"elapsed_seconds": 56, "pages": 1465, "transactions": 144601},
+      {"elapsed_seconds": 61, "pages": 3054, "transactions": 303559}
+    ],
+    "combined_elapsed_seconds": 172,
+    "combined_pages": 7261,
+    "combined_transactions": 720971,
+    "pages_per_second": 42.21511627906977,
+    "transactions_per_second": 4191.691860465116,
+    "ratio_to_two_part_sample": {
+      "pages": 1.660823,
+      "transactions": 1.660599
+    }
+  },
+  "interpretation": "Two lanes initially improved realized fetch throughput by about 2.18x. Three lanes averaged about 1.66x the measured two-lane rate across three samples, so the third lane was retained. These are fetch-stage samples; full fetch-plus-archive throughput can differ because verified external copies are serialized."
+}

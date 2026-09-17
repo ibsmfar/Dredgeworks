@@ -40,6 +40,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--delete-source", action="store_true")
     parser.add_argument("--verify-existing", action="store_true")
     parser.add_argument(
+        "--payload-projection",
+        choices=("helius-full-transaction-v1", "swap-decoder-input-v1"),
+        default="helius-full-transaction-v1",
+        help="Semantic payload stored inside each HSP3 page.",
+    )
+    parser.add_argument(
         "--legacy-completion",
         type=Path,
         help="Committed legacy completion snapshot whose windows remain in raw_spool.",
@@ -276,6 +282,9 @@ def main() -> int:
             "status": "complete",
             "policy_version": args.policy_version,
             "date": args.date.isoformat(),
+            "payload_projection": getattr(
+                args, "payload_projection", "helius-full-transaction-v1"
+            ),
             "verified_at_utc": datetime.now(timezone.utc).isoformat(),
             **summary,
             "shard": {

@@ -1,0 +1,26 @@
+{"batch_attempt":1,"event":"attempt_started"}
+Traceback (most recent call last):
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 319, in <module>
+    raise SystemExit(main())
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 239, in main
+    manifest = validate_existing(
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 75, in validate_existing
+    raise FileNotFoundError(path)
+FileNotFoundError: /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260816_p002/2026-08-16/archive.manifest.json
+{"pages": 1, "resumed": false, "status": "spooled", "transactions": 56, "window_id": 1248755}
+{"pages": 3, "resumed": false, "status": "spooled", "transactions": 257, "window_id": 1248746}
+{"pages": 3, "resumed": false, "status": "spooled", "transactions": 210, "window_id": 1248745}
+{"pages": 4, "resumed": false, "status": "spooled", "transactions": 360, "window_id": 1248754}
+{"pages": 5, "resumed": false, "status": "spooled", "transactions": 487, "window_id": 1248751}
+{"pages": 8, "resumed": false, "status": "spooled", "transactions": 741, "window_id": 1248750}
+{"pages": 10, "resumed": false, "status": "spooled", "transactions": 935, "window_id": 1248752}
+{"pages": 41, "resumed": false, "status": "spooled", "transactions": 4058, "window_id": 1248753}
+{"pages": 48, "resumed": false, "status": "spooled", "transactions": 4773, "window_id": 1248757}
+{"pages": 117, "resumed": false, "status": "spooled", "transactions": 11680, "window_id": 1248747}
+{"pages": 166, "resumed": false, "status": "spooled", "transactions": 16576, "window_id": 1248749}
+{"pages": 361, "resumed": false, "status": "spooled", "transactions": 36038, "window_id": 1248748}
+{"pages": 396, "resumed": false, "status": "spooled", "transactions": 39563, "window_id": 1248756}
+{"pages": 429, "resumed": false, "status": "spooled", "transactions": 42804, "window_id": 1248744}
+{"pages": 801, "resumed": false, "status": "spooled", "transactions": 80029, "window_id": 1248743}
+{"archive_format": "helius-sharded-page-v3", "archive_verified": true, "execute": true, "included_legacy_windows": 0, "legacy_completed_windows": 0, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p002", "rpc_credits_per_request": 50, "rpc_credits_spent": 119650, "status_counts": {"spooled": 15}, "verified_pages": 2393, "verified_transactions": 238567, "windows": 15, "workers": 16}
+{"archive_format": "helius-sharded-page-v3", "checkpoint": {"bytes": 105, "file": "2026-08-16.checkpoint.json", "sha256": "ea0d846f641814036729c1cad8a89e45ee2cb829342495ec1145d1e258bc8381"}, "date": "2026-08-16", "legacy_completed_windows": 0, "pages": 2393, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p002", "records": 2393, "shard": {"bytes": 432144797, "file": "2026-08-16.hsp3", "sha256": "3446d9639ca4a3a6d003f073627df72a5c272cee3c4daf6109d8acef1bb66163"}, "sharded_windows": 15, "status": "complete", "transactions": 238567, "verified_at_utc": "2026-09-09T20:49:53.866321+00:00", "version": "helius-day-archive-v1", "windows": 15}

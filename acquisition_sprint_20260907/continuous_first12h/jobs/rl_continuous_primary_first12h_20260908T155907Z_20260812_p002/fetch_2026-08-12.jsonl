@@ -1,0 +1,13 @@
+{"batch_attempt":1,"event":"attempt_started"}
+Traceback (most recent call last):
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 319, in <module>
+    raise SystemExit(main())
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 239, in main
+    manifest = validate_existing(
+  File "/Users/ibrahim/anon_code/kill_trenches/ml_pipeline/archive_day_shard.py", line 75, in validate_existing
+    raise FileNotFoundError(path)
+FileNotFoundError: /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260812_p002/2026-08-12/archive.manifest.json
+{"pages": 23, "resumed": false, "status": "spooled", "transactions": 2222, "window_id": 1252700}
+{"pages": 828, "resumed": false, "status": "spooled", "transactions": 82723, "window_id": 1252699}
+{"archive_format": "helius-sharded-page-v3", "archive_verified": true, "execute": true, "included_legacy_windows": 0, "legacy_completed_windows": 0, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p002", "rpc_credits_per_request": 50, "rpc_credits_spent": 42550, "status_counts": {"spooled": 2}, "verified_pages": 851, "verified_transactions": 84945, "windows": 2, "workers": 16}
+{"archive_format": "helius-sharded-page-v3", "checkpoint": {"bytes": 104, "file": "2026-08-12.checkpoint.json", "sha256": "3b95930805ff00c2b4dbd3b2e748efe7d60be90931d848663f1a879e422549dc"}, "date": "2026-08-12", "legacy_completed_windows": 0, "pages": 851, "payload_projection": "helius-full-transaction-v1", "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p002", "records": 851, "shard": {"bytes": 209481525, "file": "2026-08-12.hsp3", "sha256": "dc648544aa617698c376f4c28640849664bd3777d4e5424e6db5f4911e505840"}, "sharded_windows": 2, "status": "complete", "transactions": 84945, "verified_at_utc": "2026-09-09T15:23:28.689162+00:00", "version": "helius-day-archive-v1", "windows": 2}

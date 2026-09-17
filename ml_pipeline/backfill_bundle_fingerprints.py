@@ -7,6 +7,7 @@ import argparse
 import json
 import sqlite3
 import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
@@ -30,12 +31,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--binary", type=Path, default=DEFAULT_BINARY)
     parser.add_argument("--replace", action="store_true")
+    parser.add_argument("--policy-version")
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
 
 
 def select_mints(
-    path: Path, lower: int, upper: int, replace: bool
+    path: Path,
+    lower: int,
+    upper: int,
+    replace: bool,
+    policy_version: str | None,
 ) -> list[str]:
     connection = sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True)
     query = (
@@ -43,23 +49,38 @@ def select_mints(
         "LEFT JOIN bundle_fingerprints f ON f.mint=g.mint "
         "WHERE g.migrated_epoch>=? AND g.migrated_epoch<? "
         + ("" if replace else "AND f.mint IS NULL ")
+        + (
+            "" if policy_version is None else
+            "AND EXISTS (SELECT 1 FROM enrichment_windows w "
+            "WHERE w.mint=g.mint AND w.policy_version=?) "
+        )
         + "ORDER BY g.migrated_epoch,g.mint"
     )
-    rows = [str(row[0]) for row in connection.execute(query, (lower, upper))]
+    parameters: list[object] = [lower, upper]
+    if policy_version is not None:
+        parameters.append(policy_version)
+    rows = [str(row[0]) for row in connection.execute(query, parameters)]
     connection.close()
     return rows
 
 
 def fetch(binary: Path, mint: str) -> dict[str, Any]:
-    completed = subprocess.run(
-        [str(binary), mint, "--json", "--initial-only"],
-        check=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        timeout=30,
-    )
-    return json.loads(completed.stdout)
+    error = "unknown bundle fingerprint failure"
+    for attempt in range(3):
+        completed = subprocess.run(
+            [str(binary), mint, "--json", "--initial-only"],
+            check=False,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=60,
+        )
+        if completed.returncode == 0:
+            return json.loads(completed.stdout)
+        error = completed.stderr.strip() or completed.stdout.strip() or error
+        if attempt < 2:
+            time.sleep(2.0**attempt)
+    raise RuntimeError(error)
 
 
 def store(connection: sqlite3.Connection, value: dict[str, Any]) -> None:
@@ -131,7 +152,9 @@ def main() -> int:
     # Install the additive schema before opening the read-only selection handle.
     schema_connection = connect(args.db)
     schema_connection.close()
-    mints = select_mints(args.db, lower, upper, args.replace)
+    mints = select_mints(
+        args.db, lower, upper, args.replace, args.policy_version
+    )
     if args.dry_run:
         print(json.dumps({"mints": len(mints), "lower": lower, "upper": upper}, indent=2))
         return 0

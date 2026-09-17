@@ -1,0 +1,2624 @@
+{
+  "parts": [
+    {
+      "cohort_local_date": "2026-09-07",
+      "distinct_mints": 246,
+      "estimated_transactions": 3997161,
+      "ordinal": 1,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260907_p001",
+      "windows": 246
+    },
+    {
+      "cohort_local_date": "2026-09-07",
+      "distinct_mints": 300,
+      "estimated_transactions": 3984635,
+      "ordinal": 2,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260907_p002",
+      "windows": 300
+    },
+    {
+      "cohort_local_date": "2026-09-07",
+      "distinct_mints": 311,
+      "estimated_transactions": 3984562,
+      "ordinal": 3,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260907_p003",
+      "windows": 311
+    },
+    {
+      "cohort_local_date": "2026-09-07",
+      "distinct_mints": 348,
+      "estimated_transactions": 3212220,
+      "ordinal": 4,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260907_p004",
+      "windows": 348
+    },
+    {
+      "cohort_local_date": "2026-09-06",
+      "distinct_mints": 339,
+      "estimated_transactions": 3353129,
+      "ordinal": 5,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260906_p001",
+      "windows": 339
+    },
+    {
+      "cohort_local_date": "2026-09-06",
+      "distinct_mints": 120,
+      "estimated_transactions": 3983778,
+      "ordinal": 6,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260906_p002",
+      "windows": 120
+    },
+    {
+      "cohort_local_date": "2026-09-06",
+      "distinct_mints": 367,
+      "estimated_transactions": 3944915,
+      "ordinal": 7,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260906_p003",
+      "windows": 367
+    },
+    {
+      "cohort_local_date": "2026-09-06",
+      "distinct_mints": 38,
+      "estimated_transactions": 338777,
+      "ordinal": 8,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260906_p004",
+      "windows": 38
+    },
+    {
+      "cohort_local_date": "2026-09-06",
+      "distinct_mints": 1,
+      "estimated_transactions": 3998020,
+      "ordinal": 9,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260906_p005",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-09-06",
+      "distinct_mints": 99,
+      "estimated_transactions": 2582655,
+      "ordinal": 10,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260906_p006",
+      "windows": 99
+    },
+    {
+      "cohort_local_date": "2026-09-06",
+      "distinct_mints": 53,
+      "estimated_transactions": 2480625,
+      "ordinal": 11,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260906_p007",
+      "windows": 53
+    },
+    {
+      "cohort_local_date": "2026-09-05",
+      "distinct_mints": 424,
+      "estimated_transactions": 3973090,
+      "ordinal": 12,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260905_p001",
+      "windows": 424
+    },
+    {
+      "cohort_local_date": "2026-09-05",
+      "distinct_mints": 382,
+      "estimated_transactions": 3966406,
+      "ordinal": 13,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260905_p002",
+      "windows": 382
+    },
+    {
+      "cohort_local_date": "2026-09-05",
+      "distinct_mints": 209,
+      "estimated_transactions": 2022860,
+      "ordinal": 14,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260905_p003",
+      "windows": 209
+    },
+    {
+      "cohort_local_date": "2026-09-04",
+      "distinct_mints": 360,
+      "estimated_transactions": 3097410,
+      "ordinal": 15,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260904_p001",
+      "windows": 360
+    },
+    {
+      "cohort_local_date": "2026-09-04",
+      "distinct_mints": 61,
+      "estimated_transactions": 2707447,
+      "ordinal": 16,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260904_p002",
+      "windows": 61
+    },
+    {
+      "cohort_local_date": "2026-09-04",
+      "distinct_mints": 55,
+      "estimated_transactions": 3969314,
+      "ordinal": 17,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260904_p003",
+      "windows": 55
+    },
+    {
+      "cohort_local_date": "2026-09-04",
+      "distinct_mints": 414,
+      "estimated_transactions": 3864485,
+      "ordinal": 18,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260904_p004",
+      "windows": 414
+    },
+    {
+      "cohort_local_date": "2026-09-04",
+      "distinct_mints": 165,
+      "estimated_transactions": 2236136,
+      "ordinal": 19,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260904_p005",
+      "windows": 165
+    },
+    {
+      "cohort_local_date": "2026-09-03",
+      "distinct_mints": 346,
+      "estimated_transactions": 3972656,
+      "ordinal": 20,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260903_p001",
+      "windows": 346
+    },
+    {
+      "cohort_local_date": "2026-09-03",
+      "distinct_mints": 300,
+      "estimated_transactions": 3971704,
+      "ordinal": 21,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260903_p002",
+      "windows": 300
+    },
+    {
+      "cohort_local_date": "2026-09-03",
+      "distinct_mints": 363,
+      "estimated_transactions": 3998158,
+      "ordinal": 22,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260903_p003",
+      "windows": 363
+    },
+    {
+      "cohort_local_date": "2026-09-03",
+      "distinct_mints": 151,
+      "estimated_transactions": 1286430,
+      "ordinal": 23,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260903_p004",
+      "windows": 151
+    },
+    {
+      "cohort_local_date": "2026-09-02",
+      "distinct_mints": 293,
+      "estimated_transactions": 3845268,
+      "ordinal": 24,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260902_p001",
+      "windows": 293
+    },
+    {
+      "cohort_local_date": "2026-09-02",
+      "distinct_mints": 234,
+      "estimated_transactions": 3923266,
+      "ordinal": 25,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260902_p002",
+      "windows": 234
+    },
+    {
+      "cohort_local_date": "2026-09-02",
+      "distinct_mints": 243,
+      "estimated_transactions": 3995929,
+      "ordinal": 26,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260902_p003",
+      "windows": 243
+    },
+    {
+      "cohort_local_date": "2026-09-02",
+      "distinct_mints": 271,
+      "estimated_transactions": 3379005,
+      "ordinal": 27,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260902_p004",
+      "windows": 271
+    },
+    {
+      "cohort_local_date": "2026-09-01",
+      "distinct_mints": 343,
+      "estimated_transactions": 3963894,
+      "ordinal": 28,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260901_p001",
+      "windows": 343
+    },
+    {
+      "cohort_local_date": "2026-09-01",
+      "distinct_mints": 124,
+      "estimated_transactions": 3957135,
+      "ordinal": 29,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260901_p002",
+      "windows": 124
+    },
+    {
+      "cohort_local_date": "2026-09-01",
+      "distinct_mints": 201,
+      "estimated_transactions": 3815408,
+      "ordinal": 30,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260901_p003",
+      "windows": 201
+    },
+    {
+      "cohort_local_date": "2026-09-01",
+      "distinct_mints": 176,
+      "estimated_transactions": 2681893,
+      "ordinal": 31,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260901_p004",
+      "windows": 176
+    },
+    {
+      "cohort_local_date": "2026-09-01",
+      "distinct_mints": 143,
+      "estimated_transactions": 3999892,
+      "ordinal": 32,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260901_p005",
+      "windows": 143
+    },
+    {
+      "cohort_local_date": "2026-09-01",
+      "distinct_mints": 165,
+      "estimated_transactions": 3980989,
+      "ordinal": 33,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260901_p006",
+      "windows": 165
+    },
+    {
+      "cohort_local_date": "2026-09-01",
+      "distinct_mints": 103,
+      "estimated_transactions": 1379424,
+      "ordinal": 34,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260901_p007",
+      "windows": 103
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 20,
+      "estimated_transactions": 560526,
+      "ordinal": 35,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p001",
+      "windows": 20
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 1,
+      "estimated_transactions": 3991810,
+      "ordinal": 36,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p002",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 93,
+      "estimated_transactions": 3996866,
+      "ordinal": 37,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p003",
+      "windows": 93
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 174,
+      "estimated_transactions": 2660558,
+      "ordinal": 38,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p004",
+      "windows": 174
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 152,
+      "estimated_transactions": 3854959,
+      "ordinal": 39,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p005",
+      "windows": 152
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 140,
+      "estimated_transactions": 3592486,
+      "ordinal": 40,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p006",
+      "windows": 140
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 123,
+      "estimated_transactions": 3334762,
+      "ordinal": 41,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p007",
+      "windows": 123
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 195,
+      "estimated_transactions": 3943910,
+      "ordinal": 42,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p008",
+      "windows": 195
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 95,
+      "estimated_transactions": 1761527,
+      "ordinal": 43,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p009",
+      "windows": 95
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 1,
+      "estimated_transactions": 3949734,
+      "ordinal": 44,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p010",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 160,
+      "estimated_transactions": 3206011,
+      "ordinal": 45,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p011",
+      "windows": 160
+    },
+    {
+      "cohort_local_date": "2026-08-31",
+      "distinct_mints": 13,
+      "estimated_transactions": 1814290,
+      "ordinal": 46,
+      "part": 12,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260831_p012",
+      "windows": 13
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 185,
+      "estimated_transactions": 3954632,
+      "ordinal": 47,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p001",
+      "windows": 185
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 128,
+      "estimated_transactions": 3980904,
+      "ordinal": 48,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p002",
+      "windows": 128
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 165,
+      "estimated_transactions": 3068267,
+      "ordinal": 49,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p003",
+      "windows": 165
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 126,
+      "estimated_transactions": 3883973,
+      "ordinal": 50,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p004",
+      "windows": 126
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 181,
+      "estimated_transactions": 3980367,
+      "ordinal": 51,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p005",
+      "windows": 181
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 116,
+      "estimated_transactions": 3815663,
+      "ordinal": 52,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p006",
+      "windows": 116
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 111,
+      "estimated_transactions": 1961648,
+      "ordinal": 53,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p007",
+      "windows": 111
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 64,
+      "estimated_transactions": 3961793,
+      "ordinal": 54,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p008",
+      "windows": 64
+    },
+    {
+      "cohort_local_date": "2026-08-30",
+      "distinct_mints": 29,
+      "estimated_transactions": 412879,
+      "ordinal": 55,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260830_p009",
+      "windows": 29
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 102,
+      "estimated_transactions": 3470139,
+      "ordinal": 56,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p001",
+      "windows": 102
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 145,
+      "estimated_transactions": 3995890,
+      "ordinal": 57,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p002",
+      "windows": 145
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 260,
+      "estimated_transactions": 3985913,
+      "ordinal": 58,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p003",
+      "windows": 260
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 33,
+      "estimated_transactions": 3938491,
+      "ordinal": 59,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p004",
+      "windows": 33
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 201,
+      "estimated_transactions": 3948032,
+      "ordinal": 60,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p005",
+      "windows": 201
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 146,
+      "estimated_transactions": 2376308,
+      "ordinal": 61,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p006",
+      "windows": 146
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 10,
+      "estimated_transactions": 3913979,
+      "ordinal": 62,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p007",
+      "windows": 10
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 170,
+      "estimated_transactions": 3802420,
+      "ordinal": 63,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p008",
+      "windows": 170
+    },
+    {
+      "cohort_local_date": "2026-08-29",
+      "distinct_mints": 141,
+      "estimated_transactions": 3444994,
+      "ordinal": 64,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260829_p009",
+      "windows": 141
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 96,
+      "estimated_transactions": 1994380,
+      "ordinal": 65,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p001",
+      "windows": 96
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 1,
+      "estimated_transactions": 3984349,
+      "ordinal": 66,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p002",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 347,
+      "estimated_transactions": 3992688,
+      "ordinal": 67,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p003",
+      "windows": 347
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 100,
+      "estimated_transactions": 3706191,
+      "ordinal": 68,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p004",
+      "windows": 100
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 15,
+      "estimated_transactions": 3847785,
+      "ordinal": 69,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p005",
+      "windows": 15
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 240,
+      "estimated_transactions": 3986836,
+      "ordinal": 70,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p006",
+      "windows": 240
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 134,
+      "estimated_transactions": 2291361,
+      "ordinal": 71,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p007",
+      "windows": 134
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 51,
+      "estimated_transactions": 3998209,
+      "ordinal": 72,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p008",
+      "windows": 51
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 187,
+      "estimated_transactions": 3952366,
+      "ordinal": 73,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p009",
+      "windows": 187
+    },
+    {
+      "cohort_local_date": "2026-08-28",
+      "distinct_mints": 245,
+      "estimated_transactions": 3479733,
+      "ordinal": 74,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260828_p010",
+      "windows": 245
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 298,
+      "estimated_transactions": 3992800,
+      "ordinal": 75,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p001",
+      "windows": 298
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 244,
+      "estimated_transactions": 3919065,
+      "ordinal": 76,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p002",
+      "windows": 244
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 163,
+      "estimated_transactions": 3258801,
+      "ordinal": 77,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p003",
+      "windows": 163
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 233,
+      "estimated_transactions": 3678372,
+      "ordinal": 78,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p004",
+      "windows": 233
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 77,
+      "estimated_transactions": 3956730,
+      "ordinal": 79,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p005",
+      "windows": 77
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 231,
+      "estimated_transactions": 2808064,
+      "ordinal": 80,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p006",
+      "windows": 231
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 53,
+      "estimated_transactions": 3996233,
+      "ordinal": 81,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p007",
+      "windows": 53
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 48,
+      "estimated_transactions": 1624457,
+      "ordinal": 82,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p008",
+      "windows": 48
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 89,
+      "estimated_transactions": 3974663,
+      "ordinal": 83,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p009",
+      "windows": 89
+    },
+    {
+      "cohort_local_date": "2026-08-27",
+      "distinct_mints": 56,
+      "estimated_transactions": 754309,
+      "ordinal": 84,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260827_p010",
+      "windows": 56
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 272,
+      "estimated_transactions": 3639537,
+      "ordinal": 85,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p001",
+      "windows": 272
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 148,
+      "estimated_transactions": 3798834,
+      "ordinal": 86,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p002",
+      "windows": 148
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 240,
+      "estimated_transactions": 3990703,
+      "ordinal": 87,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p003",
+      "windows": 240
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 95,
+      "estimated_transactions": 3781196,
+      "ordinal": 88,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p004",
+      "windows": 95
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 208,
+      "estimated_transactions": 3794716,
+      "ordinal": 89,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p005",
+      "windows": 208
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 41,
+      "estimated_transactions": 1109237,
+      "ordinal": 90,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p006",
+      "windows": 41
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 1,
+      "estimated_transactions": 3866226,
+      "ordinal": 91,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p007",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 155,
+      "estimated_transactions": 3945024,
+      "ordinal": 92,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p008",
+      "windows": 155
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 133,
+      "estimated_transactions": 3988404,
+      "ordinal": 93,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p009",
+      "windows": 133
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 59,
+      "estimated_transactions": 751680,
+      "ordinal": 94,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p010",
+      "windows": 59
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 1,
+      "estimated_transactions": 3942538,
+      "ordinal": 95,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p011",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 1,
+      "estimated_transactions": 3996991,
+      "ordinal": 96,
+      "part": 12,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p012",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 123,
+      "estimated_transactions": 3798169,
+      "ordinal": 97,
+      "part": 13,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p013",
+      "windows": 123
+    },
+    {
+      "cohort_local_date": "2026-08-26",
+      "distinct_mints": 112,
+      "estimated_transactions": 2683197,
+      "ordinal": 98,
+      "part": 14,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260826_p014",
+      "windows": 112
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 263,
+      "estimated_transactions": 3993729,
+      "ordinal": 99,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p001",
+      "windows": 263
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 145,
+      "estimated_transactions": 3991771,
+      "ordinal": 100,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p002",
+      "windows": 145
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 134,
+      "estimated_transactions": 3414860,
+      "ordinal": 101,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p003",
+      "windows": 134
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 69,
+      "estimated_transactions": 3960638,
+      "ordinal": 102,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p004",
+      "windows": 69
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 164,
+      "estimated_transactions": 3057536,
+      "ordinal": 103,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p005",
+      "windows": 164
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 5,
+      "estimated_transactions": 2500962,
+      "ordinal": 104,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p006",
+      "windows": 5
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 1,
+      "estimated_transactions": 3838908,
+      "ordinal": 105,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p007",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 1,
+      "estimated_transactions": 3981358,
+      "ordinal": 106,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p008",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 150,
+      "estimated_transactions": 3997196,
+      "ordinal": 107,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p009",
+      "windows": 150
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 102,
+      "estimated_transactions": 3405262,
+      "ordinal": 108,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p010",
+      "windows": 102
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 119,
+      "estimated_transactions": 3979861,
+      "ordinal": 109,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p011",
+      "windows": 119
+    },
+    {
+      "cohort_local_date": "2026-08-25",
+      "distinct_mints": 123,
+      "estimated_transactions": 3022168,
+      "ordinal": 110,
+      "part": 12,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260825_p012",
+      "windows": 123
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 159,
+      "estimated_transactions": 3996168,
+      "ordinal": 111,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p001",
+      "windows": 159
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 166,
+      "estimated_transactions": 3773406,
+      "ordinal": 112,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p002",
+      "windows": 166
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 158,
+      "estimated_transactions": 3935275,
+      "ordinal": 113,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p003",
+      "windows": 158
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 104,
+      "estimated_transactions": 3073736,
+      "ordinal": 114,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p004",
+      "windows": 104
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 215,
+      "estimated_transactions": 3966509,
+      "ordinal": 115,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p005",
+      "windows": 215
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 135,
+      "estimated_transactions": 3814174,
+      "ordinal": 116,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p006",
+      "windows": 135
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 1,
+      "estimated_transactions": 3957584,
+      "ordinal": 117,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p007",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 233,
+      "estimated_transactions": 3976765,
+      "ordinal": 118,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p008",
+      "windows": 233
+    },
+    {
+      "cohort_local_date": "2026-08-24",
+      "distinct_mints": 8,
+      "estimated_transactions": 82693,
+      "ordinal": 119,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260824_p009",
+      "windows": 8
+    },
+    {
+      "cohort_local_date": "2026-08-23",
+      "distinct_mints": 319,
+      "estimated_transactions": 3869527,
+      "ordinal": 120,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260823_p001",
+      "windows": 319
+    },
+    {
+      "cohort_local_date": "2026-08-23",
+      "distinct_mints": 172,
+      "estimated_transactions": 3995980,
+      "ordinal": 121,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260823_p002",
+      "windows": 172
+    },
+    {
+      "cohort_local_date": "2026-08-23",
+      "distinct_mints": 153,
+      "estimated_transactions": 3925428,
+      "ordinal": 122,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260823_p003",
+      "windows": 153
+    },
+    {
+      "cohort_local_date": "2026-08-23",
+      "distinct_mints": 149,
+      "estimated_transactions": 2863218,
+      "ordinal": 123,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260823_p004",
+      "windows": 149
+    },
+    {
+      "cohort_local_date": "2026-08-23",
+      "distinct_mints": 158,
+      "estimated_transactions": 3820304,
+      "ordinal": 124,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260823_p005",
+      "windows": 158
+    },
+    {
+      "cohort_local_date": "2026-08-23",
+      "distinct_mints": 47,
+      "estimated_transactions": 2024257,
+      "ordinal": 125,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260823_p006",
+      "windows": 47
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 159,
+      "estimated_transactions": 3966321,
+      "ordinal": 126,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p001",
+      "windows": 159
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 285,
+      "estimated_transactions": 2542850,
+      "ordinal": 127,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p002",
+      "windows": 285
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 131,
+      "estimated_transactions": 3544511,
+      "ordinal": 128,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p003",
+      "windows": 131
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 148,
+      "estimated_transactions": 2958110,
+      "ordinal": 129,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p004",
+      "windows": 148
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 148,
+      "estimated_transactions": 3954865,
+      "ordinal": 130,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p005",
+      "windows": 148
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 84,
+      "estimated_transactions": 1117000,
+      "ordinal": 131,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p006",
+      "windows": 84
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 21,
+      "estimated_transactions": 3727424,
+      "ordinal": 132,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p007",
+      "windows": 21
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 1,
+      "estimated_transactions": 3986501,
+      "ordinal": 133,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p008",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-22",
+      "distinct_mints": 97,
+      "estimated_transactions": 2282899,
+      "ordinal": 134,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260822_p009",
+      "windows": 97
+    },
+    {
+      "cohort_local_date": "2026-08-21",
+      "distinct_mints": 192,
+      "estimated_transactions": 3423985,
+      "ordinal": 135,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260821_p001",
+      "windows": 192
+    },
+    {
+      "cohort_local_date": "2026-08-21",
+      "distinct_mints": 173,
+      "estimated_transactions": 3972376,
+      "ordinal": 136,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260821_p002",
+      "windows": 173
+    },
+    {
+      "cohort_local_date": "2026-08-21",
+      "distinct_mints": 225,
+      "estimated_transactions": 3808937,
+      "ordinal": 137,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260821_p003",
+      "windows": 225
+    },
+    {
+      "cohort_local_date": "2026-08-21",
+      "distinct_mints": 273,
+      "estimated_transactions": 3979933,
+      "ordinal": 138,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260821_p004",
+      "windows": 273
+    },
+    {
+      "cohort_local_date": "2026-08-21",
+      "distinct_mints": 234,
+      "estimated_transactions": 3916846,
+      "ordinal": 139,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260821_p005",
+      "windows": 234
+    },
+    {
+      "cohort_local_date": "2026-08-21",
+      "distinct_mints": 37,
+      "estimated_transactions": 1886754,
+      "ordinal": 140,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260821_p006",
+      "windows": 37
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 264,
+      "estimated_transactions": 3607094,
+      "ordinal": 141,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p001",
+      "windows": 264
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 91,
+      "estimated_transactions": 3900454,
+      "ordinal": 142,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p002",
+      "windows": 91
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 136,
+      "estimated_transactions": 3947522,
+      "ordinal": 143,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p003",
+      "windows": 136
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 148,
+      "estimated_transactions": 3944926,
+      "ordinal": 144,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p004",
+      "windows": 148
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 124,
+      "estimated_transactions": 3950938,
+      "ordinal": 145,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p005",
+      "windows": 124
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 61,
+      "estimated_transactions": 2495132,
+      "ordinal": 146,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p006",
+      "windows": 61
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 1,
+      "estimated_transactions": 3923463,
+      "ordinal": 147,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p007",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 176,
+      "estimated_transactions": 3993092,
+      "ordinal": 148,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p008",
+      "windows": 176
+    },
+    {
+      "cohort_local_date": "2026-08-20",
+      "distinct_mints": 106,
+      "estimated_transactions": 1060511,
+      "ordinal": 149,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260820_p009",
+      "windows": 106
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 180,
+      "estimated_transactions": 3988341,
+      "ordinal": 150,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p001",
+      "windows": 180
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 114,
+      "estimated_transactions": 1774047,
+      "ordinal": 151,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p002",
+      "windows": 114
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 1,
+      "estimated_transactions": 3992492,
+      "ordinal": 152,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p003",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 1,
+      "estimated_transactions": 3981372,
+      "ordinal": 153,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p004",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 156,
+      "estimated_transactions": 3547320,
+      "ordinal": 154,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p005",
+      "windows": 156
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 144,
+      "estimated_transactions": 3955605,
+      "ordinal": 155,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p006",
+      "windows": 144
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 97,
+      "estimated_transactions": 1629931,
+      "ordinal": 156,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p007",
+      "windows": 97
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 79,
+      "estimated_transactions": 3969049,
+      "ordinal": 157,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p008",
+      "windows": 79
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 126,
+      "estimated_transactions": 3998841,
+      "ordinal": 158,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p009",
+      "windows": 126
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 112,
+      "estimated_transactions": 3836053,
+      "ordinal": 159,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p010",
+      "windows": 112
+    },
+    {
+      "cohort_local_date": "2026-08-19",
+      "distinct_mints": 115,
+      "estimated_transactions": 3787000,
+      "ordinal": 160,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260819_p011",
+      "windows": 115
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 316,
+      "estimated_transactions": 3264548,
+      "ordinal": 161,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p001",
+      "windows": 316
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 1,
+      "estimated_transactions": 3934981,
+      "ordinal": 162,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p002",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 68,
+      "estimated_transactions": 3985277,
+      "ordinal": 163,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p003",
+      "windows": 68
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 92,
+      "estimated_transactions": 2951391,
+      "ordinal": 164,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p004",
+      "windows": 92
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 203,
+      "estimated_transactions": 3991781,
+      "ordinal": 165,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p005",
+      "windows": 203
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 85,
+      "estimated_transactions": 2225469,
+      "ordinal": 166,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p006",
+      "windows": 85
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 54,
+      "estimated_transactions": 3282818,
+      "ordinal": 167,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p007",
+      "windows": 54
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 128,
+      "estimated_transactions": 3991010,
+      "ordinal": 168,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p008",
+      "windows": 128
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 87,
+      "estimated_transactions": 1417014,
+      "ordinal": 169,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p009",
+      "windows": 87
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 1,
+      "estimated_transactions": 3995383,
+      "ordinal": 170,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p010",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-18",
+      "distinct_mints": 127,
+      "estimated_transactions": 2653205,
+      "ordinal": 171,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260818_p011",
+      "windows": 127
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 189,
+      "estimated_transactions": 3964265,
+      "ordinal": 172,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p001",
+      "windows": 189
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 216,
+      "estimated_transactions": 3236212,
+      "ordinal": 173,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p002",
+      "windows": 216
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 1,
+      "estimated_transactions": 3973589,
+      "ordinal": 174,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p003",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 1,
+      "estimated_transactions": 3885989,
+      "ordinal": 175,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p004",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 21,
+      "estimated_transactions": 3414737,
+      "ordinal": 176,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p005",
+      "windows": 21
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 1,
+      "estimated_transactions": 3946124,
+      "ordinal": 177,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p006",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 121,
+      "estimated_transactions": 3893704,
+      "ordinal": 178,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p007",
+      "windows": 121
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 82,
+      "estimated_transactions": 3232957,
+      "ordinal": 179,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p008",
+      "windows": 82
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 1,
+      "estimated_transactions": 3897953,
+      "ordinal": 180,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p009",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 72,
+      "estimated_transactions": 3933429,
+      "ordinal": 181,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p010",
+      "windows": 72
+    },
+    {
+      "cohort_local_date": "2026-08-17",
+      "distinct_mints": 397,
+      "estimated_transactions": 3808750,
+      "ordinal": 182,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260817_p011",
+      "windows": 397
+    },
+    {
+      "cohort_local_date": "2026-08-16",
+      "distinct_mints": 353,
+      "estimated_transactions": 3946118,
+      "ordinal": 183,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p001",
+      "windows": 353
+    },
+    {
+      "cohort_local_date": "2026-08-16",
+      "distinct_mints": 15,
+      "estimated_transactions": 3995281,
+      "ordinal": 184,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p002",
+      "windows": 15
+    },
+    {
+      "cohort_local_date": "2026-08-16",
+      "distinct_mints": 175,
+      "estimated_transactions": 2901199,
+      "ordinal": 185,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p003",
+      "windows": 175
+    },
+    {
+      "cohort_local_date": "2026-08-16",
+      "distinct_mints": 142,
+      "estimated_transactions": 3845624,
+      "ordinal": 186,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p004",
+      "windows": 142
+    },
+    {
+      "cohort_local_date": "2026-08-16",
+      "distinct_mints": 80,
+      "estimated_transactions": 3754313,
+      "ordinal": 187,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p005",
+      "windows": 80
+    },
+    {
+      "cohort_local_date": "2026-08-16",
+      "distinct_mints": 179,
+      "estimated_transactions": 2950465,
+      "ordinal": 188,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p006",
+      "windows": 179
+    },
+    {
+      "cohort_local_date": "2026-08-16",
+      "distinct_mints": 21,
+      "estimated_transactions": 3146681,
+      "ordinal": 189,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260816_p007",
+      "windows": 21
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 202,
+      "estimated_transactions": 3992723,
+      "ordinal": 190,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p001",
+      "windows": 202
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 52,
+      "estimated_transactions": 3774807,
+      "ordinal": 191,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p002",
+      "windows": 52
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 16,
+      "estimated_transactions": 787251,
+      "ordinal": 192,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p003",
+      "windows": 16
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 10,
+      "estimated_transactions": 3974963,
+      "ordinal": 193,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p004",
+      "windows": 10
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 307,
+      "estimated_transactions": 3643544,
+      "ordinal": 194,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p005",
+      "windows": 307
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 1,
+      "estimated_transactions": 3920723,
+      "ordinal": 195,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p006",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 196,
+      "estimated_transactions": 3242852,
+      "ordinal": 196,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p007",
+      "windows": 196
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 135,
+      "estimated_transactions": 3973715,
+      "ordinal": 197,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p008",
+      "windows": 135
+    },
+    {
+      "cohort_local_date": "2026-08-15",
+      "distinct_mints": 36,
+      "estimated_transactions": 357154,
+      "ordinal": 198,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260815_p009",
+      "windows": 36
+    },
+    {
+      "cohort_local_date": "2026-08-14",
+      "distinct_mints": 236,
+      "estimated_transactions": 3998004,
+      "ordinal": 199,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p001",
+      "windows": 236
+    },
+    {
+      "cohort_local_date": "2026-08-14",
+      "distinct_mints": 143,
+      "estimated_transactions": 2646064,
+      "ordinal": 200,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p002",
+      "windows": 143
+    },
+    {
+      "cohort_local_date": "2026-08-14",
+      "distinct_mints": 1,
+      "estimated_transactions": 3998610,
+      "ordinal": 201,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p003",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-14",
+      "distinct_mints": 242,
+      "estimated_transactions": 3921414,
+      "ordinal": 202,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p004",
+      "windows": 242
+    },
+    {
+      "cohort_local_date": "2026-08-14",
+      "distinct_mints": 211,
+      "estimated_transactions": 3998929,
+      "ordinal": 203,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p005",
+      "windows": 211
+    },
+    {
+      "cohort_local_date": "2026-08-14",
+      "distinct_mints": 255,
+      "estimated_transactions": 3968716,
+      "ordinal": 204,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p006",
+      "windows": 255
+    },
+    {
+      "cohort_local_date": "2026-08-14",
+      "distinct_mints": 36,
+      "estimated_transactions": 472590,
+      "ordinal": 205,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260814_p007",
+      "windows": 36
+    },
+    {
+      "cohort_local_date": "2026-08-13",
+      "distinct_mints": 278,
+      "estimated_transactions": 3926209,
+      "ordinal": 206,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260813_p001",
+      "windows": 278
+    },
+    {
+      "cohort_local_date": "2026-08-13",
+      "distinct_mints": 58,
+      "estimated_transactions": 2914591,
+      "ordinal": 207,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260813_p002",
+      "windows": 58
+    },
+    {
+      "cohort_local_date": "2026-08-13",
+      "distinct_mints": 105,
+      "estimated_transactions": 3720870,
+      "ordinal": 208,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260813_p003",
+      "windows": 105
+    },
+    {
+      "cohort_local_date": "2026-08-13",
+      "distinct_mints": 88,
+      "estimated_transactions": 3571790,
+      "ordinal": 209,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260813_p004",
+      "windows": 88
+    },
+    {
+      "cohort_local_date": "2026-08-13",
+      "distinct_mints": 324,
+      "estimated_transactions": 3814067,
+      "ordinal": 210,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260813_p005",
+      "windows": 324
+    },
+    {
+      "cohort_local_date": "2026-08-13",
+      "distinct_mints": 177,
+      "estimated_transactions": 3120266,
+      "ordinal": 211,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260813_p006",
+      "windows": 177
+    },
+    {
+      "cohort_local_date": "2026-08-13",
+      "distinct_mints": 31,
+      "estimated_transactions": 1941977,
+      "ordinal": 212,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260813_p007",
+      "windows": 31
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 204,
+      "estimated_transactions": 2958607,
+      "ordinal": 213,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p001",
+      "windows": 204
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 2,
+      "estimated_transactions": 3950426,
+      "ordinal": 214,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p002",
+      "windows": 2
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 261,
+      "estimated_transactions": 3921867,
+      "ordinal": 215,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p003",
+      "windows": 261
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 49,
+      "estimated_transactions": 730475,
+      "ordinal": 216,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p004",
+      "windows": 49
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 15,
+      "estimated_transactions": 3539152,
+      "ordinal": 217,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p005",
+      "windows": 15
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 114,
+      "estimated_transactions": 1678134,
+      "ordinal": 218,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p006",
+      "windows": 114
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 10,
+      "estimated_transactions": 2868111,
+      "ordinal": 219,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p007",
+      "windows": 10
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 64,
+      "estimated_transactions": 3225261,
+      "ordinal": 220,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p008",
+      "windows": 64
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 238,
+      "estimated_transactions": 3828870,
+      "ordinal": 221,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p009",
+      "windows": 238
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 99,
+      "estimated_transactions": 1664495,
+      "ordinal": 222,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p010",
+      "windows": 99
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 1,
+      "estimated_transactions": 3999528,
+      "ordinal": 223,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p011",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-12",
+      "distinct_mints": 65,
+      "estimated_transactions": 2666731,
+      "ordinal": 224,
+      "part": 12,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260812_p012",
+      "windows": 65
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 80,
+      "estimated_transactions": 531135,
+      "ordinal": 225,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p001",
+      "windows": 80
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 59,
+      "estimated_transactions": 3997971,
+      "ordinal": 226,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p002",
+      "windows": 59
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 58,
+      "estimated_transactions": 3478334,
+      "ordinal": 227,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p003",
+      "windows": 58
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 84,
+      "estimated_transactions": 3975123,
+      "ordinal": 228,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p004",
+      "windows": 84
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 116,
+      "estimated_transactions": 3089334,
+      "ordinal": 229,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p005",
+      "windows": 116
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 127,
+      "estimated_transactions": 3158484,
+      "ordinal": 230,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p006",
+      "windows": 127
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 1,
+      "estimated_transactions": 3916711,
+      "ordinal": 231,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p007",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 108,
+      "estimated_transactions": 3995827,
+      "ordinal": 232,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p008",
+      "windows": 108
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 238,
+      "estimated_transactions": 3798230,
+      "ordinal": 233,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p009",
+      "windows": 238
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 173,
+      "estimated_transactions": 3253462,
+      "ordinal": 234,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p010",
+      "windows": 173
+    },
+    {
+      "cohort_local_date": "2026-08-11",
+      "distinct_mints": 22,
+      "estimated_transactions": 2432481,
+      "ordinal": 235,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260811_p011",
+      "windows": 22
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 136,
+      "estimated_transactions": 3347660,
+      "ordinal": 236,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p001",
+      "windows": 136
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 161,
+      "estimated_transactions": 3732185,
+      "ordinal": 237,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p002",
+      "windows": 161
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 111,
+      "estimated_transactions": 3411969,
+      "ordinal": 238,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p003",
+      "windows": 111
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 177,
+      "estimated_transactions": 3763991,
+      "ordinal": 239,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p004",
+      "windows": 177
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 247,
+      "estimated_transactions": 3731801,
+      "ordinal": 240,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p005",
+      "windows": 247
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 136,
+      "estimated_transactions": 2993206,
+      "ordinal": 241,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p006",
+      "windows": 136
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 9,
+      "estimated_transactions": 3906746,
+      "ordinal": 242,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p007",
+      "windows": 9
+    },
+    {
+      "cohort_local_date": "2026-08-10",
+      "distinct_mints": 73,
+      "estimated_transactions": 850605,
+      "ordinal": 243,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260810_p008",
+      "windows": 73
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 189,
+      "estimated_transactions": 3991465,
+      "ordinal": 244,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p001",
+      "windows": 189
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 20,
+      "estimated_transactions": 138030,
+      "ordinal": 245,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p002",
+      "windows": 20
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 1,
+      "estimated_transactions": 3967516,
+      "ordinal": 246,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p003",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 107,
+      "estimated_transactions": 3999853,
+      "ordinal": 247,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p004",
+      "windows": 107
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 89,
+      "estimated_transactions": 3163391,
+      "ordinal": 248,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p005",
+      "windows": 89
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 15,
+      "estimated_transactions": 3911110,
+      "ordinal": 249,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p006",
+      "windows": 15
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 66,
+      "estimated_transactions": 2316851,
+      "ordinal": 250,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p007",
+      "windows": 66
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 15,
+      "estimated_transactions": 3999013,
+      "ordinal": 251,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p008",
+      "windows": 15
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 264,
+      "estimated_transactions": 3241578,
+      "ordinal": 252,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p009",
+      "windows": 264
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 124,
+      "estimated_transactions": 3777912,
+      "ordinal": 253,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p010",
+      "windows": 124
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 243,
+      "estimated_transactions": 3366076,
+      "ordinal": 254,
+      "part": 11,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p011",
+      "windows": 243
+    },
+    {
+      "cohort_local_date": "2026-08-09",
+      "distinct_mints": 19,
+      "estimated_transactions": 823162,
+      "ordinal": 255,
+      "part": 12,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260809_p012",
+      "windows": 19
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 128,
+      "estimated_transactions": 3559155,
+      "ordinal": 256,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p001",
+      "windows": 128
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 29,
+      "estimated_transactions": 3958130,
+      "ordinal": 257,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p002",
+      "windows": 29
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 213,
+      "estimated_transactions": 3040607,
+      "ordinal": 258,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p003",
+      "windows": 213
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 1,
+      "estimated_transactions": 3984068,
+      "ordinal": 259,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p004",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 1,
+      "estimated_transactions": 3954400,
+      "ordinal": 260,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p005",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 44,
+      "estimated_transactions": 3982858,
+      "ordinal": 261,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p006",
+      "windows": 44
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 139,
+      "estimated_transactions": 2285516,
+      "ordinal": 262,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p007",
+      "windows": 139
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 83,
+      "estimated_transactions": 3917935,
+      "ordinal": 263,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p008",
+      "windows": 83
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 243,
+      "estimated_transactions": 3933826,
+      "ordinal": 264,
+      "part": 9,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p009",
+      "windows": 243
+    },
+    {
+      "cohort_local_date": "2026-08-08",
+      "distinct_mints": 118,
+      "estimated_transactions": 3192290,
+      "ordinal": 265,
+      "part": 10,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260808_p010",
+      "windows": 118
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 177,
+      "estimated_transactions": 2882345,
+      "ordinal": 266,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p001",
+      "windows": 177
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 59,
+      "estimated_transactions": 3129399,
+      "ordinal": 267,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p002",
+      "windows": 59
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 116,
+      "estimated_transactions": 3712150,
+      "ordinal": 268,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p003",
+      "windows": 116
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 118,
+      "estimated_transactions": 3818552,
+      "ordinal": 269,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p004",
+      "windows": 118
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 174,
+      "estimated_transactions": 3580403,
+      "ordinal": 270,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p005",
+      "windows": 174
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 186,
+      "estimated_transactions": 3990508,
+      "ordinal": 271,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p006",
+      "windows": 186
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 153,
+      "estimated_transactions": 3891500,
+      "ordinal": 272,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p007",
+      "windows": 153
+    },
+    {
+      "cohort_local_date": "2026-08-07",
+      "distinct_mints": 16,
+      "estimated_transactions": 834423,
+      "ordinal": 273,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260807_p008",
+      "windows": 16
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 233,
+      "estimated_transactions": 3752087,
+      "ordinal": 274,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p001",
+      "windows": 233
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 47,
+      "estimated_transactions": 781201,
+      "ordinal": 275,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p002",
+      "windows": 47
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 1,
+      "estimated_transactions": 3953922,
+      "ordinal": 276,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p003",
+      "windows": 1
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 266,
+      "estimated_transactions": 3599342,
+      "ordinal": 277,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p004",
+      "windows": 266
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 135,
+      "estimated_transactions": 2593674,
+      "ordinal": 278,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p005",
+      "windows": 135
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 49,
+      "estimated_transactions": 3250187,
+      "ordinal": 279,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p006",
+      "windows": 49
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 97,
+      "estimated_transactions": 2862956,
+      "ordinal": 280,
+      "part": 7,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p007",
+      "windows": 97
+    },
+    {
+      "cohort_local_date": "2026-08-06",
+      "distinct_mints": 57,
+      "estimated_transactions": 2459542,
+      "ordinal": 281,
+      "part": 8,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260806_p008",
+      "windows": 57
+    },
+    {
+      "cohort_local_date": "2026-08-05",
+      "distinct_mints": 261,
+      "estimated_transactions": 3999856,
+      "ordinal": 282,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260805_p001",
+      "windows": 261
+    },
+    {
+      "cohort_local_date": "2026-08-05",
+      "distinct_mints": 197,
+      "estimated_transactions": 3970296,
+      "ordinal": 283,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260805_p002",
+      "windows": 197
+    },
+    {
+      "cohort_local_date": "2026-08-05",
+      "distinct_mints": 370,
+      "estimated_transactions": 3860996,
+      "ordinal": 284,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260805_p003",
+      "windows": 370
+    },
+    {
+      "cohort_local_date": "2026-08-05",
+      "distinct_mints": 161,
+      "estimated_transactions": 2968742,
+      "ordinal": 285,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260805_p004",
+      "windows": 161
+    },
+    {
+      "cohort_local_date": "2026-08-04",
+      "distinct_mints": 160,
+      "estimated_transactions": 3203945,
+      "ordinal": 286,
+      "part": 1,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260804_p001",
+      "windows": 160
+    },
+    {
+      "cohort_local_date": "2026-08-04",
+      "distinct_mints": 137,
+      "estimated_transactions": 3978381,
+      "ordinal": 287,
+      "part": 2,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260804_p002",
+      "windows": 137
+    },
+    {
+      "cohort_local_date": "2026-08-04",
+      "distinct_mints": 206,
+      "estimated_transactions": 3904049,
+      "ordinal": 288,
+      "part": 3,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260804_p003",
+      "windows": 206
+    },
+    {
+      "cohort_local_date": "2026-08-04",
+      "distinct_mints": 237,
+      "estimated_transactions": 3985237,
+      "ordinal": 289,
+      "part": 4,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260804_p004",
+      "windows": 237
+    },
+    {
+      "cohort_local_date": "2026-08-04",
+      "distinct_mints": 205,
+      "estimated_transactions": 3988876,
+      "ordinal": 290,
+      "part": 5,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260804_p005",
+      "windows": 205
+    },
+    {
+      "cohort_local_date": "2026-08-04",
+      "distinct_mints": 59,
+      "estimated_transactions": 1243358,
+      "ordinal": 291,
+      "part": 6,
+      "policy_version": "rl_continuous_primary_first12h_20260908T155907Z_20260804_p006",
+      "windows": 59
+    }
+  ],
+  "version": "continuous-first12h-parts-v1"
+}
