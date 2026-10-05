@@ -1,0 +1,95 @@
+{
+  "name": "Zeta",
+  "version": "frozen_transaction_baseline",
+  "model": "/Users/ibrahim/anon_code/kill_trenches/alpha/generated/barrier_history_20261002_v1/transaction.txt",
+  "model_sha256": "5a8c884eb5b147b5fac705a7679ea5b8f60765aee14a1638016bf4b76aafadb4",
+  "cutoff": 0.3873603373740043,
+  "target": "+20% before -10% within300s",
+  "features": [
+    "transaction_net_usd_signed_log1p",
+    "transaction_price_change_log",
+    "elapsed_since_prior_transaction_log1p",
+    "quote_reserve_usd_log1p",
+    "coin_age",
+    "cumulative_usd_log1p",
+    "return_since_start_log",
+    "drawdown",
+    "is_trade",
+    "price_age_log1p",
+    "return_30s_log",
+    "return_120s_log",
+    "return_300s_log",
+    "volume_30s_log1p",
+    "buy_share_30s",
+    "volume_120s_log1p",
+    "buy_share_120s",
+    "transaction_count_30s_log1p",
+    "transaction_count_120s_log1p",
+    "volatility_120s",
+    "size_vs_prior_mean120",
+    "volume_rate_vs_prior120",
+    "transaction_rate_vs_prior120",
+    "no_prior_activity120"
+  ],
+  "headline": {
+    "equal_coin": {
+      "cutoff": 0.3873603373740043,
+      "accuracy": 0.693973134857343,
+      "precision": [
+        0.7677109768938647,
+        0.5024040256609602
+      ],
+      "recall": [
+        0.8003298784318992,
+        0.4543003333620387
+      ],
+      "f1": [
+        0.7836811531044627,
+        0.47714283767513926
+      ],
+      "macro_f1": 0.630411995389801,
+      "balanced_accuracy": 0.6273151058969689,
+      "confusion_equal_coin": [
+        [
+          0.5543379367950986,
+          0.13829887676635802
+        ],
+        [
+          0.16772798837628952,
+          0.13963519806224442
+        ]
+      ],
+      "confusion_counts": [
+        [
+          86526,
+          13979
+        ],
+        [
+          35561,
+          9557
+        ]
+      ],
+      "raw_support": [
+        100505,
+        45118
+      ],
+      "prevalence": 0.30736318643853394,
+      "coverage": 0.27793407482860244,
+      "called_rows": 23536,
+      "called_coins": 50,
+      "called_outcomes": {
+        "downside_first": 0.4744843917457272,
+        "expiry": 0.023111582593321,
+        "upside_first": 0.5024040256609518
+      }
+    },
+    "raw": {
+      "precision": 0.40605880353501017,
+      "recall": 0.2118223325502017,
+      "f1": 0.2784105805925365
+    }
+  },
+  "metrics_population": "Active origins, equal total mass per coin; pooled raw metrics separately included",
+  "research_status": "No retraining during research task",
+  "gamma_status": "Historical experiments preserved"
+}

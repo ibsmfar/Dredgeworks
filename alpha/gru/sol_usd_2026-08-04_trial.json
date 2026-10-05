@@ -1,0 +1,11 @@
+{
+  "day": "2026-08-04",
+  "quote_asset": "SOL",
+  "usd_per_quote": 73.63,
+  "available_at_epoch": 1785816000,
+  "source": "coinbase_exchange_public_candles: local data/ml_model/daily/reference/sol_usd_2026-08-04.json",
+  "source_sha256": "089985af41eeb5171022d59a6d47bbece81baef0cf94456925d2165256ac8b12",
+  "candle_start_epoch": 1785815940,
+  "granularity_seconds": 60,
+  "selection": "Last observed completed candle at or before August 4 midnight America/Toronto; not forward-filled"
+}

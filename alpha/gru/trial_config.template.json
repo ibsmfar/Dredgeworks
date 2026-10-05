@@ -1,0 +1,9 @@
+{
+  "stale_seconds": null,
+  "chunk_seconds": null,
+  "max_chunk_swaps": null,
+  "learning_rate": null,
+  "gradient_clip": null,
+  "seed": null,
+  "max_price_bytes": 67108864
+}

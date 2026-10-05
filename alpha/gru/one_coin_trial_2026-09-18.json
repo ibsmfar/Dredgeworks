@@ -1,0 +1,9 @@
+{
+  "stale_seconds": 60,
+  "chunk_seconds": 60,
+  "max_chunk_swaps": 2048,
+  "learning_rate": 0.001,
+  "gradient_clip": 1.0,
+  "seed": 7,
+  "max_price_bytes": 67108864
+}

@@ -1,0 +1,20 @@
+{
+  "live_enabled": false,
+  "offline_tests_passed": 23,
+  "frozen_prediction_fixtures_passed": 1000,
+  "feature_reference_transactions_passed": 300,
+  "mainnet_v1_subscription_verified": true,
+  "jupiter_v2_build_response_verified": true,
+  "remaining": [
+    "Resolve live PumpSwap event schema mismatch: BuyEvent observed 504 bytes with 8 undocumented trailing bytes",
+    "Validate quote-to-instruction minimum output and account mapping before allowing the live signer",
+    "Run a bounded production-feed paper session and verify graduation-to-features behavior",
+    "Resolve explicit slippage, fee and setup-deposit limits"
+  ],
+  "transactions_sent": 0,
+  "live_feed_probe": {
+    "transactions": 20,
+    "decode_errors": 7,
+    "observation": "Observed BuyEvent has 8 bytes beyond latest official published layout. Do not ignore unknown fields."
+  }
+}

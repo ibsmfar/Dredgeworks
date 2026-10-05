@@ -1,0 +1,18 @@
+{
+  "version": "zeta_20261004_v1",
+  "status": "research_frozen_not_deployed",
+  "bundle": "alpha/frozen/zeta_20261004_v1",
+  "guide": "alpha/frozen/zeta_20261004_v1/RECONSTRUCTION.md",
+  "manifest_sha256": "32bc90698d357640cf79a7e1846481a2977e9d73067336cc909ea9a95a182a59",
+  "model_sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f",
+  "cutoff": 0.3391516388651443,
+  "rounds": 550,
+  "fresh_equal_coin": {
+    "precision": 0.48266476707924444,
+    "recall": 0.623442577028935,
+    "f1": 0.5440950515911679
+  },
+  "verification": "All19283checksums and1000savedpredictionfixtures passed; refit helper syntax checked but not executed",
+  "off_device_backup": false,
+  "at": 1791162070.980813
+}

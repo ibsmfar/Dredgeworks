@@ -1,0 +1,14 @@
+# Fresh reserved evaluation — authorized October 4
+
+Run `alpha/generated/zeta_unseen_20261004_v1`; `.venv-ml/bin/python -u -m alpha.zeta.unseen supervisor` chains `.venv-rl` preparation and `.venv-ml` evaluation. No fits. Preserve frozen24 features, target+20% before-10% within300s, tuned550-round model/cutoff .3391516388651443 and original5000 baseline/cutoff .35439611040824726.
+
+1,000 coins:250 each August30,31,September1,2. Freeze full candidate order and eligibility before reading labels. Reuse original candidate ordering, SOL and opening-buy eligibility, completed transaction/quiet tape, first12h coverage and all eligible active evaluation rows. Same-day unreadable-shard substitutions follow prior user authorization; log every exclusion. No cross-day silent substitutions. Prior scale cohort disjointness checked. Reserved labels now explicitly authorized to open for this one evaluation; no retuning afterward.
+
+Use Apple native NTFS read-only, preserve archives. No repairs, Paragon, trading or paid APIs. Native mount confirmed before launch. Existing local causal FX references available for all four days; no acquisition required. Reuse scale.prepare implementation in a separate process with output/FX/index paths redirected to new run; source artifacts unchanged.
+
+Report active equal-coin precision/recall/F1, probability loss, day slices and paired coin-bootstrap uncertainty, compare both fixed models at their frozen cutoffs. Verify independently, visually inspect and document results. No profitability claim. Run health every ten minutes under standing user request, inspect commands/locks and stage artifacts, never duplicate. On evaluation completion finish report audit then pause monitor.
+
+18:36 UTC health: initial exec session disappeared after35 prepared coins, with no traceback. Exact process inventory confirmed no remaining supervisor/worker. Resumed from verified coin artifacts (new supervisor97374, preparation97435); preparation CPU~97%, RSS255MiB, zero swap, ~45GB free. Cause of earlier termination unconfirmed; no archive repairs or cohort changes. Health evidence saved under run/health. Current exec session14784.
+
+
+Fresh reserved evaluation completed October4:1,000 coins,250/day Aug30–Sep2; both frozen models/cutoffs unchanged. Active equal-coin tuned P48.27/R62.34/F1.5441, fixed5000 P51.00/R52.77/F1.5187; loss .54276 versus .54896. Recall/F1 improvement and precision decline repeat on all4days. Independently verified coin hashes, model hashes, metrics/day slices/paired intervals and visually inspected graph. No unreadable-shard substitutions;98non-SOL/372opening-buy≥100SOL exclusions use existing rules. Report alpha/generated/zeta_unseen_20261004_v1/REPORT.md. Aug30–Sep2 now exposed; do not call these untouched again. No retuning, cutoff changes or profitability claim.

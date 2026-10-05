@@ -1,0 +1,10 @@
+generated/
+frozen/
+__pycache__/
+*.pyc
+execution/runtime/
+.env
+.env.*
+!.env.example
+*.key
+.venv/
