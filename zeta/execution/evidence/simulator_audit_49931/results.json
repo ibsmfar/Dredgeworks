@@ -1,0 +1,604 @@
+{
+  "live": {
+    "buy": {
+      "trigger_to_observed": {
+        "n": 107,
+        "mean": 1.5878484427371873,
+        "p50": 1.5077829360961914,
+        "p95": 2.26615309715271,
+        "max": 5.731467962265015
+      },
+      "queue": {
+        "n": 107,
+        "mean": 0.032761313090814606,
+        "p50": 1.811981201171875e-05,
+        "p95": 0.23421502113342285,
+        "max": 0.4602067470550537
+      },
+      "submitted_to_observed": {
+        "n": 107,
+        "mean": 0.8556623035502211,
+        "p50": 0.6940469741821289,
+        "p95": 1.35736083984375,
+        "max": 5.059316873550415
+      }
+    },
+    "sell": {
+      "trigger_to_observed": {
+        "n": 107,
+        "mean": 3.933366862412925,
+        "p50": 2.1245269775390625,
+        "p95": 9.099345922470093,
+        "max": 40.752070903778076
+      },
+      "queue": {
+        "n": 107,
+        "mean": 2.343948916854145,
+        "p50": 0.42635011672973633,
+        "p95": 7.723962783813477,
+        "max": 39.55475997924805
+      },
+      "submitted_to_observed": {
+        "n": 107,
+        "mean": 0.797745827202485,
+        "p50": 0.7025909423828125,
+        "p95": 1.2586760520935059,
+        "max": 2.733675003051758
+      }
+    }
+  },
+  "paper": [
+    {
+      "cap": 5,
+      "n": 336,
+      "wins": 161,
+      "losses": 175,
+      "gross_sol": 0.005309672,
+      "gross_cashflow_usd": 0.6435527672400023,
+      "network_fees_sol": 0.00837,
+      "network_fees_usd": 1.0119189999999993,
+      "successful_leg_fees_sol": 0.00672,
+      "failed_leg_fees_sol": 0.00165,
+      "net_sol": -0.003060328,
+      "net_usd": -0.368366232759997,
+      "mean_winner_pct": 23.943529016768913,
+      "mean_loser_pct": -21.29059861491345,
+      "constant_50cent_gross_usd": 0.6452670704497047,
+      "exit_delay": {
+        "n": 336,
+        "mean": 2.7444948099908375,
+        "p50": 1.7994515895843506,
+        "p95": 8.21455693244934,
+        "max": 15.833369255065918
+      },
+      "pre_submit_exit_delay": {
+        "n": 336,
+        "mean": 1.9404196583089375,
+        "p50": 0.9321675300598145,
+        "p95": 7.282827138900757,
+        "max": 15.300182104110718
+      },
+      "post_submit_exit_delay": {
+        "n": 336,
+        "mean": 0.8040751516819,
+        "p50": 0.6204445362091064,
+        "p95": 1.641638994216919,
+        "max": 2.0581278800964355
+      },
+      "loss_exit_delay": {
+        "n": 175,
+        "mean": 2.707019258226667,
+        "p50": 1.8692810535430908,
+        "p95": 7.915441036224365,
+        "max": 12.272035837173462
+      },
+      "delay_buckets": [
+        {
+          "delay": "under2",
+          "n": 184,
+          "mean_return_pct": 3.5408804534455838,
+          "pnl_sol": 0.026935338
+        },
+        {
+          "delay": "2to5",
+          "n": 107,
+          "mean_return_pct": -4.726747982844414,
+          "pnl_sol": -0.020920917
+        },
+        {
+          "delay": "5to10",
+          "n": 34,
+          "mean_return_pct": -6.588776609773052,
+          "pnl_sol": -0.009269113
+        },
+        {
+          "delay": "10plus",
+          "n": 11,
+          "mean_return_pct": 18.846531777508137,
+          "pnl_sol": 0.008564364
+        }
+      ],
+      "same_signal_comparison": {
+        "n": 35,
+        "live_gross_sol": 0.003765398,
+        "paper_gross_sol": 0.006244482
+      },
+      "flat_impact_base_total": 0,
+      "flat_impact_quote_total": -5309672
+    },
+    {
+      "cap": 10,
+      "n": 461,
+      "wins": 223,
+      "losses": 238,
+      "gross_sol": -0.0333208,
+      "gross_cashflow_usd": -4.025325503889997,
+      "network_fees_sol": 0.01149,
+      "network_fees_usd": 1.38921244999999,
+      "successful_leg_fees_sol": 0.00922,
+      "failed_leg_fees_sol": 0.00227,
+      "net_sol": -0.0448108,
+      "net_usd": -5.414537953889987,
+      "mean_winner_pct": 21.118991163782088,
+      "mean_loser_pct": -23.169668424903485,
+      "constant_50cent_gross_usd": -4.024230278018122,
+      "exit_delay": {
+        "n": 461,
+        "mean": 3.2775516225562438,
+        "p50": 1.9956889152526855,
+        "p95": 11.290656089782715,
+        "max": 21.50132131576538
+      },
+      "pre_submit_exit_delay": {
+        "n": 461,
+        "mean": 2.4550309051919137,
+        "p50": 1.0463919639587402,
+        "p95": 10.43753981590271,
+        "max": 20.9554181098938
+      },
+      "post_submit_exit_delay": {
+        "n": 461,
+        "mean": 0.8225207173643299,
+        "p50": 0.6236898899078369,
+        "p95": 1.68532395362854,
+        "max": 2.090590000152588
+      },
+      "loss_exit_delay": {
+        "n": 238,
+        "mean": 3.3378130087331566,
+        "p50": 2.197307825088501,
+        "p95": 9.88751220703125,
+        "max": 19.888370037078857
+      },
+      "delay_buckets": [
+        {
+          "delay": "under2",
+          "n": 231,
+          "mean_return_pct": 2.9643317086939,
+          "pnl_sol": 0.028302622
+        },
+        {
+          "delay": "2to5",
+          "n": 156,
+          "mean_return_pct": -3.1439330926564164,
+          "pnl_sol": -0.020285343
+        },
+        {
+          "delay": "5to10",
+          "n": 45,
+          "mean_return_pct": -21.68428860106824,
+          "pnl_sol": -0.040355222
+        },
+        {
+          "delay": "10plus",
+          "n": 29,
+          "mean_return_pct": -0.805521752049745,
+          "pnl_sol": -0.000982857
+        }
+      ],
+      "same_signal_comparison": {
+        "n": 40,
+        "live_gross_sol": 0.003329814,
+        "paper_gross_sol": 0.007130829
+      },
+      "flat_impact_base_total": 0,
+      "flat_impact_quote_total": 33320800
+    },
+    {
+      "cap": 20,
+      "n": 571,
+      "wins": 280,
+      "losses": 291,
+      "gross_sol": -0.091421028,
+      "gross_cashflow_usd": -11.04852820967501,
+      "network_fees_sol": 0.01397,
+      "network_fees_usd": 1.6890054499999874,
+      "successful_leg_fees_sol": 0.01142,
+      "failed_leg_fees_sol": 0.00255,
+      "net_sol": -0.105391028,
+      "net_usd": -12.737533659674998,
+      "mean_winner_pct": 18.847318043686386,
+      "mean_loser_pct": -25.72831339632448,
+      "constant_50cent_gross_usd": -11.048450730491187,
+      "exit_delay": {
+        "n": 571,
+        "mean": 3.642760602897604,
+        "p50": 1.9745290279388428,
+        "p95": 14.761043310165405,
+        "max": 27.54015302658081
+      },
+      "pre_submit_exit_delay": {
+        "n": 571,
+        "mean": 2.8197063193012246,
+        "p50": 0.978039026260376,
+        "p95": 14.061768054962158,
+        "max": 26.505877017974854
+      },
+      "post_submit_exit_delay": {
+        "n": 571,
+        "mean": 0.8230542835963796,
+        "p50": 0.6236898899078369,
+        "p95": 1.68532395362854,
+        "max": 2.090590000152588
+      },
+      "loss_exit_delay": {
+        "n": 291,
+        "mean": 4.155609039096897,
+        "p50": 2.2538230419158936,
+        "p95": 16.481600046157837,
+        "max": 27.54015302658081
+      },
+      "delay_buckets": [
+        {
+          "delay": "under2",
+          "n": 289,
+          "mean_return_pct": 1.912757869182293,
+          "pnl_sol": 0.022841543
+        },
+        {
+          "delay": "2to5",
+          "n": 181,
+          "mean_return_pct": -2.605301660354204,
+          "pnl_sol": -0.019498819
+        },
+        {
+          "delay": "5to10",
+          "n": 54,
+          "mean_return_pct": -16.813955761600116,
+          "pnl_sol": -0.037549707
+        },
+        {
+          "delay": "10plus",
+          "n": 47,
+          "mean_return_pct": -29.424765077476614,
+          "pnl_sol": -0.057214045
+        }
+      ],
+      "same_signal_comparison": {
+        "n": 40,
+        "live_gross_sol": 0.004783154,
+        "paper_gross_sol": 0.008299697
+      },
+      "flat_impact_base_total": 0,
+      "flat_impact_quote_total": 91421028
+    },
+    {
+      "cap": 30,
+      "n": 630,
+      "wins": 312,
+      "losses": 318,
+      "gross_sol": -0.108338528,
+      "gross_cashflow_usd": -13.101131739064929,
+      "network_fees_sol": 0.01519,
+      "network_fees_usd": 1.8365172999999893,
+      "successful_leg_fees_sol": 0.0126,
+      "failed_leg_fees_sol": 0.00259,
+      "net_sol": -0.123528528,
+      "net_usd": -14.937649039064919,
+      "mean_winner_pct": 18.177715604309395,
+      "mean_loser_pct": -26.071127060299908,
+      "constant_50cent_gross_usd": -13.095855683154175,
+      "exit_delay": {
+        "n": 630,
+        "mean": 4.0767237708682105,
+        "p50": 1.9167479276657104,
+        "p95": 18.249325037002563,
+        "max": 37.11721992492676
+      },
+      "pre_submit_exit_delay": {
+        "n": 630,
+        "mean": 3.246028110337636,
+        "p50": 0.9721105098724365,
+        "p95": 17.204739809036255,
+        "max": 36.2003059387207
+      },
+      "post_submit_exit_delay": {
+        "n": 630,
+        "mean": 0.8306956605305748,
+        "p50": 0.6317428350448608,
+        "p95": 1.9854187965393066,
+        "max": 2.1309328079223633
+      },
+      "loss_exit_delay": {
+        "n": 318,
+        "mean": 5.054084348228742,
+        "p50": 2.2818989753723145,
+        "p95": 23.81317901611328,
+        "max": 37.11721992492676
+      },
+      "delay_buckets": [
+        {
+          "delay": "under2",
+          "n": 324,
+          "mean_return_pct": 2.5069653497806907,
+          "pnl_sol": 0.033586055
+        },
+        {
+          "delay": "2to5",
+          "n": 191,
+          "mean_return_pct": -1.103208722072796,
+          "pnl_sol": -0.008712224
+        },
+        {
+          "delay": "5to10",
+          "n": 55,
+          "mean_return_pct": -14.646914793381306,
+          "pnl_sol": -0.033308301
+        },
+        {
+          "delay": "10plus",
+          "n": 60,
+          "mean_return_pct": -40.25224550679846,
+          "pnl_sol": -0.099904058
+        }
+      ],
+      "same_signal_comparison": {
+        "n": 40,
+        "live_gross_sol": 0.004783154,
+        "paper_gross_sol": 0.008299901
+      },
+      "flat_impact_base_total": 0,
+      "flat_impact_quote_total": 108338528
+    },
+    {
+      "cap": 50,
+      "n": 602,
+      "wins": 314,
+      "losses": 288,
+      "gross_sol": -0.018222185,
+      "gross_cashflow_usd": -2.2056241472449916,
+      "network_fees_sol": 0.01457,
+      "network_fees_usd": 1.7615585499999897,
+      "successful_leg_fees_sol": 0.01204,
+      "failed_leg_fees_sol": 0.00253,
+      "net_sol": -0.032792185,
+      "net_usd": -3.967182697244981,
+      "mean_winner_pct": 17.954510852156396,
+      "mean_loser_pct": -21.103369311887842,
+      "constant_50cent_gross_usd": -2.2002697712329446,
+      "exit_delay": {
+        "n": 602,
+        "mean": 3.3962576155646693,
+        "p50": 1.8710354566574097,
+        "p95": 12.115644931793213,
+        "max": 35.53492093086243
+      },
+      "pre_submit_exit_delay": {
+        "n": 602,
+        "mean": 2.56811415159029,
+        "p50": 0.9508049488067627,
+        "p95": 11.140326976776123,
+        "max": 34.945374965667725
+      },
+      "post_submit_exit_delay": {
+        "n": 602,
+        "mean": 0.8281434639743792,
+        "p50": 0.6292089223861694,
+        "p95": 1.9854187965393066,
+        "max": 2.1309328079223633
+      },
+      "loss_exit_delay": {
+        "n": 288,
+        "mean": 3.7216116363803544,
+        "p50": 2.080381393432617,
+        "p95": 11.06008768081665,
+        "max": 31.216899871826172
+      },
+      "delay_buckets": [
+        {
+          "delay": "under2",
+          "n": 321,
+          "mean_return_pct": 2.5660664701921285,
+          "pnl_sol": 0.034059129
+        },
+        {
+          "delay": "2to5",
+          "n": 191,
+          "mean_return_pct": -1.0721364363536667,
+          "pnl_sol": -0.00846695
+        },
+        {
+          "delay": "5to10",
+          "n": 51,
+          "mean_return_pct": -9.046216971612186,
+          "pnl_sol": -0.019080969
+        },
+        {
+          "delay": "10plus",
+          "n": 39,
+          "mean_return_pct": -15.323747853397197,
+          "pnl_sol": -0.024733395
+        }
+      ],
+      "same_signal_comparison": {
+        "n": 40,
+        "live_gross_sol": 0.004783154,
+        "paper_gross_sol": 0.008299919
+      },
+      "flat_impact_base_total": 0,
+      "flat_impact_quote_total": 18222185
+    },
+    {
+      "cap": 80,
+      "n": 602,
+      "wins": 314,
+      "losses": 288,
+      "gross_sol": -0.018222185,
+      "gross_cashflow_usd": -2.2056241472449916,
+      "network_fees_sol": 0.01457,
+      "network_fees_usd": 1.7615585499999897,
+      "successful_leg_fees_sol": 0.01204,
+      "failed_leg_fees_sol": 0.00253,
+      "net_sol": -0.032792185,
+      "net_usd": -3.967182697244981,
+      "mean_winner_pct": 17.954510852156396,
+      "mean_loser_pct": -21.103369311887842,
+      "constant_50cent_gross_usd": -2.2002697712329446,
+      "exit_delay": {
+        "n": 602,
+        "mean": 3.3962576155646693,
+        "p50": 1.8710354566574097,
+        "p95": 12.115644931793213,
+        "max": 35.53492093086243
+      },
+      "pre_submit_exit_delay": {
+        "n": 602,
+        "mean": 2.56811415159029,
+        "p50": 0.9508049488067627,
+        "p95": 11.140326976776123,
+        "max": 34.945374965667725
+      },
+      "post_submit_exit_delay": {
+        "n": 602,
+        "mean": 0.8281434639743792,
+        "p50": 0.6292089223861694,
+        "p95": 1.9854187965393066,
+        "max": 2.1309328079223633
+      },
+      "loss_exit_delay": {
+        "n": 288,
+        "mean": 3.7216116363803544,
+        "p50": 2.080381393432617,
+        "p95": 11.06008768081665,
+        "max": 31.216899871826172
+      },
+      "delay_buckets": [
+        {
+          "delay": "under2",
+          "n": 321,
+          "mean_return_pct": 2.5660664701921285,
+          "pnl_sol": 0.034059129
+        },
+        {
+          "delay": "2to5",
+          "n": 191,
+          "mean_return_pct": -1.0721364363536667,
+          "pnl_sol": -0.00846695
+        },
+        {
+          "delay": "5to10",
+          "n": 51,
+          "mean_return_pct": -9.046216971612186,
+          "pnl_sol": -0.019080969
+        },
+        {
+          "delay": "10plus",
+          "n": 39,
+          "mean_return_pct": -15.323747853397197,
+          "pnl_sol": -0.024733395
+        }
+      ],
+      "same_signal_comparison": {
+        "n": 40,
+        "live_gross_sol": 0.004783154,
+        "paper_gross_sol": 0.008299919
+      },
+      "flat_impact_base_total": 0,
+      "flat_impact_quote_total": 18222185
+    },
+    {
+      "cap": 100,
+      "n": 602,
+      "wins": 314,
+      "losses": 288,
+      "gross_sol": -0.018222185,
+      "gross_cashflow_usd": -2.2056241472449916,
+      "network_fees_sol": 0.01457,
+      "network_fees_usd": 1.7615585499999897,
+      "successful_leg_fees_sol": 0.01204,
+      "failed_leg_fees_sol": 0.00253,
+      "net_sol": -0.032792185,
+      "net_usd": -3.967182697244981,
+      "mean_winner_pct": 17.954510852156396,
+      "mean_loser_pct": -21.103369311887842,
+      "constant_50cent_gross_usd": -2.2002697712329446,
+      "exit_delay": {
+        "n": 602,
+        "mean": 3.3962576155646693,
+        "p50": 1.8710354566574097,
+        "p95": 12.115644931793213,
+        "max": 35.53492093086243
+      },
+      "pre_submit_exit_delay": {
+        "n": 602,
+        "mean": 2.56811415159029,
+        "p50": 0.9508049488067627,
+        "p95": 11.140326976776123,
+        "max": 34.945374965667725
+      },
+      "post_submit_exit_delay": {
+        "n": 602,
+        "mean": 0.8281434639743792,
+        "p50": 0.6292089223861694,
+        "p95": 1.9854187965393066,
+        "max": 2.1309328079223633
+      },
+      "loss_exit_delay": {
+        "n": 288,
+        "mean": 3.7216116363803544,
+        "p50": 2.080381393432617,
+        "p95": 11.06008768081665,
+        "max": 31.216899871826172
+      },
+      "delay_buckets": [
+        {
+          "delay": "under2",
+          "n": 321,
+          "mean_return_pct": 2.5660664701921285,
+          "pnl_sol": 0.034059129
+        },
+        {
+          "delay": "2to5",
+          "n": 191,
+          "mean_return_pct": -1.0721364363536667,
+          "pnl_sol": -0.00846695
+        },
+        {
+          "delay": "5to10",
+          "n": 51,
+          "mean_return_pct": -9.046216971612186,
+          "pnl_sol": -0.019080969
+        },
+        {
+          "delay": "10plus",
+          "n": 39,
+          "mean_return_pct": -15.323747853397197,
+          "pnl_sol": -0.024733395
+        }
+      ],
+      "same_signal_comparison": {
+        "n": 40,
+        "live_gross_sol": 0.004783154,
+        "paper_gross_sol": 0.008299919
+      },
+      "flat_impact_base_total": 0,
+      "flat_impact_quote_total": 18222185
+    }
+  ],
+  "limitations": [
+    "No historical pool snapshots or transaction marks saved by paper worker; no exact zero-delay/no-impact replay possible",
+    "Matched filled signals are a selected subset, not all model opportunities",
+    "Delay/PnL association is not a causal estimate",
+    "Paper quote reserve shifts survive round trips; sum quote shifts equals negative gross PnL; triggers use unshifted observed marks"
+  ]
+}

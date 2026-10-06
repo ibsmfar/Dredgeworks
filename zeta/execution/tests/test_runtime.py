@@ -40,3 +40,84 @@ class FillTests(unittest.TestCase):
  def test_failed_attempt_is_not_fill(self):
   t=self.tx();t['meta']['err']={'InstructionError':[1,'error']}
   self.assertEqual(actual_fill(t,'wallet','mint','buy'),{'failed':True,'fee':5000})
+
+class PipelineTests(unittest.IsolatedAsyncioTestCase):
+ async def test_repeated_signals_get_independent_lots_and_timeouts(self):
+  from test_market import transaction,migration,buy,POOL,MINT
+  from zeta.execution.market import PUMP,PROGRAM
+  class Yes:
+   cutoff=.5
+   def predict(self,row):return .8
+  with tempfile.TemporaryDirectory() as tmp:
+   ledger=Ledger(Path(tmp)/'test.sqlite')
+   try:
+    e=Engine(ledger);e.initialize(251_503_319,'wallet','paper');e.entries_enabled=True
+    r=Runtime(e,Yes(),None,None,None,paper=True);r.fx=100.;r.fx_at=time.time()
+    r.process_event({'transaction':transaction('one',[(PUMP,migration(start=int(time.time())-1)),(PROGRAM,buy(timestamp=int(time.time())))]),'slot':10,'transactionIndex':1})
+    await asyncio.gather(*list(r.tasks.values()))
+    r.process_event({'transaction':transaction('two',[(PROGRAM,buy(timestamp=int(time.time())))]),'slot':10,'transactionIndex':2})
+    await asyncio.gather(*list(r.tasks.values()))
+    lots=list(e.state['positions'].values());self.assertEqual(len(lots),2)
+    self.assertTrue(all(p['state']=='OPEN' for p in lots));self.assertNotEqual(lots[0]['id'],lots[1]['id'])
+    lots[0]['entry_at']=time.time()-301
+    self.assertEqual(e.exits(time.time(),{}),[lots[0]['id']])
+    await r.trade(lots[0]['id'],'sell')
+    self.assertEqual(lots[1]['state'],'OPEN');self.assertEqual(lots[1]['tokens'],500000)
+    e.check()
+   finally:ledger.close()
+ async def test_stale_fx_does_not_discard_market_history(self):
+  from test_market import transaction,migration,buy,POOL
+  from zeta.execution.market import PUMP,PROGRAM
+  class Yes:
+   cutoff=.5
+   def predict(self,row):return .8
+  with tempfile.TemporaryDirectory() as tmp:
+   ledger=Ledger(Path(tmp)/'test.sqlite')
+   try:
+    e=Engine(ledger);e.initialize(251_503_319,'wallet','paper');e.entries_enabled=True
+    r=Runtime(e,Yes(),None,None,None,paper=True);r.fx=100.;r.fx_at=time.time()-60
+    r.process_event({'transaction':transaction('one',[(PUMP,migration(start=int(time.time())-1)),(PROGRAM,buy(timestamp=int(time.time())))]),'slot':10,'transactionIndex':1})
+    self.assertEqual(r.market.counts['feature_updates'],1)
+    self.assertEqual(r.counts['stale_fx_entry_skips'],1);self.assertFalse(e.state['positions'])
+   finally:ledger.close()
+ async def test_timeout_with_stale_mark_remains_unresolved(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   ledger=Ledger(Path(tmp)/'test.sqlite')
+   try:
+    e=Engine(ledger);e.initialize(251_503_319,'wallet','paper');e.entries_enabled=True
+    r=Runtime(e,None,None,None,None,paper=True);r.fx=100.
+    r.market.marks['mint']=(1000.,time.time())
+    id=e.reserve_buy('signal','mint',100.,1000.,time.time());await r.trade(id,'buy')
+    p=e.state['positions'][id];p['entry_at']=time.time()-301
+    r.market.marks['mint']=(1000.,time.time()-10)
+    self.assertEqual(e.exits(time.time(),{}),[id]);await r.trade(id,'sell')
+    self.assertEqual(p['state'],'EXIT_REQUIRED');self.assertGreater(p['tokens'],0)
+   finally:ledger.close()
+ async def test_activation_gap_blocks_even_a_positive_migration_transaction(self):
+  from test_market import transaction,migration,buy,POOL
+  from zeta.execution.market import PUMP,PROGRAM
+  class Yes:
+   cutoff=.5
+   def predict(self,row):return .8
+  with tempfile.TemporaryDirectory() as tmp:
+   ledger=Ledger(Path(tmp)/'test.sqlite')
+   try:
+    e=Engine(ledger);e.initialize(251_503_319,'wallet','paper');e.entries_enabled=True
+    r=Runtime(e,Yes(),None,None,None,paper=True);r.fx=100.;r.fx_at=time.time()
+    r.process_event({'transaction':transaction('one',[(PUMP,migration(start=int(time.time())-1)),(PROGRAM,buy(timestamp=int(time.time())))]),
+                     'slot':10,'transactionIndex':1,'_zeta_activation_gap_pools':[POOL]})
+    self.assertFalse(e.state['positions']);self.assertFalse(r.market.coins[POOL]['eligible'])
+    self.assertTrue(r.market.coins[POOL]['activation_gap']);self.assertEqual(r.counts['activation_gaps'],1)
+   finally:ledger.close()
+ async def test_restart_restores_exit_only_pool_watch(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   ledger=Ledger(Path(tmp)/'test.sqlite')
+   try:
+    e=Engine(ledger);e.initialize(251_503_319,'wallet','paper');e.entries_enabled=True
+    r=Runtime(e,None,None,None,None,paper=True);r.fx=100.;r.market.marks['mint']=(1000.,time.time())
+    id=e.reserve_buy('signal','mint',100.,1000.,time.time());e.state['positions'][id]['pool']='pool'
+    await r.trade(id,'buy')
+    restarted=Runtime(e,None,None,None,None,paper=True);await restarted.recover()
+    self.assertIn('pool',restarted.market.coins);self.assertFalse(restarted.market.coins['pool']['eligible'])
+    restarted.market.expire(time.time()+43201,['mint']);self.assertIn('pool',restarted.market.coins)
+   finally:ledger.close()

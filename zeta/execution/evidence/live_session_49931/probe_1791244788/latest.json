@@ -1,0 +1,467 @@
+{
+  "at": 1791244968.654474,
+  "probe_seconds": 180.0426040829916,
+  "last_event_id": 50881,
+  "last_event_age": 1.3233678340911865,
+  "live": {
+    "buy_fills": 21,
+    "sell_fills": 12,
+    "states": {
+      "OPEN": 9
+    },
+    "net_sol": 0.004496272,
+    "fees_sol": 0.00036,
+    "new_deposits_sol": 0.00302768,
+    "fee_available_net_sol": 0.016390538,
+    "fee_deficit_lamports": 131782,
+    "unresolved": 0,
+    "failed_attempts": 5,
+    "skips": {
+      "capacity": 184,
+      "exit_priority": 198
+    },
+    "cancellations": {
+      "build_failed": 2,
+      "stale_signal": 67,
+      "same_mint_exit_priority": 5
+    },
+    "errors": [
+      {
+        "id": 49937,
+        "at": 1791244736.839723,
+        "kind": "order_error",
+        "position": "50ce0ceab94442d49793ab2f674c5dd1",
+        "side": "buy",
+        "stage": "pool_accounts",
+        "error_type": "ValueError",
+        "exception_chain": [
+          {
+            "type": "BuildError",
+            "frames": [
+              {
+                "file": "runtime.py",
+                "function": "trade",
+                "line": 116
+              },
+              {
+                "file": "broker.py",
+                "function": "build",
+                "line": 131
+              },
+              {
+                "file": "direct_pumpswap.py",
+                "function": "build_unsigned",
+                "line": 198
+              }
+            ]
+          },
+          {
+            "type": "ValueError",
+            "frames": [
+              {
+                "file": "direct_pumpswap.py",
+                "function": "build_unsigned",
+                "line": 135
+              },
+              {
+                "file": "direct_pumpswap.py",
+                "function": "decode",
+                "line": 52
+              }
+            ]
+          }
+        ],
+        "reason": "Account program mismatch",
+        "http_status": null,
+        "instruction_error": null,
+        "seconds": 0.048341989517211914
+      },
+      {
+        "id": 50004,
+        "at": 1791244740.017282,
+        "kind": "order_error",
+        "position": "7bce0cca8fef4f56b5f9e93607aaceca",
+        "side": "buy",
+        "stage": "submit",
+        "error_type": "RuntimeError",
+        "exception_chain": [
+          {
+            "type": "RuntimeError",
+            "frames": [
+              {
+                "file": "runtime.py",
+                "function": "trade",
+                "line": 131
+              },
+              {
+                "file": "broker.py",
+                "function": "submit",
+                "line": 137
+              },
+              {
+                "file": "transport.py",
+                "function": "call",
+                "line": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 50291,
+        "at": 1791244806.16476,
+        "kind": "order_error",
+        "position": "a257fec7786b412d9c3ca359e52fcaf3",
+        "side": "buy",
+        "stage": "submit",
+        "error_type": "RuntimeError",
+        "exception_chain": [
+          {
+            "type": "RuntimeError",
+            "frames": [
+              {
+                "file": "runtime.py",
+                "function": "trade",
+                "line": 131
+              },
+              {
+                "file": "broker.py",
+                "function": "submit",
+                "line": 137
+              },
+              {
+                "file": "transport.py",
+                "function": "call",
+                "line": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 50682,
+        "at": 1791244921.318429,
+        "kind": "order_error",
+        "position": "4dfb739487de474c82e346047de08a1d",
+        "side": "buy",
+        "stage": "simulation",
+        "error_type": "ValueError",
+        "exception_chain": [
+          {
+            "type": "BuildError",
+            "frames": [
+              {
+                "file": "runtime.py",
+                "function": "trade",
+                "line": 116
+              },
+              {
+                "file": "broker.py",
+                "function": "build",
+                "line": 131
+              },
+              {
+                "file": "direct_pumpswap.py",
+                "function": "build_unsigned",
+                "line": 198
+              }
+            ]
+          },
+          {
+            "type": "ValueError",
+            "frames": [
+              {
+                "file": "direct_pumpswap.py",
+                "function": "build_unsigned",
+                "line": 180
+              }
+            ]
+          }
+        ],
+        "reason": "Swap simulation failed",
+        "http_status": null,
+        "instruction_error": {
+          "index": 6,
+          "custom_code": 6040
+        },
+        "seconds": 0.35537004470825195
+      }
+    ],
+    "latency": {
+      "buy": {
+        "n": 21,
+        "mean": 1.5204580511365617,
+        "median": 1.5552480220794678,
+        "max": 1.9257140159606934
+      },
+      "sell": {
+        "n": 12,
+        "mean": 5.271747291088104,
+        "median": 1.8934465646743774,
+        "max": 37.08312702178955
+      }
+    },
+    "holding_seconds": {
+      "n": 12,
+      "mean": 14.5,
+      "median": 10.5,
+      "max": 52.0
+    },
+    "entry_window_closed": false,
+    "entry_seconds_remaining": 3293.106888771057
+  },
+  "paper_age": 0.11550688743591309,
+  "paper": {
+    "at": 1791244968.538969,
+    "simulated": true,
+    "fx": 120.925,
+    "rpc_errors": {
+      "unsupported_pool": 1
+    },
+    "priced_pools": 2,
+    "caps": [
+      {
+        "wins": 10,
+        "losses": 17,
+        "mean_hold_seconds": 10.88481107464543,
+        "mean_win_return": 0.2983828624114112,
+        "mean_loss_return": -0.10500069717840398,
+        "mean_entry_seconds": 1.7179783185323079,
+        "mean_exit_seconds": 1.8077176411946614,
+        "cap": 5,
+        "open": 6,
+        "closed": 27,
+        "net_cashflow_usd": -2.50556583524,
+        "positive_signals": 482,
+        "attempted_entries": 276,
+        "net_realized_sol": 0.004090988,
+        "net_realized_usd_at_initial_fx": 0.49408907570000005,
+        "fees_sol": 0.00087,
+        "deposits_sol": 0.00437388,
+        "equity_sol": 1.24745237,
+        "sampled_mtm_drawdown_sol": 0.006894849,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 50,
+          "capacity": 70,
+          "stale_or_window": 166,
+          "onchain_entry_slippage": 27,
+          "exit_priority": 136
+        },
+        "valid": true,
+        "coverage_gaps": 0,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 10,
+        "losses": 18,
+        "mean_hold_seconds": 10.599279829433986,
+        "mean_win_return": 0.29838300728741635,
+        "mean_loss_return": -0.10330394772634399,
+        "mean_entry_seconds": 1.7178328037261963,
+        "mean_exit_seconds": 1.7755839654377528,
+        "cap": 10,
+        "open": 7,
+        "closed": 28,
+        "net_cashflow_usd": -3.04038078567,
+        "positive_signals": 482,
+        "attempted_entries": 327,
+        "net_realized_sol": 0.00380275,
+        "net_realized_usd_at_initial_fx": 0.45927713125,
+        "fees_sol": 0.00085,
+        "deposits_sol": 0.00437388,
+        "equity_sol": 1.247062053,
+        "sampled_mtm_drawdown_sol": 0.007183079,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 58,
+          "stale_or_window": 212,
+          "onchain_entry_slippage": 22,
+          "exit_priority": 140,
+          "capacity": 15
+        },
+        "valid": true,
+        "coverage_gaps": 0,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 10,
+        "losses": 18,
+        "mean_hold_seconds": 10.599279829433986,
+        "mean_win_return": 0.29838300728741635,
+        "mean_loss_return": -0.10330394772634399,
+        "mean_entry_seconds": 1.7178328037261963,
+        "mean_exit_seconds": 1.7755839654377528,
+        "cap": 20,
+        "open": 7,
+        "closed": 28,
+        "net_cashflow_usd": -3.04038078567,
+        "positive_signals": 482,
+        "attempted_entries": 342,
+        "net_realized_sol": 0.00380275,
+        "net_realized_usd_at_initial_fx": 0.45927713125,
+        "fees_sol": 0.00085,
+        "deposits_sol": 0.00437388,
+        "equity_sol": 1.247062053,
+        "sampled_mtm_drawdown_sol": 0.007183079,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 58,
+          "stale_or_window": 227,
+          "onchain_entry_slippage": 22,
+          "exit_priority": 140
+        },
+        "valid": true,
+        "coverage_gaps": 0,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 10,
+        "losses": 18,
+        "mean_hold_seconds": 10.599279829433986,
+        "mean_win_return": 0.29838300728741635,
+        "mean_loss_return": -0.10330394772634399,
+        "mean_entry_seconds": 1.7178328037261963,
+        "mean_exit_seconds": 1.7755839654377528,
+        "cap": 30,
+        "open": 7,
+        "closed": 28,
+        "net_cashflow_usd": -3.04038078567,
+        "positive_signals": 482,
+        "attempted_entries": 342,
+        "net_realized_sol": 0.00380275,
+        "net_realized_usd_at_initial_fx": 0.45927713125,
+        "fees_sol": 0.00085,
+        "deposits_sol": 0.00437388,
+        "equity_sol": 1.247062053,
+        "sampled_mtm_drawdown_sol": 0.007183079,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 58,
+          "stale_or_window": 227,
+          "onchain_entry_slippage": 22,
+          "exit_priority": 140
+        },
+        "valid": true,
+        "coverage_gaps": 0,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 10,
+        "losses": 18,
+        "mean_hold_seconds": 10.599279829433986,
+        "mean_win_return": 0.29838300728741635,
+        "mean_loss_return": -0.10330394772634399,
+        "mean_entry_seconds": 1.7178328037261963,
+        "mean_exit_seconds": 1.7755839654377528,
+        "cap": 50,
+        "open": 7,
+        "closed": 28,
+        "net_cashflow_usd": -3.04038078567,
+        "positive_signals": 482,
+        "attempted_entries": 342,
+        "net_realized_sol": 0.00380275,
+        "net_realized_usd_at_initial_fx": 0.45927713125,
+        "fees_sol": 0.00085,
+        "deposits_sol": 0.00437388,
+        "equity_sol": 1.247062053,
+        "sampled_mtm_drawdown_sol": 0.007183079,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 58,
+          "stale_or_window": 227,
+          "onchain_entry_slippage": 22,
+          "exit_priority": 140
+        },
+        "valid": true,
+        "coverage_gaps": 0,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 10,
+        "losses": 18,
+        "mean_hold_seconds": 10.599279829433986,
+        "mean_win_return": 0.29838300728741635,
+        "mean_loss_return": -0.10330394772634399,
+        "mean_entry_seconds": 1.7178328037261963,
+        "mean_exit_seconds": 1.7755839654377528,
+        "cap": 80,
+        "open": 7,
+        "closed": 28,
+        "net_cashflow_usd": -3.04038078567,
+        "positive_signals": 482,
+        "attempted_entries": 342,
+        "net_realized_sol": 0.00380275,
+        "net_realized_usd_at_initial_fx": 0.45927713125,
+        "fees_sol": 0.00085,
+        "deposits_sol": 0.00437388,
+        "equity_sol": 1.247062053,
+        "sampled_mtm_drawdown_sol": 0.007183079,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 58,
+          "stale_or_window": 227,
+          "onchain_entry_slippage": 22,
+          "exit_priority": 140
+        },
+        "valid": true,
+        "coverage_gaps": 0,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 10,
+        "losses": 18,
+        "mean_hold_seconds": 10.599279829433986,
+        "mean_win_return": 0.29838300728741635,
+        "mean_loss_return": -0.10330394772634399,
+        "mean_entry_seconds": 1.7178328037261963,
+        "mean_exit_seconds": 1.7755839654377528,
+        "cap": 100,
+        "open": 7,
+        "closed": 28,
+        "net_cashflow_usd": -3.04038078567,
+        "positive_signals": 482,
+        "attempted_entries": 342,
+        "net_realized_sol": 0.00380275,
+        "net_realized_usd_at_initial_fx": 0.45927713125,
+        "fees_sol": 0.00085,
+        "deposits_sol": 0.00437388,
+        "equity_sol": 1.247062053,
+        "sampled_mtm_drawdown_sol": 0.007183079,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 58,
+          "stale_or_window": 227,
+          "onchain_entry_slippage": 22,
+          "exit_priority": 140
+        },
+        "valid": true,
+        "coverage_gaps": 0,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      }
+    ],
+    "delta_vs_5_sol": {
+      "5": 0.0,
+      "10": -0.0002882380000000001,
+      "20": -0.0002882380000000001,
+      "30": -0.0002882380000000001,
+      "50": -0.0002882380000000001,
+      "80": -0.0002882380000000001,
+      "100": -0.0002882380000000001
+    }
+  }
+}

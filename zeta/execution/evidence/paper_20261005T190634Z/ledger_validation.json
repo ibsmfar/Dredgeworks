@@ -1,0 +1,24 @@
+{
+  "positions_created": 674,
+  "closed": 671,
+  "remaining": 3,
+  "exit_reasons": {
+    "take_profit": 336,
+    "stop_loss": 335
+  },
+  "distinct_signals": 674,
+  "all_entries_have_individual_timestamps": true,
+  "minimum_hold_seconds": 0.02645087242126465,
+  "maximum_hold_seconds": 15.715353965759277,
+  "event_counts": {
+    "buy_reserved": 674,
+    "exit_triggered": 671,
+    "fill": 1345,
+    "initialized": 1,
+    "prediction": 674,
+    "prepared": 1345,
+    "submitted": 1345
+  },
+  "funding_sha256": "b652fcdd24a42956ab40978d71fdf08161432801bb9b5590b47155c9e405c8b9",
+  "model_sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f"
+}

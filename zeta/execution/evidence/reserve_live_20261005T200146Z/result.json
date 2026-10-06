@@ -1,0 +1,21 @@
+{
+  "scope": "fresh single-pool processed feed, reserve checks only, no inference",
+  "pool": "CCrjCmFzfbJL8sDnEjQaKB3dBZKU4rQsqaZKbNNbZhzE",
+  "seconds": 60.00336541701108,
+  "stop_reason": "duration",
+  "network": {
+    "messages": 419,
+    "text_bytes": 10332013
+  },
+  "counts": {
+    "transactions_received": 418,
+    "watched_transactions": 418,
+    "physical_reserves_verified": 416,
+    "shared_creator_holder_fee_verified": 20,
+    "retained_fee_reserves_verified": 20
+  },
+  "errors": [],
+  "transactions_signed": 0,
+  "transactions_sent": 0,
+  "market_sha256": "fa4fea71e21522b53d14a2379f50fe58a13225fd4bce93ffd95eea7d12ce42d4"
+}

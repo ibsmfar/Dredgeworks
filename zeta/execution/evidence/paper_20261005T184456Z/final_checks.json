@@ -1,0 +1,26 @@
+{
+  "offline_tests_passed": 38,
+  "test_output": "Ran 38 tests in 0.385s; OK",
+  "funding_unchanged": true,
+  "live_enabled": false,
+  "final_source_hashes": {
+    "schema_probe.py": "c60b3bcc92d710f037269ca9c0d647c8eeace81374a6d5e6ceb37af8faaaeee6",
+    "config.py": "ec3dbef5cdebfc107c00cb0bf8112de65a87c84431c9a5f35d034f0f1014b931",
+    "transport.py": "1c7eea6eff1aa9372f646d60a02c388501c5b3458ae99f5e44057f831a7c5fa5",
+    "market.py": "d50bda89cb45c9fc144bffa93b9501e81db80e18c2050fae8593f69750cd8ace",
+    "ledger.py": "65df720dc3ff0b5c064bdbb156cbb905dae025ca9235672bad0694509dda8794",
+    "__init__.py": "33f8eae2f86eb31a0c8c69601fc6709658b4edf8437be99495a9fee2b9988aba",
+    "features.py": "b2fb9cc502721f7ba8f9003cec8145b16b3872c391415f1480dd1ccba5e4c8f2",
+    "runtime.py": "4c30a95c3c418b8097cb38cc2901093d4ccea3e859a84a6115ea699fe1690d4b",
+    "paper_probe.py": "42bea96e4cfad6bde0a68e02f50740a66cce008241aae6b3a8e6dd4f4071d8c9",
+    "model.py": "dbc81d23e57b22e486d74cf6a8b0c5f6f52b625374de4411c1344b0f850da580",
+    "engine.py": "c6db244ba1d5afb0b77902f8e19dbf214b3df7277f4e2f8ffd085cc019265b2e",
+    "base58.py": "a02ebce7699eac9b9a93da18e846996e11fdff4c1df5bedf0bb4ae59c19df81c",
+    "versions.py": "f44fd977ad3eb846bf7647dc48e79d47967c184f0793fae53d2191b5b18adef3",
+    "broker.py": "d3e216d1e4c85515e6d3feca71fc2cf33132c9563b59f05190019c0d7b8de8d4",
+    "__main__.py": "6f0b22c49fd56aa3a6dcf53821a44fc1f5eca5a5c01b9d2bb404f8eb110d9b9a",
+    "report.py": "19042db10a7f10676610ac8fc0704b598a91c7d6423ff6c02edd0e9f61afe50c",
+    "preflight.py": "98607c8e1db4c0654f8f20c82c2b33d9b133f79680d12fc1db09465b00741e89",
+    "pump_events.py": "bd9bb5beac463ac49b8471d3e86172ede4450077306e4080034e28287e8ef21b"
+  }
+}

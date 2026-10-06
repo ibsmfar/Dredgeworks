@@ -1,0 +1,91 @@
+{
+  "started_at_utc": "2026-10-05T16:11:42.797724+00:00",
+  "elapsed_seconds": 300.0441608428955,
+  "mode": "paper",
+  "transactions_signed": 0,
+  "transactions_sent": 0,
+  "network": {
+    "messages": 157759,
+    "text_bytes": 3289726406
+  },
+  "probe": {
+    "notifications": 157758,
+    "with_transaction_index": 157758,
+    "checkpoints": 19
+  },
+  "market": {
+    "transactions_received": 157758,
+    "unwatched_transactions": 139620,
+    "duplicates": 41,
+    "graduations": 3,
+    "sol_graduations": 2,
+    "watched_transactions": 18097,
+    "decode_errors": 4396,
+    "non_sol_graduations": 1
+  },
+  "runtime": {
+    "max_pending_workers": 0,
+    "market_data_errors": 4396
+  },
+  "coins": [
+    {
+      "mint": "8EQDRxep8jq4uJ5k9gXqv8Ys88mfdLkSrwoBTmo6pump",
+      "pool": "DwjVSQ8gV7wVdC37xyQRzKcikkuMaimnMCgeaJukLUYx",
+      "quote": "So11111111111111111111111111111111111111112",
+      "start": 1791216794,
+      "eligible": false
+    },
+    {
+      "mint": "Af2xBfUyFBqnwDP7ZjGchEcgmA4aSMcxWBT1EJwvpump",
+      "pool": "8sizbhakeJc3joNc2kgaH7sWPcv6koKgLEV3FTEqsYTz",
+      "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "start": 1791216884,
+      "eligible": false
+    },
+    {
+      "mint": "ALk8irFiHGCWSszVFj2EMnZYrBuBANsFwv5kjCCdpump",
+      "pool": "GVuCjV6LevjX8CXxuvxA2FN2kgWex1i33Fb5FQDsyJyL",
+      "quote": "So11111111111111111111111111111111111111112",
+      "start": 1791216947,
+      "eligible": false
+    }
+  ],
+  "processing_seconds_last_10000": {
+    "p50": 2.854099147953093e-05,
+    "p95": 0.00010517116170376533,
+    "p99": 0.00018741806910838935,
+    "max": 0.0007789169903844595
+  },
+  "loop_lag_seconds": {
+    "p50": 0.00042962501174770296,
+    "p95": 0.001202446379465982,
+    "p99": 0.0014815930090844626,
+    "max": 0.0018985419883392751
+  },
+  "block_age_seconds_coarse": null,
+  "peak_rss_bytes_macos": 115720192,
+  "paper_account": {
+    "mode": "paper",
+    "cash_lamports": 83834439,
+    "protected_lamports": 125751660,
+    "committed_usd": 0,
+    "positions": 0,
+    "closed": 0,
+    "gross_pnl_lamports": 0,
+    "fees_spent_lamports": 0,
+    "fee_budget_remaining_lamports": 41917220,
+    "setup_locked_lamports": 0,
+    "skips": {},
+    "alerts": []
+  },
+  "funding_unchanged": true,
+  "funding_sha256": "b652fcdd24a42956ab40978d71fdf08161432801bb9b5590b47155c9e405c8b9",
+  "limitations": [
+    "Processed feed is not finalized history",
+    "Shared program feed covers PumpSwap, not all venues or wallet transfers",
+    "Only frozen-model SOL pools eligible",
+    "Paper fills use marks, omit fees and execution delay",
+    "Unknown layouts rejected; no prefix truncation",
+    "Five minutes cannot verify a twelve-hour lifetime or timeout for late entries"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "operation": "user_authorized_20261005_trading_to_fees_20000000",
+  "at": 1791244615.328871,
+  "before": {
+    "cash": 100603000,
+    "trading_initial": 83834439,
+    "fee_initial": 41917220,
+    "fees_available": 0,
+    "fee_deficit_lamports": 131782,
+    "protected_lamports": 125751660,
+    "initial_balance": 251503319
+  },
+  "after": {
+    "cash": 80603000,
+    "trading_initial": 63834439,
+    "fee_initial": 61917220,
+    "fees_available": 20000000,
+    "fee_deficit_lamports": 131782,
+    "protected_lamports": 125751660,
+    "initial_balance": 251503319
+  },
+  "net_fee_available": 19868218,
+  "funding_sha256": "b652fcdd24a42956ab40978d71fdf08161432801bb9b5590b47155c9e405c8b9",
+  "ledger_event_id": 49930,
+  "onchain_transactions_submitted": 0
+}

@@ -1,0 +1,12 @@
+{
+  "tests_passed": 53,
+  "sources_match_probe": true,
+  "closed_exit_reasons": {
+    "stop_loss": 14,
+    "take_profit": 5
+  },
+  "open_lots_at_stop": 4,
+  "funding_sha256": "b652fcdd24a42956ab40978d71fdf08161432801bb9b5590b47155c9e405c8b9",
+  "model_sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f",
+  "live_enabled": false
+}

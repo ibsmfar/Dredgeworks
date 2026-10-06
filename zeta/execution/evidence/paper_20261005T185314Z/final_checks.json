@@ -1,0 +1,9 @@
+{
+  "offline_tests_passed": 47,
+  "command": "zeta/.venv/bin/python -m unittest discover -s zeta/execution/tests -q",
+  "probe_python_sources_unchanged": true,
+  "funding_sha256": "b652fcdd24a42956ab40978d71fdf08161432801bb9b5590b47155c9e405c8b9",
+  "model_sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f",
+  "official_idl_refetch_sha256": "2091433899b07d003d98118ae6cd3c628960fd393b40710b6e15bce6d0e7f2d1",
+  "official_idl_still_ends_at": "holder_rewards: u64"
+}

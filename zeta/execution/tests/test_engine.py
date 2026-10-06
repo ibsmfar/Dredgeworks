@@ -65,3 +65,40 @@ class EngineTests(unittest.TestCase):
   self.assertEqual(self.e.state['cash'],0)
   self.assertEqual(self.e.state['alerts'][-1]['reason'],'trading_bankroll_exhausted')
   self.assertIsNone(self.buy('after'))
+
+ def test_confirmed_cost_overrun_records_inventory_and_preserves_exit_reserve(self):
+  id=self.buy()
+  self.e.prepared(id,'buy','overrun','wire',100,{})
+  # Consume the rest of the fee allocation as previously paid costs.
+  s=self.e.state;s['fees_spent']+=s['fees_available'];s['fees_available']=0
+  protected=s['protected_lamports'];initial=s['fee_initial']
+  self.e.fill('overrun',5000,5_000_000,10000,1513840,10.,100.)
+  p=s['positions'][id]
+  self.assertEqual(p['state'],'OPEN');self.assertEqual(p['tokens'],5000)
+  self.assertEqual(p['fee_reserve'],10000);self.assertEqual(s['fee_deficit_lamports'],1513840)
+  self.assertEqual(s['protected_lamports'],protected);self.assertEqual(s['fee_initial'],initial)
+  self.e.entries_enabled=True;self.assertIsNone(self.buy('blocked'))
+  self.assertEqual(self.e.exits(310,{}),[id]);self.assertTrue(self.e.reserve_exit_fee(id))
+  self.e.fill('overrun',5000,5_000_000,10000,1513840,10.,100.)
+  self.assertEqual(s['fee_deficit_lamports'],1513840)
+  self.e.prepared(id,'sell','exit','wire',100,{})
+  self.e.fill('exit',5000,4_000_000,10000,0,311.,100.)
+  self.assertEqual(p['state'],'CLOSED');self.e.check()
+
+ def test_historical_overrun_allows_buy_with_actual_available_fees(self):
+  s=self.e.state;s['fee_deficit_lamports']=1000;s['fees_spent']+=1000
+  before=s['fees_available'];self.e.check()
+  id=self.buy();self.assertIsNotNone(id)
+  self.assertEqual(s['fees_available'],before-20000)
+  self.assertEqual(s['fee_deficit_lamports'],1000);self.e.check()
+ def test_fee_admission_deducts_paid_overrun_without_phantom_funds(self):
+  s=self.e.state;s['fees_spent']+=s['fees_available']-20000;s['fees_available']=20000
+  s['fee_deficit_lamports']=1;s['fees_spent']+=1
+  self.e.check();self.assertEqual(self.e.available_fee_funds(),19999)
+  self.assertIsNone(self.buy());self.assertEqual(s['skips']['fee_budget'],1)
+ def test_setup_admission_deducts_paid_overrun(self):
+  id=self.buy();s=self.e.state
+  s['fees_spent']+=s['fees_available']-1000;s['fees_available']=1000
+  s['fee_deficit_lamports']=1;s['fees_spent']+=1
+  self.assertFalse(self.e.reserve_costs(id,1000,'buy'))
+  self.assertTrue(self.e.reserve_costs(id,999,'buy'));self.e.check()

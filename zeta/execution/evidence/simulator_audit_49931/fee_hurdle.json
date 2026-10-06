@@ -1,0 +1,9 @@
+{
+  "closed": 336,
+  "fees_usd": 1.011919,
+  "mean_fee_per_closed_usd": 0.0030116636904761905,
+  "fee_hurdle_at_50_cents": 0.006023327380952381,
+  "equal_ticket_gross_expectancy": 0.0038408733333333465,
+  "conditional_fixed_fee_break_even_ticket_usd": 0.7841090890291046,
+  "assumption": "Same gross percentage returns and failed-attempt cost per closed trade; ignores size-dependent impact. Not a recommended size."
+}

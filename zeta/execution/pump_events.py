@@ -3,6 +3,8 @@
 Layouts: pump-fun/pump-public-docs idl/pump_amm.json, inspected 2026-10-05.
 Older complete field prefixes are retained, but absent fields stay absent.
 In particular, an absent virtual-reserve field MUST NOT be interpreted as zero.
+The pool_creator_fees tail is verified against the deployed binary at slot
+452654882; see SUFFIX_RESOLUTION_2026-10-05.md (local descriptive field name).
 """
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ def _fields(names, kind="u64"):
 _PARTIES = _fields("pool user user_base_token_account user_quote_token_account "
                    "protocol_fee_recipient protocol_fee_recipient_token_account coin_creator", "pubkey")
 _TAIL = _fields("cashback_fee_basis_points cashback buyback_fee_basis_points buyback_fee") + [
-    ("virtual_quote_reserves", "i128"), ("can_boost", "bool"), ("base_supply", "u64")] + _fields("holder_rewards_bps holder_rewards")
+    ("virtual_quote_reserves", "i128"), ("can_boost", "bool"), ("base_supply", "u64")] + _fields("holder_rewards_bps holder_rewards pool_creator_fees")
 _FEES = _fields("coin_creator_fee_basis_points coin_creator_fee")
 LAYOUTS = {
     "WithdrawEvent": [("timestamp", "i64")] + _fields(

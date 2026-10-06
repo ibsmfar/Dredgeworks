@@ -1,0 +1,12 @@
+{
+  "scope": "confirmed historical transactions, reserve checks only, no retrospective model signals",
+  "transactions": 1000,
+  "counts": {
+    "transactions_received": 1000,
+    "watched_transactions": 1000,
+    "physical_reserves_verified": 237,
+    "shared_creator_holder_fee_verified": 13,
+    "retained_fee_reserves_verified": 13
+  },
+  "errors": []
+}

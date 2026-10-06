@@ -30,13 +30,9 @@ async def probe():
     result['enhanced_wss_v1_subscription_accepted']='result' in ack and not ack.get('error')
     if ack.get('error'):result['subscription_error_code']=ack['error'].get('code')
   except Exception as e:result['wss_error']=type(e).__name__
-  jkey=env_file(ROOT/'.env').get('JUPITER_API_KEY')
-  if jkey:
-   try:
-    async with session.get('https://api.jup.ag/price/v3',params={'ids':'So11111111111111111111111111111111111111112'},headers={'x-api-key':jkey}) as response:
-     result['jupiter_price_http_status']=response.status
-     if response.status==200:
-      d=await response.json();result['sol_usd']=d['So11111111111111111111111111111111111111112']['usdPrice']
-   except Exception as e:result['jupiter_error']=type(e).__name__
+  try:
+   from .paper_probe import Prices
+   result['sol_usd']=await Prices(session).fx();result['price_source']='coinbase_spot'
+  except Exception as e:result['price_error']=type(e).__name__
  (folder/'preflight.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 if __name__=='__main__':asyncio.run(probe())

@@ -1,0 +1,12 @@
+{
+  "offline_only": true,
+  "real_ledger_modified": false,
+  "state": "EXIT_REQUIRED",
+  "tokens": 1163613122,
+  "exit_reason": "timeout",
+  "due_for_exit": true,
+  "exit_fee_reserved": 10000,
+  "fee_deficit_lamports": 131782,
+  "protected_lamports": 125751660,
+  "entries_enabled": false
+}

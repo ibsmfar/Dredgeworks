@@ -1,0 +1,49 @@
+{
+  "transactions_checked": 100,
+  "mismatches": [
+    {
+      "signature": "4jE5WZuusZBiPuaTyfxA3WPBgne4yBrCbmXokTV7Kod4UM3Teg2nYsVh3LYk2bN5Usn85C94kkbavFJM3ZTPYyH9",
+      "event": {
+        "event": "SellEvent",
+        "timestamp": 1791230049,
+        "base_amount_in": 149866914240,
+        "min_quote_amount_out": 0,
+        "user_base_token_reserves": 149866914240,
+        "user_quote_token_reserves": 0,
+        "pool_base_token_reserves": 171674687630434,
+        "pool_quote_token_reserves": 85898239154,
+        "quote_amount_out": 90047150,
+        "lp_fee_basis_points": 20,
+        "lp_fee": 180095,
+        "protocol_fee_basis_points": 5,
+        "protocol_fee": 45024,
+        "quote_amount_out_without_lp_fee": 89867055,
+        "user_quote_amount_out": 88966583,
+        "pool": "CCrjCmFzfbJL8sDnEjQaKB3dBZKU4rQsqaZKbNNbZhzE",
+        "user": "LjrBxUx4aWzwQLj9f8u27mS76N2nfcJDeJKrvQ6b1cB",
+        "user_base_token_account": "F83YDAGftsnhim9T68vd8zoeqEX1yLmAJGSsdo2tzWUz",
+        "user_quote_token_account": "CdtBehxH5C6tEQwteig1SZSiwVD2WPHpjvizY1JFgovX",
+        "protocol_fee_recipient": "11111111111111111111111111111111",
+        "protocol_fee_recipient_token_account": "11111111111111111111111111111111",
+        "coin_creator": "5WoKeJ9qjPa1M2taQHR6LqTn2UeTozYUdUtvbtVWWZVG",
+        "coin_creator_fee_basis_points": 95,
+        "coin_creator_fee": 855448,
+        "cashback_fee_basis_points": 0,
+        "cashback": 0,
+        "buyback_fee_basis_points": 5000,
+        "buyback_fee": 22512,
+        "virtual_quote_reserves": 17342103208,
+        "can_boost": true,
+        "base_supply": 992061716275512,
+        "holder_rewards_bps": 95,
+        "holder_rewards": 855448,
+        "pool_creator_fees": 237042308
+      },
+      "expected": 85808372099,
+      "retained": 1733408,
+      "actual": 85809250059,
+      "difference": 877960,
+      "blockTime": 1791230049
+    }
+  ]
+}

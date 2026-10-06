@@ -1,0 +1,63 @@
+{
+  "started_at_utc": "2026-10-05T16:09:20.424919+00:00",
+  "elapsed_seconds": 117.13772487640381,
+  "mode": "paper",
+  "transactions_signed": 0,
+  "transactions_sent": 0,
+  "network": {
+    "messages": 54179,
+    "text_bytes": 1135109542
+  },
+  "probe": {
+    "notifications": 54178,
+    "with_transaction_index": 54178,
+    "unscoped_data_errors": 3,
+    "checkpoints": 7
+  },
+  "market": {
+    "transactions_received": 54178,
+    "unwatched_transactions": 54175
+  },
+  "runtime": {
+    "max_pending_workers": 0
+  },
+  "coins": [],
+  "processing_seconds_last_10000": {
+    "p50": 3.712502075359225e-05,
+    "p95": 0.00013437705492833627,
+    "p99": 0.00020725667622173218,
+    "max": 0.0012929590011481196
+  },
+  "loop_lag_seconds": {
+    "p50": 0.0004452909925021231,
+    "p95": 0.0011678165872581303,
+    "p99": 0.0012693181447684765,
+    "max": 0.0018778749799821526
+  },
+  "block_age_seconds_coarse": null,
+  "peak_rss_bytes_macos": 127795200,
+  "paper_account": {
+    "mode": "paper",
+    "cash_lamports": 83834439,
+    "protected_lamports": 125751660,
+    "committed_usd": 0,
+    "positions": 0,
+    "closed": 0,
+    "gross_pnl_lamports": 0,
+    "fees_spent_lamports": 0,
+    "fee_budget_remaining_lamports": 41917220,
+    "setup_locked_lamports": 0,
+    "skips": {},
+    "alerts": []
+  },
+  "funding_unchanged": true,
+  "funding_sha256": "b652fcdd24a42956ab40978d71fdf08161432801bb9b5590b47155c9e405c8b9",
+  "limitations": [
+    "Processed feed is not finalized history",
+    "Shared program feed covers PumpSwap, not all venues or wallet transfers",
+    "Only frozen-model SOL pools eligible",
+    "Paper fills use marks, omit fees and execution delay",
+    "Unknown layouts rejected; no prefix truncation",
+    "Five minutes cannot verify a twelve-hour lifetime or timeout for late entries"
+  ]
+}

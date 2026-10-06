@@ -1,0 +1,35 @@
+{
+  "last_valid_height": 431712429,
+  "simulation": {
+    "fee_lamports": 10000,
+    "wallet_debit_lamports": 7034206,
+    "units_consumed": 140023,
+    "received_tokens": 45002351890
+  },
+  "quote": {
+    "input_mint": "So11111111111111111111111111111111111111112",
+    "output_mint": "B2hMdbYBG5nNfR5iQweqYoSnwfXEi5HRc1q9hHTvpump",
+    "input_amount": 4164166,
+    "expected_output": 45002351890,
+    "minimum_output": 44552328372,
+    "fee_lamports": 10000,
+    "created_at": 1791228867.368704,
+    "route": [
+      {
+        "percent": 100,
+        "bps": 10000,
+        "swapInfo": {
+          "ammKey": "DREbuv4GwHUDfsVf9vh2pumZgkjwUm7pqacQ4Ypfkd6y",
+          "label": "Pump.fun Amm",
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "B2hMdbYBG5nNfR5iQweqYoSnwfXEi5HRc1q9hHTvpump",
+          "inAmount": "4164166",
+          "outAmount": "45002351890"
+        }
+      }
+    ]
+  },
+  "sol_usd": 120.07204711693778,
+  "signed": false,
+  "submitted": false
+}

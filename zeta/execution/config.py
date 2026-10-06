@@ -7,6 +7,9 @@ import json, os, stat
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / 'zeta'
 
+# Bounded pilot defaults for the CLI; readiness still gates real signing.
+PILOT_LIMITS = dict(slippage_bps=100, max_fee_lamports=10_000, max_setup_lamports=5_000_000)
+
 @dataclass(frozen=True)
 class Settings:
     position_usd: float = 0.50
@@ -22,13 +25,13 @@ class Settings:
     max_setup_lamports: int | None = None
 
     def __post_init__(self):
-        if (self.position_usd, self.cap_usd, self.max_positions) != (.5, 5., 10):
+        if (self.position_usd, self.cap_usd, self.max_positions) not in ((.5, 5., 10),(1.,23.,23)):
             raise ValueError('Pilot capital contract changed')
         if self.slippage_bps is not None and not 0 < self.slippage_bps <= 1000:
             raise ValueError('Slippage must be finite and between 1 and 1000 bps')
 
     def require_live_limits(self):
-        if any(v is None or v <= 0 for v in (self.slippage_bps, self.max_fee_lamports, self.max_setup_lamports)):
+        if any(type(v) is not int or v <= 0 for v in (self.slippage_bps, self.max_fee_lamports, self.max_setup_lamports)):
             raise ValueError('Live execution needs explicit slippage, fee and setup limits')
 
 

@@ -1,0 +1,23 @@
+{
+  "scope": "confirmed historical transactions, reserve checks only, no retrospective model signals",
+  "transactions": 1000,
+  "counts": {
+    "transactions_received": 1000,
+    "watched_transactions": 1000,
+    "physical_reserves_verified": 228,
+    "reserve_mismatches": 9,
+    "shared_creator_holder_fee_verified": 4,
+    "retained_fee_reserves_verified": 4
+  },
+  "errors": [
+    "4cvXkQC3D63KbFGXNwe1tuB5zBJJTcQLSKd61zX7f4u3FNXabENGpC1h5bD9nEfNUdZfZRedVgtVeJ5su37SfFQQ",
+    "2q9JpgjxDGSeMufng87WLp96chTrNguKyWuiyr6j3ZgF3ARvnAdAQYhVbbJCiVmPRuc4Y8JbWvGmumuDT3ecaX96",
+    "5X7EC45iTa7rBGqYk7XMcpC6PENyQ2fWetYU8W5mFSeq6mfNJrq2YUdwXVAYduUDF26oHgser69NPaVizBDNJ2VS",
+    "5zsjPxNEsbmAhmL42z2qS7hQ3wVfkZxUmcKUstwgbCZYka2xB8KP4B2Ts8ncCyEMEpzLTbbTBaS3vXQQdGFShdWN",
+    "dVHWdenzNdmfYgmCsBKUR7mEAcBUN3xPQZSmGtgm9NR5iHiLmk3X9tm5US9dSrui9UZ1Cor8hiEf9EMQNmBaGNZ",
+    "4miUH5ccffZhXKoKk1z5kMR47CS3bBHbX1P4UwsMzDZ8JtZXiuRW61SDiRzSonMkoHAkAQSxytNeP6con6kidZyD",
+    "52Cq9hBNtTidjwvr9aCtKbUe9zJ3E815GHDe6WX55tFjy8ixsh4B3DMZXwj88uXDAB5PBvi4e23XjRDnRnQmrZLn",
+    "3R1Uso2XWtjfRaTd5a84Se6yQueKoentouqRAvYhAovNEvwps2afdCjPvQdZgxoS9PMpHjekwzdzJS9fn2F7gEnJ",
+    "5gx2kMwTjWHobqSCx21qzXnPiJTnJtByud15KJzMtjjsG3EN1q5ycWnyCvV6ivEqSbNk9BxiokpRw3Zpgyhg8k9Y"
+  ]
+}

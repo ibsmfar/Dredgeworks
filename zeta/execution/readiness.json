@@ -1,20 +1,168 @@
 {
   "live_enabled": false,
-  "offline_tests_passed": 23,
+  "offline_tests_passed": 104,
   "frozen_prediction_fixtures_passed": 1000,
   "feature_reference_transactions_passed": 300,
   "mainnet_v1_subscription_verified": true,
   "jupiter_v2_build_response_verified": true,
   "remaining": [
-    "Resolve live PumpSwap event schema mismatch: BuyEvent observed 504 bytes with 8 undocumented trailing bytes",
-    "Validate quote-to-instruction minimum output and account mapping before allowing the live signer",
-    "Run a bounded production-feed paper session and verify graduation-to-features behavior",
-    "Resolve explicit slippage, fee and setup-deposit limits"
+    "Standalone real fills, landing latency and receipt/restart reconciliation remain unverified; current buy/sell checks are unsigned atomic simulations",
+    "Continuous twelve-hour/reconnect coverage remains unverified; bounded live reserve and graduation checks passed"
   ],
   "transactions_sent": 0,
   "live_feed_probe": {
     "transactions": 20,
     "decode_errors": 7,
     "observation": "Observed BuyEvent has 8 bytes beyond latest official published layout. Do not ignore unknown fields."
+  },
+  "graduation_decoder_verified": true,
+  "graduation_to_inference_verified": true,
+  "bounded_paper_probe": {
+    "evidence": "evidence/paper_20261005T161142Z/result.json",
+    "seconds": 300.0441608428955,
+    "notifications": 157758,
+    "graduations": 3,
+    "watched_transactions": 18097,
+    "decode_errors": 4396,
+    "predictions": 0,
+    "transactions_sent": 0,
+    "outcome": "completed_probe_but_inference_blocked_by_schema"
+  },
+  "targeted_stream_probe": {
+    "evidence": "evidence/paper_20261005T184456Z/result.json",
+    "seconds": 60.00210881233215,
+    "graduations": 2,
+    "pool_subscriptions_acknowledged": 2,
+    "text_bytes": 17018008,
+    "max_subscription_ack_seconds": 0.05305808299453929,
+    "predictions": 0,
+    "activation_gap_observed": true,
+    "activation_catchup_implemented": false
+  },
+  "activation_catchup_probe": {
+    "evidence": "evidence/paper_20261005T185314Z/result.json",
+    "seconds": 60.0035400390625,
+    "graduations": 1,
+    "history_transactions": 6,
+    "history_overlap_check_passed": true,
+    "feature_replay_verified": false,
+    "predictions": 0,
+    "transactions_sent": 0
+  },
+  "pump_swap_schema_resolution": {
+    "evidence": "SUFFIX_RESOLUTION_2026-10-05.md",
+    "deployed_slot": 452654882,
+    "field": "pool_creator_fees",
+    "captured_swaps_decoded_and_reserves_verified": 83
+  },
+  "schema_repair_probe": {
+    "evidence": "evidence/paper_20261005T190235Z/result.json",
+    "seconds": 60.0040397644043,
+    "physical_reserves_verified": 281,
+    "decode_errors": 0,
+    "activation_failures": 1,
+    "predictions": 0,
+    "transactions_sent": 0
+  },
+  "complete_paper_path_probe": {
+    "evidence": "evidence/paper_20261005T191023Z/result.json",
+    "seconds": 60.002567768096924,
+    "graduations": 1,
+    "predictions": 132,
+    "paper_entries": 23,
+    "paper_closes": 19,
+    "open_at_stop": 4,
+    "transactions_sent": 0,
+    "activation_errors": 0
+  },
+  "unsigned_order_validation_verified": true,
+  "unsigned_order_evidence": "ORDERS_2026-10-05.md",
+  "pilot_limits": {
+    "slippage_bps": 100,
+    "max_fee_lamports": 10000,
+    "max_setup_lamports": 5000000
+  },
+  "lifecycle_offline_verified": true,
+  "cost_bounded_paper_probe": {
+    "evidence": "evidence/paper_20261005T193212Z/result.json",
+    "seconds": 300.0019199848175,
+    "graduations": 9,
+    "predictions": 4264,
+    "paper_entries": 7,
+    "paper_closes": 4,
+    "open_at_stop": 3,
+    "fee_budget_skips": 2160,
+    "text_bytes": 263887205,
+    "transactions_sent": 0,
+    "activation_failures": 1,
+    "context_slot_retry_production_verified": false
+  },
+  "setup_reservation_policy": "No speculative setup hold; reserve measured simulated setup before send; two network fees reserved at signal",
+  "current_reservation_policy_production_verified": true,
+  "final_bounded_paper": {
+    "evidence": "FINAL_PAPER_2026-10-05.md",
+    "seconds": 300.00459814071655,
+    "graduations": 4,
+    "predictions": 1836,
+    "positive_signals": 947,
+    "paper_entries": 137,
+    "paper_closes": 127,
+    "open_at_stop": 10,
+    "capacity_skips": 810,
+    "fee_budget_skips": 0,
+    "unsigned_build_attempts": 9,
+    "unsigned_build_successes": 8,
+    "successful_signal_age_seconds_min": 0.3688819408416748,
+    "successful_signal_age_seconds_max": 0.5264439582824707,
+    "transactions_sent": 0
+  },
+  "shared_creator_holder_fee_fix": {
+    "confirmed_transactions_replayed": 1000,
+    "swap_reserves_verified": 237,
+    "shared_fee_cases": 13,
+    "errors": 0,
+    "live_stream_after_patch_verified": true,
+    "live_evidence": "evidence/reserve_live_20261005T200146Z/result.json"
+  },
+  "bounded_stop": {
+    "entry_seconds_max": 300,
+    "persisted_deadline": true,
+    "drain_requires_no_inventory_or_unknown_attempts": true,
+    "offline_verified": true,
+    "actual_traded_wallet_verified": false,
+    "evidence": "BOUNDED_STOP_2026-10-05.md"
+  },
+  "operator_bounded_pilot": {
+    "launch_flag": "--live-pilot",
+    "automatic_signing_submission_offline_verified": true,
+    "live_fills_verified": false,
+    "evidence": "OPERATOR_LAUNCH_2026-10-05.md"
+  },
+  "direct_pumpswap": {
+    "unsigned_buy_sell_verified": true,
+    "production_fills_verified": true,
+    "evidence": "evidence/direct_pumpswap_20261005",
+    "supported": "WSOL-quoted, non-cashback PumpSwap v2; SPL Token or supported Token-2022 metadata extensions",
+    "unsupported": "cashback pools, non-WSOL quotes, transfer-fee/hook and other non-metadata mint extensions",
+    "price_source": "Coinbase public SOL-USD spot",
+    "old_live_ledger_requires_reconciliation": false,
+    "live_fill_evidence": "evidence/live_session_5250/final_audit.json"
+  },
+  "manual_reconciliation": {
+    "evidence": "evidence/manual_reconciliation_20261005/applied.json",
+    "recovery_checks_passed": true,
+    "wallet_lamports": 238414729,
+    "open_positions": 0,
+    "unresolved_attempts": 0,
+    "funding_baseline_reset": false
+  },
+  "exit_price_policy": {
+    "minimum_output_lamports": 0,
+    "user_requested": true,
+    "entry_slippage_bps": 100,
+    "offline_tests_passed": 104,
+    "unsigned_mainnet_simulation_verified": true,
+    "live_zero_minimum_fills_verified": false,
+    "evidence": "evidence/exit_no_minimum_20261005/roundtrip_simulation.json"
   }
 }

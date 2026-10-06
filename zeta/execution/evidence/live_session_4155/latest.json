@@ -1,0 +1,1213 @@
+{
+  "at": 1791234530.728995,
+  "boundary": 4155,
+  "elapsed": 178.2591540813446,
+  "remaining": 121.74587392807007,
+  "closed_window": true,
+  "drained": false,
+  "states": {
+    "BUY_FAILED": 139,
+    "CLOSED": 6,
+    "SELL_UNKNOWN": 1,
+    "OPEN": 5,
+    "EXIT_REQUIRED": 1,
+    "BUY_SUBMITTED": 1
+  },
+  "buy_fills": 13,
+  "sell_fills": 6,
+  "gross_sol": 0.001069747,
+  "fees_sol": 0.00022,
+  "net_realized_less_all_fees_usd": 0.10231518669338617,
+  "realized_drawdown_usd": 0.07526905725127682,
+  "skips": {
+    "capacity": 131,
+    "exit_priority": 40,
+    "entries_disabled": 52
+  },
+  "cancellations": {
+    "build_failed": 93,
+    "stale_signal": 42
+  },
+  "errors": [
+    {
+      "position": "2556ecbf3bb24b7aba86a7dba5be26e3",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.05513501167297363
+    },
+    {
+      "position": "90c58a43118846f18b52bd95f93b5434",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.07433414459228516
+    },
+    {
+      "position": "ec3f0a0335f049019e28f3825803e89a",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.07301998138427734
+    },
+    {
+      "position": "502d7c330d6b4d07b930d995b1347299",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.056867122650146484
+    },
+    {
+      "position": "56ca1ae16e5d4e6a9fede35550b2a156",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.06500601768493652
+    },
+    {
+      "position": "401144c770944098b3260fbbf423fdf0",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.061509132385253906
+    },
+    {
+      "position": "d96b37aa005148fa85357b0dd8c6d3c5",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.05745887756347656
+    },
+    {
+      "position": "0d72335d4dcd4b5ebeb25e1ba84ab6e6",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.05604410171508789
+    },
+    {
+      "position": "2734e30df33c48fca0502b73cc6978cb",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.06800055503845215
+    },
+    {
+      "position": "f70ed08dbe934bc1894b7f3862039cb1",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04935097694396973
+    },
+    {
+      "position": "f692b1c555944491a6dd7d1b2e1c196a",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04960298538208008
+    },
+    {
+      "position": "a89af5508ffe49adb7854c611d2868a1",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0530238151550293
+    },
+    {
+      "position": "f6396c41a4ba4a418e06921a916ef3e6",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04838705062866211
+    },
+    {
+      "position": "cc69a8e4ed2b4308b653c9384be86a73",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05693221092224121
+    },
+    {
+      "position": "42686b29275b4b4481015733e5180be6",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05004620552062988
+    },
+    {
+      "position": "a7fac07f06fa4d7ea1aa9daa2b0393ec",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.048223018646240234
+    },
+    {
+      "position": "b1278a1cfc1341c7b87f96ea10a9d64b",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.045356035232543945
+    },
+    {
+      "position": "a744d7eb91d844b3a92b719e90b35c88",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.050685882568359375
+    },
+    {
+      "position": "368b2f5616b74661b3e77b3b66c8e974",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6001
+      },
+      "seconds": 0.4832158088684082
+    },
+    {
+      "position": "ff8a37d065134255a78a62b486c733a4",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6001
+      },
+      "seconds": 0.41827917098999023
+    },
+    {
+      "position": "016e93e2ab074c529dbe0ff626fad025",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.047514915466308594
+    },
+    {
+      "position": "1f267ea841344428a91aa9e0a7c6fc83",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04662919044494629
+    },
+    {
+      "position": "5847a9ce070640d7a73dab42681f5aaa",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.06293988227844238
+    },
+    {
+      "position": "6dde73ea7f39410982252811ab144b00",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04969382286071777
+    },
+    {
+      "position": "09631e15bf444589a5dc719c91314055",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.08377528190612793
+    },
+    {
+      "position": "602223f0eb2148d38e31325b69278974",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04602670669555664
+    },
+    {
+      "position": "3c4fd92a239941d0aad24e32a6b9ce08",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.053266048431396484
+    },
+    {
+      "position": "8b21a375f45244d795b16bb51b8cc025",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04819989204406738
+    },
+    {
+      "position": "c1f41c115600414492f5967421c221d6",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04798007011413574
+    },
+    {
+      "position": "64e11fa2269a436783828b1b72e44220",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05611395835876465
+    },
+    {
+      "position": "9a3b8ce8dd1a4b749445fd6827c67e84",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.047135114669799805
+    },
+    {
+      "position": "e7184de502b34b659f19a2b0e6dbbf48",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0467219352722168
+    },
+    {
+      "position": "8a90dbbd4f054792844026d5c48c795a",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6001
+      },
+      "seconds": 0.38321399688720703
+    },
+    {
+      "position": "c483cd4b3fb54fb491c15ac8a6424eff",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.051793813705444336
+    },
+    {
+      "position": "31de4a9db1074dcb98e10dee6523d600",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6001
+      },
+      "seconds": 0.4409348964691162
+    },
+    {
+      "position": "ecbf89fa431f409d985e5aff4c8b0d03",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0543210506439209
+    },
+    {
+      "position": "631e4b1cdfca40cd95758b52313f3c04",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05506396293640137
+    },
+    {
+      "position": "7d832b12c6604b4e91906afbda0b16fa",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.048933982849121094
+    },
+    {
+      "position": "7672c8b0cf524cbaa4ad8c387626c8bc",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.046872854232788086
+    },
+    {
+      "position": "6c941ad8be58499db970da08347c0da4",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04811906814575195
+    },
+    {
+      "position": "3745bcae625a48658ce28815011e5fc7",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.047492265701293945
+    },
+    {
+      "position": "db35eac0e94f4396addbed020b23183f",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.047421932220458984
+    },
+    {
+      "position": "9e71469fe575477c99b9421cebf61cda",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05418682098388672
+    },
+    {
+      "position": "6fab78bc7c164cc4817b47f60a74563f",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04679393768310547
+    },
+    {
+      "position": "926d6e0cee29440a967929d4d0d462ca",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04513192176818848
+    },
+    {
+      "position": "2a6aba28658d4fee828f133bda1502db",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.045248985290527344
+    },
+    {
+      "position": "2dff62b735eb4fbdb93b60600de3caf9",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.051722049713134766
+    },
+    {
+      "position": "3a15e2c44ac04733a6d31431d7a2d166",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.07946014404296875
+    },
+    {
+      "position": "498887af9d92433a973b149c036287cf",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.07204985618591309
+    },
+    {
+      "position": "4b3f330e72a741a4a55b6ce1540ea637",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04519987106323242
+    },
+    {
+      "position": "77fd57da00eb4329a0d39870f38b0117",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04903912544250488
+    },
+    {
+      "position": "1981b01583b240b9b9593a740fc04930",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.048368215560913086
+    },
+    {
+      "position": "9009a7c7a5ef49e1bc1fa7a6faccdfcb",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04511690139770508
+    },
+    {
+      "position": "1a0427f900be4a448a5d4899373adb6a",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05388903617858887
+    },
+    {
+      "position": "f38b637633c546dba11306ce4a36d2e2",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.06338000297546387
+    },
+    {
+      "position": "13ce6405622444ea8892eeeae64ee58b",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0541229248046875
+    },
+    {
+      "position": "493aee8279df42faa728447e3062b776",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04709982872009277
+    },
+    {
+      "position": "8ef17b289c614566b05721f988ea9020",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05899500846862793
+    },
+    {
+      "position": "b47dc4a9f58d43cdabaaf822b1c622f6",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05382180213928223
+    },
+    {
+      "position": "3220650ad71348d7b25ec376553213e5",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04764699935913086
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.045915842056274414
+    },
+    {
+      "position": "b47dc4a9f58d43cdabaaf822b1c622f6",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04709315299987793
+    },
+    {
+      "position": "3220650ad71348d7b25ec376553213e5",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.049410104751586914
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05455589294433594
+    },
+    {
+      "position": "4318f48810574d8cbe1c33be06717c89",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.047417640686035156
+    },
+    {
+      "position": "9dad709de5424c71a125ff4ffc34a7b6",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.045729875564575195
+    },
+    {
+      "position": "74fecb235a3f41bd8aa692a693451493",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04575300216674805
+    },
+    {
+      "position": "719ef782be4b496caf6c03b60352cf53",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.051434993743896484
+    },
+    {
+      "position": "e1d23d07a58a42438e79fd0f16250df1",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04848313331604004
+    },
+    {
+      "position": "3220650ad71348d7b25ec376553213e5",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0482029914855957
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05318403244018555
+    },
+    {
+      "position": "2761ad3272af47e0997bfaec2a41ce0d",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.058860063552856445
+    },
+    {
+      "position": "6bcef52f40524e999c9a542473333375",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04591703414916992
+    },
+    {
+      "position": "a1ca79d0c013457caa83628d1581d1b0",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0490880012512207
+    },
+    {
+      "position": "7be66d762b3d41aab3ed8126e3a7e0ad",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.0503232479095459
+    },
+    {
+      "position": "2a19e9e42b48460b8ceb44eab98512e5",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 400,
+      "instruction_error": null,
+      "seconds": 0.09273219108581543
+    },
+    {
+      "position": "c16c4acb7006417880a4e744309240e0",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04820513725280762
+    },
+    {
+      "position": "17b5ce55ee524312a062de88b60d9f2c",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.048094987869262695
+    },
+    {
+      "position": "24430e6acd0e4e10bfa0de0ab55c480c",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.049384117126464844
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0535130500793457
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05562090873718262
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05303502082824707
+    },
+    {
+      "position": "88bb21a892394d809c05ecd954bc72e3",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04853320121765137
+    },
+    {
+      "position": "61f109a1dded4840a184e4a15b287024",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04853987693786621
+    },
+    {
+      "position": "5980e5eba8074cb7a37ff7df40a84871",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05091404914855957
+    },
+    {
+      "position": "606a26a2bc2a4fcd977c23e3765d51e3",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.047760963439941406
+    },
+    {
+      "position": "8136ff5b219b4124b80f70d4d44ee862",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.050843238830566406
+    },
+    {
+      "position": "d506c85a2bfd42f8b1e64d8126e767b2",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.044203996658325195
+    },
+    {
+      "position": "5ab0bfc1d71547e2bc5572600e495b86",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0483241081237793
+    },
+    {
+      "position": "33ad7be529a7472b8d24be0011e440c8",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05154705047607422
+    },
+    {
+      "position": "efabf77e09f54256977cf894c182aa4b",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04593682289123535
+    },
+    {
+      "position": "3caff93305a54b13b78c396b16d6e7d7",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.04932594299316406
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05344796180725098
+    },
+    {
+      "position": "024c6991045f497d97d4cf4f1527d254",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05285215377807617
+    },
+    {
+      "position": "7f8bc5c6a8aa42a98aaed26e5fbdae95",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05286097526550293
+    },
+    {
+      "position": "fcc3d1e30344429fb74a7b9abfebafda",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05343317985534668
+    },
+    {
+      "position": "077e4c77fe2649e8b5549be7cdac8b22",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05913496017456055
+    },
+    {
+      "position": "4dd56ae29caa477b92b9bd51006f1842",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6001
+      },
+      "seconds": 0.3738579750061035
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0636439323425293
+    },
+    {
+      "position": "9558a140488445e6aeea72744005060d",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6001
+      },
+      "seconds": 0.39906883239746094
+    },
+    {
+      "position": "51842f768bb84289815282b551c8dd7a",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.052659034729003906
+    },
+    {
+      "position": "38f9671561254b4e977e4ee8c3175004",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.0577239990234375
+    },
+    {
+      "position": "44fb5c5b70c54f07bf4ad7f3a41b1d13",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6001
+      },
+      "seconds": 0.39342308044433594
+    },
+    {
+      "position": "7a5c5af7bced40aeb7c5527d2ad6f03f",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.12914371490478516
+    },
+    {
+      "position": "5cde3ec2a47c4c8f9a8d8c30b678ef81",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.08110308647155762
+    },
+    {
+      "position": "7b45f5389cfc468180820f8c0d849167",
+      "side": "buy",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.05749702453613281
+    },
+    {
+      "position": "a00715d3baeb4904a492c0db9ecbf330",
+      "side": "sell",
+      "stage": "submit",
+      "error_type": "RuntimeError"
+    },
+    {
+      "position": "889f6dca863f478e8555a63d305773fa",
+      "side": "sell",
+      "stage": "quote",
+      "error_type": "RuntimeError",
+      "reason": "unclassified",
+      "http_status": 429,
+      "instruction_error": null,
+      "seconds": 0.054802894592285156
+    },
+    {
+      "position": "a00715d3baeb4904a492c0db9ecbf330",
+      "side": "sell",
+      "stage": "rebroadcast",
+      "error_type": "RuntimeError"
+    },
+    {
+      "position": "a00715d3baeb4904a492c0db9ecbf330",
+      "side": "sell",
+      "stage": "rebroadcast",
+      "error_type": "RuntimeError"
+    },
+    {
+      "position": "a00715d3baeb4904a492c0db9ecbf330",
+      "side": "sell",
+      "stage": "rebroadcast",
+      "error_type": "RuntimeError"
+    }
+  ],
+  "alerts": [
+    {
+      "reason": "fx_unavailable"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "exit_build_failed"
+    },
+    {
+      "reason": "worker_failure_ValueError"
+    }
+  ],
+  "rebroadcasts": {},
+  "failed": 4,
+  "unresolved": 2,
+  "latency": {
+    "buy": {
+      "n": 13,
+      "median": 1.3789722919464111,
+      "max": 2.5424327850341797
+    },
+    "sell": {
+      "n": 6,
+      "median": 5.225323438644409,
+      "max": 20.57988691329956
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "wire": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQALE+zYpMT9jUW8+MQ21AA7Zzip9/RJ9FV4pgY4iS6XH2/bDbxVrEE1BdGDG8Xh4xyW/CDhRLIlEsZgkvUx9QW0ikEq1/brc1A90IOMQchpeJj5pnTgszbt7/Z75ICGgMt6XGEgxPQZBIQr/sCDtOg9wMgDR9T4rJsEwfNN3oUH/U/VbeEgmaML5CWgCtqy0wjEuZXTqP1abYwcxiNi0J3jcrh5T61/5xOfCO68g92ycA4MvjqFrekS6YHKKlytOcV9o4LGitWaQUstf39BDMgMZUPL+n5YelDewpnKg3x+pyLW+Jg5oct96VldzXfRwoXVanbI9St95C5PH3jagh9sStsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABpuIV/6rgYT7aH9jRhjANdrEOdwa6ztVmKDwAAAAAAEG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqQbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8DBTe/IJexnaUJQgYu2VAZfQpjTFW1XG01PgJDBjpqGMZkpmEFAwB0ocWGsAC8SRMVuKIHg0zSUdkdiByr/1YnEEkbsx9eP6B5BdzpGllQZk3kjoHZEeX328+tRRCYBDLiQumRP4fVaoZ8RzS0uwU0yM7bgpL6u73K2mFjiHhcNaMlyWPTiSJ8bs9ECkUjg2DC1oTmdr/EIQEjnvY2+n4WeVKcJUog59hwLm4YHmJHBOSFuR6cbYvtzvschaUWHRe1gjMbZixXR0DvKEO82TojEcJaqIgbirTD4oulAY0W1oICQAFAsBcFQAJAAkD8w0AAAAAAAARBgAFAAoICwEBEQYAAwAOCAwBAQgCAAUMAgAAANQ+PwAAAAAACwEFARENEQYAEA4KAwUEAQwLCAIPBxINGMKrHEZoTVsv1D4/AAAAAACQQTjxGAAAAAsDBQAAAQkA",
+  "last_valid_height": 431735137,
+  "simulation": {
+    "fee_lamports": 10000,
+    "setup_lamports": 0,
+    "wallet_debit_lamports": 4154852,
+    "received_tokens": 108208293899,
+    "units_consumed": 82412
+  },
+  "quote": {
+    "input_mint": "So11111111111111111111111111111111111111112",
+    "output_mint": "2ipr4jR44hdjweutnJ3agfoFGPr8QBmkwAHxf1HPRvgs",
+    "input_amount": 4144852,
+    "expected_output": 108208293899,
+    "minimum_output": 107126210960,
+    "fee_lamports": 10000,
+    "created_at": 1791234959.955402,
+    "source": "direct_pumpswap",
+    "context_slot": 453697090,
+    "route": [
+      {
+        "pool": "9oVbNKcaGCWjSfXP1gZPQCbJTG83s41XWFP3KiY9c21T"
+      }
+    ]
+  }
+}

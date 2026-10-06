@@ -4,19 +4,21 @@ from collections import Counter
 from pathlib import Path
 import aiohttp,certifi
 from .config import api_key,HOME
-from .transport import stream
+from .transport import targeted_stream
+from .market import migrations
 from .pump_events import PROGRAM,EVENT_CPI_PREFIX,decode_event
 from .base58 import b58decode
 
 async def probe():
-    counts=Counter();samples=[];started=time.time()
+    counts=Counter();samples=[];started=time.time();watched={}
     async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(ssl=ssl.create_default_context(cafile=certifi.where()))) as session:
-        feed=stream(session,api_key(),[PROGRAM])
+        feed=targeted_stream(session,api_key(),lambda:watched)
         try:
             while counts['transactions']<100 and time.time()-started<30:
                 event=await asyncio.wait_for(feed.__anext__(),max(.01,30-(time.time()-started)))
                 counts['transactions']+=1
                 tx=event['transaction']
+                for migration in migrations(tx):watched[migration['pool']]=migration
                 for group in tx['meta'].get('innerInstructions') or []:
                     for ix in group['instructions']:
                         if ix.get('programId')!=PROGRAM or not ix.get('data'):continue

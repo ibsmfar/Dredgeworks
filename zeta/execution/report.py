@@ -6,7 +6,8 @@ import numpy as np
 def report(path):
  if not Path(path).exists():raise ValueError('No execution ledger')
  db=sqlite3.connect('file:'+str(Path(path).resolve())+'?mode=ro',uri=True)
- s=json.loads(db.execute('select data from snapshot where id=1').fetchone()[0])
+ from .ledger import load_state
+ s=load_state(db)
  events=[(k,json.loads(d)) for k,d in db.execute('select kind,data from events order by id')];db.close()
  fills=[d for k,d in events if k=='fill'];measure=[f['measurements'] for f in fills]
  def distribution(name):

@@ -1,0 +1,1832 @@
+{
+  "at": 1791246202.912888,
+  "session": 49931,
+  "processes": [
+    [
+      "89669",
+      "25:42"
+    ]
+  ],
+  "last_event_id": 61353,
+  "last_event_age": 0.27530694007873535,
+  "entry_minutes_remaining": 34.31414111455282,
+  "closed_window": false,
+  "buys": 107,
+  "sells": 97,
+  "active": [
+    {
+      "id": "18c613df448a4fddb85e25bfc6fbaf9b",
+      "state": "OPEN",
+      "entry_at": 1791246051.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "83cb48f06ca44b60a6428743dcaea3b9",
+      "state": "OPEN",
+      "entry_at": 1791246081.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "1ecb18c472f64d819a7e10442a2bec37",
+      "state": "OPEN",
+      "entry_at": 1791246093.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "4b324d37f5da4f238a3c4d2b23db566f",
+      "state": "OPEN",
+      "entry_at": 1791246097.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "c5a09672a4ee4037910b384520c39aef",
+      "state": "OPEN",
+      "entry_at": 1791246107.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "7a6c8776bc70435bb8749c675ea4704c",
+      "state": "OPEN",
+      "entry_at": 1791246109.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "638b092a2f5245be8b8f29fbb21476a5",
+      "state": "OPEN",
+      "entry_at": 1791246111.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "8fd87bfb96354f1382e9a314c85c3636",
+      "state": "OPEN",
+      "entry_at": 1791246113.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "d74e163f091f400aae0e6254d1bc13c2",
+      "state": "OPEN",
+      "entry_at": 1791246116.0,
+      "exit_triggered_at": null
+    },
+    {
+      "id": "e7d485ad6d6f4e0cb4f6db6c34b09ceb",
+      "state": "OPEN",
+      "entry_at": 1791246118.0,
+      "exit_triggered_at": null
+    }
+  ],
+  "unresolved": 0,
+  "net_sol": 0.001268952,
+  "realized_usd": 0.15592817038499945,
+  "usd_method": "fill-time FX for fills; current FX for failed fees; open inventory excluded",
+  "fees_sol": 0.0021,
+  "deposits_sol": 0.01665224,
+  "fees_available_sol": 0.001015978,
+  "deficit": 131782,
+  "latency": {
+    "buy": {
+      "n": 107,
+      "mean": 1.5878484427371873,
+      "median": 1.5077829360961914,
+      "max": 5.731467962265015
+    },
+    "sell": {
+      "n": 97,
+      "mean": 4.150143446381559,
+      "median": 2.4165031909942627,
+      "max": 40.752070903778076
+    }
+  },
+  "queue_seconds": {
+    "n": 570,
+    "mean": 3.725003312763415,
+    "median": 0.8471989631652832,
+    "max": 50.15796613693237
+  },
+  "skips": {
+    "capacity": 7705,
+    "exit_priority": 748
+  },
+  "errors": [
+    {
+      "id": 49937,
+      "at": 1791244736.839723,
+      "kind": "order_error",
+      "position": "50ce0ceab94442d49793ab2f674c5dd1",
+      "side": "buy",
+      "stage": "pool_accounts",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 135
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "decode",
+              "line": 52
+            }
+          ]
+        }
+      ],
+      "reason": "Account program mismatch",
+      "http_status": null,
+      "instruction_error": null,
+      "seconds": 0.048341989517211914
+    },
+    {
+      "id": 50004,
+      "at": 1791244740.017282,
+      "kind": "order_error",
+      "position": "7bce0cca8fef4f56b5f9e93607aaceca",
+      "side": "buy",
+      "stage": "submit",
+      "error_type": "RuntimeError",
+      "exception_chain": [
+        {
+          "type": "RuntimeError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 131
+            },
+            {
+              "file": "broker.py",
+              "function": "submit",
+              "line": 137
+            },
+            {
+              "file": "transport.py",
+              "function": "call",
+              "line": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50291,
+      "at": 1791244806.16476,
+      "kind": "order_error",
+      "position": "a257fec7786b412d9c3ca359e52fcaf3",
+      "side": "buy",
+      "stage": "submit",
+      "error_type": "RuntimeError",
+      "exception_chain": [
+        {
+          "type": "RuntimeError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 131
+            },
+            {
+              "file": "broker.py",
+              "function": "submit",
+              "line": 137
+            },
+            {
+              "file": "transport.py",
+              "function": "call",
+              "line": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50682,
+      "at": 1791244921.318429,
+      "kind": "order_error",
+      "position": "4dfb739487de474c82e346047de08a1d",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.35537004470825195
+    },
+    {
+      "id": 51583,
+      "at": 1791245048.4797509,
+      "kind": "order_error",
+      "position": "6b146e0478a7450b87bfceae83dc8b07",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.5930240154266357
+    },
+    {
+      "id": 51608,
+      "at": 1791245049.263484,
+      "kind": "order_error",
+      "position": "c1645e1d82054cefa5583ad117333ca4",
+      "side": "buy",
+      "stage": "submit",
+      "error_type": "RuntimeError",
+      "exception_chain": [
+        {
+          "type": "RuntimeError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 131
+            },
+            {
+              "file": "broker.py",
+              "function": "submit",
+              "line": 137
+            },
+            {
+              "file": "transport.py",
+              "function": "call",
+              "line": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53178,
+      "at": 1791245293.383573,
+      "kind": "order_error",
+      "position": "1a5808227e7741ea833a648c672de6ab",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.4070131778717041
+    },
+    {
+      "id": 53376,
+      "at": 1791245340.909942,
+      "kind": "order_error",
+      "position": "f6e5b24b03484c2da3ed197710d31c6e",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.39275503158569336
+    },
+    {
+      "id": 57527,
+      "at": 1791245643.368156,
+      "kind": "order_error",
+      "position": "8cd3de00ef5e418ba5b03c0f59510a2f",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.576099157333374
+    },
+    {
+      "id": 57545,
+      "at": 1791245644.16918,
+      "kind": "order_error",
+      "position": "83f5b2b62c484dc888e7b214bc1e39bc",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.6107640266418457
+    },
+    {
+      "id": 57584,
+      "at": 1791245646.172958,
+      "kind": "order_error",
+      "position": "c5b282e5914348df8751d411bcf0eba1",
+      "side": "sell",
+      "stage": "simulation_checks",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 187
+            }
+          ]
+        }
+      ],
+      "reason": "Simulated SOL receipt below quote minimum",
+      "http_status": null,
+      "instruction_error": null,
+      "seconds": 0.8312373161315918
+    },
+    {
+      "id": 57585,
+      "at": 1791245646.205462,
+      "kind": "alert",
+      "reason": "exit_build_failed"
+    },
+    {
+      "id": 58037,
+      "at": 1791245671.590734,
+      "kind": "feed_error",
+      "exception_chain": [
+        {
+          "type": "FeedError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "feed_loop",
+              "line": 296
+            },
+            {
+              "file": "activation.py",
+              "function": "activated_stream",
+              "line": 116
+            },
+            {
+              "file": "transport.py",
+              "function": "targeted_stream",
+              "line": 92
+            }
+          ],
+          "reason": "Subscription acknowledgement timed out"
+        }
+      ],
+      "metrics": {
+        "subscription_requests": 14,
+        "active_pool_subscriptions": 11,
+        "max_pool_subscriptions": 11,
+        "messages": 63683,
+        "text_bytes": 1074587369,
+        "discovery_acks": 1,
+        "discovery_notifications": 1466,
+        "discovery_non_migrations": 1453,
+        "graduation_events": 13,
+        "pool_acks": 11,
+        "max_activation_seconds": 3.472509292012546,
+        "pool_notifications": 62205,
+        "activation_buffer_peak_bytes": 318240,
+        "activation_histories_completed": 11,
+        "activation_history_transactions": 104
+      },
+      "watched_pools": 13
+    },
+    {
+      "id": 58038,
+      "at": 1791245671.647469,
+      "kind": "alert",
+      "reason": "feed_gap_FeedError"
+    },
+    {
+      "id": 58078,
+      "at": 1791245734.577247,
+      "kind": "order_error",
+      "position": "732934903f7e45abac9d61533faf064b",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.6083192825317383
+    },
+    {
+      "id": 58092,
+      "at": 1791245735.354371,
+      "kind": "order_error",
+      "position": "8ba8622c4bad4e8885e6bfb6cd1f5e13",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.6561529636383057
+    },
+    {
+      "id": 58188,
+      "at": 1791245747.220064,
+      "kind": "order_error",
+      "position": "4664d3815fee4e539ca0faa6f52271e2",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.4768071174621582
+    },
+    {
+      "id": 58197,
+      "at": 1791245747.8079958,
+      "kind": "order_error",
+      "position": "3f6e8372c3e4488892fd87fb90ff21fa",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.4676170349121094
+    },
+    {
+      "id": 58284,
+      "at": 1791245787.4583209,
+      "kind": "order_error",
+      "position": "0fb1bdf2c7f74f4da107b93b687e87b0",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.37976908683776855
+    },
+    {
+      "id": 58314,
+      "at": 1791245805.056743,
+      "kind": "order_error",
+      "position": "ac2a251469684e518f8f7a6805901ca8",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.5504927635192871
+    },
+    {
+      "id": 58658,
+      "at": 1791245904.8365598,
+      "kind": "order_error",
+      "position": "f6b42f8bcfa14c0c96296b3d0e9158ac",
+      "side": "buy",
+      "stage": "submit",
+      "error_type": "RuntimeError",
+      "exception_chain": [
+        {
+          "type": "RuntimeError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 131
+            },
+            {
+              "file": "broker.py",
+              "function": "submit",
+              "line": 137
+            },
+            {
+              "file": "transport.py",
+              "function": "call",
+              "line": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 58878,
+      "at": 1791245988.3926,
+      "kind": "order_error",
+      "position": "b1464f4d2d6247dd961e4b397b3c4a77",
+      "side": "buy",
+      "stage": "submit",
+      "error_type": "RuntimeError",
+      "exception_chain": [
+        {
+          "type": "RuntimeError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 131
+            },
+            {
+              "file": "broker.py",
+              "function": "submit",
+              "line": 137
+            },
+            {
+              "file": "transport.py",
+              "function": "call",
+              "line": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 59420,
+      "at": 1791246042.742296,
+      "kind": "order_error",
+      "position": "f7b2117c84724b2da007ece8f472ca74",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.6477398872375488
+    },
+    {
+      "id": 59432,
+      "at": 1791246043.376002,
+      "kind": "order_error",
+      "position": "c67e202cd44c42b89d2af242aa77cc47",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.5228171348571777
+    },
+    {
+      "id": 59496,
+      "at": 1791246049.104185,
+      "kind": "order_error",
+      "position": "b12ca52442534fa89f0a247886df018d",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.45358896255493164
+    },
+    {
+      "id": 59578,
+      "at": 1791246060.088171,
+      "kind": "order_error",
+      "position": "5bdbd63413a84c95b18eccf9a4512a93",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.43204689025878906
+    },
+    {
+      "id": 59716,
+      "at": 1791246067.718922,
+      "kind": "order_error",
+      "position": "2a3a9b77de504cce8274fd3bb6aa3b65",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.9386889934539795
+    },
+    {
+      "id": 59739,
+      "at": 1791246068.826781,
+      "kind": "order_error",
+      "position": "af21b69c31ea4235982ee1f3253ad945",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.7063140869140625
+    },
+    {
+      "id": 59888,
+      "at": 1791246076.245379,
+      "kind": "order_error",
+      "position": "0bc0b4a52b59450180cdf2b1ee0d5251",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.8529901504516602
+    },
+    {
+      "id": 59893,
+      "at": 1791246076.508235,
+      "kind": "order_error",
+      "position": "d6522a75425541559ed1194e8bcf1c17",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.6699750423431396
+    },
+    {
+      "id": 59932,
+      "at": 1791246078.458791,
+      "kind": "order_error",
+      "position": "e1c46c66fa394d79b4014f82540d34bc",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.8278317451477051
+    },
+    {
+      "id": 59949,
+      "at": 1791246079.302732,
+      "kind": "order_error",
+      "position": "61c8487d7e8a4174b79f9a78ab8f9121",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.738206148147583
+    },
+    {
+      "id": 60273,
+      "at": 1791246096.65402,
+      "kind": "order_error",
+      "position": "f031b51f152c417f9cade052e61cdad7",
+      "side": "buy",
+      "stage": "simulation",
+      "error_type": "ValueError",
+      "exception_chain": [
+        {
+          "type": "BuildError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "trade",
+              "line": 116
+            },
+            {
+              "file": "broker.py",
+              "function": "build",
+              "line": 131
+            },
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 198
+            }
+          ]
+        },
+        {
+          "type": "ValueError",
+          "frames": [
+            {
+              "file": "direct_pumpswap.py",
+              "function": "build_unsigned",
+              "line": 180
+            }
+          ]
+        }
+      ],
+      "reason": "Swap simulation failed",
+      "http_status": null,
+      "instruction_error": {
+        "index": 6,
+        "custom_code": 6040
+      },
+      "seconds": 0.7748160362243652
+    },
+    {
+      "id": 61230,
+      "at": 1791246151.3782048,
+      "kind": "feed_error",
+      "exception_chain": [
+        {
+          "type": "FeedError",
+          "frames": [
+            {
+              "file": "runtime.py",
+              "function": "feed_loop",
+              "line": 296
+            },
+            {
+              "file": "activation.py",
+              "function": "activated_stream",
+              "line": 116
+            },
+            {
+              "file": "transport.py",
+              "function": "targeted_stream",
+              "line": 92
+            }
+          ],
+          "reason": "Subscription acknowledgement timed out"
+        }
+      ],
+      "metrics": {
+        "subscription_requests": 34,
+        "active_pool_subscriptions": 18,
+        "max_pool_subscriptions": 18,
+        "messages": 156395,
+        "text_bytes": 2695815517,
+        "discovery_acks": 2,
+        "discovery_notifications": 2324,
+        "discovery_non_migrations": 2305,
+        "graduation_events": 19,
+        "pool_acks": 29,
+        "max_activation_seconds": 3.472509292012546,
+        "pool_notifications": 154040,
+        "activation_buffer_peak_bytes": 318240,
+        "activation_histories_completed": 16,
+        "activation_history_transactions": 162
+      },
+      "watched_pools": 19
+    },
+    {
+      "id": 61231,
+      "at": 1791246151.443837,
+      "kind": "alert",
+      "reason": "feed_gap_FeedError"
+    }
+  ],
+  "paper_age": 0.7812206745147705,
+  "paper": {
+    "at": 1791246202.1347651,
+    "simulated": true,
+    "fx": 121.005,
+    "rpc_errors": {
+      "unsupported_pool": 1
+    },
+    "priced_pools": 4,
+    "caps": [
+      {
+        "wins": 65,
+        "losses": 70,
+        "mean_hold_seconds": 66.56716553016945,
+        "mean_win_return": 0.20625656697539305,
+        "mean_loss_return": -0.21374271726439162,
+        "mean_entry_seconds": 1.9863411212789601,
+        "mean_exit_seconds": 2.6591249607227465,
+        "cap": 5,
+        "open": 10,
+        "closed": 135,
+        "net_cashflow_usd": -6.212594002419995,
+        "positive_signals": 8918,
+        "attempted_entries": 789,
+        "net_realized_sol": -0.010011902,
+        "net_realized_usd_at_initial_fx": -1.20918746405,
+        "fees_sol": 0.00358,
+        "deposits_sol": 0.01951228,
+        "equity_sol": 1.23351615,
+        "sampled_mtm_drawdown_sol": 0.046787553,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 129,
+          "capacity": 7624,
+          "stale_or_window": 437,
+          "onchain_entry_slippage": 78,
+          "exit_priority": 505
+        },
+        "valid": false,
+        "coverage_gaps": 2,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 99,
+        "losses": 94,
+        "mean_hold_seconds": 84.37208019637073,
+        "mean_win_return": 0.17471711701971077,
+        "mean_loss_return": -0.21543005971127072,
+        "mean_entry_seconds": 1.8773652572257846,
+        "mean_exit_seconds": 3.3273168796084707,
+        "cap": 10,
+        "open": 20,
+        "closed": 193,
+        "net_cashflow_usd": -7.576354823365001,
+        "positive_signals": 8918,
+        "attempted_entries": 1841,
+        "net_realized_sol": -0.017138163,
+        "net_realized_usd_at_initial_fx": -2.069861636325,
+        "fees_sol": 0.00491,
+        "deposits_sol": 0.0240538,
+        "equity_sol": 1.224945639,
+        "sampled_mtm_drawdown_sol": 0.068575385,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 330,
+          "stale_or_window": 1204,
+          "onchain_entry_slippage": 94,
+          "exit_priority": 537,
+          "capacity": 6540
+        },
+        "valid": false,
+        "coverage_gaps": 2,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 115,
+        "losses": 128,
+        "mean_hold_seconds": 96.07759011429523,
+        "mean_win_return": 0.15340934305642823,
+        "mean_loss_return": -0.22761201619958193,
+        "mean_entry_seconds": 1.9055038559155202,
+        "mean_exit_seconds": 3.7496077877013283,
+        "cap": 20,
+        "open": 23,
+        "closed": 243,
+        "net_cashflow_usd": -11.982692696785007,
+        "positive_signals": 8918,
+        "attempted_entries": 3750,
+        "net_realized_sol": -0.053650927,
+        "net_realized_usd_at_initial_fx": -6.479690708425,
+        "fees_sol": 0.00611,
+        "deposits_sol": 0.0240538,
+        "equity_sol": 1.188149451,
+        "sampled_mtm_drawdown_sol": 0.088293071,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 544,
+          "stale_or_window": 2826,
+          "onchain_entry_slippage": 114,
+          "exit_priority": 692,
+          "capacity": 4476
+        },
+        "valid": false,
+        "coverage_gaps": 2,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 125,
+        "losses": 144,
+        "mean_hold_seconds": 107.98902876846853,
+        "mean_win_return": 0.15368627440202381,
+        "mean_loss_return": -0.2526903758806453,
+        "mean_entry_seconds": 1.8036279874188559,
+        "mean_exit_seconds": 4.417367117112454,
+        "cap": 30,
+        "open": 23,
+        "closed": 269,
+        "net_cashflow_usd": -14.892368688169991,
+        "positive_signals": 8918,
+        "attempted_entries": 5408,
+        "net_realized_sol": -0.077688036,
+        "net_realized_usd_at_initial_fx": -9.3827725479,
+        "fees_sol": 0.00665,
+        "deposits_sol": 0.02556764,
+        "equity_sol": 1.164112342,
+        "sampled_mtm_drawdown_sol": 0.120674784,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 797,
+          "stale_or_window": 4203,
+          "onchain_entry_slippage": 116,
+          "exit_priority": 703,
+          "capacity": 2807
+        },
+        "valid": false,
+        "coverage_gaps": 2,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 127,
+        "losses": 114,
+        "mean_hold_seconds": 107.59958370196868,
+        "mean_win_return": 0.1486100448077068,
+        "mean_loss_return": -0.12507836573066855,
+        "mean_entry_seconds": 1.8174000164819142,
+        "mean_exit_seconds": 2.757190304673064,
+        "cap": 50,
+        "open": 23,
+        "closed": 241,
+        "net_cashflow_usd": -3.921902346350011,
+        "positive_signals": 8918,
+        "attempted_entries": 8234,
+        "net_realized_sol": 0.013048307,
+        "net_realized_usd_at_initial_fx": 1.5759092779250001,
+        "fees_sol": 0.00603,
+        "deposits_sol": 0.02556764,
+        "equity_sol": 1.254848685,
+        "sampled_mtm_drawdown_sol": 0.021097811,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 1229,
+          "stale_or_window": 6631,
+          "onchain_entry_slippage": 110,
+          "exit_priority": 684
+        },
+        "valid": false,
+        "coverage_gaps": 2,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 127,
+        "losses": 114,
+        "mean_hold_seconds": 107.59958370196868,
+        "mean_win_return": 0.1486100448077068,
+        "mean_loss_return": -0.12507836573066855,
+        "mean_entry_seconds": 1.8174000164819142,
+        "mean_exit_seconds": 2.757190304673064,
+        "cap": 80,
+        "open": 23,
+        "closed": 241,
+        "net_cashflow_usd": -3.921902346350011,
+        "positive_signals": 8918,
+        "attempted_entries": 8234,
+        "net_realized_sol": 0.013048307,
+        "net_realized_usd_at_initial_fx": 1.5759092779250001,
+        "fees_sol": 0.00603,
+        "deposits_sol": 0.02556764,
+        "equity_sol": 1.254848685,
+        "sampled_mtm_drawdown_sol": 0.021097811,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 1229,
+          "stale_or_window": 6631,
+          "onchain_entry_slippage": 110,
+          "exit_priority": 684
+        },
+        "valid": false,
+        "coverage_gaps": 2,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      },
+      {
+        "wins": 127,
+        "losses": 114,
+        "mean_hold_seconds": 107.59958370196868,
+        "mean_win_return": 0.1486100448077068,
+        "mean_loss_return": -0.12507836573066855,
+        "mean_entry_seconds": 1.8174000164819142,
+        "mean_exit_seconds": 2.757190304673064,
+        "cap": 100,
+        "open": 23,
+        "closed": 241,
+        "net_cashflow_usd": -3.921902346350011,
+        "positive_signals": 8918,
+        "attempted_entries": 8234,
+        "net_realized_sol": 0.013048307,
+        "net_realized_usd_at_initial_fx": 1.5759092779250001,
+        "fees_sol": 0.00603,
+        "deposits_sol": 0.02556764,
+        "equity_sol": 1.254848685,
+        "sampled_mtm_drawdown_sol": 0.021097811,
+        "missing_marks": 0,
+        "skips": {
+          "stale_after_build": 1229,
+          "stale_or_window": 6631,
+          "onchain_entry_slippage": 110,
+          "exit_priority": 684
+        },
+        "valid": false,
+        "coverage_gaps": 2,
+        "entries_paused": false,
+        "halted": false,
+        "complete": false
+      }
+    ],
+    "delta_vs_5_sol": {
+      "5": 0.0,
+      "10": -0.007126261000000002,
+      "20": -0.043639025,
+      "30": -0.067676134,
+      "50": 0.023060208999999998,
+      "80": 0.023060208999999998,
+      "100": 0.023060208999999998
+    }
+  }
+}

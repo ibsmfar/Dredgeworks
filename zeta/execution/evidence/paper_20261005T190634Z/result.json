@@ -1,0 +1,111 @@
+{
+  "started_at_utc": "2026-10-05T19:06:34.754031+00:00",
+  "elapsed_seconds": 180.02592372894287,
+  "mode": "paper",
+  "transactions_signed": 0,
+  "transactions_sent": 0,
+  "network": {
+    "subscription_requests": 4,
+    "active_pool_subscriptions": 3,
+    "max_pool_subscriptions": 3,
+    "messages": 14212,
+    "text_bytes": 178308519,
+    "discovery_acks": 1,
+    "discovery_notifications": 195,
+    "discovery_non_migrations": 192,
+    "graduation_events": 3,
+    "pool_acks": 3,
+    "max_activation_seconds": 0.1237687919929158,
+    "pool_notifications": 14013,
+    "activation_buffer_peak_bytes": 59508,
+    "activation_histories_completed": 3,
+    "activation_history_transactions": 7
+  },
+  "probe": {
+    "notifications": 14014,
+    "with_transaction_index": 14011,
+    "checkpoints": 11,
+    "time_bound_reached": 1
+  },
+  "market": {
+    "transactions_received": 14011,
+    "graduations": 3,
+    "sol_graduations": 2,
+    "watched_transactions": 14011,
+    "physical_reserves_verified": 1066,
+    "feature_updates": 1066,
+    "non_sol_graduations": 1
+  },
+  "runtime": {
+    "activation_gaps": 3,
+    "max_pending_workers": 4,
+    "activation_replays_completed": 2,
+    "activation_feature_updates": 4,
+    "predictions": 1066,
+    "positive_signals": 674,
+    "entries_accepted": 674,
+    "activation_replay_failures": 1
+  },
+  "coins": [
+    {
+      "mint": "nrJPP2NZDaVTkDFn2tyozPWoFtcU3XoKX7MUKm5pump",
+      "pool": "G5R74fpM7qA4gCvGrp3UukKLeyjy4CHwcpCC7jpjTzxB",
+      "quote": "So11111111111111111111111111111111111111112",
+      "start": 1791227198,
+      "eligible": true
+    },
+    {
+      "mint": "FeHoocyPAQvPV4hPmDvCMzLoGeuRoWjygu2qDm3opump",
+      "pool": "3AHjKVMYEdbktu8cxgxMVRzuQoRJtP2WSwdQu4h9k1so",
+      "quote": "So11111111111111111111111111111111111111112",
+      "start": 1791227280,
+      "eligible": true
+    },
+    {
+      "mint": "EswpRDcNKADtwYwb2rY5siCm4qEMfqTwwq8uJXGvpump",
+      "pool": "A7KLqbBAcWNDzSDSKYdMRHuBHJFuLjoMQwvZzQtP4jT3",
+      "quote": "7GUnr7krtQhJwd6ASY2VUprd9t4c64zcgCsjdmZepump",
+      "start": 1791227371,
+      "eligible": false
+    }
+  ],
+  "processing_seconds_last_10000": {
+    "p50": 2.258300082758069e-05,
+    "p95": 0.002700838931195872,
+    "p99": 0.02392278415238254,
+    "max": 0.05270212498726323
+  },
+  "loop_lag_seconds": {
+    "p50": 0.0011227289796806872,
+    "p95": 0.04897159204265339,
+    "p99": 0.10173978819511811,
+    "max": 0.18410683399997652
+  },
+  "block_age_seconds_coarse": null,
+  "peak_rss_bytes_macos": 118358016,
+  "paper_account": {
+    "mode": "paper",
+    "cash_lamports": 258689154,
+    "protected_lamports": 125751660,
+    "committed_usd": 1.5,
+    "positions": 3,
+    "closed": 671,
+    "gross_pnl_lamports": 187350839,
+    "fees_spent_lamports": 0,
+    "fee_budget_remaining_lamports": 41917220,
+    "setup_locked_lamports": 0,
+    "skips": {},
+    "alerts": []
+  },
+  "funding_unchanged": true,
+  "funding_sha256": "b652fcdd24a42956ab40978d71fdf08161432801bb9b5590b47155c9e405c8b9",
+  "limitations": [
+    "Processed feed is not finalized history",
+    "Targeted migration discovery and watched primary pools, not all venues",
+    "New pool activation requires verified catch-up before entries",
+    "Only frozen-model SOL pools eligible",
+    "Paper fills use marks, omit fees and execution delay",
+    "Unknown layouts rejected; no prefix truncation",
+    "Five minutes cannot verify a twelve-hour lifetime or timeout for late entries"
+  ]
+}
