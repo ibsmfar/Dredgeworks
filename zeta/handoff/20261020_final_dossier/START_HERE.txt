@@ -1,0 +1,12 @@
+Zeta final dossier — October 20, 2026
+
+1. Read DOSSIER.txt sections1–4 and18–21 for current conclusions and constraints.
+2. Read the remaining sections for the experiments and data recovery.
+3. EVIDENCE_REPORTS.txt contains complete selected historical reports and all83 research scenarios.
+4. evidence/ contains copied numerical reports/protocols; historical/ contains the prior handoff and ledger.
+5. EXPERIMENT_INDEX.json maps original artifacts, including large books/models/arrays not bundled.
+6. MANIFEST.json and VERIFICATION.json describe integrity checks.
+
+No deployment, training, collection restart, paid requests or drive access authorized by this handoff.
+The next agent should follow the user's different angle; no experiments are queued.
+Read this dossier before treating the October13 handoff's reconstruction blocker as current.

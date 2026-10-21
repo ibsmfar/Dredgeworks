@@ -1,0 +1,20 @@
+[
+  {
+    "test": "raw_partition_start",
+    "code": 1,
+    "stdout": "",
+    "stderr": "dd: /dev/rdisk4s1: Permission denied\n"
+  },
+  {
+    "test": "ntfs_failed_manifest",
+    "code": 0,
+    "stdout": "682\n",
+    "stderr": ""
+  },
+  {
+    "test": "ntfs_aug12_manifest",
+    "code": 0,
+    "stdout": "682\n",
+    "stderr": ""
+  }
+]

@@ -123,6 +123,43 @@ class CongestionTests(unittest.IsolatedAsyncioTestCase):
     self.e.check()
   finally:
    build_gate.set();receipt_gate.set();await asyncio.gather(*list(self.r.tasks.values()))
+ async def test_prepared_buys_dispatch_independently_of_workers_and_same_mint_receipts(self):
+  from zeta.execution.config import Settings,PILOT_LIMITS
+  self.e.settings=Settings(position_usd=1,cap_usd=23,max_positions=23,**PILOT_LIMITS)
+  self.e.apply_wallet23_plan(300_000_000,100)
+  ids=[self.reserve('A',str(i)) for i in range(23)]
+  submitted=[];gate=asyncio.Event()
+  class Fake:
+   independent_dispatch=True
+   async def build(_,p,side):return dict(signature=p['id'],wire=p['id'],last_valid_height=100,quote={},costs={'setup_lamports':0})
+   async def submit(_,wire):submitted.append(wire);return wire
+  self.r.broker=Fake();self.r.paper=False
+  async def reconcile(sig):await gate.wait();self.e.failed(sig,proven=True)
+  self.r.reconcile_one=reconcile
+  tasks=[]
+  try:
+   async with self.r.mint_locks['A'],self.r.mint_workers['A'].slot('buy'),self.r.worker_limit.slot('buy'),self.r.worker_limit.slot('buy'):
+    tasks=[asyncio.create_task(self.r.trade(id,'buy')) for id in ids]
+    for _ in range(50):
+     if len(submitted)==23:break
+     await asyncio.sleep(.01)
+    self.assertCountEqual(submitted,ids)
+    self.assertEqual(sum(not a['resolved'] for a in self.e.state['attempts'].values()),23)
+    self.e.check()
+  finally:
+   gate.set();await asyncio.gather(*tasks)
+ async def test_cold_exit_preparation_does_not_install_two_second_retry_delay(self):
+  id=self.reserve('A','first');await self.r.trade(id,'buy');self.e.exits(time.time()+301,{})
+  class Fake:
+   independent_dispatch=True
+   ready=False
+   def exit_ready(_,p):return _.ready
+  self.r.broker=Fake();self.r.launch(id,'sell')
+  self.assertNotIn(id,self.r.tasks)
+  self.assertNotIn('next_exit_attempt',self.e.state['positions'][id])
+  self.r.broker.ready=True;self.r.launch(id,'sell')
+  await asyncio.gather(*list(self.r.tasks.values()))
+  self.assertEqual(self.e.state['positions'][id]['state'],'CLOSED')
  async def test_trigger_records_preceding_mark_and_crossing(self):
   id=self.reserve('A','first');await self.r.trade(id,'buy')
   self.r.launch=lambda *args:None

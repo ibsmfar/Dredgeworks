@@ -1,5 +1,13 @@
 # User-operated automatic signing/submission
 
+Current October 6 twenty-minute prepared-dispatch test (supersedes the five-minute launch below):
+
+```sh
+cd /Users/ibrahim/anon_code/kill_trenches && zeta/.venv/bin/python -u -m zeta.execution run --live-pilot --capital-plan wallet23 --new-session --entry-seconds 1200
+```
+
+Prepared local dispatch is selected automatically. This requests $1 tickets/$23 simultaneous cap under the existing wallet23 funding plan; it does not replenish trading losses or fees. New entries stop after twenty minutes. Held lots retain +20%/-10%/300-second-from-fill exits, and unknown transactions remain reserved/reconciled. Normal drain may extend the total run to about twenty-five minutes; unresolved exits/receipts may take longer. No parallel paper comparison is requested. The ledger was checked read-only before preparing this command: zero open positions/unknown attempts, previous entry window closed. The command has not been executed by the assistant.
+
 User requested a runnable command and completed automatic signing/submission. Implemented explicit `run --live-pilot --entry-seconds 300`. This selects the bounded user-operated pilot without falsely marking general production readiness as established. Ordinary --live remains gated by live_enabled; --live-pilot separately requires the completed instruction checks, corrected-reservation evidence, bounded-stop tests and fresh reserve-fix evidence. No assistant tool invoked the live entrypoint.
 
 Run from a terminal:

@@ -1,0 +1,4 @@
+{
+  "scope": "Public-account discovery for unsigned account-creation validation. No key loading/signing/submission.",
+  "public_validation_owners": []
+}

@@ -1,0 +1,86 @@
+{
+  "scope": "$10/$1000 equal-coin existing-account filtered replay; 2586 closed trades; fill to executed exit",
+  "peak_coin_662": {
+    "positions": 100,
+    "acquisition_usd": 1000.0000006920003
+  },
+  "distribution": [
+    {
+      "holding_time": "<5 seconds",
+      "trades": 183,
+      "percent": 7.076566125290023
+    },
+    {
+      "holding_time": "5\u201315 seconds",
+      "trades": 335,
+      "percent": 12.954369682907965
+    },
+    {
+      "holding_time": "15\u201330 seconds",
+      "trades": 421,
+      "percent": 16.279969064191803
+    },
+    {
+      "holding_time": "30\u201360 seconds",
+      "trades": 343,
+      "percent": 13.263727764887859
+    },
+    {
+      "holding_time": "1\u20132 minutes",
+      "trades": 828,
+      "percent": 32.01856148491879
+    },
+    {
+      "holding_time": "2\u20135 minutes",
+      "trades": 465,
+      "percent": 17.98143851508121
+    },
+    {
+      "holding_time": "5 minutes to 5m0.9s",
+      "trades": 11,
+      "percent": 0.42536736272235115
+    }
+  ],
+  "summary": {
+    "all": {
+      "n": 2586,
+      "mean_seconds": 72.35644008407091,
+      "median_seconds": 60.036832332611084,
+      "min_seconds": 1.036832332611084,
+      "max_seconds": 300.9009819030762,
+      "p90_seconds": 154.53683233261108
+    },
+    "winners": {
+      "n": 1505,
+      "mean_seconds": 92.70823206568873,
+      "median_seconds": 93.03683233261108,
+      "min_seconds": 1.036832332611084,
+      "max_seconds": 300.9009819030762,
+      "p90_seconds": 208.63683233261122
+    },
+    "losers": {
+      "n": 1081,
+      "mean_seconds": 44.02207659439948,
+      "median_seconds": 22.036832332611084,
+      "min_seconds": 1.036832332611084,
+      "max_seconds": 300.9009819030762,
+      "p90_seconds": 98.03683233261108
+    },
+    "Cfyg1eye": {
+      "n": 100,
+      "mean_seconds": 80.56683233261109,
+      "median_seconds": 80.03683233261108,
+      "min_seconds": 77.03683233261108,
+      "max_seconds": 93.03683233261108,
+      "p90_seconds": 81.03683233261108
+    },
+    "7k1Ly5r4": {
+      "n": 197,
+      "mean_seconds": 22.503837408753217,
+      "median_seconds": 20.036832332611084,
+      "min_seconds": 13.036832332611084,
+      "max_seconds": 40.036832332611084,
+      "p90_seconds": 40.036832332611084
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-20",
+  "scope": "local documentation and artifact packaging only; no experiment reruns or market requests",
+  "copied_source_files": 130,
+  "verbatim_reports": 19,
+  "indexed_experiments": 34,
+  "indexed_files": 6192,
+  "copied_hash_mismatches": [],
+  "missing_indexed_files": [],
+  "credential_url_alerts": [],
+  "manifest_files": 135,
+  "dossier_words": 5597,
+  "local_free_GiB_before_zip": 18.866371154785156,
+  "external_drive_access": false,
+  "live_process_state_reverified": false,
+  "tests_rerun": false,
+  "large_models_tapes_books_bundled": false
+}

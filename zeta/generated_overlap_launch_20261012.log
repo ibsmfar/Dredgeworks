@@ -1,0 +1,14 @@
+{"at": 1791856758.107908, "pid": 89119, "stage": "verifying_local_inputs", "coins": 0, "total": 1000}
+{"at": 1791856758.6164448, "pid": 89119, "stage": "verifying_local_inputs", "coins": 200, "total": 1000}
+{"at": 1791856759.0900512, "pid": 89119, "stage": "verifying_local_inputs", "coins": 400, "total": 1000}
+{"at": 1791856759.4775271, "pid": 89119, "stage": "verifying_local_inputs", "coins": 600, "total": 1000}
+{"at": 1791856759.869977, "pid": 89119, "stage": "verifying_local_inputs", "coins": 800, "total": 1000}
+{"at": 1791856760.357363, "pid": 89119, "stage": "replaying", "book": "equal_coin_existing_repeated", "signals": 12841, "completed_books": 0, "total_books": 8}
+{"at": 1791856760.816695, "pid": 89119, "stage": "replaying", "book": "equal_coin_existing_one_open", "signals": 12841, "completed_books": 1, "total_books": 8}
+{"at": 1791856761.0538409, "pid": 89119, "stage": "replaying", "book": "equal_coin_ATA_repeated", "signals": 12841, "completed_books": 2, "total_books": 8}
+{"at": 1791856761.4876008, "pid": 89119, "stage": "replaying", "book": "equal_coin_ATA_one_open", "signals": 12841, "completed_books": 3, "total_books": 8}
+{"at": 1791856761.837966, "pid": 89119, "stage": "replaying", "book": "unnormalized_existing_repeated", "signals": 9936, "completed_books": 4, "total_books": 8}
+{"at": 1791856762.4673889, "pid": 89119, "stage": "replaying", "book": "unnormalized_existing_one_open", "signals": 9936, "completed_books": 5, "total_books": 8}
+{"at": 1791856762.7570019, "pid": 89119, "stage": "replaying", "book": "unnormalized_ATA_repeated", "signals": 9936, "completed_books": 6, "total_books": 8}
+{"at": 1791856763.302083, "pid": 89119, "stage": "replaying", "book": "unnormalized_ATA_one_open", "signals": 9936, "completed_books": 7, "total_books": 8}
+{"at": 1791856763.894754, "pid": 89119, "stage": "complete", "books": 8, "free_local_gib": 22.25079345703125}

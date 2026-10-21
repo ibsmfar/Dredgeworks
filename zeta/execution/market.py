@@ -37,8 +37,9 @@ def migrations(tx):
                'quote':(b58encode(b[168:200]) if len(b)==200 and any(b[168:200]) else WSOL)}
 
 class Market:
-    def __init__(self):
+    def __init__(self,feature_fx=None):
         self.coins={};self.seen=OrderedDict();self.sequence=0;self.marks={};self.gaps=0
+        self.feature_fx=feature_fx
         self.counts=Counter()
     def disconnected(self):
         self.gaps+=1
@@ -61,7 +62,12 @@ class Market:
             self.counts['graduations']+=1
             eligible=m['quote']==WSOL and received_at-m['start']<43200
             self.counts['sol_graduations' if m['quote']==WSOL else 'non_sol_graduations']+=1
-            self.coins[m['pool']]={**m,'eligible':eligible,'features':Features(m['start'],usd_per_sol) if eligible else None,'first':True,'last_order':None}
+            feature_rate=usd_per_sol
+            if eligible and self.feature_fx is not None:
+                try:feature_rate=self.feature_fx(m['start'])
+                except (ValueError,OSError,KeyError,TypeError):
+                    eligible=False;self.counts['missing_feature_fx']+=1
+            self.coins[m['pool']]={**m,'eligible':eligible,'features':Features(m['start'],feature_rate) if eligible else None,'first':True,'last_order':None}
         keys={k['pubkey'] if isinstance(k,dict) else k for k in tx['transaction']['message']['accountKeys']}
         touched={key for key in keys if key in self.coins}
         if pool_scope is not None:touched &= {pool_scope}

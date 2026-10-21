@@ -9,6 +9,7 @@ HOME = ROOT / 'zeta'
 
 # Bounded pilot defaults for the CLI; readiness still gates real signing.
 PILOT_LIMITS = dict(slippage_bps=100, max_fee_lamports=10_000, max_setup_lamports=5_000_000)
+PILOT_MAX_ENTRY_SECONDS = 1200  # User-selected twenty-minute live entry window.
 
 @dataclass(frozen=True)
 class Settings:

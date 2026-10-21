@@ -1,0 +1,38 @@
+{
+  "coins": 963,
+  "active_rows": 4566546,
+  "weighting": "Each coin has equal total mass, active rows only",
+  "exposure": "Previously reused out-of-training evaluation coins, not untouched confirmation",
+  "models": {
+    "original": {
+      "cutoff": 0.6521427159944071,
+      "precision": 0.739028230864926,
+      "recall": 0.15941485694316773,
+      "f1": 0.26225830283299817,
+      "accuracy": 0.714689477932388,
+      "auc": 0.7312903034338956,
+      "called_rows": 9191,
+      "called_coins": 650
+    },
+    "equal_coin": {
+      "cutoff": 0.43642426752730523,
+      "precision": 0.8122067597128797,
+      "recall": 0.05821884775854839,
+      "f1": 0.10864970259676145,
+      "accuracy": 0.6961233092246277,
+      "auc": 0.6749358532405747,
+      "called_rows": 6548,
+      "called_coins": 588
+    },
+    "unnormalized": {
+      "cutoff": 0.4137037844122893,
+      "precision": 0.787146207100146,
+      "recall": 0.07105253233503189,
+      "f1": 0.13033981235905856,
+      "accuracy": 0.6983759486681628,
+      "auc": 0.6720244929862976,
+      "called_rows": 7206,
+      "called_coins": 639
+    }
+  }
+}

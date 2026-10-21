@@ -1,0 +1,6 @@
+{
+  "at": 1791294599.998181,
+  "scope": "Unsigned mainnet simulation on public funded account with absent volume accumulator. No private keys, signing or submission.",
+  "error_type": "BuildError",
+  "reason": "Pool preparation unavailable"
+}

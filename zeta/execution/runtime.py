@@ -11,6 +11,7 @@ from .market import Market,MarketDataError,PROGRAM,MIGRATION
 from .activation import activated_stream
 from .broker import actual_fill,BuildError
 from .diagnostics import diagnostic
+from .config import PILOT_MAX_ENTRY_SECONDS
 
 class ExitPriorityWorkers:
     """Bound build/send work, preferring queued exits; receipts hold no slot."""
@@ -32,12 +33,34 @@ class ExitPriorityWorkers:
                 self.active-=1;self.changed.notify_all()
 
 class Runtime:
-    def __init__(self,engine,model,broker,session,key,paper=True,paper_costs=False):
+    def __init__(self,engine,model,broker,session,key,paper=True,paper_costs=False,execution_policy=None,feature_fx=None):
         self.engine,self.model,self.broker,self.session,self.key,self.paper=engine,model,broker,session,key,paper
         self.market=Market();self.fx=None;self.fx_at=0;self.tasks={};self.mint_locks=defaultdict(asyncio.Lock);self.mint_workers=defaultdict(lambda:ExitPriorityWorkers(1));self.last_exit_marks={};self.exit_marks={};self.exit_feed_metrics={}
         self.paper_costs=paper_costs;self.shadow=None;self.feed_metrics={};self.feed_gap_pending=False
         self.running=True;self.sequence=0;self.worker_limit=ExitPriorityWorkers()
         self.counts=Counter();self.latencies=deque(maxlen=10000)
+        self.policy_adapter=None
+        if execution_policy is None and engine.state.get('execution_policy'):
+            raise ValueError('Ledger requires its pinned corrected execution policy')
+        if execution_policy is not None:
+            if paper or feature_fx is None or not hasattr(broker,'policy_pool'):
+                raise ValueError('Corrected policy needs pool quotes and fixed daily feature FX; mark-fill paper is unsupported')
+            if engine.settings.max_fee_lamports is None:
+                raise ValueError('Corrected policy requires an explicit fee allowance')
+            from dataclasses import asdict
+            identity={'schema':'causal_v1_net_liquidation','policy':asdict(execution_policy),
+                      'feature_fx':'pre_day_Toronto_SOL_USD'}
+            prior=engine.state.get('execution_policy')
+            if prior is not None and prior!=identity:
+                raise ValueError('Corrected policy differs from pinned ledger policy')
+            if prior is None:
+                if any(p['state'] in OPEN for p in engine.state['positions'].values()):
+                    raise ValueError('Policy migration requires a flat, reconciled starting ledger')
+                engine.state['execution_policy']=identity
+                engine._save('execution_policy_pinned',identity)
+            from .policy_adapter import PolicyAdapter
+            self.policy_adapter=PolicyAdapter(engine,broker,execution_policy)
+            self.market=Market(feature_fx=feature_fx)
     def entry_window_expired(self):
         deadline=self.engine.state.get('entry_deadline')
         return self.engine.state.get('entry_window_closed',False) or (deadline is not None and time.time()>=deadline)
@@ -64,8 +87,11 @@ class Runtime:
     def launch(self,id,side):
         if id in self.tasks:return
         p=self.engine.state['positions'][id]
+        if side=='sell' and hasattr(self.broker,'exit_ready') and not self.broker.exit_ready(p):
+            self.counts['exit_preparation_wait_checks']+=1
+            return  # Timer checks again in 50ms; no two-second cold-start retry.
         if side=='sell' and time.time()<p.get('next_exit_attempt',0):return
-        if side=='sell':p['next_exit_attempt']=time.time()+2
+        if side=='sell':p['next_exit_attempt']=time.time()+(.05 if getattr(self.broker,'independent_dispatch',False) else 2)
         task=asyncio.create_task(self.trade(id,side));self.tasks[id]=task
         def done(t):
             self.tasks.pop(id,None)
@@ -78,14 +104,14 @@ class Runtime:
     @asynccontextmanager
     async def buy_confirmation_lane(self,mint,side):
         # Only other buys wait for an uncertain buy. Held lots remain sellable.
-        if side=='buy':
+        if side=='buy' and not getattr(self.broker,'independent_dispatch',False):
             async with self.mint_locks[mint]:yield
         else:yield
     @asynccontextmanager
     async def dispatch_slot(self,mint,side):
         # Every reserved sell gets its own build/send task. No application-level
         # global or mint semaphore may make an owned lot wait for another order.
-        if side=='sell':
+        if side=='sell' or getattr(self.broker,'independent_dispatch',False):
             yield
         else:
             async with self.mint_workers[mint].slot(side), self.worker_limit.slot(side):yield
@@ -133,18 +159,26 @@ class Runtime:
                     if side=='buy':self.engine.cancel_unsent(id,'build_failed')
                     else:self.engine.alert('exit_build_failed')
                     return
-                self.engine._save('build_completed',{'position':id,'side':side,'seconds':time.time()-started})
+                build_seconds=time.time()-started
+                self.engine._save('build_completed',{'position':id,'side':side,'seconds':build_seconds})
                 if side=='buy':
                     reason=self.buy_cancel_reason(p)
                     if reason:self.engine.cancel_unsent(id,reason);return
-                if not self.engine.reserve_costs(id,built.get('simulation',{}).get('setup_lamports',0),side):
+                costs=built.get('costs',built.get('simulation',{}))
+                if not self.engine.reserve_costs(id,costs.get('setup_lamports',0),side):
                     if side=='buy':self.engine.cancel_unsent(id,'cost_reservation')
                     return
                 self.engine.prepared(id,side,built['signature'],built['wire'],built['last_valid_height'],built['quote'])
                 try:
+                    send_started=time.time()
                     returned=await self.broker.submit(built['wire'])
+                    accepted_at=time.time()
                     if returned!=built['signature']:raise ValueError('Signature mismatch')
                     self.engine.submitted(returned)
+                    trigger=p['signal_received_at'] if side=='buy' else p['exit_triggered_at']
+                    self.engine._save('dispatch_latency',{'position':id,'side':side,'trigger_to_send_seconds':send_started-trigger,
+                        'trigger_to_rpc_acceptance_seconds':accepted_at-trigger,'submit_rpc_seconds':accepted_at-send_started,
+                        'local_build_sign_seconds':build_seconds,'path':built['quote'].get('source')})
                 except JournalFailure:raise
                 except Exception as error:
                     self.record_error('submit',id,side,error)
@@ -156,6 +190,8 @@ class Runtime:
         if self.entry_window_expired():return 'entry_window_closed'
         if time.time()-p['signal_received_at']>self.engine.settings.max_signal_age_seconds:return 'stale_signal'
         if any(x['mint']==p['mint'] and x['state'] in ('EXIT_REQUIRED','SELL_RESERVED','SELL_SUBMITTED','SELL_UNKNOWN') for x in self.engine.state['positions'].values()):return 'same_mint_exit_priority'
+        if self.policy_adapter:
+            return self.policy_adapter.admission(p['pool'],p['mint'],self.fx,p['cost_lamports'],exclude=p['id'])
         return None
     def record_error(self,stage,id,side,error,started=None):
         data={'position':id,'side':side,'stage':getattr(error,'stage',stage),
@@ -200,6 +236,7 @@ class Runtime:
         # Observe landing time locally; chain blockTime is only whole-second precision.
         landed=float(f['at']) if f['at'] is not None else observed
         self.engine.fill(sig,f['tokens'],f['quote_lamports'],f['fee'],f['setup'],landed,self.fx,m)
+        if hasattr(self.broker,'observe_fill'):self.broker.observe_fill(p,a['side'])
     async def recover(self):
         # Positions survive process restart even though feature histories do not.
         # Restore exit-only pool watches; never invent a fresh entry history.
@@ -242,7 +279,7 @@ class Runtime:
         for mint,value in self.exit_marks.items():
             if mint not in observations or value[1]>=observations[mint][1]:observations[mint]=value
         marks={mint:p for mint,(p,at) in observations.items() if 0<=now-at<2}
-        due=self.engine.exits(now,marks)
+        due=self.policy_adapter.exits(now) if self.policy_adapter else self.engine.exits(now,marks)
         for id in due:
             p=self.engine.state['positions'][id]
             if not p.get('exit_observation_recorded'):
@@ -250,8 +287,9 @@ class Runtime:
                 p['exit_observation_recorded']=True
                 self.engine._save('exit_observation',{'position':id,'at':now,'reason':p['exit_reason'],
                     'current_mark':current,'previous_mark':previous,'entry_price':p['entry_price'],
-                    'current_return':current[0]/p['entry_price']-1 if current else None,
-                    'previous_return':previous[0]/p['entry_price']-1 if previous else None,
+                    'current_return':current[0]/p['entry_price']-1 if current and not self.policy_adapter else None,
+                    'previous_return':previous[0]/p['entry_price']-1 if previous and not self.policy_adapter else None,
+                    'trigger_basis':'net_liquidation_quote' if self.policy_adapter else 'legacy_swap_average',
                     'feed_gap_count':self.market.gaps})
             self.launch(id,'sell')
         for mint in {p['mint'] for p in self.engine.state['positions'].values() if p['state'] in OPEN}:
@@ -269,7 +307,7 @@ class Runtime:
         if '_zeta_activation_history' in event:
             pool=event['_zeta_pool'];old=self.market.coins.get(pool)
             if old is None or not old.get('activation_gap'):return
-            rebuilt=Market()
+            rebuilt=Market(feature_fx=self.market.feature_fx)
             try:
                 for item in event['_zeta_activation_history']:
                     rebuilt.consume(item['transaction'],item['slot'],old.get('activation_fx',self.fx),now,
@@ -290,6 +328,9 @@ class Runtime:
         except MarketDataError:
             self.counts['market_data_errors']+=1
             signals=[]
+        if hasattr(self.broker,'observe_transaction'):
+            try:self.broker.observe_transaction(event)
+            except (ValueError,KeyError,TypeError,IndexError):self.counts['prepared_state_decode_errors']+=1
         gaps=set(event.get('_zeta_activation_gap_pools',[]))
         for pool in gaps:
             if pool in self.market.coins:
@@ -323,6 +364,10 @@ class Runtime:
             self.counts['positive_signals']+=1
             if now-self.fx_at>30:
                 self.counts['stale_fx_entry_skips']+=1;continue
+            if self.policy_adapter:
+                reason=self.policy_adapter.admission(signal['pool'],signal['mint'],self.fx,
+                    int(self.engine.settings.position_usd/self.fx*1e9))
+                if reason:self.counts['policy_skip_'+reason]+=1;continue
             if self.shadow and self.feed_gap_pending:
                 self.shadow.publish('resume');self.feed_gap_pending=False
                 self.engine._save('paper_feed_resumed',{'at':time.time(),'policy':'eligible_fresh_model_signal'})
@@ -340,7 +385,13 @@ class Runtime:
         while self.running:
             await asyncio.sleep(15)
             self.engine._save('runtime_health',{'at':time.time(),'runtime':dict(self.counts),
-                'journal':dict(self.engine.ledger.metrics),'held_feed':{k:v for k,v in self.exit_feed_metrics.items() if type(v) in (int,float)}})
+                'journal':dict(self.engine.ledger.metrics),'held_feed':{k:v for k,v in self.exit_feed_metrics.items() if type(v) in (int,float)},
+                'prepared_orders':dict(getattr(self.broker,'metrics',{}))})
+    def prepared_error(self,error):
+        self.counts['prepared_refresh_errors']+=1
+        if time.time()-getattr(self,'last_prepared_error',0)>15:
+            self.last_prepared_error=time.time()
+            self.engine._save('prepared_refresh_error',{'at':time.time(),**diagnostic(error)})
     async def held_price_loop(self):
         """Independent subscription for owned pools; no model or entry journaling."""
         from .transport import targeted_stream
@@ -361,6 +412,9 @@ class Runtime:
                 async for event in targeted_stream(self.session,self.key,watched,self.exit_feed_metrics):
                     now=time.time()
                     market.consume(event['transaction'],event['slot'],self.fx,now,event.get('transactionIndex'),event.get('_zeta_pool'))
+                    if hasattr(self.broker,'observe_transaction'):
+                        try:self.broker.observe_transaction(event)
+                        except (ValueError,KeyError,TypeError,IndexError):self.counts['prepared_state_decode_errors']+=1
                     for mint,value in market.marks.items():
                         self.counts['max_held_feed_chain_age_seconds']=max(self.counts.get('max_held_feed_chain_age_seconds',0),now-value[1])
                         if 0<=now-value[1]<2:self.exit_marks[mint]=value
@@ -383,7 +437,7 @@ class Runtime:
                 if self.shadow:self.shadow.publish('gap')
                 await asyncio.sleep(1)
     async def run(self,entry_seconds=300,new_session=False,parallel_paper=False):
-        if not math.isfinite(entry_seconds) or not 0<entry_seconds<=(3600 if parallel_paper else 300):raise ValueError('Entry window exceeds configured bound')
+        if not math.isfinite(entry_seconds) or not 0<entry_seconds<=(3600 if parallel_paper else PILOT_MAX_ENTRY_SECONDS):raise ValueError('Entry window exceeds configured bound')
         if new_session:
             state=self.engine.state
             if not state.get('entry_window_closed') or any(p['state'] in OPEN for p in state['positions'].values()) or any(not a['resolved'] for a in state['attempts'].values()):
@@ -413,6 +467,9 @@ class Runtime:
             self.close_entry_window()
             await self.drain()
         tasks=[asyncio.create_task(f()) for f in (self.price_loop,self.timer_loop,self.feed_loop,self.held_price_loop,self.health_loop)]
+        if not self.paper and hasattr(self.broker,'prepare_loop'):
+            tasks.append(asyncio.create_task(self.broker.prepare_loop(lambda:self.market.coins,lambda:self.running,self.prepared_error)))
+            tasks.append(asyncio.create_task(self.broker.block_loop(lambda:self.running,self.prepared_error)))
         controller=asyncio.create_task(window())
         try:
             done,_=await asyncio.wait([*tasks,controller],return_when=asyncio.FIRST_COMPLETED)

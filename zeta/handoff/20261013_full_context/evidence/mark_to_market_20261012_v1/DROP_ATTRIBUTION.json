@@ -1,0 +1,2690 @@
+[
+  {
+    "window_hours": [
+      47,
+      50
+    ],
+    "peak_hours": 48.469722222222224,
+    "trough_hours": 49.45691693941752,
+    "peak_aum_usd": 1606.4405250037767,
+    "trough_aum_usd": 678.4085733398606,
+    "drop_usd": -928.0319516639161,
+    "attribution": [
+      {
+        "mint": "Cfyg1eyeZMCC6JGNcy9V6o64VzrCFA6Krgdpe9d5pump",
+        "coin": 662,
+        "change_usd": -887.5947237571064,
+        "open_lots_at_peak": 100,
+        "max_concurrent_lots": 100,
+        "lots_closed_in_drop": 100,
+        "realized_net_usd_on_those_closes": -828.1317775671602,
+        "price_change_pct": -97.18961052606116
+      },
+      {
+        "mint": "6qeFVPGziLogfqfYQt4aVtQUkVq7yfyKgceYBUsgjAhb",
+        "coin": 556,
+        "change_usd": -34.44487167415,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 15,
+        "lots_closed_in_drop": 31,
+        "realized_net_usd_on_those_closes": -33.9664126989,
+        "price_change_pct": null
+      },
+      {
+        "mint": "BxXVnNpy6J64UjTyGsaHxvfTqvDC7tqxAQZbKbEepump",
+        "coin": 346,
+        "change_usd": -2.74777918737,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 1,
+        "lots_closed_in_drop": 1,
+        "realized_net_usd_on_those_closes": -2.6661852874500003,
+        "price_change_pct": null
+      },
+      {
+        "mint": "4sMRR7mS6G1nYGzpY5wnpjZbeKgbn6pJZJDiGa5apump",
+        "coin": 645,
+        "change_usd": -1.88921827976,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 1,
+        "lots_closed_in_drop": 1,
+        "realized_net_usd_on_those_closes": -1.8631464561600002,
+        "price_change_pct": null
+      },
+      {
+        "mint": "2GxKXFjjvYMD8Zm9iGqk31rBUomrM3azD74xZAKHpump",
+        "coin": 677,
+        "change_usd": -1.35430806553,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 1,
+        "lots_closed_in_drop": 1,
+        "realized_net_usd_on_those_closes": -1.33561817598,
+        "price_change_pct": null
+      },
+      {
+        "mint": "8VjJxGeVceajukFCvkBD2w3Nxwdcbnahqx4FzTqKpump",
+        "coin": 567,
+        "change_usd": -0.0010507,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": null
+      },
+      {
+        "mint": "92RcnPoLsUWtibq4DX8RCHvpLqUVv8C9vdBXYQBZpump",
+        "coin": 0,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "8JnYaRKq37R3fgP8jNPecPG7Tc2YZ8MFignknzC8jmF1",
+        "coin": 515,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "B62M9xHfR3A3pKki6s9oKS6ruqsYWY36QCWz225Rpump",
+        "coin": 4,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Ha9kKMrHnkgx28iGx9z5LQPL37DYbWCucFfyA3mQpump",
+        "coin": 261,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -0.18522877677671357
+      },
+      {
+        "mint": "DM8FagHyJ1ouaAjLdANy32eZvkpDVXbBQbcNS1Zwpump",
+        "coin": 267,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -8.133460185664754
+      },
+      {
+        "mint": "2AaMD4p6HbAFakz2XobVRQs996bNAo77WzVs8WGtpump",
+        "coin": 13,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BTKYQ17VuuJyNuru1CyyJJnumrJXErcE1HagkfHS6FLe",
+        "coin": 269,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DvwrUNaytwmLW87Mz3CQnSQH84NC9eXrmyqzEa1Ypump",
+        "coin": 270,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -0.34749946359238226
+      },
+      {
+        "mint": "9pHqfcmQrGYF5zDwGqSWdbTgviZJtshM9Q93bf6wpump",
+        "coin": 25,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DgceAWAeSC57nWNaZpeDBZVQNtjUctQaF9LUzWPLwySe",
+        "coin": 282,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6geueUmdu9KcvprZm1DTsrvywZUB4B59NfLXc9nEpump",
+        "coin": 285,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "89uLdwmpjDeW6jToTHnt1dBpgJ3y6hqAVJKPmDLMpump",
+        "coin": 33,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FAmb16ftGtvUwbjQqrjFZAGqqY2ezJcByaPgN992pump",
+        "coin": 34,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5dc7xmKWk2dS3xRXiXq6f8t9pRG6R29e1ZXdfqNGpump",
+        "coin": 39,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DnQu6xQd9zzW5dWpKppjNTRcTYFS6JDpK5xLXEZypump",
+        "coin": 42,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FWB6zoW7jksVAX43yFy8MRELYawipwuUJXhcoiwPpump",
+        "coin": 43,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "59iQSbZvRcGb67FLVRPDWekRTELjq7ykC98UJbPipump",
+        "coin": 44,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "G689CLsniWUFEJ1Awuj992VsKbQtsmgXJPWYzbZhpump",
+        "coin": 301,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9Y3sLJaRLHZ92LQr8XPc8RbvbYzUG3qantojeNMQpump",
+        "coin": 47,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Duz5NLo5cyLPFrPiocsu7Cq4ovbUg8yBhbGxvBPWpump",
+        "coin": 303,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HEXbYKbwpoGfTzzmS1SKFpr697aDhafHCid9WUqM28Qt",
+        "coin": 304,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Bcak2T9sg7zGQf3UwXsKAWq2Cy2RWxkzxh3ZPXpqMxAp",
+        "coin": 305,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7ByQ66qm1M37uLc7nMh7yKEn9zdKMfvqLseerNMGyLum",
+        "coin": 307,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "EaFvnsYmM3SPptwasdD6dbqLw1ne1eSi6AKYWfJnpump",
+        "coin": 57,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2Zp3puJe5JWFEJ6NviPqLbroszfXgavgfNPLc21cpump",
+        "coin": 314,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "uLciFduYZDfo3fRfQAZFAxFBvGYytCRBt9Mr6QKpump",
+        "coin": 316,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -1.7356829279100983
+      },
+      {
+        "mint": "CwcWwyFqTKkKibtimjJo1dh3w4Mh69GGHW2bocwXpump",
+        "coin": 318,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "GFj5wzZVPQMshbScGwJfCVyQmabb1iuHA4vYd5tVpump",
+        "coin": 319,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Gq5J16kc2fM3SCzEtDJh5wUKgQYTWVXXfr5pb8iApump",
+        "coin": 67,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FoH1L4hLoz16g1cfG79r4NcTAqP77y8jVoqAQa9gpump",
+        "coin": 70,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "EmnT4tD61DAvnEXB1Xz3yaRBayortBKkp3gujJWWpump",
+        "coin": 327,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7imdEMX5DgZoLPBBeoaaCu7y9ZEWf1mVjv3pi8L9pump",
+        "coin": 329,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7fnP3TUgVLDWKHnCd5A9XLvm9K1eNGGpZjhMKCA3pump",
+        "coin": 330,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "AiSiwKxkbNg4TGMHq8GEvwf8mpma1a3Ee7m3TB4rpump",
+        "coin": 76,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9NFd45CWmMKodjLLUeuFkoKFH1WGgMFvd5kfeKrsueoX",
+        "coin": 332,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "MnzMuhZnP7BFE1KNwxNLsE3xYa5ivoR3ZZcTK2Epump",
+        "coin": 333,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6qmUJL1frbuvpeVBRASi7Eje8bwmv21nkpFaPnApump",
+        "coin": 79,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "E6hXPe3otrxY62bDzXsAAGRU6n8qQJbnobbHfcjopump",
+        "coin": 336,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "29N58ooMPTxKRMoDBSmdrWNwBgrFUUyJBfXMgm2Xpump",
+        "coin": 341,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "4GdxtfKUD1PwMXTr6GkWgkoCwgmpDzNQgHTVtFNFpump",
+        "coin": 93,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "VvdvdAKM2D5GQp3GGkqTgfcfT2gugPPMvFGNiH6pump",
+        "coin": 94,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5yE2dKiUb6DScxdQE25fF7GKei42T9ZfBXfy7H47Mcrz",
+        "coin": 351,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 30.637010135896013
+      },
+      {
+        "mint": "DAQaBKEmKGnKbFubCaLKF7oQrpYs3HYAe5UFJxUnpump",
+        "coin": 96,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9wge4ZjFPRFhWyDN4TfaY6XqBewNrZzzXXCQNS4QwNtR",
+        "coin": 353,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DNafsCXm6r8DDEXgTj4ppq8DPVVXP7s3yz8exSRZpump",
+        "coin": 355,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.17761173507704342
+      },
+      {
+        "mint": "5s2wF7yR5kYTu4HkD337oNo1gU6erfwt1kCQEDWBpump",
+        "coin": 358,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BZH97AfqN5k99AFsyqoExgMWfivepG6hfBGPe2MoWCwQ",
+        "coin": 361,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "AUFk4hnNFTxkJ6DWbYB6ZkL7urYcRFzHdKxeUTpxpump",
+        "coin": 363,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -52.11386156289923
+      },
+      {
+        "mint": "ChxxxU8mxpgBRtAFx7hXz1nKZKA6NyyZ543Lqdtnpump",
+        "coin": 364,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 19.68218465055449
+      },
+      {
+        "mint": "91pXQmY7MdgCsAp2x9T3L9iHgYR2JMkHHC3G3q2Ypump",
+        "coin": 621,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -0.3984046065381941
+      },
+      {
+        "mint": "7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump",
+        "coin": 111,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "93Fd9CW9VSJeJKotfhweYRsevRHVuh5eoksTA5nspump",
+        "coin": 367,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2o5rGXHtMNfWCmnFiCtoUPzxEPtaRmqkQuDjrGrMpump",
+        "coin": 371,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "A4PPAdNA7zePuJLUwMXJFYVLxHQNSM6Q62HM7MimaK3j",
+        "coin": 372,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9uSdfc53nPMEcRa6YniSKncnQ7Mx5yPBiKDLSMqypump",
+        "coin": 373,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7A4hLwmkzLSPB77JkMHerMXZ1re7zHpj18Syd2Ewpump",
+        "coin": 118,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7LTwWHXdk5DUwzPgEx53RqKur2ZyTHNZkZX1Ud86PmJo",
+        "coin": 378,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "3yF1D2iXWtAXu1nPCFJzpwGm2evT9B33XYhr7CyUpump",
+        "coin": 124,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "tbhtBAwZ4B7H6J3tjUCNq7rtUdq8LP36Wq38N2Upump",
+        "coin": 126,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FoFWaJ4ktA6vGyap3jNAwrhtq9U8dxMio5KQcQUopump",
+        "coin": 128,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FgKCVNnWmCWHCd97UhxuhBa21LqLnCWpqwoFR3yFpump",
+        "coin": 132,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BPMgEry5uJY8EEFeWsrBBSRDCUNj5S1sZsmkYyNopump",
+        "coin": 388,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "J3hY4jfMkZ2t9vdKsv5aLGpJs5uP7U69r7yfRiAUpump",
+        "coin": 134,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7tCtFEwUudAXVLZZueeT5GsyP8nivnczaPXbAAmEpump",
+        "coin": 135,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HoeMbt5H1rwg53sgST8Cio6LDRxsXz8qfUNj9ewCpump",
+        "coin": 389,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 4.027463010268995
+      },
+      {
+        "mint": "yseT3AYUYTfa9peLmDXuFSM4HiEmHr6d3T1vadupump",
+        "coin": 390,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -1.0117905212677303
+      },
+      {
+        "mint": "CXBSSbR5p8B9QVfmPwiQrbTu8hbHiEWpUMTJo5uTpump",
+        "coin": 391,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6QzDWAmH63qDW6Lrap5BYMpjZuwgC7KkYMxCb3Japump",
+        "coin": 394,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "dqepPmoDP38posYPpQUBV3i2DjR2oK8DPzwMqdKpump",
+        "coin": 140,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "EUvm69qeA7rpD8xV5tMkE642ESN9sMEdcw7cC5rZpump",
+        "coin": 143,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "CCjiutCcTiTZZz8Vd2nuua7HzDfire3rxY17rVrgpump",
+        "coin": 399,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FwGnDEBMcMorvYirbvzNbtz8j7Nrr4oqqef7SaU5pump",
+        "coin": 402,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.2163546194485777
+      },
+      {
+        "mint": "EiGVt6EDf6ac3jWUu2fwgTECtQgD8HbwzAxYbiYrpump",
+        "coin": 149,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "4gNhFNSt5hvvvKBp3kMrbXMbVkaXv27DND8raBM3sTh8",
+        "coin": 417,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9QEmNWNNhwSmttpgNc41XovYuLSbHS3Wbct4KWf4TnB4",
+        "coin": 418,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2XzmZkFZ5FyW63jovVZQ24XVzYGiS1REDCedtdxBpump",
+        "coin": 164,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "4airkbiS2i59RyUvfXi7nad8Wp4E74K1jRySL2uhpump",
+        "coin": 421,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -21.28789811985272
+      },
+      {
+        "mint": "DEADcNDwRmQR8uD4RhTy9bshXckaHF8vFus24SfcNNJ4",
+        "coin": 423,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "8ptYxNrBXTv7qgCVgCYTHpmHH2HA6Ecmk26sUnBppump",
+        "coin": 424,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2S1vJeJ8eYQYemZW3MSggfcQtuxwoBfy8osVutfypump",
+        "coin": 426,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "G5iBM4NigKB2P9SxdVoecu2qgKWzSCYYWE77Umuvpump",
+        "coin": 171,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9EmtjLFXwWSz828eyLunxmoWZNdoEjpw1nbxsEwGpump",
+        "coin": 430,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Cp6kqQjkXZ8xg1XGHz336Wh7angJHFVLqPmyndbyAqt",
+        "coin": 436,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -2.9193607287290257
+      },
+      {
+        "mint": "2x4mf4Gq8Mz8ef6o8Ad3ZwvUi1WBUN8sT9jWsC21pump",
+        "coin": 441,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "129MH8FyEdg323Qa1pj6M6H9nUDk99tUjVm3iksupump",
+        "coin": 442,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2pcB7SN7RmSfspDiq733r3eMfuzjDkptUhoJiLgL98d2",
+        "coin": 443,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.10606216023960613
+      },
+      {
+        "mint": "H8mr5E1STh7BQHz1njvNHzBxuAALECSB57rfkCjZpump",
+        "coin": 446,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.15884630930229626
+      },
+      {
+        "mint": "6AhL6MRWvVMiTpKvevXFxVmGuw26tDnqTqVGJVWPpump",
+        "coin": 197,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7iwz2ZNJKV57FrBNCHL1wML6i7Fid3w6758NU5qDpump",
+        "coin": 456,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -4.062963950733057
+      },
+      {
+        "mint": "5uBPqoqvT7diMjitbTXYN1Pyg9jBQjUSeB9Bas39pump",
+        "coin": 201,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "j6KCFLHCn1JsYp1GLcusvmir2MjsTimXzWjmKDwpump",
+        "coin": 202,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DTR3LGzFop947jkxdnJdkMHFC32oUraLdKzfohvRpump",
+        "coin": 462,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5bYShkj5HpYn3WYYTeFtYAbgDy9PfW68mdhdLebCpump",
+        "coin": 463,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7YL2UARRR5dogix8sXZ3yduLi7kjqX7y32NUA5XKpump",
+        "coin": 212,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "3ig2BjrmfVttEzC1FTFJWyZ7RE4xA2Bp154sjzKY5AFy",
+        "coin": 216,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "orboKUDQjqpxBk3YdF5cWh2PW8HPS7Zvm8knNn3X3fV",
+        "coin": 479,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "AM1VmeJghuQLMV1TEgCrkJ2npwD3pDwWRu6CeNeNpump",
+        "coin": 481,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "45aaxTFhrHWqwXo15GW49VzDhzw3hdgZRdeEgpVKNkcP",
+        "coin": 229,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "J1opdmpfWESLMe4DpkTtjBES2LWTw9d97HYYVaFXpump",
+        "coin": 231,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DJdQ7HcxAFkTtmKtDp2zfqWcfD11sHjFPGk8asYgpump",
+        "coin": 233,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "JD5eC8WycYe4mkS6h145DfmDLPsKuoRYpbB3BNNEpump",
+        "coin": 237,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "3U7KgtbufwRRWcLvF4snXEB8LaAATbAUaEDRpiHNpump",
+        "coin": 240,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Fnt266ntoEEHYpNVczYfwfwhze4xSKUvDScQ8tSuS9w7",
+        "coin": 497,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HGUCaFdXKn74BabmobRT16aWz27oGy68578TQ5Ppump",
+        "coin": 246,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "H7nXnPjXZyi6CJ5Uaj8F6159rB717ppmMSWLuG3dpump",
+        "coin": 247,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5WRzWBPKEstteDR7beaddtdJRThWVF9oCJyT7QN7pump",
+        "coin": 252,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "D5HtFyYDZtFbK8SztnKDUdbhVVRhcmWBmYnsh6Jpump",
+        "coin": 255,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      }
+    ],
+    "primary_coin_global_max_concurrent": 100
+  },
+  {
+    "window_hours": [
+      70.5,
+      73
+    ],
+    "peak_hours": 71.51638888888888,
+    "trough_hours": 72.09666666666666,
+    "peak_aum_usd": 872.760227260734,
+    "trough_aum_usd": 483.3555244471171,
+    "drop_usd": -389.40470281361695,
+    "attribution": [
+      {
+        "mint": "7k1Ly5r4BfD3NdeCknfF36jd5gCwB8secstUEj2cpump",
+        "coin": 555,
+        "change_usd": -384.48247163806354,
+        "open_lots_at_peak": 76,
+        "max_concurrent_lots": 76,
+        "lots_closed_in_drop": 197,
+        "realized_net_usd_on_those_closes": -280.5211872407991,
+        "price_change_pct": -97.46369308614307
+      },
+      {
+        "mint": "z4zgxE438zKLhPAWVMiDTf2nR7f93P47g7xT5Y2pump",
+        "coin": 893,
+        "change_usd": -6.864297563913405,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 46,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": null
+      },
+      {
+        "mint": "Tx5mrzawaanf2yb9FFCJsUHjbrAnpZ1zUxMnnWcpump",
+        "coin": 738,
+        "change_usd": -0.0010507,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": null
+      },
+      {
+        "mint": "92RcnPoLsUWtibq4DX8RCHvpLqUVv8C9vdBXYQBZpump",
+        "coin": 0,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Aax33ynURrAKhKVrYPCFMKXUXsqZ8HL4X4oYyipxpump",
+        "coin": 513,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -0.012877238038311312
+      },
+      {
+        "mint": "8JnYaRKq37R3fgP8jNPecPG7Tc2YZ8MFignknzC8jmF1",
+        "coin": 515,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "B62M9xHfR3A3pKki6s9oKS6ruqsYWY36QCWz225Rpump",
+        "coin": 4,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "45nomHymamCEhzJZ4bfDewPBw9n2K3gw6WKayGoupump",
+        "coin": 523,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2AaMD4p6HbAFakz2XobVRQs996bNAo77WzVs8WGtpump",
+        "coin": 13,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7oLcB2TtqQDHo6fjUqehTij3WvDBPykmeza1QiaRpump",
+        "coin": 528,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "AdTX5d2whyprkhv7n1NejZNxjy93CT676tEJtocfStBq",
+        "coin": 531,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -4.681538158261878
+      },
+      {
+        "mint": "9pHqfcmQrGYF5zDwGqSWdbTgviZJtshM9Q93bf6wpump",
+        "coin": 25,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5zbgfecS4RX2YmQkSLo3f8uBrDP1gaikbMDvCCAdpump",
+        "coin": 538,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "CyJdFagKW4xPMy6EPKRNy2GcJkebpBKJfu3YCyubpump",
+        "coin": 542,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "89uLdwmpjDeW6jToTHnt1dBpgJ3y6hqAVJKPmDLMpump",
+        "coin": 33,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FAmb16ftGtvUwbjQqrjFZAGqqY2ezJcByaPgN992pump",
+        "coin": 34,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7gKjGy23qTEKq7bpdHwUsbK7YQVdgmo5xg9xe9d7pump",
+        "coin": 546,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -0.21968982522055924
+      },
+      {
+        "mint": "5dc7xmKWk2dS3xRXiXq6f8t9pRG6R29e1ZXdfqNGpump",
+        "coin": 39,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DnQu6xQd9zzW5dWpKppjNTRcTYFS6JDpK5xLXEZypump",
+        "coin": 42,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FWB6zoW7jksVAX43yFy8MRELYawipwuUJXhcoiwPpump",
+        "coin": 43,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "59iQSbZvRcGb67FLVRPDWekRTELjq7ykC98UJbPipump",
+        "coin": 44,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6qeFVPGziLogfqfYQt4aVtQUkVq7yfyKgceYBUsgjAhb",
+        "coin": 556,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9Y3sLJaRLHZ92LQr8XPc8RbvbYzUG3qantojeNMQpump",
+        "coin": 47,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "8VjJxGeVceajukFCvkBD2w3Nxwdcbnahqx4FzTqKpump",
+        "coin": 567,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "EaFvnsYmM3SPptwasdD6dbqLw1ne1eSi6AKYWfJnpump",
+        "coin": 57,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Gq5J16kc2fM3SCzEtDJh5wUKgQYTWVXXfr5pb8iApump",
+        "coin": 67,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FoH1L4hLoz16g1cfG79r4NcTAqP77y8jVoqAQa9gpump",
+        "coin": 70,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "AiSiwKxkbNg4TGMHq8GEvwf8mpma1a3Ee7m3TB4rpump",
+        "coin": 76,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6qmUJL1frbuvpeVBRASi7Eje8bwmv21nkpFaPnApump",
+        "coin": 79,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DYPh6sMxWfc7pLhBzmRe9jKSFuc5q3YTsuavKyuKpump",
+        "coin": 597,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "44XweXSCVwtMQ2twmXWQdRPwS1QrPGV2aj76YPLNpump",
+        "coin": 602,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 25.385623741727592
+      },
+      {
+        "mint": "4GdxtfKUD1PwMXTr6GkWgkoCwgmpDzNQgHTVtFNFpump",
+        "coin": 93,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "VvdvdAKM2D5GQp3GGkqTgfcfT2gugPPMvFGNiH6pump",
+        "coin": 94,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "99CF6kHaCGsRMRBgG6a6FyqPeHVw4ZRwzT8UXmqPpump",
+        "coin": 605,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DAQaBKEmKGnKbFubCaLKF7oQrpYs3HYAe5UFJxUnpump",
+        "coin": 96,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9WXFTNCAqNAHV916RwHJcacxMCJJq4Bqb35wScgypump",
+        "coin": 614,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "91pXQmY7MdgCsAp2x9T3L9iHgYR2JMkHHC3G3q2Ypump",
+        "coin": 621,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Dux2B6v6TUjXdzGr6LbtPtpiFVLDQjsmVsXyFuBrpump",
+        "coin": 622,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7fSbFGMXDeF5n6yL2AReiQiedaeZJgs9u4B3eA9Xpump",
+        "coin": 111,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7A4hLwmkzLSPB77JkMHerMXZ1re7zHpj18Syd2Ewpump",
+        "coin": 118,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "58Df3wcofkywg56qJKQynAp32egrTG9tWXBAkjaspump",
+        "coin": 630,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -0.2226988058928181
+      },
+      {
+        "mint": "3yF1D2iXWtAXu1nPCFJzpwGm2evT9B33XYhr7CyUpump",
+        "coin": 124,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "J6XnsXMn8yutnQebmfQuXa3HQSdaFmv9faBk36nepump",
+        "coin": 637,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "tbhtBAwZ4B7H6J3tjUCNq7rtUdq8LP36Wq38N2Upump",
+        "coin": 126,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "CUNjUnFYjE3s92CHwV3Gy8eZtx8fQoayAey7os9zrCws",
+        "coin": 638,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FoFWaJ4ktA6vGyap3jNAwrhtq9U8dxMio5KQcQUopump",
+        "coin": 128,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FgKCVNnWmCWHCd97UhxuhBa21LqLnCWpqwoFR3yFpump",
+        "coin": 132,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "4sMRR7mS6G1nYGzpY5wnpjZbeKgbn6pJZJDiGa5apump",
+        "coin": 645,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "J3hY4jfMkZ2t9vdKsv5aLGpJs5uP7U69r7yfRiAUpump",
+        "coin": 134,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7tCtFEwUudAXVLZZueeT5GsyP8nivnczaPXbAAmEpump",
+        "coin": 135,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "dqepPmoDP38posYPpQUBV3i2DjR2oK8DPzwMqdKpump",
+        "coin": 140,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Cj3upTXz6cYCP1TLbyF5AseKX4hqaWK7eiRqR7uu6npU",
+        "coin": 654,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -3.991728628485136
+      },
+      {
+        "mint": "EUvm69qeA7rpD8xV5tMkE642ESN9sMEdcw7cC5rZpump",
+        "coin": 143,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "H4af86zaxE2AwhepbMVzhrzYMuvGJUc4HwXSpqWipump",
+        "coin": 655,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -48.767041586954385
+      },
+      {
+        "mint": "6kZabJFwDELM4gKWGtrGBnJ6839pycDrjyqAy9FLpump",
+        "coin": 657,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "EiGVt6EDf6ac3jWUu2fwgTECtQgD8HbwzAxYbiYrpump",
+        "coin": 149,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Cfyg1eyeZMCC6JGNcy9V6o64VzrCFA6Krgdpe9d5pump",
+        "coin": 662,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6k7spLjH2geojntNqHonDUFa3upLXnndux8Ma29Rpump",
+        "coin": 663,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BUAGMjm31f3g8FthjhPQPmi1BjNtxZCDmQBLFy8epump",
+        "coin": 664,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6mPo12ay9H7Fgr34y1NXoNEGzmKLVdA8QZ3VFThHpump",
+        "coin": 666,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -96.87172054584056
+      },
+      {
+        "mint": "9Qd95G3TKB61py4TURSTBka6GntAj2xzvbGp3kLTpump",
+        "coin": 668,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "EJ3u4cqtCAyNZbCsWkKkZzCtH8LAYB7BzZYFZpVPpump",
+        "coin": 670,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -0.6287748348662636
+      },
+      {
+        "mint": "HhKGQ3YWFCr6kQNFLKYoWzu9A2EBdRbd6ASb48T9pump",
+        "coin": 674,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HAeg8vC5EWuqGWB1q8z5VpbG9yL2ujtCnzEu6BupHatv",
+        "coin": 675,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -1.9057162209799139
+      },
+      {
+        "mint": "2XzmZkFZ5FyW63jovVZQ24XVzYGiS1REDCedtdxBpump",
+        "coin": 164,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2GxKXFjjvYMD8Zm9iGqk31rBUomrM3azD74xZAKHpump",
+        "coin": 677,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FKrzCavGnZWTbtbnTSD6NBBFLVwPLMcXYioDgBmApump",
+        "coin": 679,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6eps58xqFZEvMa2tRD356MFyPcMAsVY8raTXtZcpump",
+        "coin": 682,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "G5iBM4NigKB2P9SxdVoecu2qgKWzSCYYWE77Umuvpump",
+        "coin": 171,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9cmnfxDsgZ8vC88WQ1uM9gve6QToURsBRrSTm7dkpump",
+        "coin": 690,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "xdzisMygWZew8BYTnRAg995BWJogpSp5cMrXMHFpump",
+        "coin": 707,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6AhL6MRWvVMiTpKvevXFxVmGuw26tDnqTqVGJVWPpump",
+        "coin": 197,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "G9Z5hvLiTvSrtCXUW2yNnC5AZhwGJbBKV7wdZFCrNGZW",
+        "coin": 709,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5uBPqoqvT7diMjitbTXYN1Pyg9jBQjUSeB9Bas39pump",
+        "coin": 201,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "j6KCFLHCn1JsYp1GLcusvmir2MjsTimXzWjmKDwpump",
+        "coin": 202,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "GtePBv6gYDkSESERWUnAVg9rfe8shF5rDxLEHkij288p",
+        "coin": 714,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FyM68CzuG7cSJ9Ao2JAZt1uQSVrj9SRyrnVAVnJ7pump",
+        "coin": 715,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": -3.2237992216202827
+      },
+      {
+        "mint": "7YL2UARRR5dogix8sXZ3yduLi7kjqX7y32NUA5XKpump",
+        "coin": 212,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2wA2beVvKC83cCS2s1Zq1a2XuA5S4SPqhiQLfkVspump",
+        "coin": 727,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 2.3811636575114425
+      },
+      {
+        "mint": "3ig2BjrmfVttEzC1FTFJWyZ7RE4xA2Bp154sjzKY5AFy",
+        "coin": 216,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "GcbU3dVqdJjKcnzbhfBpaKy48ibXPfGwDnWh132Dpump",
+        "coin": 737,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "45aaxTFhrHWqwXo15GW49VzDhzw3hdgZRdeEgpVKNkcP",
+        "coin": 229,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "J1opdmpfWESLMe4DpkTtjBES2LWTw9d97HYYVaFXpump",
+        "coin": 231,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DJdQ7HcxAFkTtmKtDp2zfqWcfD11sHjFPGk8asYgpump",
+        "coin": 233,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "8HRzVXKa6XW9VLeUhnokFSMjGvvoeZSDxiCYWAKFpump",
+        "coin": 745,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "JD5eC8WycYe4mkS6h145DfmDLPsKuoRYpbB3BNNEpump",
+        "coin": 237,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "3U7KgtbufwRRWcLvF4snXEB8LaAATbAUaEDRpiHNpump",
+        "coin": 240,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HGUCaFdXKn74BabmobRT16aWz27oGy68578TQ5Ppump",
+        "coin": 246,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "H7nXnPjXZyi6CJ5Uaj8F6159rB717ppmMSWLuG3dpump",
+        "coin": 247,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5WRzWBPKEstteDR7beaddtdJRThWVF9oCJyT7QN7pump",
+        "coin": 252,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "D5HtFyYDZtFbK8SztnKDUdbhVVRhcmWBmYnsh6Jpump",
+        "coin": 255,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Ha9kKMrHnkgx28iGx9z5LQPL37DYbWCucFfyA3mQpump",
+        "coin": 261,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DM8FagHyJ1ouaAjLdANy32eZvkpDVXbBQbcNS1Zwpump",
+        "coin": 267,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BTKYQ17VuuJyNuru1CyyJJnumrJXErcE1HagkfHS6FLe",
+        "coin": 269,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DvwrUNaytwmLW87Mz3CQnSQH84NC9eXrmyqzEa1Ypump",
+        "coin": 270,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DgceAWAeSC57nWNaZpeDBZVQNtjUctQaF9LUzWPLwySe",
+        "coin": 282,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6geueUmdu9KcvprZm1DTsrvywZUB4B59NfLXc9nEpump",
+        "coin": 285,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "G689CLsniWUFEJ1Awuj992VsKbQtsmgXJPWYzbZhpump",
+        "coin": 301,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Duz5NLo5cyLPFrPiocsu7Cq4ovbUg8yBhbGxvBPWpump",
+        "coin": 303,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HEXbYKbwpoGfTzzmS1SKFpr697aDhafHCid9WUqM28Qt",
+        "coin": 304,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Bcak2T9sg7zGQf3UwXsKAWq2Cy2RWxkzxh3ZPXpqMxAp",
+        "coin": 305,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7ByQ66qm1M37uLc7nMh7yKEn9zdKMfvqLseerNMGyLum",
+        "coin": 307,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2Zp3puJe5JWFEJ6NviPqLbroszfXgavgfNPLc21cpump",
+        "coin": 314,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "uLciFduYZDfo3fRfQAZFAxFBvGYytCRBt9Mr6QKpump",
+        "coin": 316,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "CwcWwyFqTKkKibtimjJo1dh3w4Mh69GGHW2bocwXpump",
+        "coin": 318,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "GFj5wzZVPQMshbScGwJfCVyQmabb1iuHA4vYd5tVpump",
+        "coin": 319,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "EmnT4tD61DAvnEXB1Xz3yaRBayortBKkp3gujJWWpump",
+        "coin": 327,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7imdEMX5DgZoLPBBeoaaCu7y9ZEWf1mVjv3pi8L9pump",
+        "coin": 329,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7fnP3TUgVLDWKHnCd5A9XLvm9K1eNGGpZjhMKCA3pump",
+        "coin": 330,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9NFd45CWmMKodjLLUeuFkoKFH1WGgMFvd5kfeKrsueoX",
+        "coin": 332,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "MnzMuhZnP7BFE1KNwxNLsE3xYa5ivoR3ZZcTK2Epump",
+        "coin": 333,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "E6hXPe3otrxY62bDzXsAAGRU6n8qQJbnobbHfcjopump",
+        "coin": 336,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "29N58ooMPTxKRMoDBSmdrWNwBgrFUUyJBfXMgm2Xpump",
+        "coin": 341,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BxXVnNpy6J64UjTyGsaHxvfTqvDC7tqxAQZbKbEepump",
+        "coin": 346,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5yE2dKiUb6DScxdQE25fF7GKei42T9ZfBXfy7H47Mcrz",
+        "coin": 351,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9wge4ZjFPRFhWyDN4TfaY6XqBewNrZzzXXCQNS4QwNtR",
+        "coin": 353,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DNafsCXm6r8DDEXgTj4ppq8DPVVXP7s3yz8exSRZpump",
+        "coin": 355,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5s2wF7yR5kYTu4HkD337oNo1gU6erfwt1kCQEDWBpump",
+        "coin": 358,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BZH97AfqN5k99AFsyqoExgMWfivepG6hfBGPe2MoWCwQ",
+        "coin": 361,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "AUFk4hnNFTxkJ6DWbYB6ZkL7urYcRFzHdKxeUTpxpump",
+        "coin": 363,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "ChxxxU8mxpgBRtAFx7hXz1nKZKA6NyyZ543Lqdtnpump",
+        "coin": 364,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "93Fd9CW9VSJeJKotfhweYRsevRHVuh5eoksTA5nspump",
+        "coin": 367,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2o5rGXHtMNfWCmnFiCtoUPzxEPtaRmqkQuDjrGrMpump",
+        "coin": 371,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "A4PPAdNA7zePuJLUwMXJFYVLxHQNSM6Q62HM7MimaK3j",
+        "coin": 372,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9uSdfc53nPMEcRa6YniSKncnQ7Mx5yPBiKDLSMqypump",
+        "coin": 373,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7LTwWHXdk5DUwzPgEx53RqKur2ZyTHNZkZX1Ud86PmJo",
+        "coin": 378,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "BPMgEry5uJY8EEFeWsrBBSRDCUNj5S1sZsmkYyNopump",
+        "coin": 388,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HoeMbt5H1rwg53sgST8Cio6LDRxsXz8qfUNj9ewCpump",
+        "coin": 389,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "yseT3AYUYTfa9peLmDXuFSM4HiEmHr6d3T1vadupump",
+        "coin": 390,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "CXBSSbR5p8B9QVfmPwiQrbTu8hbHiEWpUMTJo5uTpump",
+        "coin": 391,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "6QzDWAmH63qDW6Lrap5BYMpjZuwgC7KkYMxCb3Japump",
+        "coin": 394,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "CCjiutCcTiTZZz8Vd2nuua7HzDfire3rxY17rVrgpump",
+        "coin": 399,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "FwGnDEBMcMorvYirbvzNbtz8j7Nrr4oqqef7SaU5pump",
+        "coin": 402,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "4gNhFNSt5hvvvKBp3kMrbXMbVkaXv27DND8raBM3sTh8",
+        "coin": 417,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9QEmNWNNhwSmttpgNc41XovYuLSbHS3Wbct4KWf4TnB4",
+        "coin": 418,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "4airkbiS2i59RyUvfXi7nad8Wp4E74K1jRySL2uhpump",
+        "coin": 421,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DEADcNDwRmQR8uD4RhTy9bshXckaHF8vFus24SfcNNJ4",
+        "coin": 423,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "8ptYxNrBXTv7qgCVgCYTHpmHH2HA6Ecmk26sUnBppump",
+        "coin": 424,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2S1vJeJ8eYQYemZW3MSggfcQtuxwoBfy8osVutfypump",
+        "coin": 426,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "9EmtjLFXwWSz828eyLunxmoWZNdoEjpw1nbxsEwGpump",
+        "coin": 430,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Cp6kqQjkXZ8xg1XGHz336Wh7angJHFVLqPmyndbyAqt",
+        "coin": 436,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2x4mf4Gq8Mz8ef6o8Ad3ZwvUi1WBUN8sT9jWsC21pump",
+        "coin": 441,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "129MH8FyEdg323Qa1pj6M6H9nUDk99tUjVm3iksupump",
+        "coin": 442,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "2pcB7SN7RmSfspDiq733r3eMfuzjDkptUhoJiLgL98d2",
+        "coin": 443,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "H8mr5E1STh7BQHz1njvNHzBxuAALECSB57rfkCjZpump",
+        "coin": 446,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "7iwz2ZNJKV57FrBNCHL1wML6i7Fid3w6758NU5qDpump",
+        "coin": 456,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "DTR3LGzFop947jkxdnJdkMHFC32oUraLdKzfohvRpump",
+        "coin": 462,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "5bYShkj5HpYn3WYYTeFtYAbgDy9PfW68mdhdLebCpump",
+        "coin": 463,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "orboKUDQjqpxBk3YdF5cWh2PW8HPS7Zvm8knNn3X3fV",
+        "coin": 479,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "AM1VmeJghuQLMV1TEgCrkJ2npwD3pDwWRu6CeNeNpump",
+        "coin": 481,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "Fnt266ntoEEHYpNVczYfwfwhze4xSKUvDScQ8tSuS9w7",
+        "coin": 497,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "HJS2Asu3YzxUdmWDFWUQxSRP5Qbhp1iN35L8Cy7gA5wt",
+        "coin": 505,
+        "change_usd": 0.0,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 0,
+        "lots_closed_in_drop": 0,
+        "realized_net_usd_on_those_closes": 0,
+        "price_change_pct": 0.0
+      },
+      {
+        "mint": "A2bV1QL2c4BrQzpodrXeGr3n3N97bh2wAPAsPxhQpump",
+        "coin": 834,
+        "change_usd": 1.94311708836,
+        "open_lots_at_peak": 0,
+        "max_concurrent_lots": 1,
+        "lots_closed_in_drop": 1,
+        "realized_net_usd_on_those_closes": 1.853978187,
+        "price_change_pct": null
+      }
+    ],
+    "primary_coin_global_max_concurrent": 76
+  }
+]

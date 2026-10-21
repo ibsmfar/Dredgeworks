@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-09T23:23:01.128402+00:00",
+  "stage": "stalled_io_stop_requested",
+  "completed": 0,
+  "total": 6500,
+  "records": 0,
+  "bytes": 0,
+  "elapsed_seconds": 0.00021829199977219105,
+  "current": {
+    "number": 1,
+    "split": "train",
+    "ordinal": 1,
+    "mint": "Dz9hybVMKGzfeLxoRATWsGETUVi7Vh4dZ8MXuzHJpump",
+    "day": "2026-08-10"
+  },
+  "stop_requested": true
+}

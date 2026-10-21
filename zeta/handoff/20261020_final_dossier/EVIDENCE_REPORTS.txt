@@ -1,0 +1,773 @@
+VERBATIM HISTORICAL REPORTS — dates/status inside each report are historical.
+Later supersession rules are in DOSSIER.txt.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/cap_ablation_20261014_v1/REPORT.txt
+================================================================================
+Training-moment cap ablation — October 14, 2026
+
+Finding: No meaningful improvement from removing the cap in this controlled local experiment. This is evidence against the cap being the main predictive bottleneck in this subset, not proof it never matters or a profitability result.
+
+Design
+Same 745 original training coins and 448 later development coins. Training sources were fuller local feature caches with single-swap transactions, successful feature parity, identifiable reserve reconstruction and complete selected horizons. Both arms used the same reconstructed corrected labels, original 24 features, 550 boosting rounds, seed 7, equal total coin weights and the same feature bins. Total training weight was held constant across arms to control regularization scaling. Both kept identical quiet examples. Selection thresholds targeted 1% equal-coin active call mass, before evaluation.
+
+Capped arm: 764,292 training rows including quiet examples.
+All-moments arm: 2,838,706 rows including the identical quiet examples.
+344 of the 745 coins had more than 1,000 eligible active examples and therefore changed between arms.
+
+Evaluation: 1,000 exposed Genesis coins, 3,967,655 active decisions. Evaluation targets are saved verified full-tape corrected labels, not reconstructed labels. Equal-coin metrics:
+                           capped          all moments
+Average precision          0.53357893      0.53353336
+ROC AUC                    0.68432045      0.68395379
+Probability log loss       0.58983624      0.58905797
+Positive-label precision   83.8858%        83.6110%
+Positive-label recall      2.5261%         2.5855%
+Weighted call rate         1.0325%         1.0602%
+Raw called origins         1192            1178
+
+All-minus-capped precision difference: -0.2748 percentage points.
+Paired whole-coin bootstrap 95% interval: -2.0668 to +1.7963 percentage points. Log-loss improvement also had an interval spanning zero. These intervals condition on one fitted seed and this exposed four-day corpus; they do not quantify training-seed or new-market uncertainty.
+
+Interpretation
+Using 3.71 times as many total training rows did not materially improve ranking or selected-label precision. Closely spaced training moments can carry redundant information, but that explanation was not directly established by this experiment. This comparison does not justify claiming the cap was optimal, nor does it test the full original training cohort.
+
+The roughly 84% figure means hitting the corrected price barrier, not profitable executed trades. The target omits fees, own impact, order delay and cash/capacity. No execution replay was run. Results do not establish profitability or justify deployment.
+
+Reproducibility
+run.py, PROTOCOL.json, COHORT.json, EXCLUSIONS.json, DATA_READY.json, POLICIES_FROZEN.json, two fitted model files, development/evaluation predictions, RESULTS.json, and VERIFICATION.json are preserved here. Verification checked identical evaluation labels and origins, equal per-coin evaluation weight, model hashes, 550 rounds, 24 features, chronological train/development separation, and independent precision/recall arithmetic. Original models, execution engine and external drive were untouched.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt
+================================================================================
+Corrected Capped: full Genesis causal execution replay — 2026-10-14
+
+Model SHA256 9ed92d17b92120a6638b108bbfdffb7eb384c136c86e110bf2e95af8ec6d073f.
+Frozen screened-development maximum-F1 cutoff: 0.22325062080171218. No cutoff tuning on this replay.
+
+All 1000 Genesis coins; $100 starting bankroll; $1 tickets; maximum 100 positions. +20%/-10% gross marginal pool-price barriers relative to post-own-entry-swap price, timeout 300 seconds after fill. Historical AMM fees and 10,000-lamport per-attempt network fee. Arrival delays 0.8641496000s buy / 0.9009818556s sell. $1000 physical liquidity floor, 1% impact and buy slippage limits, winner-only additions, one pending order per coin.
+
+Net simulated PnL: $-99.02 (-99.02% of initial $100). Ending cash $0.98.
+Filled and closed trades: 2643; win rate 34.32%; winning 907, nonwinning 1736.
+Failed buys: 1159; failed sells: 0; unresolved inventory: 0.
+Network fees including failed buys: $6.77; failed-buy network fees $1.22. Pool fees are already embedded in fills, not included in this network-fee figure.
+Signals: 2,464,879; cash-related skips: 2,293,576. Ending cash cannot fund another full $1 entry plus fees.
+
+Recording window: 2026-08-30 04:18:28 to 2026-09-03 15:52:13 UTC. This is whole-window portfolio PnL, not daily or annual return. Daily tape FX sizes entries; initial tape FX converts the SOL book into reported USD.
+
+Verification: 15 replay unit tests passed; all 1000 cache and tape digests/order alignments verified; 9986 prediction fixtures reproduced; all recorded-order integer arithmetic and arrival indices checked independently; all source/input hashes rechecked; complete book cash reconciles to recorded PnL.
+
+Limits: offline simulation, not measured live execution. Existing token accounts; zero extra feed delay; fills placed after whole-second historical events. Own impact resets at next historical snapshot; no reactive market/MEV. Historical separate locked fee balances missing, zero assumed for spendable-vault gate. 786 unknown observations skipped; no unresolved execution states in this book. Genesis previously exposed. F1-selected cutoff is not profit-optimized. No external-drive access, network order, model update or live configuration change.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt
+BUNDLE: evidence/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt
+================================================================================
+Scope: fixed recorded trades, not a zero-fee or zero-delay strategy rerun. Reconstructed every completed buy and sell using the recorded integer pools and verified token amounts, spending and proceeds exactly. Component sums match every recorded net return within 1e-12. Returns use acquisition spend as denominator.
+Price movement is measured from the post-own-entry marginal pool price to trigger, then trigger to pre-sale pool price. Sell-delay movement includes all simulated state changes during that interval; cannot separate historical movement from shared-position fills or epoch-reset assumptions with this accounting alone.
+Buy-fee component in components_pp is valued at exit marginal price. cash_buy_fees_pp gives actual buy fee paid divided by spend; entry_basis_and_fee_interaction_pp reconciles this convention plus pre/post-entry marginal-price anchoring. Price-impact terms include integer rounding.
+Entry delay is not charged as additional loss here because the stop anchors after the actual entry; doing so would double count. Its effect on which trades/outcomes exist requires counterfactual replay. No live execution attribution claimed. No failed-buy fees allocated into completed losers.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt
+================================================================================
+Corrected Capped: early paths and stop sensitivity
+
+Fixed: 745-coin model, development precision-floor cutoff 0.3974916866967302, 1000 Genesis coins, $100 bank, $1 tickets, $1000 SOL-side liquidity floor, +20% gross marginal-price target, 300-second timeout, unchanged fees/delays/impact rules. Only the stop threshold changes.
+Baseline trace book exactly reproduced the prior saved book. All four books completed with independent arithmetic, trigger-condition, arrival-index and input hash checks. No live changes or requests.
+
+Stop | closed trades | win rate | mean winner USD | mean loser USD | net per completed trade incl failed-buy fees | total net USD
+-0.05 | 4261 | 29.875616% | 0.194331 | -0.115152 | -0.023240 | -99.026188
+-0.075 | 4484 | 34.768064% | 0.200222 | -0.139728 | -0.022084 | -99.024241
+-0.10 | 4817 | 39.381358% | 0.203885 | -0.165528 | -0.020623 | -99.338892
+-0.15 | 4310 | 45.406032% | 0.204554 | -0.211121 | -0.022976 | -99.025356
+
+All scenarios exhausted usable cash; total PnL is censored near the bankroll limit. Per-trade summaries also cover different admitted trade populations. They do not establish a causal ranking on identical entries.
+Early paths: plot shows mean and middle 50% of gross marginal-price return among positions still open (exit not yet submitted) at each landmark. Values use last known simulator state, not a future interpolation. Exited trades are excluded; denominators shrink from 4413 at 1s to 1310 at 30s. Eventual win/loss grouping is hindsight, not a live signal.
+At 5 seconds mean price returns: eventual winners +4.578%, losers +0.699%; middle 50% ranges overlap. Price-only descriptive AUC 0.684 at 5 seconds is not independently validated.
+Of 1897 baseline eventual winners, 497 (26.20%) crossed -5%, 245 (12.91%) crossed -7.5% before exit submission. This includes winners whose original stop triggered and sale benefited from subsequent movement.
+Among common signal origins in baseline and -5% replay, 281/1213 baseline winners became losers; for -7.5%, 163/1467. These matched groups exclude trades no longer admitted and can have different entry pool states.
+Tighter stops improve payoff ratio but sacrifice win rate; wider -15% improves win rate but increases average loss. None of the tested scenarios produced positive net results. No new stop selected. Genesis is exposed; these are exploratory simulation diagnostics.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_cutoff_development_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/corrected_cutoff_development_20261014_v1/REPORT.txt
+================================================================================
+Corrected models: development cutoff selection and Genesis evaluation
+
+F1 objective: maximize equal-coin weighted F1 over all distinct development scores.
+Development only selection; frozen policy written before reading Genesis predictions.
+No model fitting, engine edits, external-drive access, or network access.
+
+Corrected Capped
+Cutoff: 0.206800160457552
+development: precision 37.8770%; recall 89.5623%; F1 0.532387; weighted call rate 75.7849%; raw calls 990788
+genesis: precision 39.6408%; recall 91.2576%; F1 0.552723; weighted call rate 78.9309%; raw calls 2612190
+
+Corrected Full
+Cutoff: 0.2202519658183825
+development: precision 38.3787%; recall 88.5487%; F1 0.535485; weighted call rate 73.9476%; raw calls 948432
+genesis: precision 40.0282%; recall 89.7385%; F1 0.553620; weighted call rate 76.8660%; raw calls 2488598
+
+F1 classifies positive barrier outcomes; it does not maximize trading profit.
+Genesis is previously exposed evaluation data, not a fresh final holdout.
+Corrected development labels are reconstructed approximations.
+
+Profit branch: not selected. The 448 development feature sources and old return caches were checked. The legacy returns used old swap-average barrier triggers; they cannot be reused as corrected-policy returns. Full execution-state reconstruction and validation remain required. This is not a proof that reconstruction from combined saved summaries is impossible.
+See PROFIT_INPUT_AUDIT.json for exact coverage and missing validation.
+
+Evidence: F1_POLICY_FROZEN.json, F1_RESULTS.json, PREPARATION.json, PROFIT_INPUT_AUDIT.json.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_label_stability_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/development_label_stability_20261014_v1/REPORT.txt
+================================================================================
+Development label stability audit — 2026-10-14
+
+Question: do execution-reconstruction problems change the classification labels?
+Result: some label assignments depend on the reconstruction method. It is not
+valid to say the labels are all verified correct. No parameter search started.
+
+Exactly reproduced all 1,625,353 saved development labels and their coin ordering
+from the original invariant reconstruction, for all 448 matched development coins.
+Compared the local swap-average-to-post-swap reserve correction on identical rows,
+first-touch rules, ordered timestamps and 300-second horizons. No alternate
+unknown labels on this comparison. Independently scanned 159 disagreement cases
+to check that the reported changes are real consequences of the different paths,
+not the segment-tree label search implementation.
+
+6,851 binary disagreements (0.42151 percent of rows), across 66 coins.
+Equal-coin weighted disagreement is 0.13654 percent.
+Of the 120 originally problematic/insufficient fill coins, 34 have disagreements,
+covering 2,769 binary labels. Among the 11 still-unresolved execution coins,
+9 have disagreements covering 1,394 labels out of 196,928 rows.
+Passing fill checks did not guarantee stable labels: the largest disagreement
+coin was not an original fill failure. This is why the audit covered all coins.
+
+Impact on existing fixed F1 cutoffs, development only:
+Corrected Capped precision 37.87696 to 37.94841 percent; recall 89.56234 to 89.55293.
+Corrected Full precision 38.37870 to 38.44709 percent; recall 88.54865 to 88.53012.
+At original-label precision-optimal cutoffs constrained to at least 25/50/75
+percent recall, changing the label method shifts precision by less than 0.08
+percentage points in all six cases. See PRECISION_REGION_SENSITIVITY.json.
+These are sensitivity diagnostics, not a retuned or promoted cutoff.
+
+Interpretation:
+The checked label-method disagreements do not materially alter current headline
+metrics. They do not establish that exactly 6,851 labels are wrong. Neither
+reconstruction supplies independent ground truth for development; both have
+known weaknesses and may agree on errors. Fee-only errors need not affect gross
+price labels, while reserve/price-path errors can and do change reconstructed
+assignments. No inference is made that the full training labels are verified.
+
+The user conditioned parameter search on labels being fine. That correctness
+gate cannot be certified from this comparison, so no expensive tuning or Genesis
+selection/evaluation was launched. A future explicitly exploratory search could
+check robustness to alternate/ambiguous labels, but that is not a label repair.
+
+No external-drive access, network request, model/label overwrite or live change.
+Scripts, per-coin counts, examples, paired label arrays and summaries are saved.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2/REPORT.txt
+BUNDLE: evidence/generated/development_quality_partition_20261014_v2/REPORT.txt
+================================================================================
+Development quality partition — 2026-10-14
+
+Provisional quality recommendation, not proof of wrong coins or correct retained labels. v2 supersedes v1 screening because v1 included discrepancies after both labels had already resolved. Original artifacts unchanged. No model score, market cap, or Genesis used.
+
+Rule: flag relative price movement discrepancies exceeding 1% between local and invariant reconstructions before BOTH first-touch labels resolve (or timeout at 300s). Invalid price prefixes are flagged too. Quarantine whole coins if more than 10% of eligible origins are flagged. Otherwise exclude flagged origins and disputed binary labels individually. These research thresholds were specified before counts were known; they are not empirically certified error cutoffs.
+
+Results: 10 quarantined coins / 52,394 origins; 78 other coins have 14,774 individual exclusions (2,739 label disagreements and 12,035 agreeing but unstable price-prefix origins). 360 coins retain every eligible origin. Retain 438 coins and 1,558,185 / 1,625,353 origins (95.87%).
+
+Quarantine: mint | unstable target-prefix share | eligible origins | binary disagreements
+BsHHnDZZDesNhQKjTfC2GGgWNPD9jTx6XcWGBUWkTtRr | 24.25% | 2973 | 133
+S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump | 10.45% | 17268 | 1237
+EuMUKwaALD69ULNdQaQciKyWXQyoc5WywrqMyw6Hpump | 18.97% | 253 | 0
+4urRBVZoLyoDXVtqogdhtGuG8rtC4GWbj3PeKzPFpump | 56.74% | 6868 | 45
+4Mxvw8wEknmBwF69YA724F32dVStrCDtTsnjm7Vupump | 27.16% | 707 | 9
+DuhwVcTFeRCLLRx8rppLr1eWRFRz1zi9S74aXqzvpump | 23.33% | 1719 | 8
+GMnMLBmet424A6FtVoLfhc8HN7Ziv8F2VPdRqxABpump | 12.23% | 605 | 0
+5vwZ9CwY8Uxu5dAn65wt4reT7gehQDjAQsdj4neTpump | 30.39% | 1267 | 17
+2e73ZbGjzS4zMtbBzXjtCrq5zt7Jak4ATYdZEXowpump | 89.27% | 19522 | 2663
+GPHzySB7NvHSnrd5tRzfyaLSb9LMxDzatbFd3zqhpump | 16.75% | 1212 | 0
+
+Among the largest four disagreement counts: quarantine 2e73Zb and S78t3t; preserve stable parts of F8eRk43 (1,619 origins excluded) and FpgyXFT (1,238 excluded).
+
+Sensitivity at fixed 10% affected coverage: 0.5% price tolerance quarantines 15 coins, 1% quarantines 10, 2% quarantines 9. At 1% tolerance, coverage thresholds 5%, 10%, 20% quarantine 20, 10, 6 coins. Borderline decisions are policy-dependent. Full grid: SENSITIVITY.json.
+
+Both reconstructions can agree and still be wrong; the alternate local method has documented failures. This screen detects uncertainty, not ground truth. Fee-fill failure alone does not justify label exclusion. No assertion that every quarantined coin is truly corrupt or that retained labels are certified. Exclusion changes the scoring population and must be disclosed alongside all-coin sensitivity results. Training labels remain unaudited here.
+
+Exact per-origin masks, original-cache row mapping and re-normalized equal-coin weights: development_masks.npz. Human-readable individual exclusions: MOMENT_EXCLUSIONS.jsonl. Full coin categories: COINS.json. No model retraining or parameter search launched; old models/cutoffs are unchanged.
+
+Verification: source hashes rechecked; regenerated original/alternate labels match stored arrays; up to 20 direct price-prefix scans per coin validate extrema calculation; mask partition is exact; retained per-coin weights sum to 1.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/development_return_reconstruction_20261014_v1/REPORT.txt
+================================================================================
+Development execution-return reconstruction attempt — 2026-10-14
+
+The validation gate failed. No profit cutoff was selected; no Genesis profit result was produced.
+
+Actual reconstruction attempted:
+Invert the saved active features into physical quote reserves and relative marginal
+pool prices. Recover effective reserve from the prior virtual-reserve estimate,
+and normalized token reserve as effective quote / marginal price. Convert USD
+quote amounts using each original cache's saved SOL/USD rate. Infer LP retention
+from consecutive reserve and signed-volume changes. Fit a per-coin total fee and
+token scale to the first chronological half of saved old-policy fills. Predict
+buy token quantities and sale proceeds on the later half without fitting to them.
+Saved old entry/exit timestamps are used as fill-validation fixtures only, not as
+corrected exit decisions. No model score or Genesis outcome influences this fit.
+
+Pre-coded diagnostic tolerance: each coin's held-out 95th percentile sale-proceeds
+error <=0.1% of the $1 ticket and token-quantity relative error <=0.1%.
+These are diagnostic tolerances, not proof of adequacy for profit selection.
+
+448 development coins attempted; 447 had >=20 closed fills, one did not.
+328 passed both checks; 119 failed at least one.
+118 failed sale-proceeds tolerance; 37 failed token-quantity tolerance (overlap).
+Median coin's 95th-percentile sale error: 0.000288% of ticket.
+Worst coin's 95th-percentile sale error: 1.933655% of ticket.
+Thus reconstruction often works extremely closely, but is not reliable across
+the full requested development population. Do not silently drop failed coins.
+
+Limitations and next technical work:
+The constant-fee continuous approximation omits fee-tier changes and integer
+rounding. Residuals alone do not establish which component caused each failure.
+Exact timestamp fixtures do not verify corrected exit crossing times; complete
+corrected-policy exits, failed orders, tail states and shared capital have not
+been reconstructed. Passing legacy-fill checks is necessary evidence, not a
+claim of verified corrected trade returns.
+
+A richer reconstruction must recover time-varying fee and reserve states using
+saved buy/sell quantity constraints, or receive complete chronological development
+tapes. It then needs independent fill and corrected-trigger validation before
+profit threshold selection. Missing histories are not proven noninvertible.
+
+No external drive, network, live engine or frozen model was accessed/modified.
+Evidence: probe.py, LEGACY_FILL_VALIDATION.json, SUMMARY.json.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v2/REPORT.txt
+BUNDLE: evidence/generated/development_return_reconstruction_20261014_v2/REPORT.txt
+================================================================================
+Reconstruction diagnosis and attempted fixes — 2026-10-14
+
+No profit cutoff selected and no Genesis profit test run. Full validation failed.
+
+What was checked:
+Used saved v1 fast-scenario buy amounts and sale proceeds to infer a token scale
+and changing effective fees. Validated reconstructed amounts against v2 slow-
+scenario saved fills, which use a different delay and stop. Some entry states
+and amounts overlap, so this is a cross-scenario consistency check, not an
+independent recovery of every pool field or a new economic holdout. Historical
+fill times are supplied as fixtures; corrected exit decisions remain unverified.
+
+Evidence of broken assumptions:
+1. The constant-per-coin fee approximation fails to reproduce many saved amounts.
+Allowing time-varying effective fee corrections substantially improves fit.
+These effective corrections can also absorb reserve-estimation errors: this does
+NOT independently prove the exact true historical fee changes.
+2. The reserve-invariant method assumes fixed virtual reserves and no unexplained
+reserve changes. One development coin has inferred virtual-reserve clusters near
+1648 and 3308 USD; another has a 963.86 USD quote change unexplained by the net
+swap-flow feature. The precise on-chain cause is not recoverable from this check.
+3. Accumulated invariant and locally inferred price paths diverge materially for
+some coins. Using local swap-price/reserve identities repairs some of these cases.
+
+Attempts and results:
+Unconstrained dynamic effective fees: 439/448 meet amount tolerances, but many
+inferred rates are invalid. This candidate was not accepted.
+Constrained dynamic fees (0 to 5 percent) with invariant reserve path: 432/448
+pass both amount checks and fee validity; 3 coins have infeasible fee bounds,
+and 13 have excessive errors.
+Constrained local-price path: 384/448 pass; many noisy state constraints fail.
+Across these alternatives, 437/448 pass at least one; 11 fail both. The union
+is a post-hoc diagnostic, not a validated policy or permission to exclude coins.
+A nearest-prior, rounded-fee hypothesis passed 312/448; rejected as a general fix.
+A moving-virtual-reserve hypothesis produced unstable/invalid states and was rejected.
+
+Tolerance in all amount checks: held-out 95th percentile sale-amount error at
+most 0.1 percent of the one-dollar ticket, and token-quantity relative error at
+most 0.1 percent. A 95th-percentile check permits outliers and does not certify
+worst-case trading losses. Earlier v1 used a different temporal validation split;
+its 328 passing coins are not directly interchangeable with these counts.
+
+Why profit selection is still blocked:
+We cannot yet distinguish all true reserve/fee changes from compensating fitted
+errors. Missing-state interpolation remains assumed. Fill consistency alone does
+not verify corrected barrier timestamps, unknown/failed orders, or a portfolio.
+The remaining unresolved coins must not silently be dropped, nor should fee
+bounds or tolerance be relaxed simply to obtain a profitable optimum.
+
+Next required evidence/work:
+Recover state-specific fee and reserve changes with additional saved constraints
+or original histories; verify corrected barrier-trigger and execution outcomes
+against complete tapes, then select cutoffs using development only. No proof
+of fundamental noninvertibility is claimed.
+
+Research scripts and every attempted output are preserved here. Frozen models,
+original caches and live engine were not modified; no external drive accessed.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt
+BUNDLE: evidence/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt
+================================================================================
+Invertibility audit — completed 2026-10-13
+
+We CAN reconstruct a substantial amount without the external drive. The earlier blanket conclusion was too strong.
+
+What worked
+Saved features contain physical SOL reserve, signed transaction volume and relative swap-average price. Inverting the log transforms and estimating the virtual reserve lets us reconstruct post-swap price movement. A second method tracks reserve changes and the fee-induced change in the constant-product invariant. No absolute token-price scale is needed for relative barriers.
+
+Verification against independently saved Genesis reserve histories
+- Recomputed all 3,967,655 existing corrected active labels exactly from full tapes; independently scanned 19,911 horizons.
+- Actual feature-only reconstruction: 96 binary mismatches / 3,955,321 fully cached active horizons: 99.99757289% agreement. Three-way up/down/timeout outcomes had 182 mismatches.
+- Two feature-reconstruction labels were unknown; 12,332 additional origins fall outside the conservative fully cached horizon comparison.
+- Quiet-origin extension: 5 binary mismatches / 421,868 fully cached horizons. This extension is tested but not a frozen new training policy.
+- Existing model selected signals at saved cutoffs: original 0 / 74,599 mismatches; equal_coin 0 / 12,791; unnormalized 0 / 9,876. These sets overlap and are not independent trials.
+- The simpler swap-average correction had 6,696 binary mismatches / 3,955,321, so reserve-invariant reconstruction is materially better.
+
+Original training cohort
+- 4,992 retained training coins; 2,434 at the 1,000-active-row cap.
+- Older caches add rows for 382 training coins; 11 of those were not cap-sized. Thus the count of cap-sized histories falls to 2,063.
+- 2,928 candidate coins with 3,265,911 active source rows have uncapped candidate histories and an estimable virtual reserve. Candidate does not mean certified: 85 contain multi-swap transactions; tails, source parity and numerical uncertainty still need acceptance rules.
+- Selection/evaluation retain 468 / 963 coins, and the virtual-reserve fit succeeded on their cached features; their tails and regime-specific reconstruction have not been independently verified against full reserve tapes.
+- No retraining, model modification, live engine change, external-drive access or network request occurred.
+
+Why sampling still matters
+Keeping only 1,000 Genesis origins, even when supplying their TRUE pool prices, changed 15,713 three-way outcomes across 580,140 covered sampled origins. Missing crossings cannot be replaced by assuming nothing happened. This does not prove that every combination of saved summaries is noninvertible.
+
+Other evidence checked
+All 67,649 NPZ archives in nonhidden, nonsymlink repository directories had their member names inventoried (including duplicates and frozen snapshots). Existing feature, outcome, severity, replay, old RL trajectory and prediction schemas were compared. 39,874 other-format file names were grouped. 33 matching raw-cache headers cover 17 original-cohort mints, with no file covering a complete original window. Nine small overlapping fragments were decoded: 3,214 corrected-label observations were produced provisionally, with 2 failures of the old-label control across 3,214 matched observations. These are not promoted; overlapping fragments duplicate examples and completeness is unproven. A saved 150-coin torch input dataset had zero original-cohort overlap.
+
+Audit boundary
+This is an empirical inverse reconstruction, not bit-exact recovery or a proof of profitability. The target is +20% before -10% in 300 seconds on post-transaction marginal pool prices; it is NOT net trade return after costs. We did not read every unrelated JSON/SQLite payload, hidden directory, or file outside this repository. No complete joint integer solver over all entry/exit summaries was built. The absence of a complete archive therefore remains a limitation, not proof that further reconstruction is impossible.
+
+Recommended next step
+Use the original-cohort local candidates to build a separate corrected dataset with explicit coverage and uncertainty exclusions, then retrain under the original chronological split. The drive is no longer a blanket blocker. Existing frozen artifacts remain untouched.
+
+Reproduction scripts and machine-readable details are in this directory. The feature-only functions are reconstruct.py; validation.py and invariant_validation.py compare against tape ground truth; additional_checks.py covers selected signals, quiet origins and sampling. REPORT.json contains counts, assumptions, limits and next steps.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/label_ablation_20261014_v1/REPORT.txt
+================================================================================
+Zeta matched label comparison — 2026-10-14
+
+Names (all trained on the same local 745-coin subset):
+Old-Label Capped: former swap-average labels, up to 1,000 active moments/coin.
+Corrected Capped: post-swap pool-price labels, identical capped training inputs.
+Corrected Full: corrected labels, all eligible locally available moments.
+The first two isolate label correction. The latter two isolate the sampling cap.
+MODEL_NAMES.json records exact model paths and SHA256 hashes.
+
+Matched label experiment:
+764,292 identical training rows, features, order, weights, feature bins and settings.
+19,388 labels differ. Same seed and 550 boosting rounds; no tuning.
+Reproducing Corrected Capped yielded a byte-identical model before changing labels.
+Rebuilt old labels matched all 763,887 checked training and 1,807,958 selection origins.
+448 development coins select each threshold targeting 1% equal-coin call mass.
+Evaluation: identical corrected tape-derived targets on 3,967,655 active origins
+from 1,000 previously exposed Genesis coins.
+
+Model                 Precision     AP       AUC      Genesis weighted call rate
+Old-Label Capped        59.44%       44.25%    0.606             1.380%
+Corrected Capped        83.89%       53.36%    0.684             1.032%
+Corrected Full          83.61%       53.35%    0.684             1.060%
+
+Precision improvement from label correction: +24.44 percentage points.
+Paired whole-coin bootstrap 95% interval: +20.51 to +28.39 percentage points.
+Thresholds use the same development rule; realized test call rates differ.
+Ranking metrics also improve, supporting improvement beyond one threshold.
+Removing the cap showed no meaningful improvement in the prior comparison.
+
+Interpretation and limits:
+Precision is equal-coin weighted correctness among positive predictions for
+post-swap price reaching +20% before -10% within 300 seconds. It is NOT trading
+win rate or net profitability. No execution replay was run in this comparison.
+Training/selection corrected labels are feature-reconstructed approximations;
+Genesis corrected labels are tape-derived. One seed, smaller local training
+cohort, and previously exposed evaluation data limit generalization claims.
+The original full-cohort model and execution engine were not modified.
+No external drive or network access was used.
+
+Evidence: RESULTS.json, VERIFICATION.json, MATCHED_DATA.json,
+OLD_LABEL_CONTROL.json, REPRODUCTION.json, POLICY_FROZEN.json, PROTOCOL.json.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt
+BUNDLE: evidence/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt
+================================================================================
+LOCAL TRAIN / DEVELOPMENT EXECUTION DATA AUDIT — 2026-10-14
+
+Conclusion: original local transaction windows support conditional, integer-based execution replay on a smaller benchmark. They do not restore full 12-hour histories or establish profitability.
+
+TRAINING
+Saved feature and legacy-fill caches: 5000 coins. Raw overlaps: 475 coins / 493 windows. Full original histories: 0.
+After gap/boundary/unknown-state screening: 428 coins, 69,977 matched active origins.
+Raw transactions: 1,568,898; integer swaps verified: 1,570,350. Legacy fill amounts exact: 69,159/69,159.
+Continuity gaps: 67 across 30 coins. Excluded crossing origins: 1,442.
+Fixed diagnostic runs across two impact assumptions: {'runs': 5716, 'complete': 5716, 'incomplete': 0, 'arithmetic_records_checked': 5338, 'no_order_runs': 378, 'closed': 4376, 'failed_buy': 962}
+
+DEVELOPMENT
+Saved feature and legacy-fill caches: 500 coins. Raw overlaps: 55 coins / 55 windows. Full original histories: 0.
+After gap/boundary/unknown-state screening: 50 coins, 140,193 matched active origins.
+Raw transactions: 164,653; integer swaps verified: 164,655. Legacy fill amounts exact: 139,931/139,931.
+Continuity gaps: 8 across 7 coins. Excluded crossing origins: 5,624.
+Fixed diagnostic runs across two impact assumptions: {'runs': 700, 'complete': 700, 'incomplete': 0, 'arithmetic_records_checked': 652, 'failed_buy': 112, 'no_order_runs': 48, 'closed': 540}
+
+WHAT WAS ACTUALLY RUN
+Checksum/cursor validation, transaction ordering, swap/fee integer arithmetic, post-swap base and quote balance checks; legacy fills recreated at saved entry/exit times; corrected net-liquidation stop simulation on fixed chronological decision bins. A second implementation verifies first trigger and execution arrival states. These are sampled one-lot diagnostics, not a full model/portfolio comparison or all-origins return matrix.
+
+REUSABLE OUTPUT
+SCREENED_BENCHMARK.json links compact integer tapes and screened original-cache row joins. Raw windows and saved features are sufficient to run conditional replay for those selected moments without accessing the drive or a paid API. Decisions whose maximum three-attempt exit horizon crosses unknown activity are removed; clean moments on the same coin are retained.
+
+LIMITS THAT REMAIN
+Origin joins verify age, signed quote flow, post-swap quote reserve, and relative average-price consistency. Partial windows do not independently reproduce every rolling model feature from graduation.
+VERIFIED_ORIGINS.json and origins/ are superseded conservative two-field experiments; use only SCREENED_BENCHMARK.json and screened_origins/. The earlier fee-field interpretation diagnostic is superseded by actual SPL-transfer checks in FEE_SCHEMA_SAMPLE.json.
+Raw repair windows were selected by an older acquisition campaign, not randomly. Development has only a small and uneven fraction of the original 500 coins and 12-hour coverage. Do not generalize performance or call it untouched validation.
+Whole-second timestamps do not recover real subsecond latency. Diagnostics fix 1-second buy/sell delays and 10,000-lamport fees per attempt, with zero extra feed delay and no empirical failure-rate estimate. Rates use most recently observed on-chain swap fees; unobserved fee-tier/config changes between swaps are not independently recovered.
+Historical tapes omit separate locked fee-account balances; simulator spendable-quote gate assumes zero. Admission and fill feasibility remain conditional on that assumption.
+Both reset-at-next-historical-event and persistent-own-delta impact scenarios were checked, not selected by profitability. Neither reconstructs other traders reacting to our hypothetical orders. Daily fixed SOL/USD conversion and zero account-setup cost are scenario inputs.
+Pagination, continuity, and original-cache comparisons strongly check the available data but are not an independent second-provider proof that every on-chain transaction was archived.
+Legacy amount parity confirms historical reserve/fee arithmetic at saved timestamps, not the old average-price exit policy. Corrected gross-price labels and net executable returns are distinct targets.
+
+BOUNDARIES
+No Genesis or original evaluation data/predictions/results used. No model fitting, cutoff search, downloads, paid requests, collector restart, external-drive access, or live trading. Production files untouched.
+
+STORAGE
+Current filesystem free space: 21.67 GiB (23.27 GB). Audit artifacts: 54.9 MiB.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt
+================================================================================
+Matched execution comparison — Old-Label Capped vs Corrected Capped
+
+Same 745 training coins and 764,292 training feature rows, weights, settings and seed. Only training labels changed. Both numerical cutoffs independently maximize F1 against the same corrected targets on the same 438 screened development coins. Cutoffs frozen before Genesis use.
+
+Same full 1000-coin Genesis tape cohort, simulator code, $100 bankroll, $1 tickets, admission rules, pool fees, transaction fees, delays, post-own-swap price barriers and timeout. Protocol equality verified excluding only model identity/hash and numeric cutoff. Common source/data hashes match.
+
+Old-Label Capped
+Cutoff 0.11185623382917653; net PnL $-99.09; ending cash $0.91; closed trades 2889; win rate 34.3025%; failed buys 1099; network fees $7.2257; unresolved 0.
+Average winner $0.1830; average nonwinner $-0.1471; last filled entry 2026-08-30T09:48:14.864150+00:00.
+
+Corrected Capped
+Cutoff 0.22325062080171218; net PnL $-99.02; ending cash $0.98; closed trades 2643; win rate 34.3171%; failed buys 1159; network fees $6.7718; unresolved 0.
+Average winner $0.1881; average nonwinner $-0.1546; last filled entry 2026-08-30T07:56:18.864150+00:00.
+
+Both runs effectively exhausted the bankroll. Corrected final PnL is about seven cents higher; this is not economically meaningful. Cash depletion limits both ending losses, so these final balances alone do not quantify all differences in underlying signal quality. Classification improvements did not rescue this F1-selected trading policy in the matched simulation.
+
+Verification: 9986 model prediction fixtures per arm; input digests and ordered signal mapping; independent recorded-order integer arithmetic and arrival-index checks; cash-flow reconciliation; no unresolved inventory. Old run all inputs rechecked after simulation.
+
+Offline assumptions retained: previously exposed Genesis; zero extra feed delay; whole-second arrival ordering; existing token accounts; impact resets at next historical state; unknown separate locked quote treated as zero; no responding order flow or MEV. Daily FX sizes entries, fixed initial FX reports PnL. Results are not measured live profits. No live changes, external-drive reads, retraining or tuning.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_genesis_replay_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/original5000_genesis_replay_20261014_v1/REPORT.txt
+================================================================================
+Original 5000 versus matched capped models — 2026-10-14
+
+Selected Original 5000 cutoff 0.10173079408451424 by maximum equal-coin F1 on the identical 438 screened development coins / 1,558,185 retained examples, against the same corrected labels. Cutoff frozen before processing Genesis. Original model reused, no new fitting or parameter search.
+
+Execution settings exactly match previous capped runs: $100 starting book, $1 tickets, same 1000 Genesis coins, fees, delays, liquidity/impact limits, post-own-swap gross price barriers and five-minute timeout. Source and common input hashes match. 9986 model prediction fixtures and independent arithmetic/arrival-index audits passed; all books reconcile and have zero unresolved positions.
+
+Original 5000: net $-99.04; closed 2799; win rate 33.9407%; cutoff 0.10173079408451424.
+Old-Label Capped: net $-99.09; closed 2889; win rate 34.3025%; cutoff 0.11185623382917653.
+Corrected Capped: net $-99.02; closed 2643; win rate 34.3171%; cutoff 0.22325062080171218.
+
+Other training differences, verified:
+LightGBM parameter dictionaries are identical, with 550 rounds and the same 24-feature order and equal-coin 80/20 active/quiet weighting rule. Original 5000 has 6,221,307 training rows; subset has 764,292. The subset applies additional complete-local-history, single-swap, feature-parity and corrected-horizon eligibility restrictions before sampling; original does not. Feature bins differ because they are fitted on different matrices. Weight totals are normalized to each dataset row count. Original hyperparameters were previously chosen using part of development, so the shared development set is not historically untouched.
+
+Thus this is a matched evaluation/selection comparison of existing models, not a randomized coin-count-only experiment. It shows that the 5000-coin model also fails badly under this F1-selected execution policy. It does not assign causal probabilities or establish that more data is useless. Similar final losses are constrained by bankroll depletion. Earlier -$9.12 original-model result used a far more selective development signal-rate cutoff; it is not the same policy.
+
+Offline assumptions unchanged: existing token accounts, zero extra feed latency, whole-second fill placement, impact reset at next historical snapshot, missing locked-fee balance treated as zero, no reactive order flow/MEV. These are simulation results, not live measurements. Genesis already exposed. No external-drive access or live changes.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt
+BUNDLE: evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt
+================================================================================
+ZETA OFFLINE RESEARCH: ALL COMPLETED SCENARIOS
+
+2026-10-15T01:30:36.612473+00:00
+84 distinct books including reused baseline. Pending batches: 0.
+All PnL is simulated net USD at fixed reference FX. Full assumptions and source paths in ALL_RESULTS.json.
+Genesis: 1000 coins, August30–September3 2026. Multiple testing; exploratory only.
+
+Scenario                                            Net USD  Trades   Win %  Coins   EV/trade
+baseline_precision50                               -99.3389    4817   39.38    148   -0.02062
+precision60                                        -79.8403    3365   41.81    508   -0.02373
+precision70                                        -11.5552     619   43.62    197   -0.01867
+precision80                                          0.9262      96   56.25     46    0.00965
+precision50_cooldown60                             -98.9501    2873   37.59    429   -0.03444
+precision60_cooldown60                             -30.0628     924   41.45    459   -0.03254
+precision70_cooldown60                              -2.5235     233   47.64    173   -0.01083
+precision80_cooldown60                               0.5359      48   58.33     43    0.01116
+precision50_first_signal                            -2.2590     371   47.17    371   -0.00609
+precision70_first_signal                            -4.3320     167   46.71    167   -0.02594
+precision50_liq5000                                -99.0528    4999   39.91    186   -0.01981
+precision70_liq5000                                 -9.3068     549   43.35    174   -0.01695
+precision50_one_position                           -99.1558    4341   39.46    229   -0.02284
+precision70_one_position                            -6.6264     338   43.79    197   -0.01960
+liquid_coin50_observed_account_deposit               1.9336     703   46.94    219    0.00275
+p80_double_network_fee                               0.1844      88   55.68     46    0.00210
+p80_both_delay1500ms                                 3.4812      78   57.69     43    0.04463
+p80_sell_delay1500ms                                 0.9266      96   56.25     46    0.00965
+p80_liq5000                                          0.7156      83   55.42     39    0.00862
+p80_ticket5                                          6.1484      96   56.25     46    0.06405
+p80_persistent_impact_stress                         0.9039      96   56.25     46    0.00942
+baseline_precision50_bank10000                    -440.5241   17795   39.64    561   -0.02476
+corrected_full_precision50                         -98.9912    5316   40.11    187   -0.01862
+corrected_full_precision70                         -17.2910     680   42.06    219   -0.02543
+corrected_full_precision80                          -0.5218      45   44.44     33   -0.01160
+original_model_liquid_coin_0.5                     -21.8664    1053   42.36    295   -0.02077
+original_model_liquid_moment_0.5                   -54.4668    2638   42.84    466   -0.02065
+original_model_liquid_moment_0.6                   -25.3118    1342   42.85    349   -0.01886
+precision50_slippage200                            -99.0207    4984   39.47    144   -0.01987
+precision50_slippage500                            -99.0710    4828   39.23    129   -0.02052
+precision70_slippage200                            -11.3966     652   43.87    204   -0.01748
+precision70_slippage500                            -13.0538     684   43.57    212   -0.01908
+precision80_slippage200                              0.4600     101   55.45     48    0.00455
+precision80_slippage500                              0.1680     103   54.37     48    0.00163
+precision50_slippage1000                           -99.0180    4888   39.28    125   -0.02026
+precision50_buydelay250ms                          -99.3389    4817   39.38    148   -0.02062
+precision70_buydelay250ms                          -11.5552     619   43.62    197   -0.01867
+precision50_buydelay1ms_optimistic_bound           -99.4828    4817   39.40    148   -0.02065
+filter_buy_share30_at_most_40pct                   -99.1848    3324   39.47    287   -0.02984
+filter_at_least_10_trades30                        -99.0358    4641   39.52    144   -0.02134
+filter_age_at_least_60                             -99.0782    4661   39.54    154   -0.02126
+precision50_no_progress5                           -99.0330    4519   25.03    104   -0.02191
+precision50_no_progress10                          -99.0552    4911   28.47    126   -0.02017
+precision70_no_progress5                           -15.7551     802   25.44    197   -0.01964
+precision70_no_progress10                          -17.3818     732   28.28    197   -0.02375
+precision70_trailing10_drop5                       -18.0831     636   50.31    197   -0.02843
+precision70_target10                               -16.4742     635   54.96    197   -0.02594
+precision70_target30                                -8.6898     623   35.31    197   -0.01395
+precision70_net_barriers                           -14.9578     663   36.05    197   -0.02256
+no_price_0.5                                        -0.3211     197   49.75     81   -0.00163
+no_price_top10pct                                  -99.0120    4168   38.10    159   -0.02376
+shallow_0.5                                        -37.8054    1553   41.98    372   -0.02434
+shallow_0.6                                        -15.5809     756   44.31    244   -0.02061
+shallow_top10pct                                   -99.0962    4180   38.88    165   -0.02371
+liquid_coin50_cooldown60                             3.6016     274   49.27    194    0.01314
+liquid_coin50_one_position                           0.0275     403   44.67    219    0.00007
+liquid_coin50_first_signal                           0.9147     180   47.22    180    0.00508
+liquid_coin_0.5                                      1.9336     703   46.94    219    0.00275
+liquid_coin_0.6                                      2.5139     218   50.00     85    0.01153
+liquid_coin_top10pct                               -99.1791    4515   39.07    163   -0.02197
+liquid_coin50_double_fee                            -0.6777     690   46.38    219   -0.00098
+liquid_coin50_delay1500ms                            4.2780     563   47.78    208    0.00760
+liquid_coin50_liq5000                                3.5199     587   48.04    188    0.00600
+liquid_coin50_persistent_impact                      2.2015     704   47.02    219    0.00313
+liquid_coin60_double_fee                             1.2111     214   49.07     85    0.00566
+liquid_coin50_ticket5                               13.5738     706   47.03    219    0.01923
+liquid_moment_0.5                                  -38.6586    3151   44.43    496   -0.01227
+liquid_moment_0.6                                   -8.9506    1221   46.03    317   -0.00733
+liquid_moment_top10pct                             -99.0846    4179   39.55     92   -0.02371
+no_model_first_eligible                             -2.5846     348   45.69    348   -0.00743
+p50_first_eligible                                  -2.5626     374   47.06    374   -0.00685
+p80_first_eligible                                   0.0066      42   57.14     42    0.00016
+original5000_precision70                            -0.1793      13   46.15      6   -0.01379
+original5000_precision80                            -0.1605       9   44.44      2   -0.01783
+random_seed7                                       -99.0025    2634   33.26    277   -0.03759
+random_seed17                                      -98.9991    2632   33.47    275   -0.03761
+random_seed27                                      -99.0033    2376   31.94    240   -0.04167
+reserve_momentum_0.5                                -9.0503    1175   45.28    328   -0.00770
+reserve_momentum_0.6                                -3.2610     327   48.01    140   -0.00997
+reserve_momentum_top10pct                          -99.0322    5262   39.98    188   -0.01882
+liquid_coin_seed17_0.5                               4.9279     657   48.40    202    0.00750
+liquid_coin_seed17_0.6                               1.6933     292   49.66    106    0.00580
+liquid_coin_seed27_0.5                              -0.6815     596   47.32    194   -0.00114
+liquid_coin_seed27_0.6                               3.3301     419   50.12    148    0.00795
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/profitability_research_hour_20261014_v1/REPORT.txt
+================================================================================
+ZETA: WHERE WE ARE AFTER THE OFFLINE RESEARCH PASS
+
+Status: STOPPED ADAPTIVE GENESIS SEARCH. Profitability remains unproven.
+
+TEST-SET REUSE DISCLOSURE
+Cutoffs were selected on development data, but Genesis admission and profit results informed subsequent experiment design and branch prioritization, including liquidity-focused retraining and follow-up stresses. This is adaptive test-set contamination. These results cannot serve as unbiased held-out performance or justify picking a winning strategy. All follow-up selection must use training/development only; genuinely unseen verified data is required for final evaluation after the entire approach is frozen. Splitting or renaming already-exposed Genesis does not repair this. See TEST_SET_REUSE_AUDIT.json.
+No live deployment, paid API calls, collector restart, or external-drive access.
+
+Main finding
+The existing Corrected Capped model's usual policy loses heavily. Several changes produce small positive simulations. The clearest new direction is training on liquid active moments and selecting cutoffs on liquid development moments. The margin remains small, uncertain, and sensitive to the training fit and trading costs. These results do not prove either that a profitable strategy exists or that the data contains no useful signal.
+
+Scope and naming
+83 new replay scenarios, plus the reused audited baseline, are listed in ALL_RESULTS.txt and ALL_RESULTS.json. Instrumented admission replay is an additional exact-parity diagnostic, not a new strategy. Seven new research fits were predeclared across eligibility/weighting, model complexity, feature dependence, reserve features, and two seed replications. One additional control fit reproduced the existing Corrected Capped model byte-for-byte.
+
+"Corrected Capped" here means the corrected-label model trained on 745 locally recoverable training coins, with at most1,000 selected active examples per coin plus quiet examples. It does NOT mean the legacy old-label model trained on5,000 coins.
+
+All new fits use the same locally recoverable source cohort and reconstructed labels. Restricting its original764,292 capped training rows to active rows with at least$1,000 physical SOL-side liquidity leaves377,159 rows from476 coins. This recovers no additional coins. Coin weighting gives each eligible coin equal total training weight; moment weighting gives each eligible row equal weight.
+
+Screened development starts with438 coins and1,558,185 active examples. Adding the liquidity requirement leaves275 coins and1,424,494 examples. The original source development cohort had448 coins before screening. Training ends August18; development ends August24; Genesis covers August30–September3,2026. Train/development/Genesis mint sets have zero overlap. Genesis nevertheless has been repeatedly examined and is not an untouched final test.
+
+P50/P60/P70/P80 below refer to the required precision floor on DEVELOPMENT, with maximum recall and at least20 called coins. They are not guaranteed Genesis precision. For the new liquid-coin seed7 model, development P50 recall is only0.984%; P60 recall is0.331%. Good recall from the old broad F1 policy does not carry over to this selective, liquidity-screened population.
+
+Representative outcomes, $1 entries and$100 initial cash unless stated
+The portfolio cash book is denominated in SOL. Dollar PnL here converts net trading SOL at the initial$105.07/SOL reference. It excludes gains/losses from holding SOL against USD and is not terminal USD wealth. Entry sizes use each tape's daily FX; no terminal USD mark is claimed.
+Existing Corrected Capped baseline: $-99.34; 4,817 completed trades; 39.38% winners.
+Existing model, original screened-development P70: $-11.56; 619 completed trades; 43.62% winners.
+Existing model, original screened-development P80: $+0.93; 96 completed trades; 56.25% winners.
+Existing model, cutoff selected on liquid development P50: $-21.87; 1,053 completed trades; 42.36% winners.
+New liquid-coin model, seed7, P50: $+1.93; 703 completed trades; 46.94% winners.
+New liquid-coin model, seed7, P60: $+2.51; 218 completed trades; 50.00% winners.
+New liquid-moment model, P50: $-38.66; 3,151 completed trades; 44.43% winners.
+Simpler7-leaf trees on liquid rows, P50: $-37.81; 1,553 completed trades; 41.98% winners.
+Remove seven price-derived features, P50: $-0.32; 197 completed trades; 49.75% winners.
+Add causal physical-reserve changes, P50: $-9.05; 1,175 completed trades; 45.28% winners.
+New liquid-coin model,60-second signal spacing: $+3.60; 274 completed trades; 49.27% winners.
+New liquid-coin model,one open position per coin: $+0.03; 403 completed trades; 44.67% winners.
+New liquid-coin model,first qualifying signal per coin: $+0.91; 180 completed trades; 47.22% winners.
+
+Training-seed replication, same liquid-coin recipe and independent development cutoff selection
+Seed7: P50 $+1.93; 703 completed trades; 46.94% winners; P60 $+2.51; 218 completed trades; 50.00% winners.
+Seed 17: P50 $+4.93; 657 completed trades; 48.40% winners; P60 $+1.69; 292 completed trades; 49.66% winners.
+Seed 27: P50 $-0.68; 596 completed trades; 47.32% winners; P60 $+3.33; 419 completed trades; 50.12% winners.
+All fixed seeds are reported. None was selected by Genesis profit. These are repeated fits on the same data, not independent market tests.
+
+Why the positives are insufficient
+The existing model's P80 result has descriptive95% coin-bootstrap range $-5.38 to $+7.40. The new liquid-coin P50 result has range $-13.68 to $+17.58. Its60-second-spacing result has range $-5.78 to $+13.82. These ranges include losses. Resampling observed coin books does not correct for searching many variants, recompute altered bankroll paths, or capture unseen market regimes.
+
+For the new liquid-coin P50 model, average winner is$0.2160, average loser is$-0.1852; after failed-order fees, the observed payoff distribution needs about46.26% wins to break even. It realized46.94%. That is a thin cushion. Removing its five most profitable coin contributions leaves$-6.82; this is a concentration diagnostic, not a tradable rule.
+
+Doubling network fees: $-0.68; 690 completed trades; 46.38% winners.
+Both modeled delays changed to1.5seconds: $+4.28; 563 completed trades; 47.78% winners.
+Physical SOL-side floor raised to$5,000: $+3.52; 587 completed trades; 48.04% winners.
+Persistent own-impact stress: $+2.20; 704 completed trades; 47.02% winners.
+$5 ticket, same$100 bankroll: $+13.57; 706 completed trades; 47.03% winners.
+Larger-ticket dollars are not comparable without accounting for increased exposure. Improved results under longer delay are not evidence that waiting helps live trading: delayed arrivals change both fills and the selected trade population.
+
+What was actually wrong or misaligned
+1. The headline classification population was not the trading population. The baseline shows50.28% equal-coin label precision,40.76% precision over flagged moments, and32.61% positive labels among filled entries. These are different denominators, not contradictory calculations. Filled-entry trading win rate is39.38%; some negative labels still yield profitable timeouts or other exits.
+2. The fills select against future winners. Of positive-label submitted buys,1,445/3,016 failed (47.91%); of negative-label buys,1,188/4,434 failed (26.79%). Nevertheless,1,558/1,571 filled positive-label entries were profitable. A better predictor of accessible opportunities could matter. This is retrospective association, not an available oracle.
+3. Turnover is costly. Baseline direct pool and network fees total$127.17 across4,817 completed trades plus failed attempts, despite starting with$100. Adding those direct fees back to the same trade book gives+$27.83. That is an accounting decomposition, NOT a zero-fee counterfactual, and it does not restore tokens lost to buy fees or change admission/exit paths.
+4. Bankroll exhaustion concealed the full loss. With$10,000 available and the same$1 ticket and100-position limit, the baseline loses$440.52 over17,795 completed trades. More capacity is not a solution for that policy.
+5. High scores often occur below the liquidity gate. At the existing model's P80 cutoff,2,838/4,060 signals fail the$1,000 SOL-side check. Training and selecting on liquid rows addresses that mismatch more directly than simply lowering the floor.
+6. Repeating entries accounts for much of baseline turnover. First filled trades per baseline coin sum to-$0.24 before failed-order fees; repeat fills sum to-$96.33. Deleting those outcomes afterward is invalid. Causal cooldown,first-signal and single-position policies were replayed separately; reducing turnover alone did not establish a reliable edge.
+7. Price features remain based on the original representation. Removing them did not establish a profitable alternative. The added reserve features measure causal physical-liquidity changes; they are NOT claimed to be corrected marginal pool prices.
+
+Branches stopped
+Wider buy tolerance (2%,5%,10% versus1%) did not rescue the baseline. Cutting flat/negative trades after5 or10seconds, trailing after a10% rise, changing targets, and net-proceeds stops did not improve the tested P70 policy into profitability. Simple age/activity/buy-share filters selected on development failed on Genesis. Corrected Full and legacy5,000-coin model selective checks did not establish profit. Full results, including all losing settings, remain saved.
+
+Benchmarks
+First statically eligible entry per coin without a model: $-2.58; 348 completed trades; 45.69% winners.
+The existing model's P50 version: $-2.56; 374 completed trades; 47.06% winners.
+Causal random-entry controls, using a fixed development-derived0.16469% per-origin probability, lost about$99 for each of three fixed seeds. They traded substantially more often than the selective liquid-coin model before running out of cash; this is not a matched-trade-count significance test. Random controls and model policies differ in entry timing, exposure, and coin distribution.
+
+Cost verification and unresolved execution assumptions
+Saved historical live ledger:989/1,000 fill/failure events record10,000lamports in network fees;11 recordzero. This supports the historical fee setting, but is not a forecast of current congestion. Among452 recorded buy fills,406 have zero new deposits,45 have1,513,840lamports, and one has2,860,040. Applying1,513,840 per newly bought coin to the new liquid-coin P50 replay locks$34.83, leaves$67.10 cash, and preserves+$1.93 trading PnL. Locked refundable deposits are assets, not trading losses. No closure/refund process was simulated.
+
+The main simulator still assumes existing token accounts, historical fee rates,10,000lamports per attempt,1% minimum-output tolerance, roughly0.864second buy and0.901second sell delay, zero extra feed delay, and zero separate locked quote-fee balance. It enforces$1,000 physical SOL-side liquidity and1% entry/aggregate-exit impact limits. Stops are gross post-own-entry marginal-price triggers at+20%/-10%, with300second timeout, not guaranteed fill returns. Fees, failed orders, sell retries, and inventory are accounted for.
+
+Whole-second tape timestamps cannot establish subsecond execution accuracy.0.25second and0.864second buy-delay tests were identical; the1ms scenario must not be treated as a valid optimistic bound. The main replay resets our own impact at the next historical snapshot; historical traders do not react to us. Persistent-impact tests are stresses, not known counterfactual histories. Separate fee-balance offsets and reacting order flow remain unresolved.
+
+Verification
+Each replay validates1000 saved tape/cache manifests and9,986 model prediction fixtures, then audits integer swap/accounting records and entry/exit timing. All new completed strategy books must be complete with no unresolved positions. The instrumented baseline reproduces the previous book exactly. New reserve features pass5,000 prefix-invariance checks; they use no future rows. An initial equality assertion failed on matching NaNs in existing features; the test was corrected to treat matching NaNs as equal, with no model/feature/cutoff change. That failed attempt remains logged.
+
+FINAL_VERIFICATION.json records final source-hash, prediction-label/weight identity, and queue-completion checks. Model identities and file hashes are in MODEL_REGISTRY.json. All changes for this pass are under this research directory; existing production/model artifacts were preserved. Live readiness remains disabled and the Helius collector remains disabled.
+
+Decision
+Preserve all tested recipes as exploratory artifacts. The liquid-active recipe was motivated partly by Genesis diagnostics and is not an independently validated winner. Do not promote a model or cutoff based on these Genesis outcomes, deploy, or claim an optimal profit cutoff. Stop broad Genesis parameter hunting: this pass has identified useful mismatches, but repeated selection here cannot provide independent proof.
+
+The highest-value next evidence is verified chronological execution data for training/development and a genuinely new evaluation period, with the entry population and costs aligned to how trades are taken. Recovering more correct training coins may help, but this pass cannot assign an honest causal probability to data shortage versus model limitations versus residual reconstruction error. The measured results above are more defensible than invented percentages.
+
+Start with REPORT.txt and RESULTS.png. ALL_RESULTS.txt is the concise complete scenario table; ALL_RESULTS.json points to every exact protocol and trade book. No queued experiments should remain when this pass is marked complete.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt
+================================================================================
+Matched old-versus-corrected label comparison — screened F1 selection
+
+Reused the verified matched models: 745 training coins, 764,292 identical feature rows/weights/order, identical bins, seed and 550 boosting rounds. Only 19,388 training labels differ. No retraining was needed to repeat cutoff selection and evaluation.
+
+Both models select their own maximum-F1 cutoff on the same 438 screened development coins / 1,558,185 moments, using the SAME corrected development targets. Exact score ties remain intact; F1 ties choose the higher threshold. Equal-coin weights are renormalized after screening. Both policies were saved before Genesis predictions were loaded.
+
+Genesis: 1,000 coins / 3,967,655 active moments; identical corrected tape-derived targets and equal-coin weights. No test-based tuning.
+
+Old-Label Capped
+Cutoff: 0.11185623382917653
+development: precision 35.2517%, recall 89.6020%, F1 0.505972, AP 0.418008, AUC 0.609230, weighted call rate 81.8049%
+genesis: precision 37.0631%, recall 90.2320%, F1 0.525437, AP 0.442528, AUC 0.605752, weighted call rate 83.4718%
+
+Corrected Capped
+Cutoff: 0.22325062080171218
+development: precision 38.5163%, recall 87.3468%, F1 0.534593, AP 0.519571, AUC 0.686067, weighted call rate 72.9868%
+genesis: precision 40.0746%, recall 89.1447%, F1 0.552927, AP 0.533579, AUC 0.684320, weighted call rate 76.2689%
+
+Corrected-minus-old Genesis: precision 3.0115 percentage points; recall -1.0873 percentage points; F1 0.027490.
+
+This is the capped matched-label experiment, not an old-label Full model. F1-optimal thresholds do not hold recall or prediction rate equal. AP/AUC are threshold-free companion metrics. Results are classification evidence, not execution profit. Development labels and quality screening remain provisional. Genesis is previously exposed and is not an untouched holdout. Training-label quality is not newly certified by this repeat.
+
+Evidence: PROTOCOL.json; POLICIES_FROZEN.json; RESULTS.json; VERIFICATION.json; INPUTS.json; run.py.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/screened_precision50_comparison_20261014_v1/REPORT.txt
+================================================================================
+Screened development precision-floor comparison
+
+Selection: maximum equal-coin recall subject to precision >=50% and >=20 called coins. Exact cutoff parity verified by executing original tune.py policies function. Cutoffs frozen before Genesis evaluation.
+Same 745-coin fitted models; 438 screened development coins (1,558,185 rows); 1,000 Genesis coins (3,967,655 rows). Both evaluated against identical corrected labels. No retraining.
+Same simulator source hashes and settings as preceding F1 runs: $100 initial bank, $1 entries, max100 positions, same delays, fees, liquidity/impact limits, price barriers and timeout. Only cutoff and cutoff source changed.
+
+Old-Label Capped
+Cutoff 0.5974069116653675
+Development precision 50.001490%; recall 12.208816%
+Genesis precision 53.301984%; recall 16.073029%; F1 0.246984
+Simulated net $-40.03193047; ending cash $59.96806956; closed trades 2896; winning trades 42.230663%; failed buys 1364; network fees $7.51880920
+Cash-blocked signals 0; unresolved positions 0; last entry 2026-09-03T03:39:52.864150+00:00
+
+Corrected Capped
+Cutoff 0.3974916866967302
+Development precision 50.000616%; recall 43.322355%
+Genesis precision 50.281786%; recall 49.060583%; F1 0.496637
+Simulated net $-99.33889160; ending cash $0.66110843; closed trades 4817; winning trades 39.381358%; failed buys 2633; network fees $12.88893690
+Cash-blocked signals 318073; unresolved positions 0; last entry 2026-08-31T05:58:42.864150+00:00
+
+Interpretation: corrected model captures substantially more positive labels but does not improve simulated profit under this cutoff rule. Different signal volume means aggregate loss is not a per-trade or equal-turnover comparison. Corrected run is constrained by exhausted usable bankroll.
+Verification: 9,986 model prediction fixtures per arm, 1,000 local tape/cache hashes per arm, independent arithmetic and arrival-index checks, cash reconciliation, source/settings parity, and input hash rechecks passed.
+Limitations retained: development reconstruction screen is provisional; Genesis previously exposed; gross-price classification is not net trading profitability; counterfactual execution assumptions unchanged; no live validation.
+
+================================================================================
+SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/wallet_recent_five_20261014_v1/REPORT.txt
+BUNDLE: evidence/generated/wallet_recent_five_20261014_v1/REPORT.txt
+================================================================================
+Wallet recent-five audit
+Snapshot cutoff: 2026-10-14 23:41:49 America/Toronto / 2026-10-15 03:41:49 UTC.
+Source: free https://api.mainnet-beta.solana.com. No Helius calls.
+43,000 consecutive wallet signature records scanned; 55 successful transactions fetched.
+Five latest distinct Pump base-token positions selected by latest successful buy/sell. Quote/payment token movements are not separate speculative positions.
+All five: one buy, fully sold; net base-token change zero. Creation instructions verified in distinct earlier transactions.
+Seconds use blockTime, not subsecond arrival or submission latency. Slot differences are authoritative for same-slot checks.
+Quote returns computed from owner token balance changes; quote is XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB (TSLAx), not USD or SOL.
+These returns include quote deductions visible in completed transactions, but exclude SOL network fees, tips, failed attempts, other transactions and quote/USD changes. They are NOT all-in profit.
+No daily profitability conclusion; failed signatures alone do not establish this wallet paid their fees.
+
+{"mint": "FxW9sNM95RA7tqBF38HJgDyvBiemVUFbdLoqYKUxpump", "name": "All roads lead to rocketman", "symbol": "Rocketman", "buys": 1, "sells": 5, "inventory_delta": 0, "entry": {"sig": "4TSwxHkoge4Gc67oFAyJpDp1tcf2AmTdXCrz6RAMYrGsMSCEPhCxeMJBU2zmrM6qCzjmHqRNStLz3kgwiUphYbQS", "slot": 457090606, "time": 1792035524, "amount": 106329873602307, "changes": {"FxW9sNM95RA7tqBF38HJgDyvBiemVUFbdLoqYKUxpump": 106329873602307, "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": -141110858}}, "first_sell_seconds": 3, "full_exit_seconds": 14, "creation_slot": 457090517, "creation_sig": "DRxDrokFhvJ7BBFL2dmSTqhgU85Dmet9AAS2jo9u63HVP6cgMQ8ntvkXR2TC313gxKhtztsJSCYdVnhb76b8xo7", "create_confirmed": true, "entry_delay_seconds": 18, "entry_delay_slots": 89, "quote_spent": 1.41110858, "quote_received": 1.83784621, "quote_return_pct": 30.24130361392885}
+Entry: https://solscan.io/tx/4TSwxHkoge4Gc67oFAyJpDp1tcf2AmTdXCrz6RAMYrGsMSCEPhCxeMJBU2zmrM6qCzjmHqRNStLz3kgwiUphYbQS
+Creation: https://solscan.io/tx/DRxDrokFhvJ7BBFL2dmSTqhgU85Dmet9AAS2jo9u63HVP6cgMQ8ntvkXR2TC313gxKhtztsJSCYdVnhb76b8xo7
+
+{"mint": "EmvWB1ZKS6spevQ8qPjNj9HmbeH5zJsTbSzH1rQHpump", "name": "Flying Tesla Roadster", "symbol": "FTR", "buys": 1, "sells": 4, "inventory_delta": 0, "entry": {"sig": "4PxhqfmQr2xLBtf6Qxdw1jK7euRVnTJ4nbznvFBRf85W6m825fN45iiwLk5J5j4eCg7LVcreu6WctnmJY6o6phB4", "slot": 457087980, "time": 1792034959, "amount": 74967629829224, "changes": {"EmvWB1ZKS6spevQ8qPjNj9HmbeH5zJsTbSzH1rQHpump": 74967629829224, "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": -141104049}}, "first_sell_seconds": 3, "full_exit_seconds": 9, "creation_slot": 457087968, "creation_sig": "5kwgyWwZYJdDHAMDLCawy6fNAfHyrPNngRBRbKPjTw75obUarkwJv7iYqmctPbUqa6zB3rJ9xm4gaETrpmQ3u5Ff", "create_confirmed": true, "entry_delay_seconds": 2, "entry_delay_slots": 12, "quote_spent": 1.41104049, "quote_received": 1.46726668, "quote_return_pct": 3.9847325713523674}
+Entry: https://solscan.io/tx/4PxhqfmQr2xLBtf6Qxdw1jK7euRVnTJ4nbznvFBRf85W6m825fN45iiwLk5J5j4eCg7LVcreu6WctnmJY6o6phB4
+Creation: https://solscan.io/tx/5kwgyWwZYJdDHAMDLCawy6fNAfHyrPNngRBRbKPjTw75obUarkwJv7iYqmctPbUqa6zB3rJ9xm4gaETrpmQ3u5Ff
+
+{"mint": "2zDjVe3RSVKHecmXRkwemgT964QwdZ62TUvM6tW3pump", "name": "Flying Tesla Roadster", "symbol": "FTR", "buys": 1, "sells": 4, "inventory_delta": 0, "entry": {"sig": "uRpty4vxH9oTFdohAruNP1zPVu42NGb5hfuaxsNX3QLfGrNuNTLaVBvW73Dk1H75SNtwp2kGK3dRnQ5HEiaNJVE", "slot": 457086343, "time": 1792034601, "amount": 75933270765727, "changes": {"2zDjVe3RSVKHecmXRkwemgT964QwdZ62TUvM6tW3pump": 75933270765727, "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": -142381108}}, "first_sell_seconds": 3, "full_exit_seconds": 8, "creation_slot": 457086337, "creation_sig": "4myhz9VgDYBLibUSVYE8GicdmNy1cztBb6dPHNxmCuUHAVKCXRG59uSPufaYdk6hqXBTXyCzLvgbuQMSiT9zuHPN", "create_confirmed": true, "entry_delay_seconds": 1, "entry_delay_slots": 6, "quote_spent": 1.42381108, "quote_received": 1.32130599, "quote_return_pct": -7.199346278440255}
+Entry: https://solscan.io/tx/uRpty4vxH9oTFdohAruNP1zPVu42NGb5hfuaxsNX3QLfGrNuNTLaVBvW73Dk1H75SNtwp2kGK3dRnQ5HEiaNJVE
+Creation: https://solscan.io/tx/4myhz9VgDYBLibUSVYE8GicdmNy1cztBb6dPHNxmCuUHAVKCXRG59uSPufaYdk6hqXBTXyCzLvgbuQMSiT9zuHPN
+
+{"mint": "DUgXYfwLkXhAfi88x5EpyAHvv5keZJxFZKWDAAzmpump", "name": "BANGER", "symbol": "BANGER", "buys": 1, "sells": 4, "inventory_delta": 0, "entry": {"sig": "3Qirg8NSUMmMSxNqp9tMoWp8HwH9t7QrW6sVKiSTFjr5oyGoMFwd8sD9muqXjmUgFHQCXUv8vX1eanqujkoXMC9n", "slot": 457085786, "time": 1792034481, "amount": 41559267573141, "changes": {"XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": -101559447, "DUgXYfwLkXhAfi88x5EpyAHvv5keZJxFZKWDAAzmpump": 41559267573141}}, "first_sell_seconds": 2, "full_exit_seconds": 8, "creation_slot": 457085325, "creation_sig": "4yB96yD6TTRYdUCuCmddRhd5z6rNXaBExCsatKvGzb3dH6KHk6tnLwNxP5ZyFZCJUckUpUTJYtb6TSAjbRoa2muY", "create_confirmed": true, "entry_delay_seconds": 101, "entry_delay_slots": 461, "quote_spent": 1.01559447, "quote_received": 0.97140753, "quote_return_pct": -4.350844880043503}
+Entry: https://solscan.io/tx/3Qirg8NSUMmMSxNqp9tMoWp8HwH9t7QrW6sVKiSTFjr5oyGoMFwd8sD9muqXjmUgFHQCXUv8vX1eanqujkoXMC9n
+Creation: https://solscan.io/tx/4yB96yD6TTRYdUCuCmddRhd5z6rNXaBExCsatKvGzb3dH6KHk6tnLwNxP5ZyFZCJUckUpUTJYtb6TSAjbRoa2muY
+
+{"mint": "9886tjL2j6KUHrau43iiXW75ZcJuvfUXMNfL29GXpump", "name": "BANGER", "symbol": "BANGER", "buys": 1, "sells": 4, "inventory_delta": 0, "entry": {"sig": "3cnFih65mVs4m2euLNEkZ9aYaHCB9BvWAsPsvzYm7FWrGqvooYcr7SRFRwsjCxHCcbiZQZxE6NoscTUAS8qojPZ2", "slot": 457085485, "time": 1792034415, "amount": 97245481535268, "changes": {"9886tjL2j6KUHrau43iiXW75ZcJuvfUXMNfL29GXpump": 97245481535268, "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": -141054788}}, "first_sell_seconds": 3, "full_exit_seconds": 9, "creation_slot": 457085436, "creation_sig": "3DTojTfcdQQntHadqkgJom41voRaJy1uJYfLp4sgLcBZXbBJpgt4UC9uWCcn6hd9SmqNpXSYEMhFcTDYuWwGyvq1", "create_confirmed": true, "entry_delay_seconds": 10, "entry_delay_slots": 49, "quote_spent": 1.41054788, "quote_received": 1.53151202, "quote_return_pct": 8.575684789941329}
+Entry: https://solscan.io/tx/3cnFih65mVs4m2euLNEkZ9aYaHCB9BvWAsPsvzYm7FWrGqvooYcr7SRFRwsjCxHCcbiZQZxE6NoscTUAS8qojPZ2
+Creation: https://solscan.io/tx/3DTojTfcdQQntHadqkgJom41voRaJy1uJYfLp4sgLcBZXbBJpgt4UC9uWCcn6hd9SmqNpXSYEMhFcTDYuWwGyvq1

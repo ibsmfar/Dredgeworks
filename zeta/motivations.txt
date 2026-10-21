@@ -1,0 +1,11 @@
+before we do that let's look at what we're trying to actually model from a higher level
+
+pumpfun is a token launchpad where anybody can launch a token. People launch tokens for various reasons. Most of the time the token launcher has the most power. They hold most of the supply and can it's usually the token launcher who is the most profitable. There is no way around it; this is a dog eats dog meat grinder PVE scamming arena. If the SEC actually had the power to do so this kind of thing would have been shut down long ago. This is pure scamming unregulated trading with pump and dump schemes. 
+
+Very rarely, some coins can go viral because they're created off of some viral phenomenon or catalyst. One in a million or 10 million tokens. Others have a bit more staying power, lower ceilings. Daily "runners" that hit say 1-5 million mcap. but 99% is just adversarial ephemeral arena. Just people metaphorically stabbing each other and taking each other's money
+
+originally i though that since this environment is so PVP and -EV to participate in, that activity would die down over the last 12 months as bitcoin, the barometer of crypto activity has also gone down. However, pumpfun activity has actually stayed consistent and is even ticking up again
+
+there seem to be an endless number of users willing to participate and gamble. Most of that crowd believes that rapid launching and rugging coins is fine, and even encouraged in some circles. I also believe that there are a lot of bots automatically launching and rugging coins. Now, I don't want to do that. I could do that. But it's too easy and unethical
+
+because activity is consistent despite being very toxic, I THOUGHT that there surely was some signal. People and bots/algorithms have the same predictable behaviour. The volume is tremendous, 9-10 figures of volume daily. I thought that I could tap into this flow, not in trying to maximize gain on one particular coin (a separate venture i tried and failed at. read strategy 4 stuff i think) but rather profit a tiny bit on a LOT of different coins. But of course, that hasn't panned out. I still wanna say I believe I can make such a system. But I don't know. I think I threw a very decent effort at this. Is it because I didn't include the bundle data for tokens? I dunno.

@@ -1,0 +1,102 @@
+{
+  "purpose": "Same query engine and transaction ordering, using the old swap-average price instead of the post-swap quote. Differences from cached labels isolate transaction aggregation/quiet-row effects. This is a diagnostic control, not a target change.",
+  "totals": {
+    "active": 3967655,
+    "old_outcome_exact_parity": 3967655,
+    "binary_parity": 3967655,
+    "old_positive_lost_on_transaction_control": 0
+  },
+  "books": {
+    "original_existing_rate0.005": {
+      "closed": 473,
+      "old_positive_fraction": 0.7632135306553911,
+      "control_average_price_positive_fraction": 0.7632135306553911,
+      "corrected_postswap_positive_fraction": 0.346723044397463,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 197,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 197
+    },
+    "original_existing_rate0.01": {
+      "closed": 1355,
+      "old_positive_fraction": 0.5734317343173432,
+      "control_average_price_positive_fraction": 0.5734317343173432,
+      "corrected_postswap_positive_fraction": 0.38302583025830256,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 258,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 258
+    },
+    "original_existing_rate0.02": {
+      "closed": 4024,
+      "old_positive_fraction": 0.43737574552683894,
+      "control_average_price_positive_fraction": 0.43737574552683894,
+      "corrected_postswap_positive_fraction": 0.33722664015904574,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 409,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 406
+    },
+    "equal_coin_existing_rate0.005": {
+      "closed": 361,
+      "old_positive_fraction": 0.7590027700831025,
+      "control_average_price_positive_fraction": 0.7590027700831025,
+      "corrected_postswap_positive_fraction": 0.3656509695290859,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 142,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 142
+    },
+    "equal_coin_existing_rate0.01": {
+      "closed": 2306,
+      "old_positive_fraction": 0.4535993061578491,
+      "control_average_price_positive_fraction": 0.4535993061578491,
+      "corrected_postswap_positive_fraction": 0.30789245446660884,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 338,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 337
+    },
+    "equal_coin_existing_rate0.02": {
+      "closed": 4002,
+      "old_positive_fraction": 0.3983008495752124,
+      "control_average_price_positive_fraction": 0.3983008495752124,
+      "corrected_postswap_positive_fraction": 0.303848075962019,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 382,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 380
+    },
+    "unnormalized_existing_rate0.005": {
+      "closed": 430,
+      "old_positive_fraction": 0.727906976744186,
+      "control_average_price_positive_fraction": 0.727906976744186,
+      "corrected_postswap_positive_fraction": 0.36046511627906974,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 158,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 158
+    },
+    "unnormalized_existing_rate0.01": {
+      "closed": 2902,
+      "old_positive_fraction": 0.4483115093039283,
+      "control_average_price_positive_fraction": 0.4483115093039283,
+      "corrected_postswap_positive_fraction": 0.3022053756030324,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 426,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 425
+    },
+    "unnormalized_existing_rate0.02": {
+      "closed": 3349,
+      "old_positive_fraction": 0.3726485518065094,
+      "control_average_price_positive_fraction": 0.3726485518065094,
+      "corrected_postswap_positive_fraction": 0.28038220364287847,
+      "old_to_control_binary_changes": 0,
+      "control_to_corrected_binary_changes": 311,
+      "old_positive_lost_control": 0,
+      "old_positive_lost_corrected": 310
+    }
+  },
+  "external_access": false
+}

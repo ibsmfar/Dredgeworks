@@ -1,5 +1,5 @@
 """Pinned mainnet fixture math plus isolated direct transaction safety checks."""
-import base64,copy,json,struct,unittest
+import asyncio,base64,copy,json,struct,unittest
 from pathlib import Path
 from types import SimpleNamespace
 from solders.hash import Hash
@@ -101,3 +101,53 @@ class DirectTests(unittest.IsolatedAsyncioTestCase):
   self.rpc.extra_setup=1513840;self.rpc.wallet_credit=2_000_000
   built=await self.b.build_unsigned(self.p,'buy')
   self.assertEqual(built['simulation']['setup_lamports'],1513840)
+
+ async def test_cached_discovery_still_validates_fresh_pool(self):
+  first=await self.b.build_unsigned(self.p,'buy')
+  self.rpc.calls.clear()
+  second=await self.b.build_unsigned(self.p,'buy')
+  self.assertEqual(self.rpc.calls.count('getMultipleAccounts'),2)
+  self.assertEqual(first['quote'],second['quote'] | {'created_at':first['quote']['created_at']})
+  self.assertEqual(first['wire'],second['wire'])
+  self.accounts[self.p['pool']]['owner']=SYSTEM
+  with self.assertRaisesRegex(BuildError,'Account program mismatch'):
+   await self.b.build_unsigned(self.p,'buy')
+
+ async def test_independent_rpc_requests_overlap(self):
+  original=self.rpc.call
+  block_started=asyncio.Event();simulation_started=asyncio.Event()
+  async def call(method,params):
+   if method=='getLatestBlockhash':block_started.set()
+   if method=='getMultipleAccounts' and params[0]==[self.p['pool']]:
+    await asyncio.wait_for(block_started.wait(),1)
+   if method=='simulateTransaction':simulation_started.set()
+   if method=='getFeeForMessage':
+    await asyncio.wait_for(simulation_started.wait(),1)
+   return await original(method,params)
+  self.rpc.call=call
+  built=await self.b.build_unsigned(self.p,'buy')
+  self.assertEqual(built['quote']['expected_output'],self.fixture['expected_output'])
+
+ async def test_parallel_simulation_transport_error_remains_diagnostic(self):
+  original=self.rpc.call
+  async def call(method,params):
+   if method=='simulateTransaction':raise TimeoutError('synthetic')
+   return await original(method,params)
+  self.rpc.call=call
+  with self.assertRaises(BuildError) as caught:await self.b.build_unsigned(self.p,'buy')
+  self.assertEqual(caught.exception.stage,'simulation')
+  self.assertEqual(caught.exception.error_type,'TimeoutError')
+
+ async def test_failed_discovery_cleans_up_pending_blockhash_request(self):
+  original=self.rpc.call;started=asyncio.Event();cancelled=asyncio.Event()
+  async def call(method,params):
+   if method=='getLatestBlockhash':
+    started.set()
+    try:await asyncio.Event().wait()
+    finally:cancelled.set()
+   if method=='getMultipleAccounts':
+    await started.wait();raise TimeoutError('synthetic')
+   return await original(method,params)
+  self.rpc.call=call
+  with self.assertRaises(BuildError):await self.b.build_unsigned(self.p,'buy')
+  self.assertTrue(cancelled.is_set())

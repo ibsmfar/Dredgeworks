@@ -1,0 +1,10 @@
+{
+  "at": 1791294757.939046,
+  "scope": "Unsigned atomic buy and exact-quantity sell mainnet simulation only. No private key, signing or real submission. Sell quantity is buy minimum output; not a real fill.",
+  "unsigned_buy_sell_simulation_passed": true,
+  "simulation_error": null,
+  "units_consumed": 185249,
+  "packet_bytes": 1027,
+  "rpc_fee_lamports": 10000,
+  "local_fee_matches": true
+}

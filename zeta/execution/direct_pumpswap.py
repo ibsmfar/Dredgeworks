@@ -3,7 +3,7 @@
 Pinned IDL from pump-rust-client 0.2.0; integer quote math follows its AMM
 helpers. The inherited transport signs only after unsigned simulation checks.
 """
-import base64,json,math,struct,time
+import asyncio,base64,json,math,struct,time
 from pathlib import Path
 from solders.pubkey import Pubkey
 from solders.instruction import Instruction,AccountMeta
@@ -70,9 +70,8 @@ def mint_supply(account):
             if kind not in (18,19,20,21,22,23) or offset+size>len(b):raise ValueError('Unsupported mint extension')
             offset+=size
     return int.from_bytes(b[36:44],'little')
-def quote(pool,global_config,fees,base,physical_quote,supply,amount,side):
-    if side not in ('buy','sell') or not 0<amount<2**64:raise ValueError('Invalid order input')
-    if global_config['disable_flags'] & (1<<(3 if side=='buy' else 4)):raise ValueError('Pool trading disabled')
+def effective_rates(pool,global_config,fees,base,physical_quote,supply):
+    """Shared fee selection for the builder and corrected policy adapter."""
     reserve=physical_quote+pool['virtual_quote_reserves']
     if base<=0 or not 0<reserve<2**64:raise ValueError('Invalid pool reserves')
     canonical=pda(b'pool-authority',pool['base_mint'],program=PUMP)==pool['creator']
@@ -89,6 +88,14 @@ def quote(pool,global_config,fees,base,physical_quote,supply,amount,side):
     if pool['coin_creator']==SYSTEM:creator=0
     rates=(lp,protocol,creator)
     if any(x<0 or x>10000 for x in rates):raise ValueError('Invalid fee rate')
+    return rates
+
+def quote(pool,global_config,fees,base,physical_quote,supply,amount,side):
+    if side not in ('buy','sell') or not 0<amount<2**64:raise ValueError('Invalid order input')
+    if global_config['disable_flags'] & (1<<(3 if side=='buy' else 4)):raise ValueError('Pool trading disabled')
+    rates=effective_rates(pool,global_config,fees,base,physical_quote,supply)
+    lp,protocol,creator=rates
+    reserve=physical_quote+pool['virtual_quote_reserves']
     fee=lambda n,bps:(n*bps+9999)//10000
     if side=='buy':
         net=amount*10000//(10000+sum(rates));net-=max(0,net+sum(fee(net,b) for b in rates)-amount)
@@ -117,6 +124,16 @@ def swap_instruction(pool_address,pool,user,base_program,recipient,side,amount,m
         [AccountMeta(key(values[a['name']]),a.get('signer',False),a.get('writable',False)) for a in spec['accounts']])
 
 class DirectPumpSwapBroker(Broker):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.pool_identities={}
+    async def pool_identity(self,address):
+        # Cache discovery only. Every order re-reads the pool and checks its
+        # identity alongside fresh reserves/configuration before construction.
+        if address not in self.pool_identities:
+            account=(await self.accounts([address]))['value'][0]
+            self.pool_identities[address]=decode(account,'Pool',PROGRAM)
+        return self.pool_identities[address]
     async def fx(self):
         try:
             async with self.session.get('https://api.coinbase.com/v2/prices/SOL-USD/spot') as response:
@@ -131,8 +148,9 @@ class DirectPumpSwapBroker(Broker):
         return await self.rpc.call('getMultipleAccounts',[addresses,{'encoding':'base64','commitment':'processed'}])
     async def build_unsigned(self,p,side):
         stage='pool_accounts'
+        block_task=asyncio.create_task(self.rpc.call('getLatestBlockhash',[{'commitment':'confirmed'}]))
         try:
-            initial=(await self.accounts([p['pool']]))['value'][0];pool=decode(initial,'Pool',PROGRAM)
+            pool=await self.pool_identity(p['pool'])
             if pool['base_mint']!=p['mint'] or pool['quote_mint']!=WSOL:raise ValueError('Pool mint mismatch')
             if pool['is_cashback_coin']:raise ValueError('Cashback pool requires legacy instruction')
             # Second batch reads reserves and mutable pricing fields in one bank snapshot.
@@ -152,7 +170,12 @@ class DirectPumpSwapBroker(Broker):
             if recipient is None:raise ValueError('Missing buyback recipient')
             destination=associated(self.owner,p['mint'],base_program);wrapped=associated(self.owner,WSOL,TOKEN)
             volume=pda(b'user_volume_accumulator',self.owner)
-            aux=(await self.accounts([self.owner,destination,wrapped,associated(recipient,WSOL,TOKEN),volume]))['value']
+            prepared=await asyncio.gather(
+                self.accounts([self.owner,destination,wrapped,associated(recipient,WSOL,TOKEN),volume]),
+                block_task,return_exceptions=True)
+            for result in prepared:
+                if isinstance(result,BaseException):raise result
+            aux=prepared[0]['value'];block=prepared[1]['value']
             if aux[2] is not None:raise ValueError('Existing wrapped SOL account needs reconciliation before trading')
             token(aux[3],WSOL,recipient,TOKEN)
             if aux[1] is not None:token(aux[1],p['mint'],self.owner,base_program)
@@ -168,15 +191,22 @@ class DirectPumpSwapBroker(Broker):
             # Distinct lots with equal amounts must never share a transaction signature.
             if p.get('id'):
                 ixs.append(Instruction(key('MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr'),(p['id']+':'+side+':'+str(time.time_ns())).encode(),[]))
-            block=(await self.rpc.call('getLatestBlockhash',[{'commitment':'confirmed'}]))['value']
             limit=1_400_000;price=max(0,(self.settings.max_fee_lamports-5000)*1_000_000//limit)
             msg=MessageV0.try_compile(key(self.owner),[set_compute_unit_limit(limit),set_compute_unit_price(price),*ixs],[],Hash.from_string(block['blockhash']))
             tx=VersionedTransaction.populate(msg,[Signature.default()]);wire=base64.b64encode(bytes(tx)).decode()
             if len(bytes(tx))>1232:raise ValueError('Transaction exceeds packet size')
-            fee=(await self.rpc.call('getFeeForMessage',[base64.b64encode(to_bytes_versioned(msg)).decode(),{'commitment':'confirmed'}]))['value']
+            # These operate on the same completed message, independently.
+            # Await both outcomes so failures cannot leave orphan RPC tasks.
+            checked=await asyncio.gather(
+                self.rpc.call('getFeeForMessage',[base64.b64encode(to_bytes_versioned(msg)).decode(),{'commitment':'confirmed'}]),
+                self.rpc.call('simulateTransaction',[wire,{'encoding':'base64','sigVerify':False,'commitment':'processed','accounts':{'encoding':'base64','addresses':[self.owner,destination,wrapped,volume]}}]),
+                return_exceptions=True)
+            if isinstance(checked[0],BaseException):raise checked[0]
+            fee=checked[0]['value']
             if fee is None or fee>self.settings.max_fee_lamports:raise ValueError('Fee exceeds ceiling')
             stage='simulation'
-            sim=(await self.rpc.call('simulateTransaction',[wire,{'encoding':'base64','sigVerify':False,'commitment':'processed','accounts':{'encoding':'base64','addresses':[self.owner,destination,wrapped,volume]}}]))['value']
+            if isinstance(checked[1],BaseException):raise checked[1]
+            sim=checked[1]['value']
             if sim.get('err') is not None:
                 err=ValueError('Swap simulation failed');detail=sim['err'].get('InstructionError') if isinstance(sim['err'],dict) else None
                 if isinstance(detail,list) and len(detail)==2 and isinstance(detail[1],dict) and isinstance(detail[1].get('Custom'),int):err.instruction_error={'index':detail[0],'custom_code':detail[1]['Custom']}
@@ -203,3 +233,6 @@ class DirectPumpSwapBroker(Broker):
                 'simulation':{'fee_lamports':fee,'setup_lamports':setup,'wallet_debit_lamports':before-after,'received_tokens':received,'units_consumed':sim.get('unitsConsumed')},
                 'quote':{'input_mint':WSOL if side=='buy' else p['mint'],'output_mint':p['mint'] if side=='buy' else WSOL,'input_amount':amount,'expected_output':expected,'minimum_output':minimum,'fee_lamports':fee,'created_at':time.time(),'source':'direct_pumpswap','context_slot':batch['context']['slot'],'route':[{'pool':p['pool']} ]}}
         except Exception as error:raise BuildError(stage,error) from None
+        finally:
+            if not block_task.done():block_task.cancel()
+            await asyncio.gather(block_task,return_exceptions=True)

@@ -1,0 +1,12 @@
+{
+  "at": 1791632708.210675,
+  "models": [
+    "equal_coin",
+    "unnormalized"
+  ],
+  "training_coins": 4992,
+  "selection_coins": 468,
+  "evaluation_coins": 963,
+  "protocol_sha256": "3f92a2e89dff3bcbb9526a2fc61554e114a2953b45787c0736507673e5f6a62c",
+  "report_sha256": "fdbbd4bd878b90b28a12079423cfd6a17b42fbf86618a1e7f0023809b28ebb9c"
+}

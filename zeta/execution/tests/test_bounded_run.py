@@ -69,3 +69,18 @@ class BoundedRunTests(unittest.IsolatedAsyncioTestCase):
   self.assertGreaterEqual(time.time(),until)
  async def test_hour_requires_explicit_parallel_mode(self):
   with self.assertRaises(ValueError):await self.r.run(entry_seconds=3600)
+ async def test_twenty_minute_deadline_is_persisted_on_shutdown(self):
+  started=time.time();task=asyncio.create_task(self.r.run(entry_seconds=1200))
+  try:
+   for _ in range(30):
+    if 'entry_deadline' in self.e.state:break
+    await asyncio.sleep(.01)
+   deadline=self.e.state['entry_deadline']
+   self.assertGreaterEqual(deadline,started+1200)
+   self.assertLess(deadline,started+1201)
+   self.r.close_entry_window()
+   # Cancel rather than waiting twenty minutes in an offline test.
+  finally:
+   task.cancel();await asyncio.gather(task,return_exceptions=True)
+  self.assertEqual(self.e.state['entry_deadline'],deadline)
+  self.assertTrue(self.e.state['entry_window_closed'])

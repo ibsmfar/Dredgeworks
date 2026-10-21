@@ -1,0 +1,432 @@
+{
+  "created_utc": "2026-10-13T15:15:59.439271+00:00",
+  "source_repository": "/Users/ibrahim/anon_code/kill_trenches",
+  "external_drive_access": false,
+  "no_training_or_live_execution": true,
+  "original_sources_sha256": {
+    "/Users/ibrahim/Documents/Coins/Zeta 3.0.md": "ac08e477f63435c39cbfd77df84aaba75234d014bee0776886eef3a940060211",
+    "/Users/ibrahim/anon_code/kill_trenches/SEAGATE_DRIVE_INCIDENT_HANDOFF_2026-10-09.md": "dd769e44e272bd61fe2a364bf2f502f3ca4e5081afce0c848cbfbcc2ef6ed3be",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/AGENTS.md": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/HANDOFF_2026-10-05.md": "45c57a6f4825e12b5367acb5eb0a1c30b7c5aa52d45ef47f333baf07764215ac",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/COMPLETE.json": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/aug11_20261009T225400Z.json": "571b90a485088b7cf0c6961cb26361ed6d554897fa4fcee376941cb51314eb71",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/elimination_20261009T225955Z.json": "1eafe3da56aa68021058026a8042162fb43e6fe627c3ab83600ee0186ddb60a5",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/file_comparison_20261009T225545Z.json": "4c5954afd4215691734d58e40d111be7c9186afdc066e781031ebd4e49ffee6f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/ntfs_lookup_logs_20261009T225955Z.txt": "7f89efc5351de24745254ba523b05dad1a6cf5417cef39b6b502346907e2e1ab",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/paragon_comparison_20261009T231152Z.json": "87c1c3f6e7f01270647300e54faa3faff025e2576c70d70de25a1c95fc2278ea",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/paragon_probe_20261010T044904Z.json": "6e0e62810837251bc7e58c17fd0893197236223d7cf0fa07be44e801e4d441a2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/raw_vs_ntfs_20261009T225349Z.json": "6bec151c442cdcbda6f1fa8276e44f4e0d7191abbc5ff64405d3ae77b41d755b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/status.json": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/usb_descriptor_20261009T234803Z.json": "a0896a70afb65830b8564034695c5572c2edd24aba13c910ad299242405cf4c3",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/frozen/zeta_20261004_v1/RECONSTRUCTION.md": "1c91a516968a68e488652c01875c8126b061e64b671520d6d4ec84e1806f09c0",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/fee_field_verification_20261012_v1/REPORT.json": "4f69d1c36760cc4b917e09db5fc188a70eb60f6ba7d5f557b46030fd53db60c2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_context_20261006/results.json": "e4ba8c91075ad8483785316be908199e634ae0d4e848f0a30a87bc4e5086e677",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/DEVELOPMENT_CUTOFFS.json": "3528cf96cb1dbc572e698e56b2ff4d5a96b2af83b7690546df0fb7ace45b93a8",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/RESULTS.json": "50e9cadc24b1b6ea0cb5173d9bf092770724ca1e1318e5bed1859272a80eb176",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/equal_coin_ATA_rate0.005/RESULTS.json": "1d4479a4515249d2b9b79bfc60bfe1a788c831cb14ab5902c134eed10b3dc86a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/equal_coin_ATA_rate0.01/RESULTS.json": "180656b8df44b67f3248453595905e7a00c65c23e3a1792b3fcabe5fb0fe42dc",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/equal_coin_ATA_rate0.02/RESULTS.json": "7c1ee1cbbf1937361ca513e7c815cf9ac107ab120409fd1846d2508cfb20bd4b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/equal_coin_existing_rate0.005/RESULTS.json": "d9a25d217bfbec0051a2c1b89b141deb57c35c897f3d9f4cb3131850a897b20e",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/equal_coin_existing_rate0.01/RESULTS.json": "594aedd9b621e2cc2272a9579ceef1da30ed98f4c5dff38b36c33a0aedc6d2eb",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/equal_coin_existing_rate0.02/RESULTS.json": "950d2c0afd81a6bf8b1fd23ceba28de59ec8968b1455c95aa14e6159b61587b2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/original_ATA_rate0.005/RESULTS.json": "0f57782a245072343c4208ceeb89385a48b6cb3973b9bbd0052be1fb5efd59be",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/original_ATA_rate0.01/RESULTS.json": "7d073ea9cb180b5cf646ca499484adfd0fb5b4e48d2f5c80386a44a6aecc3ae1",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/original_ATA_rate0.02/RESULTS.json": "ece381c2e5d41743405a5548e0e8876762a55dfe987c042d7673076f9758a4be",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/original_existing_rate0.005/RESULTS.json": "59ea2dbe730308dca52a603c1bbfc2cc5cf45aaf889b9df306e9995e6b7a5c0c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/original_existing_rate0.01/RESULTS.json": "00c5f998891e691594749665dde2cecb8d9b67767a8a9bc412d386c3e14fd01c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/original_existing_rate0.02/RESULTS.json": "cb9e0630ed334ed8a128710a82987fcb23bcbc1ca0c147c449a06dabb4c00c47",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/unnormalized_ATA_rate0.005/RESULTS.json": "40f8bebcb9c9c66d514525d9ec5ae9bf7471b219e7ffa2b803919f4bf86f6ce4",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/unnormalized_ATA_rate0.01/RESULTS.json": "bd4a539ddf71fecf3b9cd5a8ad4188a70ac9455b290f3415b4d466ce51d34b66",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/unnormalized_ATA_rate0.02/RESULTS.json": "b10b1215dc1b2f7c2dbefe502c9ba334b651fa2cbbc234d9f67b8d19a0c3643c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/unnormalized_existing_rate0.005/RESULTS.json": "69d4af9c83622a4fb65218199faa57046ec944e6ba237c45ebe9856c1920573e",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/unnormalized_existing_rate0.01/RESULTS.json": "5a8737991cfe94a175270d54aa6f1533387dace650d0ca23ed8effc6927d2e09",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/unnormalized_existing_rate0.02/RESULTS.json": "b6a0c103ceb73144f8bc98cac3ecdd7d487c8b35689a4edb57c3e5f41b89b3c2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/RESULTS.json": "600e03ff8589f98418fbe577fcf2f64aec896ee875607181f3588738d68b92a3",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket10_bank1000/RESULTS.json": "4955bad1845a676971afeaeab5e7460990355f64e77b51fccdf4bbc730274ba5",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket1_bank100/RESULTS.json": "3aa1ca8c70a355d74c35ba66b43860b32e0134af661d7e13eee919b6941dd828",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket20_bank1000/RESULTS.json": "28fde40f87b5726bd9a852e64fc07119c4624bca61de7fc6bc931e2f47f2a9f2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket20_bank2000/RESULTS.json": "0a156910e930df094ae22031d81bdd8de0438b666023a0b9854eae35c6cf6c73",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket30_bank1000/RESULTS.json": "21ad2d9538cd74bd486d77a6bb6dcf54a88557f9d9dfd3cafda8c27927c4b418",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket30_bank3000/RESULTS.json": "9793af7209f9a7cdc2cb11d56ef266ed5dffabd865082d51414fe1e1e4d552eb",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket40_bank1000/RESULTS.json": "c97b4f57d3f0065cb5b6f05991347443e571ecd33eaf5d14b74ebdf77c639638",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket40_bank4000/RESULTS.json": "a50af48c3f41b1b5100aff2ef054879b571d0b93847ae800ebc0bc2815132e2c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket50_bank1000/RESULTS.json": "cde503b8d912467b6466430038c1eabb1919b98c5ae3b6df28e0ef7c03831c0f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket50_bank5000/RESULTS.json": "f9596516e0644243d7302317ac9a305a3fae63c6fc7ae33447e756864a019dc7",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket5_bank100/RESULTS.json": "1e0e30a33013978428179fa81a3f6bd510d91c1d3c6b00cd0502f7931012b51a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_ATA_ticket5_bank500/RESULTS.json": "22c886a514114eb5eb14fa8ef25cef7e1b00c2c64b33888bc256bb46e578ce34",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket10_bank1000/RESULTS.json": "b2b5af5cf381e71f4b817ccde68dfe92f4968d3760cb2f3e9a308e7fd1033fc8",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket1_bank100/RESULTS.json": "423f0082c7be9dda2db39aa1feedc226bdc80040f25ac2c8a60079923a80a1fa",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket20_bank1000/RESULTS.json": "d7a39b8b36fc1b03d29584451cbf8c6a974b72b776cbe0af0d77528edb7936eb",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket20_bank2000/RESULTS.json": "7ee4c7b18856a10b518f01d113fc66773fdc7c0f87b902c37aa015866872c20a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket30_bank1000/RESULTS.json": "d8c588accba6194abcd691949bf2bfa1af67edcdef620c48adfb4206e6c4ef3d",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket30_bank3000/RESULTS.json": "c3f3e3f530c3e3bcad301ce77d10e40b4f2ffd5b6dd4abade6d93c3c67643c15",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket40_bank1000/RESULTS.json": "c4883be2d95dd5b6f3ceb0f34b2bf378f468189fd588abfdcdcda59355650a62",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket40_bank4000/RESULTS.json": "a5377beed3b429759984dfdd48c8590b821f7505bc144aeafe124953fbe1d4a4",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket50_bank1000/RESULTS.json": "e3daa9082169589ac017ebfa097e09d3bdd3fe212ee05572d135c9cd48f73b30",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket50_bank5000/RESULTS.json": "d800c749ac232073952e19011732407637221427d18ef84b36a611b911605fb0",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket5_bank100/RESULTS.json": "1199651eba9ec829f2a70a4217550acfe04f4261fafc4af0bcb3a1754db11f5f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/equal_coin_existing_ticket5_bank500/RESULTS.json": "eaeaa20406c9e6cfe48862624bdec29bd28353e29ed931f68c01f3acc3aedb65",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket10_bank1000/RESULTS.json": "53508f17d682683698d4ef167433d82c41a5a072a95806451300cdfede9d1283",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket1_bank100/RESULTS.json": "148c49880d2c153aaa1be3be98583effa70b32dc143b15602838fb7dc7e25401",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket20_bank1000/RESULTS.json": "39a546cf1ec283085ba659e0eec0ca18f6c9fc135b5538dc01a9a8ba8cf3daaf",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket20_bank2000/RESULTS.json": "e91eb55730e92c4d6acb678c7d31dd6561ee68bfbba9065c7fb10bf12498e940",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket30_bank1000/RESULTS.json": "d321ee5ac183e85d618308920143ffa25e56b6e98d8d337461e77fb29c7d8756",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket30_bank3000/RESULTS.json": "131838268ce47deb988f9ab4cb1c32d35512c19325174ad7b3a3f38e154bd4c8",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket40_bank1000/RESULTS.json": "d2407d93d7c10a72ac32bf8d63339f0c52233ed24f2dad69b253e67a56d5c66a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket40_bank4000/RESULTS.json": "449ffd52ccf17e01415268281bb178a54b4836d748cdd5259e304e3a783e1ab6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket50_bank1000/RESULTS.json": "6fdd16d10b2d1b081a37600ca361a9cc93cc106a07e226ed62ebda59ea66f81d",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket50_bank5000/RESULTS.json": "ed92c33f146b0def9501d957c447ab15fea0be89b9185827caa71c5dddc64f40",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket5_bank100/RESULTS.json": "d68e28bfefd7c4945be8396b67ea9d038be31995989d33122105c19237668e85",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_ATA_ticket5_bank500/RESULTS.json": "f8c58c207081766a7357c96a17a2006c38308d9981729cffc9446af7ee1479dd",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket10_bank1000/RESULTS.json": "a40c49471725666f66c0ebb1f1e739dc0007a67130b3170863d5f829aaa31cfe",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket1_bank100/RESULTS.json": "6799cdb73aa9e0e3c1093fa22b4dc2c27dd0675e43cbf8554cd4bfb8a69da54b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket20_bank1000/RESULTS.json": "b0d8ca290c72bc6dcc551b5ddf41c39cafc647eac312ab57fd258ae9050fc2fd",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket20_bank2000/RESULTS.json": "cbb9deecf913bea100af31c5c9651eac879d9002052de76d201de4a7d5a72527",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket30_bank1000/RESULTS.json": "2264ae865854d0ba616b898b4419ea394e4394f79ef6b4195e7750ce62a89657",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket30_bank3000/RESULTS.json": "25db9f8d9128295da8ec226fded744dc455c431a986d6cec5f7137543dc66402",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket40_bank1000/RESULTS.json": "2d72ad63c2aef76e4ec6e089c3feb7e277b64371916461af99e504defa4640ea",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket40_bank4000/RESULTS.json": "5a98b1de982dbdb68c36c25a0aaffa36fd75373a8898d1f4be41b8a6796632cb",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket50_bank1000/RESULTS.json": "75f8e221f4647e545de52344f695cc14c71d27da2ec38cbd792efb346c0ef209",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket50_bank5000/RESULTS.json": "93bb23af913e9a23ef979562dc864cb928425eadfe00f299205f6505d3688fb2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket5_bank100/RESULTS.json": "ffcfb42dbef45e084cd2c2afe5966d12be18007aa861131d0037b1ff65718f6a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_filtered_sizes_20261012_v1/unnormalized_existing_ticket5_bank500/RESULTS.json": "f4ddefedbdbb391c41e542e16705e32afea4fb175b499ea9ef59863f42da1dec",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_first_swap_liquidity_20261010_v1/REPORT.json": "79cb47e92da00462a4fb20714430ab5c0e846c63151567d24ca7b2f6fea0b02c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_label_return_gap_20261013_v1/REPORT.json": "067e7c3042ebbc8b30590a933e7fda8001ce8a7d4f86f892f61fbe9b406269b6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_liquidity_risk_policy_20261012_v1/RESULTS.json": "ced5644acdb46024d08191ef8f3f613588c532feafbaaeb779832dc27b385eb1",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_liquidity_risk_policy_20261012_v1/equal_coin_ATA/RESULTS.json": "cdeed1501e9672003d5956142860300a7bcf7e51f9340c655ae93cc6f123876d",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_liquidity_risk_policy_20261012_v1/equal_coin_existing/RESULTS.json": "f1fb9ee8ec12f6da20aa67f0aeee3f3da0693033fb47a65001af64076930f360",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_liquidity_risk_policy_20261012_v1/unnormalized_ATA/RESULTS.json": "b9b6ac09a9fee881b667bb2f0fac84204e87ea5fc5064d0ac65bcc735f08a588",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_liquidity_risk_policy_20261012_v1/unnormalized_existing/RESULTS.json": "e9fe4b94e3802e32a49cbffa3993dfda877d8b3beb380871f7d6edc8e1f101f2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/DEVELOPMENT_CUTOFFS.json": "69d184a1a4eebf9d9b6145437d3f72e43d95ea09502a10be86e1da00c8ee08c6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/OUT_OF_TRAINING_CLASSIFICATION.json": "551fba84d675f0ca47556364c486b9ba43f4597c20a94bd7a4642ce54289aa51",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/RESULTS.json": "c9619a9f1da7cc03588e803b85edff1269df6b1373b48da6babab3d8a6c3cd36",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/equal_coin_ATA/RESULTS.json": "b2b8b5d716e2edf5b376a2bfcaabad4ddd5045d6d309fa831b0088d93158cb3b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/equal_coin_existing/RESULTS.json": "e06ad66419c4d2826477b8fb0f2b8085629918f4da9b074b10b3c55abfb56643",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/original_ATA/RESULTS.json": "3127a819d69ae80fce224c515ebe078c5f0b9f0c25b6cb6d401ecf82a429590e",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/original_existing/RESULTS.json": "d9faeec4665753baba933b5855314c20f0604dc221d1f892508e5b278dbdf793",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/unnormalized_ATA/RESULTS.json": "c22d25615bae6c2d47fa47beceb8dd91d713af4215607515e69d03d0845f3a85",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_20261012_v1/unnormalized_existing/RESULTS.json": "caeacc589f18ef77466b768d069993a37d247613d007b7fcc8e86c089a59c8a4",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_ticket1_20261012_v1/RESULTS.json": "4c60dd3722ebb6d55b5c7fb97756d8275affcd0f01bd6c2b097603ae414b45ec",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_ticket1_20261012_v1/equal_coin_ATA/RESULTS.json": "4f71fd6d1025f945ece36ade438f057503e47737b4f2a04c093e5964d9401bc8",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_ticket1_20261012_v1/equal_coin_existing/RESULTS.json": "16651afce886b76a355b01be4ff04e044594c814d0f0e96acfbd1c736adb689e",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_ticket1_20261012_v1/original_ATA/RESULTS.json": "ee36ff55c5601a6b4c5136ae0eb2215cfcc6e58acc7e84f79b1721ef34804d9a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_ticket1_20261012_v1/original_existing/RESULTS.json": "9bcbab9be63383744e0c552097eaaccca2c74dd1758a046eeeb11c0281cd4977",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_ticket1_20261012_v1/unnormalized_ATA/RESULTS.json": "0f3b7507b62df89823f8a80195e9f708bddbac84880ff988f79dd0e59f8f5fea",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_matched_devrate_ticket1_20261012_v1/unnormalized_existing/RESULTS.json": "05c04d862074c49086272a48e29aae91721f0cfbe4e10cfad4281ab9c0355d05",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/RESULTS.json": "9642c6e1e7a53267cbb7303a436734b0f0cae0c2f03b42676005349cbca472d5",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/equal_coin_ATA_one_open/RESULTS.json": "1fd5a1da02f7939618eb07365d539f56543a54872212267581ee9b0e17386598",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/equal_coin_ATA_repeated/RESULTS.json": "d81ee2fa82b2064596a79e4e263f149c7d7c64eca79f210ea0519cbf5b7ac0ca",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/equal_coin_existing_one_open/RESULTS.json": "54209c36b6be4ef1291ea49578fe4710ae77b5d311e019cfd2eb3966a9c2ef6f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/equal_coin_existing_repeated/RESULTS.json": "7ae9317beec0d4563ce61eb2b9ee270e9f357796cf0ce1970265ca4c087c60af",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/unnormalized_ATA_one_open/RESULTS.json": "c4c8ccb5ceb359f50e49b4444cca05b2492ae5536bf37bf9295a6ea052abbf21",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/unnormalized_ATA_repeated/RESULTS.json": "3fc74d6ab0ee49e3abe97abe24dd5b2a52b282a475aaa8a47b26cc0280e5b369",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/unnormalized_existing_one_open/RESULTS.json": "46cff9035788b01fbf91ec9bc813f659244ca6f23153aade139a65b7bec53f7b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_overlap_policy_20261012_v1/unnormalized_existing_repeated/RESULTS.json": "ec9a2d8b73b41cbbeb2cdb3e543b74851c052e6ea5723a31ab0cf71dc4d232c6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_pnl_reconciliation_20261012_v1/CONTROLLED_ACCOUNTING.json": "322a4a8f0bd4fcc0148fbc1a61362660c5bbbee58d23ba078962d33de70d567e",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1/COMPLETE.json": "1af16853ce33a0fce6658f25f5c80960605c702f64b2aa2fcfa927fcd6f8db0e",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1/CONTROL.json": "2f1919ba38a79d2de37c618dba4dfc9e11c6edec8dc6e095d52ac14d7d2ca5cb",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json": "36ef82bd43b77d3a4751c2b0b4fd4d1123d680568601019d46b186566a616a53",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1/REPORT.json": "c98f3f1bfe1d8844a901733db7e89fc6efa888346d30f41d8c9ca4fb5abb8149",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1/label_audit.png": "eeff0399bf823394f785923e73282c2b97cd421f5b10042acead5dace22b1150",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_size5_20261010_v1/replay/results.json": "c23f777905aebdaf0dbbdcadc31a87c92e7d4735f7134d8d5919a04026a702ba",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_size5_20261010_v1/smoke_20/results.json": "7e6d7a7121e6e872ac690fa829a648fc3fba8bd969c5b20ea6ed76ff70c37019",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_size5_bank500_20261010_v1/replay/results.json": "c6a653ac1bad8d6401c73388e58e6fdd912c7997bd5df54f05896445e7e24217",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_size5_bank500_20261010_v1/smoke_20/results.json": "c33c82d6ce60adf6ae248ad4da9e8c0f315581b0ad034ce55d3bf98c0db30ba2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_compare_20261010_v1/RESULTS.json": "98656dd672ae9ff9e4ac65c6f106075bd999322222a78d343cb68b778811830d",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_compare_20261010_v1/ticket1_bank100/replay/results.json": "36e03e31fa5fdf28ea8d6fea0d00b3fc06b78a2fa10c27b29981464da61f8e56",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_compare_20261010_v1/ticket1_bank100/smoke_20/results.json": "21779898629b3976ae6c9aec2cc5bee5fcb9ac91594d076fddeb550cc9d52fb5",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_compare_20261010_v1/ticket5_bank500/replay/results.json": "f2c62b16769ccc3b0b28c5a8edf0e1895b67f95f4f45f7c334b76bb72819c093",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_compare_20261010_v1/ticket5_bank500/smoke_20/results.json": "e899cc043c7a0318a6a3bc397bc6365d04d5888551f72352e9389e35deb71c40",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_liquidity1000_20261010_v1/RESULTS.json": "5184a0b6b9eda1207970ae160c719f4ec64e0fa97c9d61f18ef00ebd5fc21c16",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_liquidity1000_20261010_v1/ticket1_bank100/replay/results.json": "d840ff0bb6ec8fd98d4fe1c222660b39d57a8216cc90bea5094963dfc3ed4fa2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_liquidity1000_20261010_v1/ticket1_bank100/smoke_20/results.json": "bd328087391f65a556d288456c182f05787d24efc855f707c19074a9a493ebe8",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_liquidity1000_20261010_v1/ticket5_bank500/replay/results.json": "52998365611d51a7cac831b341f264231044b2ebd09255af67821a7fa7baf48a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_liquidity1000_20261010_v1/ticket5_bank500/smoke_20/results.json": "c317bbb12a8f5e7eee39ab7dcec6bd34679b61ae0c5b3aaeba0750ae2256e103",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/RESULTS.json": "b8d54753b11e861d87e094faf6cc3712ec5ff8fd56b4aa360c2b481aca02de47",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket20_bank1000/replay/results.json": "0053dcad2e3a270867a012d1b0ed64d8c8dd8d736e465cd77db7da8cca3162c3",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket20_bank1000/smoke_20/results.json": "9c25c776e1a9412127069d73f9d59c0383372a26ef1eb87c6a7c02bb0fd599c3",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket30_bank1000/replay/results.json": "cb8fe55e247f239d0e14b5f41b06cd86d9cdb93e74156642360f6c6617425771",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket30_bank1000/smoke_20/results.json": "d76e60c5485d12ac01d42a1c3c404d4b0961a5bfe6702f0bffb2b54ab6cc8460",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket40_bank1000/replay/results.json": "3211c510684df26ee53253d5ca7ae0e1d3e2a26502615ce254a48de30ade91ec",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket40_bank1000/smoke_20/results.json": "a84b690cbd6a80b78a16fdfbcf975c38c31e7e3c512aa05df9f29ad17f82eb83",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket50_bank1000/replay/results.json": "efe6bfaeb6798ff4e1eb95e239b0a26792ff30f613c878ca41d5fab081921f8c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_bank1000_20261010_v1/ticket50_bank1000/smoke_20/results.json": "20f89e4835d10ca24af28895cf46d6616e90366bae443d9a40c6a514e49833f6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/RESULTS.json": "032d3bc91c8a6cf101578a25a9c3c11c31c2b647da17d1e4ad03cf74100df88b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket20_bank2000/replay/results.json": "0ebe279aadd97cb328011235e7442bfc141c702ed6b03262c2abe7f2dd29ed9c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket20_bank2000/smoke_20/results.json": "7c1804df28ec9cc59226f5dcb6c78fe446907387dec096757bb3d5082dd2d59e",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket30_bank3000/replay/results.json": "5812377397e8ed89fc29cfe9dc7c169baf58b2db35b3daf8dfdcd0130def3a7a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket30_bank3000/smoke_20/results.json": "e56b1ecde298b5e3af60b5ac081609323b0d904bb5a7b7ea18d01fe73145def2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket40_bank4000/replay/results.json": "d3c1be7b3763683ec3cf48dc76a0bdf31aa0cfdc3acd783c38026ed7fff86d3a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket40_bank4000/smoke_20/results.json": "98b730371b4a9ae5d74b319e66bccc89d601d15993eef13c2ed98db0ce03625d",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket50_bank5000/replay/results.json": "9c73b375895a90493512b3acfaecf0ed3d76c42476ce8d97f41dc902b27ab24a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_sizes20_50_scaledbank_20261010_v1/ticket50_bank5000/smoke_20/results.json": "db84fdc2d92efa7bbcfc6bc10246ac10de97c0ffbb7b3b2a9b4c82e4bd522566",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_ticket10_bank1000_20261010_v1/RESULTS.json": "d1e964fa19d3141f0ddb2a2d04b7c7f7f1ce817c890f2c8b82727a92b25ba42c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_ticket10_bank1000_20261010_v1/ticket10_bank1000/replay/results.json": "a7f854bf60206c7bea4efd253ed75749ccf01410bfa9a0e3b567953714e71541",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_snapshot_ticket10_bank1000_20261010_v1/ticket10_bank1000/smoke_20/results.json": "f4350afcfddbfb7471d874fece566e26a128a6f359c942bfd59d4a114247d82c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_ticket1_cost_attribution_20261012_v1/REPORT.json": "df425f9e42215184da9558b5bfe889d0de9fb962ca5e8b5ec867618aa5038196",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_top2_20261010_v1/replay/results.json": "64588e6d61ae834633274416860a388c3f3124440c948259b7f1a82776f3086f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_top2_20261010_v1/smoke_20/results.json": "f8d5f45f7ddf117dc18f33147f9ae9354ef823e04be334c9e61ae727fb0d890f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta1_zeta3_risk_compare_20261012_v1/RESULTS.json": "98f21cb86e7e0013a341cae98f19f9b98c614178929b314d73b2a367791430e2",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta1_zeta3_risk_compare_20261012_v1/equal_coin_ATA/RESULTS.json": "b2b8b5d716e2edf5b376a2bfcaabad4ddd5045d6d309fa831b0088d93158cb3b",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta1_zeta3_risk_compare_20261012_v1/equal_coin_existing/RESULTS.json": "e06ad66419c4d2826477b8fb0f2b8085629918f4da9b074b10b3c55abfb56643",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta1_zeta3_risk_compare_20261012_v1/original_ATA/RESULTS.json": "cff93a3e7639379f494c176c5cd6adb80a958d0c43fc911333ebe42715af7eaf",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta1_zeta3_risk_compare_20261012_v1/original_existing/RESULTS.json": "418060ea26edcbc4fb206a1a549ef3b916447fa87d3f1ed11ce6f4c418658351",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta1_zeta3_risk_compare_20261012_v1/unnormalized_ATA/RESULTS.json": "c22d25615bae6c2d47fa47beceb8dd91d713af4215607515e69d03d0845f3a85",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta1_zeta3_risk_compare_20261012_v1/unnormalized_existing/RESULTS.json": "caeacc589f18ef77466b768d069993a37d247613d007b7fcc8e86c089a59c8a4",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/RESULTS.json": "58032c1732a8388fe73bf8c410d964481090e384d0ae58ec70a2907282c31013",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.001/diagnostics/replay/results.json": "204594b5a095891858aa63f1957701e5d5e238c58645c0eab7225fb43c11365d",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.001/diagnostics/smoke_20/results.json": "5507d6b3a86584a046e1c22aab78e14e0f087d6b1cfef1c4987490af432329a8",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.001/replay/results.json": "a8ea90ae18a75f8d422390e169670be2b1fc1ea876c69b8349d46ba673db09df",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.001/smoke_20/results.json": "738af403d0f4f32f9738dd1281da3078e8c9e7a168efc6b8b94f2b5b32152310",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.005/diagnostics/replay/results.json": "8ec6f342a14b69f97c8dc05acf48128645665007c49d409e07bb2ceb9fd04b54",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.005/diagnostics/smoke_20/results.json": "40a3088baeec549b610c7295d13ec288a2785ef1d4c1b0e66f8e01fed78f79ab",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.005/replay/results.json": "7b09db54aedca85a48e9f340f5bc2aec24da73684035c6a954453d51f62c5ad6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.005/smoke_20/results.json": "b98010e21ccca1b3966e51d2ecc6c9a3303c68864a52ceab51a8c2c8de8fb69c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.01/diagnostics/replay/results.json": "27f65c4d3b343223dd9398975a743bd1c66f2699eadc51b3433950efcf6bee3a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.01/diagnostics/smoke_20/results.json": "df77a7b1da46691fee914e7d2706a91d08e70e52f7e275f982fa57ef35e6c80f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.01/replay/results.json": "b858dc89cdebed3aef73badb302e3ff55b6ee9ffb3bdabdca6ecdcee327b4496",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.01/smoke_20/results.json": "6002f199a84ca03315ecfb4c008b82f6760b892c035a672717bdda926000cb44",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.05/diagnostics/replay/results.json": "f81185f3af5366603ca9e863d5d3bc149076b185eb5a32f2e2a80ea04c5171c6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.05/diagnostics/smoke_20/results.json": "94f44dd4dbd7568112b7af29be4004049761648f2b3a428c21c949244832b641",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.05/replay/results.json": "4f1c70fadb5cb6429ca0938e5a50335f911d51eb6d5b8a66734b68a34d1f2b99",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta3_cutoff_sweep_20261010_v1/top_0.05/smoke_20/results.json": "3c3cce48d3fb2af835106540316d32cb696cefa3681310ca39203482fb063dad",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_1_baseline_audit_20261010_v1/replay/results.json": "66bf43613294ea8c34d2a0603dd8d93687dcf2e39b807c536fcd97bb786a8065",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_2_barrier_20261007_v1/replay/results.json": "26262cfb82a716f5abd00cc96822453faa21f0ab1d2c61355a778fcfe910ce74",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_2_barrier_20261007_v1/smoke_1/results.json": "189f67289a8f93fcf6b9be9c60b761c0cbc5cea9eb7998469e0c20a362198644",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_2_barrier_20261007_v1/smoke_20/results.json": "5d5297bc46b963cc37f5137fca20e93d2b15cc4694e97d844dbea2ddd0292c82",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/replay/results.json": "4f7a392a9c0781c60b22e340dd8e227158be1112b6630ea7624c3e00dcfca797",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/smoke_20/results.json": "1349bcb2d3caeb575c5342f5f6b2ff1534420040cae0cd9f77bdd848428fb416",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/liquidity_analysis_20261011_v1/SUMMARY.json": "ea8249c37c25d266ab245883e08dca9f3a0e8dd594c2b67d8f285c121ea8feaf",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/mark_to_market_20261012_v1/DROP_ATTRIBUTION.json": "5de6856bd19c01e7d8d59519a302ec09d255ffad75f14f74f5d29e545fac8820",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/mark_to_market_20261012_v1/HOLD_TIMES.json": "e88eb763745ad98f85b48c39f444e3ef5496f767a6a6b34c3e00cb9357e7b72f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/relabel_local_availability_20261013_v1/INVENTORY.json": "dbd6c1fab0ff40cd65d5276492075b2b9c049c06c5e5ba02eab9064ff029a595",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/relabel_local_availability_20261013_v1/LOCAL_DB_MATCHES.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/relabel_local_availability_20261013_v1/RAW_SPOOL_MATCHES.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/relabel_local_availability_20261013_v1/REPORT.json": "2adf93bf6f526698de32a042e5df8495065c4f7f10913676322b9f07b28e1afe",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/COMPLETE.json": "3102d06434f791f346028903451f19e55f91faadc92c73d5a9cf7da0d7cd1115",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/PROTOCOL.json": "3f92a2e89dff3bcbb9526a2fc61554e114a2953b45787c0736507673e5f6a62c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/TRAIN_MATRIX_PARITY.json": "81ffd4e2a81651f1eca0b0523134c5797ac60008164df0491b846683362624a6",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/VALIDATION_REPORT.json": "fdbbd4bd878b90b28a12079423cfd6a17b42fbf86618a1e7f0023809b28ebb9c",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/research/FROZEN_CURRENT.json": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/research/downside_v3/README.md": "be60ee05195774168cb16cebb63ebc7986cc442b4edde66e37ac907c5ea0eb73",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/research/execution_aware_v2/README.md": "ec41bee1cef84ec6bc4803225ac254f1a8bee8f302653105bc5cc06dd330cc9e"
+  },
+  "bundle_files": {
+    "build_handoff.py": {
+      "bytes": 85728,
+      "sha256": "a4f8a51e676fb792c8ba21f65f496c20eb37b45381475fdc61de096f5ddf7f40"
+    },
+    "05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md": {
+      "bytes": 70156,
+      "sha256": "80d0e56cdf1c072afcdefa74966a631487d885aa88785546246b9b83b9652be1"
+    },
+    "PROCESS_OBSERVATION.json": {
+      "bytes": 248,
+      "sha256": "4323d350c2cd377a1c30cd7e5aed37c8cf0b7b831eb0a317cd1895a7c7bf3bb4"
+    },
+    "ARTIFACT_INDEX.json": {
+      "bytes": 10156,
+      "sha256": "2a3d4e27d0a23d08be4efeb37f9acc97337360413a1830b1583fdb85cf923604"
+    },
+    "03_STORAGE_AND_MAC_INCIDENT.md": {
+      "bytes": 11353,
+      "sha256": "3c36119d2294a250fa3841d2a678572b66a13711ef871b66bab93711117f5679"
+    },
+    "04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md": {
+      "bytes": 13473,
+      "sha256": "373a6a897fe748fc69341eee44da313700f1dcde764ffb6c69f3280277af136b"
+    },
+    "EXPERIMENT_LEDGER.json": {
+      "bytes": 542500,
+      "sha256": "ecb69284456a9143ff39c9c62098f9c105bafd43df4cb46930cdbaa915151d1d"
+    },
+    "01_RESEARCH_AND_MODEL_HISTORY.md": {
+      "bytes": 13476,
+      "sha256": "6ac5b90c70e46fa74fc330cd9f875c10cfad7ac9c9a591b48523be5f9d5a5c3a"
+    },
+    "00_START_HERE.md": {
+      "bytes": 8849,
+      "sha256": "b64238cbe4c941a164699c3945795cbf42ae53a553919dc62d68de0814e9a4db"
+    },
+    "02_SIMULATION_FEES_AND_EXPERIMENTS.md": {
+      "bytes": 20424,
+      "sha256": "13eac4c026f34e262bb802362e5141c9bc6c1819edc4bd7846cf3767ff45be58"
+    },
+    "evidence/downside_v3_README.md": {
+      "bytes": 17773,
+      "sha256": "be60ee05195774168cb16cebb63ebc7986cc442b4edde66e37ac907c5ea0eb73"
+    },
+    "evidence/LABEL_RETURN_GAP_SUMMARY.json": {
+      "bytes": 19897,
+      "sha256": "28c9fd2e6bae234ef384d64002c14a4622ea2dbb1611eea31bbb511039d58699"
+    },
+    "evidence/execution_aware_v2_README.md": {
+      "bytes": 12092,
+      "sha256": "ec41bee1cef84ec6bc4803225ac254f1a8bee8f302653105bc5cc06dd330cc9e"
+    },
+    "evidence/MODEL_SETTINGS.json": {
+      "bytes": 1551,
+      "sha256": "e461872383baa39ab59a53517355176d4981404ce0e1649f02e9f4ad3d97755e"
+    },
+    "evidence/LABEL_AUDIT_SUMMARY.json": {
+      "bytes": 12408,
+      "sha256": "8abd178e273676c349e610e2856d0e186a00a702c5371c1f64f9bd32a21d8506"
+    },
+    "evidence/EXCLUDED_COINS.json": {
+      "bytes": 41288,
+      "sha256": "41ae8d0e3797c27ac49ddcf839a0020595ef9b38c425d5a3ee6dd0738dc647a2"
+    },
+    "evidence/AGENTS.md": {
+      "bytes": 1681,
+      "sha256": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b"
+    },
+    "evidence/FROZEN_CURRENT.json": {
+      "bytes": 720,
+      "sha256": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd"
+    },
+    "evidence/relabel_local_availability_20261013_v1/RAW_SPOOL_MATCHES.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "evidence/relabel_local_availability_20261013_v1/REPORT.json": {
+      "bytes": 2313,
+      "sha256": "2adf93bf6f526698de32a042e5df8495065c4f7f10913676322b9f07b28e1afe"
+    },
+    "evidence/relabel_local_availability_20261013_v1/LOCAL_DB_MATCHES.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "evidence/relabel_local_availability_20261013_v1/INVENTORY.json": {
+      "bytes": 19455,
+      "sha256": "dbd6c1fab0ff40cd65d5276492075b2b9c049c06c5e5ba02eab9064ff029a595"
+    },
+    "evidence/storage_diagnostic_20261009/paragon_comparison_20261009T231152Z.json": {
+      "bytes": 805,
+      "sha256": "87c1c3f6e7f01270647300e54faa3faff025e2576c70d70de25a1c95fc2278ea"
+    },
+    "evidence/storage_diagnostic_20261009/ntfs_lookup_logs_20261009T225955Z.txt": {
+      "bytes": 2039,
+      "sha256": "7f89efc5351de24745254ba523b05dad1a6cf5417cef39b6b502346907e2e1ab"
+    },
+    "evidence/storage_diagnostic_20261009/usb_descriptor_20261009T234803Z.json": {
+      "bytes": 3629,
+      "sha256": "a0896a70afb65830b8564034695c5572c2edd24aba13c910ad299242405cf4c3"
+    },
+    "evidence/storage_diagnostic_20261009/raw_vs_ntfs_20261009T225349Z.json": {
+      "bytes": 333,
+      "sha256": "6bec151c442cdcbda6f1fa8276e44f4e0d7191abbc5ff64405d3ae77b41d755b"
+    },
+    "evidence/storage_diagnostic_20261009/elimination_20261009T225955Z.json": {
+      "bytes": 1056,
+      "sha256": "1eafe3da56aa68021058026a8042162fb43e6fe627c3ab83600ee0186ddb60a5"
+    },
+    "evidence/storage_diagnostic_20261009/COMPLETE.json": {
+      "bytes": 243,
+      "sha256": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3"
+    },
+    "evidence/storage_diagnostic_20261009/paragon_probe_20261010T044904Z.json": {
+      "bytes": 651,
+      "sha256": "6e0e62810837251bc7e58c17fd0893197236223d7cf0fa07be44e801e4d441a2"
+    },
+    "evidence/storage_diagnostic_20261009/aug11_20261009T225400Z.json": {
+      "bytes": 516,
+      "sha256": "571b90a485088b7cf0c6961cb26361ed6d554897fa4fcee376941cb51314eb71"
+    },
+    "evidence/storage_diagnostic_20261009/file_comparison_20261009T225545Z.json": {
+      "bytes": 2325,
+      "sha256": "4c5954afd4215691734d58e40d111be7c9186afdc066e781031ebd4e49ffee6f"
+    },
+    "evidence/storage_diagnostic_20261009/status.json": {
+      "bytes": 243,
+      "sha256": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3"
+    },
+    "evidence/genesis_matched_devrate_20261012_v1/DEVELOPMENT_CUTOFFS.json": {
+      "bytes": 1648,
+      "sha256": "69d184a1a4eebf9d9b6145437d3f72e43d95ea09502a10be86e1da00c8ee08c6"
+    },
+    "evidence/genesis_matched_devrate_20261012_v1/OUT_OF_TRAINING_CLASSIFICATION.json": {
+      "bytes": 1111,
+      "sha256": "551fba84d675f0ca47556364c486b9ba43f4597c20a94bd7a4642ce54289aa51"
+    },
+    "evidence/fee_field_verification_20261012_v1/REPORT.json": {
+      "bytes": 273382,
+      "sha256": "4f69d1c36760cc4b917e09db5fc188a70eb60f6ba7d5f557b46030fd53db60c2"
+    },
+    "evidence/genesis_devrate_sensitivity_20261013_v1/RESULTS.json": {
+      "bytes": 26596,
+      "sha256": "50e9cadc24b1b6ea0cb5173d9bf092770724ca1e1318e5bed1859272a80eb176"
+    },
+    "evidence/genesis_devrate_sensitivity_20261013_v1/DEVELOPMENT_CUTOFFS.json": {
+      "bytes": 3134,
+      "sha256": "3528cf96cb1dbc572e698e56b2ff4d5a96b2af83b7690546df0fb7ace45b93a8"
+    },
+    "evidence/liquidity_analysis_20261011_v1/SUMMARY.json": {
+      "bytes": 143694,
+      "sha256": "ea8249c37c25d266ab245883e08dca9f3a0e8dd594c2b67d8f285c121ea8feaf"
+    },
+    "evidence/genesis_ticket1_cost_attribution_20261012_v1/REPORT.json": {
+      "bytes": 848082,
+      "sha256": "df425f9e42215184da9558b5bfe889d0de9fb962ca5e8b5ec867618aa5038196"
+    },
+    "evidence/mark_to_market_20261012_v1/DROP_ATTRIBUTION.json": {
+      "bytes": 83233,
+      "sha256": "5de6856bd19c01e7d8d59519a302ec09d255ffad75f14f74f5d29e545fac8820"
+    },
+    "evidence/mark_to_market_20261012_v1/HOLD_TIMES.json": {
+      "bytes": 2253,
+      "sha256": "e88eb763745ad98f85b48c39f444e3ef5496f767a6a6b34c3e00cb9357e7b72f"
+    },
+    "evidence/genesis_postswap_label_audit_20261013_v1/label_audit.png": {
+      "bytes": 86485,
+      "sha256": "eeff0399bf823394f785923e73282c2b97cd421f5b10042acead5dace22b1150"
+    },
+    "evidence/genesis_postswap_label_audit_20261013_v1/COMPLETE.json": {
+      "bytes": 1105,
+      "sha256": "1af16853ce33a0fce6658f25f5c80960605c702f64b2aa2fcfa927fcd6f8db0e"
+    },
+    "evidence/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json": {
+      "bytes": 674,
+      "sha256": "36ef82bd43b77d3a4751c2b0b4fd4d1123d680568601019d46b186566a616a53"
+    },
+    "evidence/genesis_postswap_label_audit_20261013_v1/CONTROL.json": {
+      "bytes": 4287,
+      "sha256": "2f1919ba38a79d2de37c618dba4dfc9e11c6edec8dc6e095d52ac14d7d2ca5cb"
+    },
+    "evidence/zeta_3_20261010_reduced_v1/COMPLETE.json": {
+      "bytes": 341,
+      "sha256": "3102d06434f791f346028903451f19e55f91faadc92c73d5a9cf7da0d7cd1115"
+    },
+    "evidence/zeta_3_20261010_reduced_v1/TRAIN_MATRIX_PARITY.json": {
+      "bytes": 198,
+      "sha256": "81ffd4e2a81651f1eca0b0523134c5797ac60008164df0491b846683362624a6"
+    },
+    "evidence/zeta_3_20261010_reduced_v1/VALIDATION_REPORT.json": {
+      "bytes": 9858,
+      "sha256": "fdbbd4bd878b90b28a12079423cfd6a17b42fbf86618a1e7f0023809b28ebb9c"
+    },
+    "evidence/genesis_first_swap_liquidity_20261010_v1/REPORT.json": {
+      "bytes": 556971,
+      "sha256": "79cb47e92da00462a4fb20714430ab5c0e846c63151567d24ca7b2f6fea0b02c"
+    },
+    "evidence/genesis_pnl_reconciliation_20261012_v1/CONTROLLED_ACCOUNTING.json": {
+      "bytes": 563,
+      "sha256": "322a4a8f0bd4fcc0148fbc1a61362660c5bbbee58d23ba078962d33de70d567e"
+    },
+    "legacy/Seagate_20261009_historical.md": {
+      "bytes": 15464,
+      "sha256": "dd769e44e272bd61fe2a364bf2f502f3ca4e5081afce0c848cbfbcc2ef6ed3be"
+    },
+    "legacy/Zeta_3_20261010_historical.md": {
+      "bytes": 79641,
+      "sha256": "ac08e477f63435c39cbfd77df84aaba75234d014bee0776886eef3a940060211"
+    },
+    "legacy/Frozen_research_reconstruction_historical.md": {
+      "bytes": 14469,
+      "sha256": "1c91a516968a68e488652c01875c8126b061e64b671520d6d4ec84e1806f09c0"
+    },
+    "legacy/Zeta_execution_20261005_historical.md": {
+      "bytes": 58301,
+      "sha256": "45c57a6f4825e12b5367acb5eb0a1c30b7c5aa52d45ef47f333baf07764215ac"
+    }
+  }
+}

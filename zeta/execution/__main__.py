@@ -1,6 +1,6 @@
 import argparse,asyncio,json,sys,time
 from pathlib import Path
-from .config import HOME,ROOT,Settings,api_key,wallet,env_file,PILOT_LIMITS
+from .config import HOME,ROOT,Settings,api_key,wallet,env_file,PILOT_LIMITS,PILOT_MAX_ENTRY_SECONDS
 
 def doctor():
     from .model import Model
@@ -14,7 +14,7 @@ def validate_launch(args,ready):
         raise ValueError('Direct PumpSwap unsigned validation incomplete')
     if ready.get('live_enabled'):return
     if not args.live_pilot:raise ValueError('Use --live-pilot for the user-operated bounded pilot; general live mode remains disabled')
-    if not 0<args.entry_seconds<=(3600 if getattr(args,'parallel_paper',False) else 300):raise ValueError('Pilot entry window exceeds configured bound')
+    if not 0<args.entry_seconds<=(3600 if getattr(args,'parallel_paper',False) else PILOT_MAX_ENTRY_SECONDS):raise ValueError('Pilot entry window exceeds configured bound')
     if not (ready.get('unsigned_order_validation_verified') and ready.get('current_reservation_policy_production_verified')
             and ready.get('bounded_stop',{}).get('offline_verified')
             and ready.get('shared_creator_holder_fee_fix',{}).get('live_stream_after_patch_verified')):
@@ -26,7 +26,7 @@ async def run(args):
     from .model import Model
     from .ledger import Ledger
     from .engine import Engine
-    from .direct_pumpswap import DirectPumpSwapBroker as Broker
+    from .prepared_pumpswap import PreparedPumpSwapBroker as Broker
     from .runtime import Runtime
     if args.live:
         ready=json.loads((HOME/'execution/readiness.json').read_text())
@@ -74,7 +74,7 @@ def main():
     p=argparse.ArgumentParser(description='Zeta isolated execution runtime; no trading on import.')
     p.add_argument('command',choices=['doctor','run','report','probe'])
     p.add_argument('--capital-plan',choices=['legacy','wallet23'],default='legacy',help='Explicit wallet23 plan: $1 entries, $23 cap, remaining spendable SOL for fees; reallocated once on a flat ledger')
-    p.add_argument('--entry-seconds',type=float,default=300,help='Stop entries after this window, then manage exits until reconciled (max 300; 3600 with --parallel-paper)')
+    p.add_argument('--entry-seconds',type=float,default=300,help='Stop entries after this window, then manage exits until reconciled (max 1200; 3600 with --parallel-paper)')
     p.add_argument('--parallel-paper',action='store_true',help='Separate simulated caps $5/$10/$20/$30/$50/$80/$100, shared signals, no simulated signing')
     p.add_argument('--new-session',action='store_true',help='Explicit new window on a flat, reconciled ledger; retains all funding and history')
     p.add_argument('--live-pilot',action='store_true',help='User-operated bounded real-money pilot with automatic signing; real fills remain unverified')

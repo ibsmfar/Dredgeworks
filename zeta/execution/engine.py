@@ -167,7 +167,7 @@ class Engine:
         if a['side']=='buy':
             self.state['cash']+=p['cost_lamports']-quote_lamports
             p.update(state='OPEN',tokens=tokens,cost_lamports=quote_lamports,entry_at=at,
-                     entry_price=quote_lamports/tokens,entry_usd_per_sol=usd_per_sol)
+                     entry_price=quote_lamports/tokens,entry_usd_per_sol=usd_per_sol,buy_fee_lamports=fee)
         else:
             pnl=quote_lamports-p['cost_lamports'];self.state['cash']+=quote_lamports
             self.state['gross_pnl_lamports']+=pnl

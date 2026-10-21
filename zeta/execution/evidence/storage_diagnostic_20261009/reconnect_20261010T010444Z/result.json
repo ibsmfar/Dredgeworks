@@ -1,0 +1,10 @@
+{
+  "at": "20261010T010444Z",
+  "pid": 2556,
+  "elapsed_seconds": 1.1487381250000226,
+  "timed_out": false,
+  "exit_code": 1,
+  "read_only": true,
+  "target": "/Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260812_p010/2026-08-12",
+  "log": "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/evidence/storage_diagnostic_20261009/reconnect_20261010T010444Z/probe.log"
+}

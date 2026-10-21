@@ -30,7 +30,8 @@ class BuildError(ValueError):
         allowed={'Cashback pool requires legacy instruction','Insufficient inventory','Pool mint mismatch','Unsupported mint extension','Pool identity changed','Token account identity/state mismatch','Setup exceeds ceiling','Wrapped SOL cleanup failed','Account program mismatch','Account discriminator mismatch','Required account missing','Truncated account','Pool trading disabled','Invalid pool reserves','Missing fee tiers','Insufficient real reserves','Invalid quote output','Missing buyback recipient','Dust minimum','Transaction exceeds packet size','Lookup table mapping mismatch','Existing wrapped SOL account needs reconciliation before trading',
                  'Swap simulation failed','Fee exceeds ceiling','Jupiter rejected request','Jupiter transport failure',
                  'Simulated token receipt below quote minimum','Simulated SOL receipt below quote minimum',
-                 'Protected wallet reserve would be breached','Simulated wallet debit exceeds reservation'}
+                 'Protected wallet reserve would be breached','Simulated wallet debit exceeds reservation',
+                 'Pool preparation unavailable','Prepared blockhash stale','Rent preparation unavailable','Prepared buy state stale','Invalid order side','Invalid order input'}
         message=str(error)
         self.reason=message if message in allowed else 'unclassified'
         self.http_status=int(message.rsplit(' ',1)[-1]) if message.startswith('Jupiter HTTP ') and message.rsplit(' ',1)[-1].isdigit() else None
@@ -134,7 +135,10 @@ class Broker:
         built['wire']=base64.b64encode(bytes(signed)).decode()
         return built
     async def submit(self,wire):
-        return await self.rpc.call('sendTransaction',[wire,{'encoding':'base64','skipPreflight':False,'preflightCommitment':'processed','maxRetries':0}])
+        # Builders validate and explicitly simulate before signing. Do not run
+        # that simulation again at submission (including exact-byte retries).
+        # Receipts, not RPC acceptance, remain authoritative for fills.
+        return await self.rpc.call('sendTransaction',[wire,{'encoding':'base64','skipPreflight':True,'maxRetries':0}])
     async def rebroadcast(self,attempt):
         # The exact journaled bytes/signature only; never rebuild here.
         status=(await self.rpc.call('getSignatureStatuses',[[attempt['signature']],{'searchTransactionHistory':True}]))['value'][0]

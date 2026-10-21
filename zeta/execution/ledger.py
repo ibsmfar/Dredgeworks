@@ -36,7 +36,7 @@ class Ledger:
         self.metrics['commits']+=1;self.metrics['total_seconds']+=duration
         self.metrics['max_seconds']=max(self.metrics['max_seconds'],duration)
     def _commit(self,state,kind,details):
-        if kind in ('worker_started','build_completed','order_error','feed_error','exit_feed_error','runtime_health'):
+        if kind in ('worker_started','build_completed','dispatch_latency','prepared_refresh_error','order_error','feed_error','exit_feed_error','runtime_health'):
             with self.db:self.db.execute('insert into events(at,kind,data) values(?,?,?)',(time.time(),kind,json.dumps(details,allow_nan=False)))
             return
         # Preserve every completed record, but never serialize its bytes again on

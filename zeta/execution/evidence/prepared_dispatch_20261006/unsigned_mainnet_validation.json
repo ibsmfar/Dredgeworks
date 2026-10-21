@@ -1,0 +1,16 @@
+{
+  "scope": "Read-only mainnet account fetch and unsigned simulation; no private key loaded, signing or submission.",
+  "at": 1791294482.999182,
+  "pool": "DaNYNv5Ax57p4SA9PpFTbKCyQeB8Y1Q76z2ASbsk2UMG",
+  "unsigned_buy_simulation_passed": true,
+  "simulation_error": null,
+  "units_consumed": 97990,
+  "estimated_costs": {
+    "setup_lamports": 0,
+    "fee_lamports": 10000,
+    "source": "local_estimate"
+  },
+  "observed_setup_lamports": 0,
+  "setup_estimate_covers_observed": true,
+  "volume_account_bytes": 137
+}

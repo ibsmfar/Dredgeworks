@@ -1,0 +1,9 @@
+{
+  "at": "20261010T011434Z",
+  "pid": 3961,
+  "timeout": false,
+  "exit_code": 0,
+  "seconds": 2.70998837500008,
+  "target": "/Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260812_p010/2026-08-12",
+  "read_only": true
+}

@@ -1,0 +1,1390 @@
+[
+  {
+    "split": "train",
+    "original_ordinal": 4873,
+    "mint": "331VycXnNDfht9YBtvuFWD1krchZKePdNehV5kobpump",
+    "day": "2026-08-11",
+    "start": 1786426708,
+    "end": 1786469908,
+    "sha256": "00e9dee5a6e19a8e6128ba7b235b54f7343009dc8f87d28d9ff71ca45bd9af45",
+    "rows": 1471,
+    "active": 789,
+    "seconds": 635.2493848800659,
+    "audit": {
+      "swaps": 789,
+      "transactions": 789,
+      "digest": "84b00ed8b4f7c0d371b54e2ceb115559daafdf4533c91f34fcc10b6103dfebe7",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "train",
+    "original_ordinal": 4923,
+    "mint": "6RmCfWG75P3zWAJeatdAgAvM1WH9oXP1VURgHqW5pump",
+    "day": "2026-08-13",
+    "start": 1786627995,
+    "end": 1786671195,
+    "sha256": "23f8be79d4cf252f4a8ae67fee3276f6e034f5542367e04685e669f47cb90b2c",
+    "rows": 1622,
+    "active": 1000,
+    "seconds": 4235.186808109283,
+    "audit": {
+      "swaps": 4667,
+      "transactions": 4667,
+      "digest": "ab57158fe403b6a38e0839666fbcd826f29c33d439d289fd5c8a14cd08f49413",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "train",
+    "original_ordinal": 4938,
+    "mint": "AweqbWkjwRMAdoMDZh2V3vAsNa1an3ACVLmyCHZ2pump",
+    "day": "2026-08-12",
+    "start": 1786552262,
+    "end": 1786595462,
+    "sha256": "01be8d3db9834dba4c2bf022aa344023ce7fa6af183210f9859d120eb48eb77c",
+    "rows": 724,
+    "active": 16,
+    "seconds": 2632.44424700737,
+    "audit": {
+      "swaps": 16,
+      "transactions": 16,
+      "digest": "f4b254f207431f8522d9cab43cce605cc70e9fa60ad4d297b9fa703ffee23299",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "train",
+    "original_ordinal": 4960,
+    "mint": "FGrqACJipyAzSgz61xD1LJUn4LFhjpdxkrfgxYMPpump",
+    "day": "2026-08-10",
+    "start": 1786415655,
+    "end": 1786458855,
+    "sha256": "c7ff6b28e265ff809fcc2fa1e85ee6c3264b436fc8479caf2506b589b7da1984",
+    "rows": 1423,
+    "active": 1000,
+    "seconds": 1844.393059015274,
+    "audit": {
+      "swaps": 5566,
+      "transactions": 5566,
+      "digest": "0c09d05dd08985d79eb203f90da9856ece0bca887f447cf32a88b7c376d67de1",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "train",
+    "original_ordinal": 4970,
+    "mint": "BRXmJVUvbHtV8PvJUYee9V7ZoMV8DVfPKrYAXSFzpump",
+    "day": "2026-08-12",
+    "start": 1786553920,
+    "end": 1786597120,
+    "sha256": "bc1283d2a7d438d27c45dc9ffb28a4b77cbf174a067e9d2b52c48b2287f3b294",
+    "rows": 751,
+    "active": 45,
+    "seconds": 2649.9156148433685,
+    "audit": {
+      "swaps": 45,
+      "transactions": 45,
+      "digest": "48924cbcd4370089b24f780a3b7ae4d36e46908633d2da532b4fde1ad748ac6d",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "train",
+    "original_ordinal": 4979,
+    "mint": "4rLgnFcuADTS2VD7sGxQjoiajbZjYZ411nF7gm7kpump",
+    "day": "2026-08-13",
+    "start": 1786630380,
+    "end": 1786673580,
+    "sha256": "0e5e0fcaa2ee97c08d30fdd367ab4ab603c5088c80ba5e39a514f2773883bf8e",
+    "rows": 1186,
+    "active": 1000,
+    "seconds": 4265.828567028046,
+    "audit": {
+      "swaps": 5433,
+      "transactions": 5433,
+      "digest": "4d4220022ee4533b0285d43b392e6e37ab79cd260f6ef25da1073546ea3b8421",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "train",
+    "original_ordinal": 4991,
+    "mint": "2APpQCQMcUh7UYjWE5aDzCjQoWcujHMou8hn9oBeQbg6",
+    "day": "2026-08-17",
+    "start": 1786997593,
+    "end": 1787040793,
+    "sha256": "1000bd3e89507d0112d59281100921473f9d83f4f563c9afe9d177fb7de713c5",
+    "rows": 1557,
+    "active": 1000,
+    "seconds": 10801.640945196152,
+    "audit": {
+      "swaps": 12955,
+      "transactions": 12955,
+      "digest": "b48c4ec15eb3cefa684fd8bde03e7317f69d3de7db6464c1db688552d3768493",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "train",
+    "original_ordinal": 4992,
+    "mint": "BjKjtjbf1zzxEJfNigVVTQAQWwaxpxX7Kj2vfCDbpump",
+    "day": "2026-08-10",
+    "start": 1786416796,
+    "end": 1786459996,
+    "sha256": "292d2a56d1e4e37df84b2d0ebd6f1324b67011b52945b02342b2dbbaf9b7e6b9",
+    "rows": 920,
+    "active": 217,
+    "seconds": 1860.8713672161102,
+    "audit": {
+      "swaps": 217,
+      "transactions": 217,
+      "digest": "b6ca29aa1e37b5eee91842497d6761ac28af30929eef67c944f8d664e7d70857",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 9,
+    "mint": "F14QEstVV88jNJokLzDhSCq8cvGpdSmCRvcC27g4pump",
+    "day": "2026-08-22",
+    "start": 1787451356,
+    "end": 1787494556,
+    "sha256": "1670ed7b828455b9d3120663a11ace7a2d6c62297a13ac8bfaec6d676cd2d053",
+    "rows": 2749,
+    "active": 2078,
+    "seconds": 53.487640142440796,
+    "audit": {
+      "swaps": 2078,
+      "transactions": 2078,
+      "digest": "76fbf894cce459bc40457bb9b0c09d2c01d40a3757d119c9c7253c30e63ac702",
+      "non_swap_transfers": [],
+      "pilot_full_replay_parity": true
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 28,
+    "mint": "6JBZ6yaHZSKcx4bVLXEw1avDu5jWTnJnkgBdv1tYpump",
+    "day": "2026-08-22",
+    "start": 1787456034,
+    "end": 1787499234,
+    "sha256": "baf0d047ff34bb8b23ecc91c1fd57e452757c266a261377e5ef16d1ba1eefd03",
+    "rows": 2796,
+    "active": 2100,
+    "seconds": 86.78756713867188,
+    "audit": {
+      "swaps": 2100,
+      "transactions": 2100,
+      "digest": "15982f839957c50c99cf1f1df2ed344d8feb3d321c39026b59a02b2fb5ce3299",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 37,
+    "mint": "AgPXBtTkxKfoJKritegvFwBgHrjphpwKE9im1ax1pump",
+    "day": "2026-08-22",
+    "start": 1787453488,
+    "end": 1787496688,
+    "sha256": "a259f1ac5a1c0207d598a87064bc6d981c98d5a30e3369041ed03dad8617b2b7",
+    "rows": 1125,
+    "active": 446,
+    "seconds": 151.08928799629211,
+    "audit": {
+      "swaps": 446,
+      "transactions": 446,
+      "digest": "b7d0a16fa97495dca16316522f16c4ae578f61114d713a23247d6d89ce21a88c",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 41,
+    "mint": "2fjVzxbyuNTABMszjiKrpVCh4eB4QCLLEGsiFCEvpump",
+    "day": "2026-08-22",
+    "start": 1787449676,
+    "end": 1787492876,
+    "sha256": "85269bcfea81a47739507440260fba96a94bdafece5e876126eb62aba09b524e",
+    "rows": 2404,
+    "active": 1712,
+    "seconds": 158.13125705718994,
+    "audit": {
+      "swaps": 1712,
+      "transactions": 1712,
+      "digest": "22cb475f60f33741f59f4964657bca20645120a83e58503a54620a88184d28a8",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 52,
+    "mint": "12jGoyfZkwvU6HEb7MhEYwzyYHZr3g27uWRJd2udpump",
+    "day": "2026-08-22",
+    "start": 1787453970,
+    "end": 1787497170,
+    "sha256": "f36a3e88a71089696934c46774048e017956ac6eea872cb3c0543416873fb1d1",
+    "rows": 2168,
+    "active": 1548,
+    "seconds": 208.5587031841278,
+    "audit": {
+      "swaps": 1548,
+      "transactions": 1548,
+      "digest": "b08530965ee80bcf156e84a2fb31212d85620c65c07bed616249c9d54dc5457a",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 57,
+    "mint": "DrpiMuC1z2Vk7VcLf7uN9TwaqpWC91E3rj9XbLxwpump",
+    "day": "2026-08-22",
+    "start": 1787452463,
+    "end": 1787495663,
+    "sha256": "6c79e4859e5cf884d92534537dbaa5aee3c553c2c99c0e6355b283706e00fc1b",
+    "rows": 10112,
+    "active": 9481,
+    "seconds": 242.57076406478882,
+    "audit": {
+      "swaps": 9481,
+      "transactions": 9481,
+      "digest": "f6b68a490fff3de46cec881eef5ebdc3f97af9823793f82b906ae1ac2ea00425",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 79,
+    "mint": "FZbSNpQL87MMVtQ2V2mZBaVeL5VbhcYK5bxts6tqpump",
+    "day": "2026-08-22",
+    "start": 1787456946,
+    "end": 1787500146,
+    "sha256": "779d97b2652898a7c21a015ad9132aa3cacd9d1143cc45da4b4ae2b5a612ab95",
+    "rows": 1278,
+    "active": 581,
+    "seconds": 292.1005120277405,
+    "audit": {
+      "swaps": 581,
+      "transactions": 581,
+      "digest": "190ee8a1894e044f96f404bbf33ccaa22e949949d19586f6529074c6c4cf9dc7",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 82,
+    "mint": "CjLr2K2ws8vR3RHNaokFg8oJqANDAprodrkPBmNUpump",
+    "day": "2026-08-22",
+    "start": 1787452741,
+    "end": 1787495941,
+    "sha256": "64b3e02499fa9c4515eb132a03858cf2a9a43b29517774c2b277c32590bd5c2e",
+    "rows": 3710,
+    "active": 3030,
+    "seconds": 297.299113035202,
+    "audit": {
+      "swaps": 3030,
+      "transactions": 3030,
+      "digest": "67accc5abac2664adaedbeaa5ae8ae04473843bef8adbdc88e306ece942247d1",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 87,
+    "mint": "7eCe2CiwZ1tYZ6qWzXUPzKgs6g16EPbDmvXjVN9ppump",
+    "day": "2026-08-22",
+    "start": 1787451341,
+    "end": 1787494541,
+    "sha256": "41c01933283bd269d5f509a91eab3a97a391610f4345996d4ff8ac90c972c200",
+    "rows": 1761,
+    "active": 1063,
+    "seconds": 303.0407190322876,
+    "audit": {
+      "swaps": 1063,
+      "transactions": 1063,
+      "digest": "349313aa539b90233954dd44d1a5ce94b5e3eb832742577ba40a2f621a2da875",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 112,
+    "mint": "2arSF4R34f2NAxvc7J6YbWw8N3zoYyohhAANVtuGpump",
+    "day": "2026-08-22",
+    "start": 1787453925,
+    "end": 1787497125,
+    "sha256": "84ed9c5edf832e6ecc56a3e3ca0a1a5cca7f2bb97da12e3b3facdcd0ecd04acc",
+    "rows": 969,
+    "active": 270,
+    "seconds": 385.22716212272644,
+    "audit": {
+      "swaps": 270,
+      "transactions": 270,
+      "digest": "d88bbd61904cc334e1a596d5d46f84b1942c172914091c6e7cedcc90c98c9648",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 121,
+    "mint": "3PWiac7mKjYzFzBzohqtNbP9a4e9X3MN5SAbuRg6pump",
+    "day": "2026-08-22",
+    "start": 1787457340,
+    "end": 1787500540,
+    "sha256": "4da5a57516482bc669f48e97103c03e33146bf700d1398c08e6adab4bad7e6c3",
+    "rows": 1852,
+    "active": 1171,
+    "seconds": 402.9287312030792,
+    "audit": {
+      "swaps": 1171,
+      "transactions": 1171,
+      "digest": "8c1a4fabd41a1ce68d9d9a3c038374f74f0d3218f466256033423b3aa8e37043",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 134,
+    "mint": "8FNsX6k1ovm6uqZZTj91q5ip8JxHRt37qf2A9Qsgpump",
+    "day": "2026-08-22",
+    "start": 1787450222,
+    "end": 1787493422,
+    "sha256": "5f6d46de4fbec019f7e853dd952a220bcad4c74e3a4d2442bbd91d20637112fa",
+    "rows": 6181,
+    "active": 5515,
+    "seconds": 459.3708350658417,
+    "audit": {
+      "swaps": 5515,
+      "transactions": 5515,
+      "digest": "52a9f26c4ccbd86b28ab1bd2ff99493171de7bfc8900b5d7baf1025391586419",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 142,
+    "mint": "9RxEfHHsspX7ZwBeriZ9C24epQFVswbm4HpHB3Dmpump",
+    "day": "2026-08-22",
+    "start": 1787449248,
+    "end": 1787492448,
+    "sha256": "0463eabbd88dba62a4e9c41110cb5ee36ea3100c5c2eb19158a01b0a1728ec83",
+    "rows": 11064,
+    "active": 10507,
+    "seconds": 495.188579082489,
+    "audit": {
+      "swaps": 10507,
+      "transactions": 10507,
+      "digest": "1a4898f469876ef0eaebf743ee1e1f4a5641ad7accf90298b2f6d2a553971fbd",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 146,
+    "mint": "4Tzdn5tdvr1T84ViRy6gvctYLBA6ZgES7J8v4Biwpump",
+    "day": "2026-08-22",
+    "start": 1787452765,
+    "end": 1787495965,
+    "sha256": "7e12efd5249919a782ba7ab07571e984233d7a6967b1d9c48c975047c7a8806b",
+    "rows": 10110,
+    "active": 9449,
+    "seconds": 513.1457378864288,
+    "audit": {
+      "swaps": 9449,
+      "transactions": 9449,
+      "digest": "392332dc7cee283bec4d96e14fb3a36f7f948873a0b551e1cbc9ac1797b0dbce",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 149,
+    "mint": "CWDuhDSqiivo48cMNYArVuZffnAFndZciBefpfPapump",
+    "day": "2026-08-22",
+    "start": 1787450660,
+    "end": 1787493860,
+    "sha256": "b2a7c1e22ceca1cca4b8e591b7539cc24cab541d3f683c69ede0ea9c12c8261e",
+    "rows": 915,
+    "active": 259,
+    "seconds": 554.3287410736084,
+    "audit": {
+      "swaps": 259,
+      "transactions": 259,
+      "digest": "5aeaea7673cba7fd12df2a17994c805dcee1ab38612d11a33f2e5c524f6e462e",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 159,
+    "mint": "3kvZYBrBPEySFwQfXZGEvJSeMWRa6BkTS34suBEYpump",
+    "day": "2026-08-22",
+    "start": 1787448902,
+    "end": 1787492102,
+    "sha256": "9c5f2cae22cfcd8ac56d1e85705f9f81e95d41684dd19c36aa23dee3dd878302",
+    "rows": 85726,
+    "active": 85726,
+    "seconds": 66.46773099899292,
+    "audit": {
+      "swaps": 85862,
+      "transactions": 85862,
+      "digest": "4d47257bfa125b65d69e8abfeded9a65f1abee93e1968423fd8c471d963e653f",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 171,
+    "mint": "4YoNQNfWmqkWUAK7B1iD4cFT8tnTiPPvgpEzZToBpump",
+    "day": "2026-08-22",
+    "start": 1787450252,
+    "end": 1787493452,
+    "sha256": "2b398417ee0eb6f0af4ea64f561b4e82cd09e2678576e6f7d4d17e3e261c4f97",
+    "rows": 4886,
+    "active": 4206,
+    "seconds": 94.9665789604187,
+    "audit": {
+      "swaps": 4206,
+      "transactions": 4206,
+      "digest": "e26f9f7a058a21bef890b6e7d6e4d9a5a26623c5f72d5301bbca3a5267d4ba5c",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 180,
+    "mint": "Gh99PvKLnm9JBC9t4udunTgBvkAxCnyBZby3N6Atpump",
+    "day": "2026-08-22",
+    "start": 1787453154,
+    "end": 1787496354,
+    "sha256": "935d1f61f2f0ac0d7809af5fac9b87c44b1b2417a957137af8ea117e65280902",
+    "rows": 19313,
+    "active": 18677,
+    "seconds": 124.60663080215454,
+    "audit": {
+      "swaps": 18677,
+      "transactions": 18677,
+      "digest": "233145643f76d8fdd7573c3e09f979c13244abf6bb32123d3077b04d8f1670eb",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 186,
+    "mint": "2vCc3bbSCw9we5vsWeiyhpSPLrKE9GiYoi4VyUxKpump",
+    "day": "2026-08-22",
+    "start": 1787451942,
+    "end": 1787495142,
+    "sha256": "0459eaf0dd0f8c514ba7d577567864842ff9700117d2c887c973a736154a7006",
+    "rows": 2556,
+    "active": 1860,
+    "seconds": 130.26799416542053,
+    "audit": {
+      "swaps": 1860,
+      "transactions": 1860,
+      "digest": "a3847ed56f9c39081a7731652f45fa8197a16f368277d548b4036a39586368b8",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 195,
+    "mint": "7o1S4HRhVoJimnEpNcoHMoYGCVwooWX8edhzsZCxpump",
+    "day": "2026-08-22",
+    "start": 1787456428,
+    "end": 1787499628,
+    "sha256": "fb6e459998db35d4f2e7f74d7c51943acc2c18617f1201595fe065310ee65dea",
+    "rows": 17537,
+    "active": 17255,
+    "seconds": 209.21561002731323,
+    "audit": {
+      "swaps": 17258,
+      "transactions": 17258,
+      "digest": "28d81208162dba2b3832ba800a37539044d919b972e960fd159ee22cbb7426ed",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 205,
+    "mint": "HYiZQasRLf5Nv8CfZHdYJPCEgLHPy3sc9DBPBxtGpump",
+    "day": "2026-08-22",
+    "start": 1787449142,
+    "end": 1787492342,
+    "sha256": "c60f3c01a1b5091cacf9b7caa744e34d7d52507d31cf715cb1a8edf3fad1b731",
+    "rows": 2493,
+    "active": 2062,
+    "seconds": 224.57216882705688,
+    "audit": {
+      "swaps": 2067,
+      "transactions": 2067,
+      "digest": "e0dd3770645bbb51229b9588a1b78add6c4990ac80d2a82d4e56aa65aeb9e657",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 243,
+    "mint": "ungbn47JNzBX1G8CEHyzSK4GfN1NLyh15UDZkozpump",
+    "day": "2026-08-22",
+    "start": 1787451088,
+    "end": 1787494288,
+    "sha256": "e4564cc45c5a07ff7cbe2f09fdd00da1ab7b1649c46f5370bd732c368a3632a4",
+    "rows": 1777,
+    "active": 1086,
+    "seconds": 333.5225479602814,
+    "audit": {
+      "swaps": 1086,
+      "transactions": 1086,
+      "digest": "7e10db97c93ba06a9ea4c47e2afe97bcdd8ca7a2fe04b0b83abb1c66418db03f",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 251,
+    "mint": "4o1fnCGU15KcqhRegRenFb7D8Y6xWXgdQP5vgqwGpump",
+    "day": "2026-08-23",
+    "start": 1787539837,
+    "end": 1787583037,
+    "sha256": "0d68aabdb982bb7ad75a05460ce95a68e1b29447bb67796cbf674522b8e06666",
+    "rows": 796,
+    "active": 98,
+    "seconds": 376.5326850414276,
+    "audit": {
+      "swaps": 98,
+      "transactions": 98,
+      "digest": "2ee1e5cdbf6699f6b4a071b8ffccadfef0bc0ec8502002d39d21f7b991fc090b",
+      "non_swap_transfers": [],
+      "pilot_full_replay_parity": true
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 275,
+    "mint": "6kHLia3bnChWVtd76JYeENcUfAmmZdx6Vmhe1UX5pump",
+    "day": "2026-08-23",
+    "start": 1787542684,
+    "end": 1787585884,
+    "sha256": "ef1553aa2965172a8d5a8f72a915528a8a7cfb2846060c9d336dcfebd4f3558a",
+    "rows": 8122,
+    "active": 7470,
+    "seconds": 469.1968729496002,
+    "audit": {
+      "swaps": 7470,
+      "transactions": 7470,
+      "digest": "0e2637fd9f4ffff22de611a3671a7efdeebcdc1f083dbca781bf6d50d5fff761",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 318,
+    "mint": "PLRNhBLTZVGgDSeBprD72isjxx8nD8uEipERUDEpump",
+    "day": "2026-08-23",
+    "start": 1787541755,
+    "end": 1787584955,
+    "sha256": "8f1ae60d2857fc4eb3b4c3bf0c90815f716b714b374b4f6fcc3ab16a95c4cfa1",
+    "rows": 3227,
+    "active": 2537,
+    "seconds": 679.5733869075775,
+    "audit": {
+      "swaps": 2537,
+      "transactions": 2537,
+      "digest": "4466265ac93f924d97a1a60c1a37959450cb96f40d9432b7bcdf70e9a099e533",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 351,
+    "mint": "Dq9Se42rrmZh8KQYhAvjnqe6jrVZnq8FQ87MjuZgpump",
+    "day": "2026-08-23",
+    "start": 1787539497,
+    "end": 1787582697,
+    "sha256": "bca65149ef90d81637213a9fcdf9b405e732fb88da7e9dfc0292db2994277311",
+    "rows": 935,
+    "active": 239,
+    "seconds": 767.0209510326385,
+    "audit": {
+      "swaps": 239,
+      "transactions": 239,
+      "digest": "901f136849521d825f3c2f40d15c0f97a87c62b5ef2343e565b223fc499f0cf6",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 371,
+    "mint": "9CjhM6w13YTqyVjHFnZ1TyCHCh4xaBTuEX1QFspdpump",
+    "day": "2026-08-23",
+    "start": 1787541461,
+    "end": 1787584661,
+    "sha256": "01c5984c4d0e169c6cc120b697974135ef4f9d7abab9cc55acc9aa1d625217e7",
+    "rows": 11665,
+    "active": 11089,
+    "seconds": 832.7156939506531,
+    "audit": {
+      "swaps": 11089,
+      "transactions": 11089,
+      "digest": "dfc10eb81750b1d92e0726d4892cbdcf3ccfcad8877f1cec208a934e06135ed4",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 411,
+    "mint": "HRnFbLdyxzq2niDjD5gPD7cUGGb2qWEk3zpaniYipump",
+    "day": "2026-08-23",
+    "start": 1787539857,
+    "end": 1787583057,
+    "sha256": "66f18eb9a4c2aa2346003f965d69d0a9c0380b3b37e9aec58a6694840c9fd63e",
+    "rows": 3514,
+    "active": 3197,
+    "seconds": 992.8659539222717,
+    "audit": {
+      "swaps": 3213,
+      "transactions": 3213,
+      "digest": "7562e2e711da537d68cd4007707fd387470026394306f6f5fa355bed82c67869",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 414,
+    "mint": "DRWnf86Z2MjdMGLq7LFSF875iK9Ajo94RVtjK4owpump",
+    "day": "2026-08-23",
+    "start": 1787543088,
+    "end": 1787586288,
+    "sha256": "fb2874130a4a93d4d7488b5fdc0fc0d31d3742e6e7495fd934e3e6821566aa5a",
+    "rows": 27119,
+    "active": 27115,
+    "seconds": 1018.2413699626923,
+    "audit": {
+      "swaps": 27374,
+      "transactions": 27374,
+      "digest": "705f78dd136e46c9767b9b0d4c841be8a896e7f688254fa9668c4794aa6c6c03",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 448,
+    "mint": "7XF2o3aYdhz92PEmsyts9ZaFpYb7FTCeKMnzRB2ppump",
+    "day": "2026-08-23",
+    "start": 1787539318,
+    "end": 1787582518,
+    "sha256": "a7622bef528f95ec05479f98d8abb9fd601c752b5aeb484d08265ad9a4b90dda",
+    "rows": 1006,
+    "active": 301,
+    "seconds": 1141.5093638896942,
+    "audit": {
+      "swaps": 301,
+      "transactions": 301,
+      "digest": "9514ed295e33097b8dba6a7f30990c42577e2c45ea1a830c44e6037cab055d93",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 469,
+    "mint": "H6uaQYVa1tHfiUzuAx3pJWcGWXyYfvqZMWkZ89iepump",
+    "day": "2026-08-23",
+    "start": 1787542832,
+    "end": 1787586032,
+    "sha256": "53f4473eeaa51f5b8027d7463ac7f7d8d09eac3c37cfb094b377898b7691f450",
+    "rows": 901,
+    "active": 205,
+    "seconds": 1175.0059628486633,
+    "audit": {
+      "swaps": 205,
+      "transactions": 205,
+      "digest": "d603c5185e8e1c0577df5546a66a5f01582e0b8d5ba692064b5db31e3c1c4b9e",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "selection",
+    "original_ordinal": 496,
+    "mint": "G9gApBWHN2XYDCctuHmJu8bxUE4qDBpk2zixuwzApump",
+    "day": "2026-08-23",
+    "start": 1787542650,
+    "end": 1787585850,
+    "sha256": "d0d4289669ce6dff53c164cc2a798bbc861bb151b94f7585c42e455ec6cd93b5",
+    "rows": 1211,
+    "active": 520,
+    "seconds": 11.209042072296143,
+    "audit": {
+      "swaps": 520,
+      "transactions": 520,
+      "digest": "23816847329dae0529ba186b496daad4c818be807d92c61369b4518c0e2e40cf",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 168,
+    "mint": "CqQcUQ7CNRbCrjuzjTSBZ5rCBFybq5EA2VYkdCxQpump",
+    "day": "2026-08-25",
+    "start": 1787695340,
+    "end": 1787738540,
+    "sha256": "0fe956658c1a0df9d6e799bc9e33119d0a85c6fa7b0f586f40d05fc336381d08",
+    "rows": 8459,
+    "active": 7967,
+    "seconds": 712.4044940471649,
+    "audit": {
+      "swaps": 7968,
+      "transactions": 7968,
+      "digest": "57f221a62c96cf2e7a74dd57d8c4bbddcb9a0367e84e37d6818badd61df86112",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 180,
+    "mint": "71Ewq2DjSduF5R71eSvpyBAXW21hRAjtTz7XJ8sJpump",
+    "day": "2026-08-25",
+    "start": 1787698552,
+    "end": 1787741752,
+    "sha256": "6378d4dbe48cb4d74908cab9b3413c3d876684c0976b0d85c5af63e84c620b9b",
+    "rows": 733,
+    "active": 26,
+    "seconds": 770.7335689067841,
+    "audit": {
+      "swaps": 26,
+      "transactions": 26,
+      "digest": "751e59cc83f145080903534e66c38f11fffcb5d1fa25f9daa3b09e179398de88",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 195,
+    "mint": "4kqEkiDmkkyQWayzQB5B3dUP6whgAL3becLH5jexpump",
+    "day": "2026-08-25",
+    "start": 1787696708,
+    "end": 1787739908,
+    "sha256": "fd0b236d9e3273341653085d80185e432cb7adbc2f9988a5439d561538661d49",
+    "rows": 39501,
+    "active": 39419,
+    "seconds": 918.6918268203735,
+    "audit": {
+      "swaps": 39453,
+      "transactions": 39453,
+      "digest": "7ab3277862db91e5327dccca2f9e26887f0745292ad50fb5229c5fd6f7dc4614",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 563,
+    "mint": "3FqTNvVhW4RvqQqsDVdkoEEnY155z6Rmrf3uKKr7pump",
+    "day": "2026-08-27",
+    "start": 1787876792,
+    "end": 1787919992,
+    "sha256": "8eba96c51b0039f0ec5d97dd24328a0104d5a90ace33674d57b2164d4a2049b1",
+    "rows": 1083,
+    "active": 386,
+    "seconds": 150.50974082946777,
+    "audit": {
+      "swaps": 386,
+      "transactions": 386,
+      "digest": "70437ed9d5057867ab6c19687021c6d907829b5ff5086b4986dad94f8dbc983d",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 603,
+    "mint": "J2se4xTVY7vK8xziyjcECXNYHor5mkfpVgjw9F5spump",
+    "day": "2026-08-27",
+    "start": 1787878204,
+    "end": 1787921404,
+    "sha256": "82dc6810c1cab9790adafe88bec03e6d8c8e2bea366c457ba3cc232f742a9729",
+    "rows": 7067,
+    "active": 6674,
+    "seconds": 233.90703082084656,
+    "audit": {
+      "swaps": 6686,
+      "transactions": 6686,
+      "digest": "881df826a4d29f6156335c888efd60ef035e7177d7d64746822a15c7b6d0fc52",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 673,
+    "mint": "CuyMiDRBae565Y6SgopFTxHdE7qzkexw5mZ5xFrpump",
+    "day": "2026-08-27",
+    "start": 1787877293,
+    "end": 1787920493,
+    "sha256": "139d8b8e80dfd3c28e5353cdf705158eafefd7a07a02da423cdf1bff5f820507",
+    "rows": 3080,
+    "active": 2419,
+    "seconds": 245.87349009513855,
+    "audit": {
+      "swaps": 2419,
+      "transactions": 2419,
+      "digest": "04d0d40036d7ae353a73c478c73ee0f27e7e60cc638f0ba679d4281d53520477",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 690,
+    "mint": "2SGctxVPd5SDYPaGMtCa62uFp6wgeKMXine46kQNpump",
+    "day": "2026-08-27",
+    "start": 1787876152,
+    "end": 1787919352,
+    "sha256": "fef8c997c3ac483be9ccfdc1b178d35050c6a6b279723f1ab4e030738b14daf9",
+    "rows": 1809,
+    "active": 1127,
+    "seconds": 297.321485042572,
+    "audit": {
+      "swaps": 1128,
+      "transactions": 1128,
+      "digest": "a850640045c6de27a6cfd91bd8101a507d6524867bdb8af23cd07c88efab2d5e",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 718,
+    "mint": "3VLiaUymx8VQVHqQzdHb6vmxnnutBA9ru4NB13HPpump",
+    "day": "2026-08-27",
+    "start": 1787876530,
+    "end": 1787919730,
+    "sha256": "d5b6ee7c314b8c8d9ce7af62321a0ecc861e682c4ba7aa07dbb53d1f00655db1",
+    "rows": 876,
+    "active": 179,
+    "seconds": 486.99681305885315,
+    "audit": {
+      "swaps": 180,
+      "transactions": 180,
+      "digest": "7245c52f7eef7823100b2ee500a4434381cfa8072e7f9a703d7da2954fa60822",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 725,
+    "mint": "BDwXcyDW1DUbtD3RL3S72NQtJmmD8M7kQj9ZPempump",
+    "day": "2026-08-27",
+    "start": 1787876311,
+    "end": 1787919511,
+    "sha256": "34102016f10ebe7e0cb1203f60ddfa2347500751f7849a1bb3f62944ff0f305d",
+    "rows": 3401,
+    "active": 2740,
+    "seconds": 493.5300762653351,
+    "audit": {
+      "swaps": 2740,
+      "transactions": 2740,
+      "digest": "fc78a1fcfc61f154a745d99e9b28cc7e27b306c2b79e358141100f9a630372d3",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 792,
+    "mint": "BkjCLjbL8ZMBz1aN6cLFs1oXjmq5A5KE5yyWd9XDpump",
+    "day": "2026-08-28",
+    "start": 1787942465,
+    "end": 1787985665,
+    "sha256": "c66044832a8d88e16a6e5085bb8e794691c5d25e04b5f94036ee4b911ecfd6dc",
+    "rows": 6276,
+    "active": 5684,
+    "seconds": 703.5655751228333,
+    "audit": {
+      "swaps": 5688,
+      "transactions": 5688,
+      "digest": "ee4492233dc6bb6a0c65f53b1dc799738aa1bfadff0fe84aad4ef9abc1400350",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 800,
+    "mint": "7imcJQz2MLVebTKYawte7UZ2RmymmVvXDK8cbzRcpump",
+    "day": "2026-08-28",
+    "start": 1787940053,
+    "end": 1787983253,
+    "sha256": "1f00a67011701a25cdff39683669e3c3f52e867094b2b77d406b0e1eab30a4dd",
+    "rows": 2827,
+    "active": 2256,
+    "seconds": 715.9648740291595,
+    "audit": {
+      "swaps": 2256,
+      "transactions": 2256,
+      "digest": "dacf8c593c239e931510018b06ba2fc1f1f48168ea2e70f73ef924754429d663",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 808,
+    "mint": "EpHGLZQN2BKKwUK9WoTH57ec3CoPBEt2eb4e4LUhpump",
+    "day": "2026-08-28",
+    "start": 1787941315,
+    "end": 1787984515,
+    "sha256": "7d213711500ef6cc2784192ad33c7a71aae76903471154185fb63a701dcac568",
+    "rows": 2813,
+    "active": 2272,
+    "seconds": 744.8085732460022,
+    "audit": {
+      "swaps": 2272,
+      "transactions": 2272,
+      "digest": "61a72b733cead24f5d079b0d32b6fef894ce4528d2b9063294968931facd1fec",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 839,
+    "mint": "ntzB1nLZs2XKsBUmkYnkkgvwpmYuZuwuG5jh9bZpump",
+    "day": "2026-08-28",
+    "start": 1787946215,
+    "end": 1787989415,
+    "sha256": "2c00c9f5fe540899e0dce11314cd1793bea9e432ea2ca84d51a1e937c3ef88da",
+    "rows": 4719,
+    "active": 4061,
+    "seconds": 828.5120439529419,
+    "audit": {
+      "swaps": 4061,
+      "transactions": 4061,
+      "digest": "d6edaa785940c12619c3fed3770a1a9f3e22d33ffe72bf41ad915d792eea24e3",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 846,
+    "mint": "8z2HVYD1JudSMsSDhXxBwSCPoVtEQkB28XsvbHP2pump",
+    "day": "2026-08-28",
+    "start": 1787939204,
+    "end": 1787982404,
+    "sha256": "121f93848653c89d99d4d526f5cb5649004d384480dc04ec93c8321d7904e60a",
+    "rows": 953,
+    "active": 257,
+    "seconds": 879.7757530212402,
+    "audit": {
+      "swaps": 257,
+      "transactions": 257,
+      "digest": "d9edcfbddd310dfb2595fd22b9acf24f842e9a587df36eb041e22e4af4868f55",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 851,
+    "mint": "6uHRywPQTPFKZECvrNWMQ79Ji6nbAYg38TvpdRgipump",
+    "day": "2026-08-28",
+    "start": 1787942698,
+    "end": 1787985898,
+    "sha256": "7b0c66f33cbdcb7c3d8e148496f441ce94ffaa90bc4ba13b5e42e1dd23801f4a",
+    "rows": 732,
+    "active": 30,
+    "seconds": 883.4091761112213,
+    "audit": {
+      "swaps": 30,
+      "transactions": 30,
+      "digest": "7bdcf0ce966dcf841e73c2fd8f1943479d6cc37fbe2448e18faf7b64ad5412dd",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 858,
+    "mint": "BgqmTPbhviWvo72QvFSkKUWnjdnuwcicPWMYRwTspump",
+    "day": "2026-08-28",
+    "start": 1787943492,
+    "end": 1787986692,
+    "sha256": "a0470265113b39df7887a0a077dc21e20ab3d7c48f31daef5169b0019b0bd248",
+    "rows": 3808,
+    "active": 3251,
+    "seconds": 1009.8170070648193,
+    "audit": {
+      "swaps": 3251,
+      "transactions": 3251,
+      "digest": "9fbca025d9946a678b865bdaec25ed7f537506fa74991452c1d99cbebf4c35a9",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 862,
+    "mint": "FYRq6HJNpfnVtq5cKMXyDf94K2uadsdAMimH1wjvpump",
+    "day": "2026-08-28",
+    "start": 1787942864,
+    "end": 1787986064,
+    "sha256": "661bdfd50e72f12edbd24d256c45705952df20e922509ad0f18efc6d8e3185b6",
+    "rows": 758,
+    "active": 56,
+    "seconds": 1011.2749109268188,
+    "audit": {
+      "swaps": 56,
+      "transactions": 56,
+      "digest": "bb16e5b4ee420b7d4731a11e6e6ce57ce3346933ad91fbf705d79f35cd4df289",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 872,
+    "mint": "6Y4uQ4e6BLCP3Da19wx69q8bMnKrCZ9iGNWqy2PEpump",
+    "day": "2026-08-28",
+    "start": 1787942292,
+    "end": 1787985492,
+    "sha256": "f7465f094e1d3fe757a6d7d633d05fadc4ca30c6a1ef4336883063cec03e9706",
+    "rows": 5653,
+    "active": 5043,
+    "seconds": 1021.9982032775879,
+    "audit": {
+      "swaps": 5043,
+      "transactions": 5043,
+      "digest": "7e333aa5b835924ed479ecfce23e6b83f8cae0bc03f55436807c61a6909b29f3",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 877,
+    "mint": "HhMA9RYiaoddRKUhkwpwBoFeS86UacjCE5wDHiBTpump",
+    "day": "2026-08-28",
+    "start": 1787940523,
+    "end": 1787983723,
+    "sha256": "8807f2bf96b6cb28e1646bc8b300751bb26438ed83ac347962f6372627ec0b51",
+    "rows": 2509,
+    "active": 1955,
+    "seconds": 1024.9746901988983,
+    "audit": {
+      "swaps": 1955,
+      "transactions": 1955,
+      "digest": "d9f36dec45dab27f89358d7915c1b465c3cea19b8a1c305d26ca8f6f76736a1d",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 881,
+    "mint": "8oYoyXm3sbbWA76GwCwfMdTka7jCyRmF6rD6jUXbpump",
+    "day": "2026-08-28",
+    "start": 1787942737,
+    "end": 1787985937,
+    "sha256": "1a0709f2d7abdc38cf3c46845f3df333648f29fbd209019da4c11080a79e958d",
+    "rows": 2528,
+    "active": 1838,
+    "seconds": 1028.5461790561676,
+    "audit": {
+      "swaps": 1838,
+      "transactions": 1838,
+      "digest": "8e24a02eddc24c323868091627116637e564fafa3441457a4b0d942ab1d8b39e",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 890,
+    "mint": "9XdvTDzrXmnaDHiC2w7H7iqkMe3smaZHhHDjCMEkpump",
+    "day": "2026-08-28",
+    "start": 1787942907,
+    "end": 1787986107,
+    "sha256": "ae86649040435584c0967ae1c62136998e24444c3e2ff34fdc2020762e3f54ef",
+    "rows": 16621,
+    "active": 15965,
+    "seconds": 1060.1192061901093,
+    "audit": {
+      "swaps": 15965,
+      "transactions": 15965,
+      "digest": "b612ef215dcadc7366d951a17f879c732154a629db17db879fc02ccf809b5767",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 894,
+    "mint": "AwrVraxdphp469rbvxYZv6BQ7dztF54dKAAfL5gtpump",
+    "day": "2026-08-28",
+    "start": 1787941731,
+    "end": 1787984931,
+    "sha256": "f9814673a38f6a784866d139407d1536fc63dbd97ac78d659824c6cc16d00581",
+    "rows": 874,
+    "active": 183,
+    "seconds": 1062.3111863136292,
+    "audit": {
+      "swaps": 183,
+      "transactions": 183,
+      "digest": "4690845294c4eb10cf53560d38cdaf32cf463092eca4cfa2690f78ccfceaee76",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 907,
+    "mint": "FW9p66Bsgdp5fNYdfEuseNBin8Zw3Ziqm5R1jHmXpump",
+    "day": "2026-08-28",
+    "start": 1787941968,
+    "end": 1787985168,
+    "sha256": "ffd0ff71abc88a5d7599e7eeb48a200801a2c7039ad06116952fc6da6f114b9f",
+    "rows": 32937,
+    "active": 32925,
+    "seconds": 1184.8980622291565,
+    "audit": {
+      "swaps": 33052,
+      "transactions": 33052,
+      "digest": "452a704f345c203dca2ce00cc9138c5cdccc336ed1b32444f6841d04c704afd6",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 924,
+    "mint": "B97rt57DAHYG3sFWxT1rJGWzfpy37WHSfnxLuonQpump",
+    "day": "2026-08-28",
+    "start": 1787945836,
+    "end": 1787989036,
+    "sha256": "1124b5a7c58d8a8153655c86da8c0041ef987037a390a1c78ef0ecd9660201ea",
+    "rows": 2962,
+    "active": 2272,
+    "seconds": 1240.6335549354553,
+    "audit": {
+      "swaps": 2272,
+      "transactions": 2272,
+      "digest": "f85126a9ddbbf1e3b98a917c737a8ae4b9ecbd8a332b5c86c39d8b94ab39c4ae",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 929,
+    "mint": "7tucHfLLAvzh2qXUJtA6hW8QYfCiyzUVse1ECLHdpump",
+    "day": "2026-08-28",
+    "start": 1787942811,
+    "end": 1787986011,
+    "sha256": "839c0490112414d4239ec052d68eeb841886a13ca8ba4a16891a39233de116ec",
+    "rows": 877,
+    "active": 176,
+    "seconds": 1247.4849050045013,
+    "audit": {
+      "swaps": 176,
+      "transactions": 176,
+      "digest": "a5442b07e596c89e8748df0567922a332a3b02c46b4ce96ec5c2e0d141d09f35",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 935,
+    "mint": "5Lui9zKcprFRSD9wvsrZ3j1ouWGPamEfQPq9B5QMpump",
+    "day": "2026-08-28",
+    "start": 1787944811,
+    "end": 1787988011,
+    "sha256": "19b137ab67e7247d035463cfe054c9264bb841eadc1e5308e0bac51a00e7f59a",
+    "rows": 1947,
+    "active": 1263,
+    "seconds": 1258.3676090240479,
+    "audit": {
+      "swaps": 1263,
+      "transactions": 1263,
+      "digest": "e9f22a9e46274181b286d0ed2f142b24f088679a70ad89c2b3947dfb3b57651d",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 938,
+    "mint": "Bbin8fhLcndHDrREUYD4ZdvbhZ9yyAeXqhzhYuE3UwWG",
+    "day": "2026-08-28",
+    "start": 1787941284,
+    "end": 1787984484,
+    "sha256": "3970ab710a72ede8a40ba3839ef51b38cb79712fb51a9127d38b7d3bc97242d0",
+    "rows": 888,
+    "active": 186,
+    "seconds": 1265.212040901184,
+    "audit": {
+      "swaps": 186,
+      "transactions": 186,
+      "digest": "810d8db678ee944ed6406192d280f9fb564294097b5ce160580f3a93e84fbb69",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 946,
+    "mint": "GPvtzdX24hnLrFckGrh694bSWSeGzzPnTfZqTfTopump",
+    "day": "2026-08-28",
+    "start": 1787943216,
+    "end": 1787986416,
+    "sha256": "676687bb65645ff570ed2568cb0d109851413251533e391a3bea1f2ef17e2e59",
+    "rows": 1105,
+    "active": 404,
+    "seconds": 1281.0566692352295,
+    "audit": {
+      "swaps": 404,
+      "transactions": 404,
+      "digest": "22a0be98d4756bbe20e18fa88183e891f3ba4e121cad67fec39b0e1c54bc4ff4",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 951,
+    "mint": "ViFr7aEYtZZTQ3FkZfMZestwDjrH2xoTCRXRnAPpump",
+    "day": "2026-08-28",
+    "start": 1787945481,
+    "end": 1787988681,
+    "sha256": "c3190080a4ce1126f848a1781b7fcb3bcb5ee5ac6b15cd8475df194efb12057a",
+    "rows": 781,
+    "active": 86,
+    "seconds": 1327.7691850662231,
+    "audit": {
+      "swaps": 86,
+      "transactions": 86,
+      "digest": "e24f5b7308bc9a5dda82b463d40db3deeeba0ae8df7313c0aea1e8d8ec248b28",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 955,
+    "mint": "F3NWxCRkqRe52MZCVyS7NN5pVMDfZhueUstWUQjUpump",
+    "day": "2026-08-28",
+    "start": 1787944196,
+    "end": 1787987396,
+    "sha256": "7b1c491dd00bf09add17de38f323bbd346794763646aef836964848a0a68c78e",
+    "rows": 778,
+    "active": 73,
+    "seconds": 1354.7725942134857,
+    "audit": {
+      "swaps": 73,
+      "transactions": 73,
+      "digest": "8f577637aaebab2ceaa97106206470380c0cdb15e983d048c40fb34bbf23f61e",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 959,
+    "mint": "6tAXGEn29WkYWgZi9YihijxhuVawkNn1dcRuF1mepump",
+    "day": "2026-08-28",
+    "start": 1787942029,
+    "end": 1787985229,
+    "sha256": "9437ad356ced9f2882cf5de79622c3d777f72c4f1cb91541138643dde744b4c4",
+    "rows": 731,
+    "active": 26,
+    "seconds": 1376.8717761039734,
+    "audit": {
+      "swaps": 26,
+      "transactions": 26,
+      "digest": "52700194c049b5dfc8ed64adde257c3dd28d99277e951798a4986051e2e08901",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 964,
+    "mint": "Gx486ywogEWzPki8w3A2Rgq4XcTePwEvGt2RQJr6pump",
+    "day": "2026-08-28",
+    "start": 1787946797,
+    "end": 1787989997,
+    "sha256": "322cabd438a201d7e4ea0417bab7c26b0ae261219eca2d64d2de4bb3d5e2c867",
+    "rows": 952,
+    "active": 260,
+    "seconds": 1379.8277821540833,
+    "audit": {
+      "swaps": 260,
+      "transactions": 260,
+      "digest": "e89f6bd917736884674fb9c39eb4d3c3468af503ea020180da467327da84480d",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 969,
+    "mint": "5Q2kgpgW8zc8kh2wqecHJWUc7YiUrrW2jqfZg3ufpump",
+    "day": "2026-08-28",
+    "start": 1787939449,
+    "end": 1787982649,
+    "sha256": "bf8997a7a20e7ea7ff7698e854846f13c671002e2277f67574da5a1a16e317cd",
+    "rows": 733,
+    "active": 33,
+    "seconds": 1400.5264670848846,
+    "audit": {
+      "swaps": 33,
+      "transactions": 33,
+      "digest": "12402caa104e21d1f8079046e742abe40c170bf46c969a4ddef7e5d950420a81",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 973,
+    "mint": "9wPWgKA9rSJj6Djkd4s7Hnm7PQt1QyPRp1kJTMFtpump",
+    "day": "2026-08-28",
+    "start": 1787942438,
+    "end": 1787985638,
+    "sha256": "f579ceb2b8a964e6694b14158f0675e034f3ca358340f19666ca74603137da57",
+    "rows": 2028,
+    "active": 1459,
+    "seconds": 1404.2972300052643,
+    "audit": {
+      "swaps": 1463,
+      "transactions": 1463,
+      "digest": "e0482aa77c728c37485288c555540cb9d86ee6070c7f2dd30b6d025048671ce8",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 978,
+    "mint": "YgJHqiXrPaz7UmGc4YJSs3FcTws7qhGnbdQyHZPQAQW",
+    "day": "2026-08-28",
+    "start": 1787946030,
+    "end": 1787989230,
+    "sha256": "ca6a7b6faabd366b7b35791ce4be181a1b4e98c4056682c2197b86ac13a6defd",
+    "rows": 2835,
+    "active": 2160,
+    "seconds": 1409.6395709514618,
+    "audit": {
+      "swaps": 2160,
+      "transactions": 2160,
+      "digest": "61110fa9b48dad61b0bcfd1826f13ed8d326ef3eb267172e606b9b96551fc3f1",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 984,
+    "mint": "AFW3tmeY2RNgVsyQxnYCvP2o8hA7AtK2XvreHMeJpump",
+    "day": "2026-08-28",
+    "start": 1787942565,
+    "end": 1787985765,
+    "sha256": "dbd562468c673b1b762217e2b3db3a97621d46be26feb4a87362c89ac241a1a6",
+    "rows": 1312,
+    "active": 622,
+    "seconds": 1416.2559962272644,
+    "audit": {
+      "swaps": 622,
+      "transactions": 622,
+      "digest": "c5d448e7ce57912d17a719bada6a73f64c13978256ee8c525781ccd2bc3b2764",
+      "non_swap_transfers": []
+    }
+  },
+  {
+    "split": "evaluation",
+    "original_ordinal": 989,
+    "mint": "7H7kCiNnCQkmgrHWRgTahakWh9ZXgaknfbw2YBohpump",
+    "day": "2026-08-28",
+    "start": 1787944929,
+    "end": 1787988129,
+    "sha256": "1002c267a94eda0823a7fa71f6c583be9f478f2298d5751d721b0128d5c46f81",
+    "rows": 9267,
+    "active": 8619,
+    "seconds": 1428.9365181922913,
+    "audit": {
+      "swaps": 8620,
+      "transactions": 8620,
+      "digest": "ff71bd74a5ab3a877b947cfe04cbf93c69e4e2fb296d3cb06d72e39bea4dbccf",
+      "non_swap_transfers": []
+    }
+  }
+]

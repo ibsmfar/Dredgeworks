@@ -18,6 +18,21 @@ from zeta.execution.runtime import Runtime
 from zeta.execution.__main__ import validate_launch
 
 class SigningTests(unittest.IsolatedAsyncioTestCase):
+ async def test_rebroadcast_preserves_signed_bytes_and_skips_preflight(self):
+  key=Keypair()
+  msg=MessageV0.try_compile(key.pubkey(),[transfer(TransferParams(from_pubkey=key.pubkey(),to_pubkey=Keypair().pubkey(),lamports=1))],[],Hash.default())
+  tx=VersionedTransaction(msg,[key]);wire=base64.b64encode(bytes(tx)).decode();sig=str(tx.signatures[0])
+  calls=[]
+  class RPC:
+   async def call(self,method,params):
+    calls.append((method,params))
+    if method=='getSignatureStatuses':return {'value':[None]}
+    if method=='getBlockHeight':return 99
+    if method=='sendTransaction':return sig
+    raise AssertionError(method)
+  broker=Broker(None,RPC(),key,None,Settings(**PILOT_LIMITS))
+  self.assertEqual(await broker.rebroadcast({'signature':sig,'wire':wire,'last_valid_height':100}),'sent')
+  self.assertEqual(calls[-1],('sendTransaction',[wire,{'encoding':'base64','skipPreflight':True,'maxRetries':0}]))
  async def test_signed_buy_and_sell_are_durable_before_submission(self):
   with tempfile.TemporaryDirectory() as tmp:
    ledger=Ledger(Path(tmp)/'ledger.sqlite');key=Keypair();owner=str(key.pubkey());settings=Settings(**PILOT_LIMITS)
@@ -29,7 +44,7 @@ class SigningTests(unittest.IsolatedAsyncioTestCase):
       tx=VersionedTransaction.from_bytes(base64.b64decode(params[0]));assert all(tx.verify_with_results())
       sig=str(tx.signatures[0]);saved=ledger.load()['attempts'][sig]
       assert saved['wire']==params[0] and saved['resolved'] is False
-      assert params[1]['skipPreflight'] is False and params[1]['maxRetries']==0
+      assert params[1]['skipPreflight'] is True and params[1]['maxRetries']==0
       self.sends+=1
       return sig
      if method=='getSignatureStatuses':
@@ -68,8 +83,9 @@ class LaunchTests(unittest.TestCase):
   return {'direct_pumpswap':{'unsigned_buy_sell_verified':True},'live_enabled':False,'unsigned_order_validation_verified':True,'current_reservation_policy_production_verified':True,'bounded_stop':{'offline_verified':True},'shared_creator_holder_fee_fix':{'live_stream_after_patch_verified':True}}
  def test_explicit_operator_pilot_passes_without_claiming_general_readiness(self):
   validate_launch(SimpleNamespace(live=True,live_pilot=True,entry_seconds=300),self.ready())
+  validate_launch(SimpleNamespace(live=True,live_pilot=True,entry_seconds=1200),self.ready())
  def test_general_live_still_blocked(self):
   with self.assertRaises(ValueError):validate_launch(SimpleNamespace(live=True,live_pilot=False,entry_seconds=300),self.ready())
  def test_missing_checks_or_unbounded_window_rejected(self):
-  for seconds,ready in [(301,self.ready()),(300,{})]:
+  for seconds,ready in [(1201,self.ready()),(300,{})]:
    with self.assertRaises(ValueError):validate_launch(SimpleNamespace(live=True,live_pilot=True,entry_seconds=seconds),ready)

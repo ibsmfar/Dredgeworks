@@ -1,0 +1,64 @@
+{
+  "features": [
+    "transaction_net_usd_signed_log1p",
+    "transaction_price_change_log",
+    "elapsed_since_prior_transaction_log1p",
+    "quote_reserve_usd_log1p",
+    "coin_age",
+    "cumulative_usd_log1p",
+    "return_since_start_log",
+    "drawdown",
+    "is_trade",
+    "price_age_log1p",
+    "return_30s_log",
+    "return_120s_log",
+    "return_300s_log",
+    "volume_30s_log1p",
+    "buy_share_30s",
+    "volume_120s_log1p",
+    "buy_share_120s",
+    "transaction_count_30s_log1p",
+    "transaction_count_120s_log1p",
+    "volatility_120s",
+    "size_vs_prior_mean120",
+    "volume_rate_vs_prior120",
+    "transaction_rate_vs_prior120",
+    "no_prior_activity120"
+  ],
+  "parameters": {
+    "objective": "binary",
+    "metric": "None",
+    "learning_rate": 0.04,
+    "num_leaves": 63,
+    "max_depth": 9,
+    "min_data_in_leaf": 200,
+    "bagging_fraction": 1.0,
+    "bagging_freq": 1,
+    "feature_fraction": 0.7,
+    "lambda_l1": 0.0,
+    "lambda_l2": 1.0,
+    "seed": 7,
+    "num_threads": 2,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "rounds": 550,
+  "variants": [
+    "equal_coin",
+    "unnormalized"
+  ],
+  "weight_formula": "Stop-first: x=max(1,-worst_return/0.10); multiplier=1+x*ln(x). Wins/timeouts: 1.",
+  "scope_counts": {
+    "train": 4992,
+    "selection": 468,
+    "evaluation": 963
+  },
+  "original_scope_counts": {
+    "train": 5000,
+    "selection": 500,
+    "evaluation": 1000
+  },
+  "exposure": "All reused cohorts previously exposed; not untouched",
+  "cutoff_objective": null
+}

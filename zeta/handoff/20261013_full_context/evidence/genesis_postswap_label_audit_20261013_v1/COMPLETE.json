@@ -1,0 +1,20 @@
+{
+  "completed_coins": 1000,
+  "original_outcome_control_parity": 3967655,
+  "independent_real_scans": 19911,
+  "synthetic_checks": 282,
+  "closed_trade_confusion_reconciled": true,
+  "external_access": false,
+  "artifacts_sha256": {
+    "REPORT.json": "c98f3f1bfe1d8844a901733db7e89fc6efa888346d30f41d8c9ca4fb5abb8149",
+    "audit.py": "9858239006d008cad7dd1b9ada11bca3fe5feb3c74ec6e548d520c935eae439c",
+    "run.log": "d7c50ea69402e9544954b1dfad2453587ef970a20161cbad9965eaf69f13d093",
+    "label_audit.png": "eeff0399bf823394f785923e73282c2b97cd421f5b10042acead5dace22b1150",
+    "present.py": "31b7fbb2d1b448371f06086a0b7e668ffa41a5d1b2116ad85d40f4303057415c",
+    "control.py": "456948a053962e816ba8b50cbbf568456a34864b97246721e5ad915208d09555",
+    "PROTOCOL.json": "36ef82bd43b77d3a4751c2b0b4fd4d1123d680568601019d46b186566a616a53",
+    "CONTROL.json": "2f1919ba38a79d2de37c618dba4dfc9e11c6edec8dc6e095d52ac14d7d2ca5cb",
+    "Audit.html": "51929b188868732bfaee1a58041da040f0429ff687d5aea5a3badee917a4b808",
+    "status.json": "3848efceb18d3432aba65d8d75105738f9d68fdc1696c3cf06aed5a5584c36bf"
+  }
+}

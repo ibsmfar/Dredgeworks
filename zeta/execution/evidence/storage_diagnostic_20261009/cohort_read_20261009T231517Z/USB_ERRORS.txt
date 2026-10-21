@@ -1,0 +1,9 @@
+Timestamp               Ty Process[PID:TID]
+2026-10-09 18:15:19.467 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe00002d6 (timeout): 0 bytes transferred
+2026-10-09 18:15:26.380 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe0005000 (pipe stalled): 0 bytes transferred
+2026-10-09 18:15:33.330 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe0005000 (pipe stalled): 0 bytes transferred
+2026-10-09 18:15:40.280 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe0005000 (pipe stalled): 0 bytes transferred
+2026-10-09 18:15:47.230 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe0005000 (pipe stalled): 0 bytes transferred
+2026-10-09 18:15:54.180 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe0005000 (pipe stalled): 0 bytes transferred
+2026-10-09 18:16:01.130 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe0005000 (pipe stalled): 0 bytes transferred
+2026-10-09 18:16:08.080 E  kernel[0:c743bf] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 3 (BUP Slim SL@00210000) endpoint 0x81: status 0xe0005000 (pipe stalled): 0 bytes transferred

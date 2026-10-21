@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-10T04:49:04.798735+00:00",
+  "finding": "Filesystem probe blocked before check/mount",
+  "probe_command": "ufsd_NTFS.util -p disk4s1 removable readonly",
+  "process": "  PID  PPID STAT      TIME ELAPSED COMMAND\n 2727   364 U      0:00.01   09:13 /Library/Filesystems/ufsd_NTFS.fs/Contents/Resources/./ufsd_NTFS.util -p disk4s1 removable readonly\n",
+  "gui": "1.5TB partition, Mount disabled, File System ExFAT; conflicts with earlier verified NTFS. Enable NTFS for Mac button visible. Settings interaction timed out twice.",
+  "no_repair_checker_running": true,
+  "settings_changed": false,
+  "external_writes_performed": false
+}
