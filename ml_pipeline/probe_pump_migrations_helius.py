@@ -31,7 +31,15 @@ PUMP_MIGRATION_ACCOUNT = "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg"
 MIGRATION_EVENT_DISCRIMINATOR = bytes([189, 233, 93, 185, 92, 148, 234, 148])
 MIGRATE_INSTRUCTION_DISCRIMINATOR = bytes([155, 234, 231, 146, 236, 158, 162, 30])
 MIGRATE_V2_INSTRUCTION_DISCRIMINATOR = bytes([187, 203, 18, 31, 206, 237, 254, 41])
-BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+# Preserve standalone script and PYTHONPATH=ml_pipeline entry points.
+if __package__ in (None, ""):
+    from pathlib import Path as _Path
+    import sys as _sys
+    _root = str(_Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+
+from core.base58 import BASE58_ALPHABET, b58decode, b58encode
 
 
 @dataclass
@@ -50,29 +58,6 @@ class MigrationEvent:
     sol_amount: int
     pool_migration_fee: int
     source: str = "event_log"
-
-
-def b58encode(raw: bytes) -> str:
-    n = int.from_bytes(raw, "big")
-    out = ""
-    while n:
-        n, rem = divmod(n, 58)
-        out = BASE58_ALPHABET[rem] + out
-    pad = 0
-    for byte in raw:
-        if byte == 0:
-            pad += 1
-        else:
-            break
-    return "1" * pad + (out or "")
-
-
-def b58decode(value: str) -> bytes:
-    n = 0
-    for char in value:
-        n = n * 58 + BASE58_ALPHABET.index(char)
-    raw = n.to_bytes((n.bit_length() + 7) // 8, "big") if n else b""
-    return b"\x00" * (len(value) - len(value.lstrip("1"))) + raw
 
 
 def get_api_key() -> str | None:

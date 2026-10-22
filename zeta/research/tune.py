@@ -7,7 +7,7 @@ import numpy as np
 import lightgbm as lgb
 import optuna
 from .scale import OUT as SOURCE,load,read,sha,ROOT
-from alpha.barrier_lightgbm.small_trial import weights
+from core.barrier_metrics import weights
 OUT=ROOT/'alpha/generated/zeta_tune_20261004_v1'
 BASE=read(SOURCE/'protocol.json')['parameters']
 

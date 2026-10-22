@@ -1,0 +1,116 @@
+{
+  "baseline_commit": "ff64c69a6df8809e0adc8f2c0024fa69f5c8d290",
+  "scope": "Shared pure helper extraction; old interfaces remain; completed outputs unchanged.",
+  "modified_sources": [
+    {
+      "path": "alpha/barrier_lightgbm/labels.py",
+      "before_sha256": "543ecfe3d120872c6267acd3928f565adf07c16d361b708ed02f3f3d4f4fe145",
+      "after_sha256": "56cad078c70782029c88dbfe04556cbfc1b8cfec1ef8ba4419940a08608c9ed8"
+    },
+    {
+      "path": "alpha/barrier_lightgbm/small_trial.py",
+      "before_sha256": "3ccbce5c43c3959811d73dd34adf93bb964d96b27347085bb6da18356f46ac4b",
+      "after_sha256": "32b0c03b3c21c9e3ac0179b4a7263ed943adb92c1d22742e07770468069a903e"
+    },
+    {
+      "path": "alpha/lightgbm/fixed_trial.py",
+      "before_sha256": "4fbc217210e5748f9bce899fcb1ea7046ea6d74fea5011e0dc152ddeca0f9b82",
+      "after_sha256": "5a762fb4517c6830285cded3691becb25232733f7eb5b6cb613b5195a0b55022"
+    },
+    {
+      "path": "alpha/lightgbm/multiday_data.py",
+      "before_sha256": "7faf287a310ef607cb1748e567aac3d50e78a8e67afda023d575463896dffcbf",
+      "after_sha256": "b7703a8e3833d41c898b1caf075832dd5dce0faa59f49119c4ac4ed06fe93daf"
+    },
+    {
+      "path": "alpha/summarize_first10.py",
+      "before_sha256": "b68eeba8143e887724fb841a326646f4a3d779f3d350ea266eeec04f62dcd2d5",
+      "after_sha256": "29135c71ee76c96bbc00865e640cd2a31c34e612e85f044bbd0e36bad02d3490"
+    },
+    {
+      "path": "ml_pipeline/probe_pump_migrations_helius.py",
+      "before_sha256": "917d27606d2499c905b9178ab85f7b121ae8b0345836a4ec103cfa1a8d53d220",
+      "after_sha256": "fd21cb14c89981989a58e608af1654a29737177442f55b2a7e695e3b367396d3"
+    },
+    {
+      "path": "ml_pipeline/reference_market.py",
+      "before_sha256": "8bd5b8c6b9f8b63417bf38b12e7389b23284ff5f8e2528836784626298e0f94b",
+      "after_sha256": "940fe74dab031c14090885973b6151b4f4266baad22ac5bab7fcc1ebc5fba3c5"
+    },
+    {
+      "path": "rl_trader/curve_corpus.py",
+      "before_sha256": "47b34e866313645878642b4a1419aec5ca77bede748d89abefb2896f057285b0",
+      "after_sha256": "a11a074f3f027cd67b80b5d47e5c6af3e35a5dfb8df485ba1a2a50d3bba40bca"
+    },
+    {
+      "path": "rl_trader/historical_materialize.py",
+      "before_sha256": "84a81636d5d0e4a4012dcaf2e9f051861f262bca590e2568434618d739019f61",
+      "after_sha256": "e39d8e01d09fed2e24f74125d4f98dfd4517a113bea0b56227ca87e7cc426c87"
+    },
+    {
+      "path": "rl_trader/pumpswap_events.py",
+      "before_sha256": "822ff0c1e59161254ce0e9319482f38b470aa4df9f11f1a0d199bd5431b774f9",
+      "after_sha256": "0f208717d6c7b4e1849a9e460ddc779ea8dcbae9d36ae149cae2fbc1db7cee96"
+    },
+    {
+      "path": "zeta/execution/base58.py",
+      "before_sha256": "a02ebce7699eac9b9a93da18e846996e11fdff4c1df5bedf0bb4ae59c19df81c",
+      "after_sha256": "bdd94db1ac07f2b2b0dac8a714e7bba1792134d1f5f05154a692ff1cafb01815"
+    },
+    {
+      "path": "zeta/execution/pump_events.py",
+      "before_sha256": "3aab801421b22483b8c856d8c6f1fee93928efb032fb2c1a4d50a434a373409e",
+      "after_sha256": "19c864966f41a023420f2bfe0d424aefd18ef5006212c7ebd3ee05853551a879"
+    },
+    {
+      "path": "zeta/research/audit.py",
+      "before_sha256": "1080e81177df5313ce137e6d23eff32341f32afa31cd1f1db5212f7118434784",
+      "after_sha256": "b0cb49e33d210ca30e65bd50c6fa64c010c729360c381accd2150e492f1d8527"
+    },
+    {
+      "path": "zeta/research/execution_aware_v2/pipeline.py",
+      "before_sha256": "aac8c8d6e983142da5052092885768b85ac73c9e9bbcaa380df20bd48f192f15",
+      "after_sha256": "a1584412e8755ff2ee515c7bb1e5552e355feb655a9cd7b33c6ac3df474a9edc"
+    },
+    {
+      "path": "zeta/research/scale.py",
+      "before_sha256": "e4c7d30116299b192cfb2e7bbd9275a20100292b845032ee9aa6983d12227a35",
+      "after_sha256": "822c674c953b15a9c8c50508c45edd339790ff5bd6b5044cf08d040fefe43936"
+    },
+    {
+      "path": "zeta/research/scale_report.py",
+      "before_sha256": "1c20b19b77a0c6e0eed256043f5c7d503bcf432cd224a5b6cb2401d25f914f3b",
+      "after_sha256": "338fec2bdd62e94e206524e5d087552b92618b33a4080cfa9e9ed2b41cbbd61f"
+    },
+    {
+      "path": "zeta/research/tune.py",
+      "before_sha256": "53f62ea5fcce59fc1481c137f82f52ea91a9b82634f7fa2aea8a724b45bb3a3d",
+      "after_sha256": "b522a9a6c9a481b2a5c0bddbf85fdb94812e9035ec56b8ddf2d803626eaf001d"
+    },
+    {
+      "path": "zeta/research/tune_diagnostics.py",
+      "before_sha256": "b70fd431986f15a82a017632053306a96e4967bde2c99b0a15861a4194eb11b3",
+      "after_sha256": "d7e7674e5d7a5b1568d56badd44f2aaced48ad5398728cf2b34f37eadb01520e"
+    },
+    {
+      "path": "zeta/research/tune_report.py",
+      "before_sha256": "f62cf77bb0027b422002f1fcbce63c7056d711e918854e4a1b5e10f5ebca07ec",
+      "after_sha256": "c6d15a19fc9a4cd37be3affffdd02de3bc51c5b3a75393b7e4b6d772009eded7"
+    },
+    {
+      "path": "zeta/research/unseen.py",
+      "before_sha256": "3670459a8074eb4e44c76a7546b1c628a3351c52769ad7f6b23d3371c7017ae6",
+      "after_sha256": "c7469a21229434e267bd91f9767ae0081845801606b903c8bc0463d12a09c5f2"
+    }
+  ],
+  "canonical_sources": {
+    "core/__init__.py": "31bb715e3454988b0b6b2196b58e1127596f0e05a9283d906fedba9525d00428",
+    "core/barrier_labels.py": "543ecfe3d120872c6267acd3928f565adf07c16d361b708ed02f3f3d4f4fe145",
+    "core/barrier_metrics.py": "d9583b16e9f025b464629aff20a62d251e96434a69d727d7ce23cbf6c4a0f902",
+    "core/base58.py": "3498105ea0c7b0f0ff025f48e0a63008245e1e0be32478db020308675a781823",
+    "core/pumpswap.py": "d968c2615266324a66440a0044d19d3561c6635f652cae4a95fc287c47768630",
+    "core/reference_market.py": "8bd5b8c6b9f8b63417bf38b12e7389b23284ff5f8e2528836784626298e0f94b",
+    "core/research_io.py": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
+    "core/window_features.py": "a789c823914c9a78a09c51b4056e4821d3eeb9ffe160f9fa9447d4ba21086560"
+  }
+}

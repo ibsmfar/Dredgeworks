@@ -1,0 +1,107 @@
+SHARED COMPONENTS -- incremental consolidation, 2026-10-22
+
+Current canonical Python home: core/
+This map serves maintainers; it is not the portfolio introduction.
+Do not edit the root portfolio README as part of this migration.
+
+COMPLETED EXTRACTIONS
+
+1. base58.py -- dependency-free public transaction encoding. The Helius probe
+   and Zeta execution retain compatibility imports. Standalone ml_pipeline
+   entry points bootstrap the repository root only when needed.
+2. pumpswap.py -- ordered CPI/log parsing, with explicit September and October
+   schema profiles. RL and Alpha retain September semantics; Zeta retains the
+   October audited fee suffixes. Unknown suffixes still fail. Execution imports
+   no research, provider, NumPy, Torch or model modules through this component.
+3. reference_market.py -- completed-candle lookup, causal returns/volatility,
+   cached JSON loading. ml_pipeline/reference_market.py retains old import names;
+   legacy bare-module pickle lookup remains available.
+4. window_features.py -- extras/context and their ordered feature names, taken
+   from fixed_trial.py and multiday_data.py. Same-second ordering, missing values,
+   array dtypes and numerical operations are preserved. Three Zeta consumers use
+   these directly; checksum-locked downside_v3/run.py still uses old interfaces.
+5. barrier_labels.py -- the original first-touch labeler, including its original
+   default barriers, horizon and incomplete-tail policy. No corrected-label engine
+   was replaced with this version. Historical alpha path remains an import shim.
+6. barrier_metrics.py -- equal-coin active/quiet weights, threshold decisions,
+   probability scores, threshold selection and whole-coin bootstrap. Seven Zeta
+   consumers no longer import these from a historical training trial. The trial
+   wrapper preserves its configurable FLOORS. sklearn loads only when scoring.
+7. research_io.py -- original barrier-trial SHA256 and atomic JSON writer.
+   This writer's newline, NaN rejection, temporary-name and parent-directory
+   behavior are preserved; differently behaving writers have not been merged.
+
+SHARED FAMILIES STILL TO MIGRATE
+
+8. Acquisition calendars, RPC and discovery:
+   ml_pipeline/backfill_daily.py (day_window, RpcClient),
+   probe_pump_migrations_helius.py (migration decoding), ml_db.py and provider
+   helpers. Consumers include acquisition_sprint, ml_lab and RL. Separate pure
+   date helpers from network clients before moving orchestration or CLI defaults.
+9. Raw storage and integrity:
+   sharded_spool_v3.py, archive_day_shard.py, archive_training_source.py,
+   day_archive_reader.py, spool_enrichment_pages.py and checkpoint versions.
+   These are the existing implementations to preserve. Extract record contracts
+   and verified read interfaces together; keep disk paths, checkpoint formats,
+   compression boundaries and recovery behavior fixed. Never test against the
+   external archive during housekeeping.
+10. Transaction normalization, coverage and reference conversion:
+    decode_enrichment_windows.py, materialize_trajectory_v2.py, bundle_state.py,
+    RL historical_materialize.py. Normalize quote identities/order/coverage as
+    separate contracts; avoid pulling database/RPC orchestration into pure code.
+11. Research archive/cohort/replay adapters:
+    alpha/gru/archive.py (CoinSource/helpers), cohort_preflight.py,
+    alpha/summarize_first10.py, alpha/gru/features.py and quiet.py (prepare).
+    Zeta still uses these. GRU naming does not mean they are disposable model
+    code. Separate ordered raw records, state construction and quiet-row policy
+    from Torch tensors/training before migrating their consumers.
+12. Execution, replay and accounting:
+    Rust src/ shared modules and Strategy4/5 binaries, the separate watcher crate,
+    analysis/killtrenches_analysis paper execution, RL execution.py, and Zeta's
+    execution modules. These are multiple implementations with distinct state,
+    reserve, timing, fee and recovery contracts. Keep engines distinct; extract
+    common arithmetic only after matched-contract parity fixtures exist. Frozen
+    research replays are not interchangeable with order execution.
+
+ADDITIONAL DUPLICATE CANDIDATES
+
+common_imports.json records 518 scanned local Python files, 1,259 resolved static
+import edges, 158 targets with multiple importers, and nine identical-function
+AST groups. These counts describe source relationships, not 158 distinct required
+packages. Exact clones include Gamma pilot orchestration, provider curl helpers,
+atomic_json variants and snapshot diagnostic helpers. Some depend on different
+module globals or frozen protocols: identical function text alone is insufficient
+reason to merge them. Test fixture duplication is not a production component.
+The graph excludes environments, generated results, frozen copies and evidence.
+It does not resolve all dynamic imports, host paths or Rust coupling. The original
+cleanup_freeze dependency graph supplies the wider path/host/reference inventory.
+
+VALIDATION AND PROVENANCE
+
+migration.json preserves the original Git revision plus before/after source
+hashes and canonical package hashes. No original result, snapshot, dataset,
+compatibility link, service path or environment was moved. The original cleanup
+baseline was not rebuilt; its checker passes with the 20 reviewed source changes
+reported as content changes. Strict-content mode intentionally reports those
+changes against the old baseline.
+
+Verification commands (repository root; all offline):
+
+  PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-rl/bin/python -m unittest discover -s tests -p test_shared_components.py
+  .venv-ml/bin/python docs/shared_components/verify_migration.py
+  PYTHONPATH="$PWD" zeta/.venv/bin/python -m unittest discover -s zeta/execution/tests
+  PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-rl/bin/python -m unittest rl_trader.tests.test_pumpswap_events rl_trader.tests.test_curve_decode ml_pipeline.test_reference_market ml_pipeline.test_migration_decoder
+  PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-ml/bin/python -m unittest alpha.lightgbm.test_fixed_trial
+  PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-rl/bin/python -m alpha.barrier_lightgbm.history_checks
+  PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-rl/bin/python -m unittest rl_trader.tests.test_curve_materialize rl_trader.tests.test_virtual_curve rl_trader.tests.test_live_parity ml_pipeline.test_materialize_trajectory_v2
+  python3 docs/cleanup_freeze/audit.py
+
+The migration comparison evaluates only pure functions selected from the pinned
+Git source; it never imports old strategy entry points. It passed 12,664 recursive
+value/error comparisons, including full field-prefix boundaries, malformed payloads,
+captured receipts, feature arrays, labels, weighting and threshold/bootstrap output.
+The eight shared-component tests pass in both ML and RL environments. Existing
+focused suites pass 200 tests (181 execution, 19 decoder/reference), plus one
+rolling-feature test, 15 materialization/parity tests and history_checks.
+The 14 historical-materialization tests also pass.
+These are code-contract checks, not a claim of a resumed or profitable strategy.

@@ -60,9 +60,9 @@ def prepare(split,target):
  # This process imports torch/decoder helpers, never LightGBM or sklearn.
  from alpha.gru.archive import CoinSource,helpers
  from alpha.gru.quiet import prepare as replay
- from alpha.lightgbm.fixed_trial import extras
- from alpha.lightgbm.multiday_data import context
- from alpha.barrier_lightgbm.labels import first_touch
+ from core.window_features import extras
+ from core.window_features import context
+ from core.barrier_labels import first_touch
  s=helpers();proto=read(OUT/'protocol.json');cohort=read(OUT/'cohort.json');excluded=read(OUT/'exclusions.json');indices={}
  if split=='evaluation':assert (OUT/'frozen_selection.json').exists()
  original={r['mint']:(i,r) for i,r in enumerate(proto['original200'])}
@@ -176,7 +176,7 @@ def load(split,n=None):
 
 def fit(n):
  import lightgbm as lgb
- from alpha.barrier_lightgbm.small_trial import weights,thresholds,scores
+ from core.barrier_metrics import weights,thresholds,scores
  path=OUT/'fits'/str(n);path.mkdir(parents=True,exist_ok=True)
  if (path/'COMPLETE.json').exists():return
  t,rows=load('train',n);v,vrows=load('selection');p=read(OUT/'protocol.json');w=weights(t);w*=len(w)/w.sum();history={};started=time.time()

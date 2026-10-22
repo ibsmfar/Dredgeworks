@@ -53,6 +53,7 @@ MATERIALIZER_SOURCE_SHA256 = {
         "rl_trader/trajectory.py", "rl_trader/config.py",
         "ml_pipeline/decode_enrichment_windows.py",
         "ml_pipeline/archive_training_source.py",
+        "core/base58.py", "core/reference_market.py",
     )
 }
 

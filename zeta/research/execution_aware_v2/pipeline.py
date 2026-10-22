@@ -148,8 +148,8 @@ def decode(source):
 def features(txs, source, fx, cache):
     """Rebuild original causal 24 channels and locate preserved cache origins."""
     from alpha.gru.quiet import prepare
-    from alpha.lightgbm.fixed_trial import extras
-    from alpha.lightgbm.multiday_data import context
+    from core.window_features import extras
+    from core.window_features import context
     c=prepare(lambda:iter(txs),source.coin['mint'],source.graduation,source.coverage_end,fx)
     x=c.x.numpy();t=np.rint(x[:,5].astype(float)*43200).astype(int)
     n=len(x);ii=np.arange(n);real=np.flatnonzero(x[:,9]==1);ends=np.zeros(n,bool);size=np.zeros(n);net=np.zeros(n);begin=np.arange(n);market=np.full(n,-1,int);offset=0

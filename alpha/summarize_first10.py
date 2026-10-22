@@ -26,7 +26,7 @@ sys.path[:0] = [str(ROOT / 'ml_pipeline'), str(ROOT)]
 from sharded_spool_v3 import PREFIX, MAGIC, DIGEST_BYTES, decode_record
 from archive_day_shard import validate_existing
 from decode_enrichment_windows import WSOL_MINT, normalize_quote_mint, transaction_signature
-from rl_trader.pumpswap_events import transaction_events
+from core.pumpswap import transaction_events
 
 OUT = HERE / 'generated/first10'
 ARCHIVE = Path('/Volumes/Seagate Backup Plus Drive/ML')
@@ -295,7 +295,10 @@ def main():
                    price_policy='positive actual fee-exclusive swap execution price; no dust cutoff or clipping',
                    cohort_features='unavailable: launch buys and complete historical wallet transfer/balance coverage absent',
                    units='amount/reserve/volume SOL; elapsed/age seconds; returns fractions',
-                   decoder_sha256=hashlib.sha256((ROOT/'rl_trader/pumpswap_events.py').read_bytes()).hexdigest())
+                   decoder_sha256=hashlib.sha256((ROOT/'core/pumpswap.py').read_bytes()).hexdigest(),
+                   decoder_schema='september_2026',
+                   decoder_source_sha256={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+                                          for name in ('core/pumpswap.py','core/base58.py')})
     save('summary.json', summary)
     lines = [f'# Emerald coins {first}-{last} — {day}', '',
              f'{total:,} SOL-pool swaps; coins {first}-{last} by graduation time (America/Toronto), full available first 12 hours.', '',

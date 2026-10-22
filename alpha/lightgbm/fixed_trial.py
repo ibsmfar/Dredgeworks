@@ -8,7 +8,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'alpha/generated/lightgbm_fixed_20261001_v1'
 CACHE=ROOT/'alpha/generated/search_20260930_v1/inputs.pt'
-EXTRA=['return_30s_log','return_120s_log','return_300s_log','volume_30s_log1p','buy_share_30s','volume_120s_log1p','buy_share_120s','transaction_count_30s_log1p','transaction_count_120s_log1p','volatility_120s']
+from core.window_features import EXTRA, extras
 PARAMS=dict(objective='multiclass',num_class=5,n_estimators=300,learning_rate=.04,num_leaves=15,max_depth=5,min_child_samples=200,subsample=.8,subsample_freq=1,colsample_bytree=.8,reg_alpha=1.,reg_lambda=5.,random_state=7,n_jobs=2,deterministic=True,force_col_wise=True,verbosity=-1)
 def sha(p):
     h=hashlib.sha256()
@@ -17,31 +17,6 @@ def sha(p):
     return h.hexdigest()
 def write(name,d):
     p=OUT/name;tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(d,indent=2,allow_nan=False)+'\n');tmp.replace(p)
-def extras(x,ts,ends):
-    """Only current/past rows. Windows (t-window,t]; young anchors use first mark."""
-    n=len(x);idx=np.arange(n);p=x[:,7].astype(np.float64);q=np.expm1(x[:,1].astype(np.float64));b=q*x[:,0]
-    def prefix(v):return np.r_[0.,np.cumsum(v)]
-    pq,pb,pc=prefix(q),prefix(b),prefix(ends.astype(float))
-    # Price increments between transaction-end marks, excluding internal execution swings.
-    marks=np.flatnonzero(ends);dr=np.zeros(n);dc=np.zeros(n)
-    if len(marks)>1:dr[marks[1:]]=np.diff(p[marks]);dc[marks[1:]]=1
-    ps,ps2,pn=prefix(dr),prefix(dr*dr),prefix(dc)
-    last=np.maximum.accumulate(np.where(ends,idx,0));columns=[]
-    for w in (30,120,300):
-        left=np.minimum(np.searchsorted(ts,ts-w,side='right'),idx+1)
-        anchor=last[np.maximum(left-1,0)];columns.append(p-p[anchor])
-    for w in (30,120):
-        left=np.minimum(np.searchsorted(ts,ts-w,side='right'),idx+1)
-        total=np.maximum(pq[idx+1]-pq[left],0);buy=np.clip(pb[idx+1]-pb[left],0,total)
-        columns.extend([np.log1p(total),np.divide(buy,total,out=np.full(n,.5),where=total>1e-9)])
-    for w in (30,120):
-        left=np.minimum(np.searchsorted(ts,ts-w,side='right'),idx+1)
-        columns.append(np.log1p(np.maximum(pc[idx+1]-pc[left],0)))
-    left=np.minimum(np.searchsorted(ts,ts-120,side='right'),idx+1);count=pn[idx+1]-pn[left]
-    mean=np.divide(ps[idx+1]-ps[left],count,out=np.zeros(n),where=count>0)
-    variance=np.divide(ps2[idx+1]-ps2[left],count,out=np.zeros(n),where=count>0)-mean**2
-    columns.append(np.sqrt(np.maximum(variance,0)))
-    z=np.stack(columns,1).astype(np.float32);assert np.isfinite(z).all();return z
 
 def checks():
     x=np.zeros((7,11),np.float32);x[:,0]=[1,0,1,0,1,1,0];x[:,1]=np.log1p([2,3,4,0,5,6,0]);x[:,7]=np.log([1,2,1.5,1.5,3,4,4]);ts=np.array([0,1,1,31,40,40,200]);ends=np.array([1,0,1,0,1,1,0],bool)

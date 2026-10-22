@@ -30,6 +30,8 @@ _FILES = ["rl_trader/" + name for name in ("curve_corpus.py", "curve_materialize
     "pumpswap_events.py", "historical_materialize.py", "features.py", "execution.py", "contracts.py", "trajectory.py", "config.py")]
 _FILES += ["ml_pipeline/decode_enrichment_windows.py", "ml_pipeline/archive_training_source.py"]
 _FILES += ["rl_trader/observed_materialize.py"]
+_FILES += ["core/pumpswap.py", "core/base58.py",
+           "core/reference_market.py"]
 SOURCE_HASHES = {name: hashlib.sha256((_ROOT / name).read_bytes()).hexdigest() for name in _FILES}
 
 
