@@ -1,0 +1,54 @@
+{
+  "at": 1792001581.453711,
+  "objective": "Maximum equal-coin development F1 across every distinct score; exact ties choose higher cutoff",
+  "policies": {
+    "Corrected Capped": {
+      "key": "capped",
+      "cutoff": 0.206800160457552,
+      "development": {
+        "precision": 0.37876964274983144,
+        "recall": 0.8956234024266482,
+        "f1": 0.5323867035519678,
+        "call_rate": 0.7578494766255139,
+        "raw_calls": 990788,
+        "called_coins": 448,
+        "rows": 1625353,
+        "coins": 448
+      },
+      "model": {
+        "name": "Corrected Capped",
+        "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/capped.txt",
+        "sha256": "9ed92d17b92120a6638b108bbfdffb7eb384c136c86e110bf2e95af8ec6d073f",
+        "meaning": "Corrected post-swap labels; same capped rows",
+        "training_coins": 745,
+        "scope": "Local 745-coin label study; distinct from original full-cohort Zeta models"
+      },
+      "development_sha256": "26a755ddd4e3207d9918ecd8ae72f6a7c9b6dbebe6bb9b05caf39433973c28e9"
+    },
+    "Corrected Full": {
+      "key": "all_moments",
+      "cutoff": 0.2202519658183825,
+      "development": {
+        "precision": 0.38378702520000524,
+        "recall": 0.8854865451441148,
+        "f1": 0.5354846346061621,
+        "call_rate": 0.7394764786763179,
+        "raw_calls": 948432,
+        "called_coins": 448,
+        "rows": 1625353,
+        "coins": 448
+      },
+      "model": {
+        "name": "Corrected Full",
+        "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/all_moments.txt",
+        "sha256": "5eaa0aacae8456fbf25bf6ade0dfd49b8ad21aaca658ad1f68dd13ba05566ff8",
+        "meaning": "Corrected post-swap labels; all eligible moments from the same 745 coins",
+        "training_coins": 745,
+        "scope": "Local 745-coin label study; distinct from original full-cohort Zeta models"
+      },
+      "development_sha256": "760e39a55dc5be2b00f1d67f58ce2b2de0f6750efa49f780c4a1de8f88520f89"
+    }
+  },
+  "genesis_used_for_selection": false,
+  "profit_optimized": false
+}

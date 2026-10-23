@@ -1,0 +1,45 @@
+Development label stability audit — 2026-10-14
+
+Question: do execution-reconstruction problems change the classification labels?
+Result: some label assignments depend on the reconstruction method. It is not
+valid to say the labels are all verified correct. No parameter search started.
+
+Exactly reproduced all 1,625,353 saved development labels and their coin ordering
+from the original invariant reconstruction, for all 448 matched development coins.
+Compared the local swap-average-to-post-swap reserve correction on identical rows,
+first-touch rules, ordered timestamps and 300-second horizons. No alternate
+unknown labels on this comparison. Independently scanned 159 disagreement cases
+to check that the reported changes are real consequences of the different paths,
+not the segment-tree label search implementation.
+
+6,851 binary disagreements (0.42151 percent of rows), across 66 coins.
+Equal-coin weighted disagreement is 0.13654 percent.
+Of the 120 originally problematic/insufficient fill coins, 34 have disagreements,
+covering 2,769 binary labels. Among the 11 still-unresolved execution coins,
+9 have disagreements covering 1,394 labels out of 196,928 rows.
+Passing fill checks did not guarantee stable labels: the largest disagreement
+coin was not an original fill failure. This is why the audit covered all coins.
+
+Impact on existing fixed F1 cutoffs, development only:
+Corrected Capped precision 37.87696 to 37.94841 percent; recall 89.56234 to 89.55293.
+Corrected Full precision 38.37870 to 38.44709 percent; recall 88.54865 to 88.53012.
+At original-label precision-optimal cutoffs constrained to at least 25/50/75
+percent recall, changing the label method shifts precision by less than 0.08
+percentage points in all six cases. See PRECISION_REGION_SENSITIVITY.json.
+These are sensitivity diagnostics, not a retuned or promoted cutoff.
+
+Interpretation:
+The checked label-method disagreements do not materially alter current headline
+metrics. They do not establish that exactly 6,851 labels are wrong. Neither
+reconstruction supplies independent ground truth for development; both have
+known weaknesses and may agree on errors. Fee-only errors need not affect gross
+price labels, while reserve/price-path errors can and do change reconstructed
+assignments. No inference is made that the full training labels are verified.
+
+The user conditioned parameter search on labels being fine. That correctness
+gate cannot be certified from this comparison, so no expensive tuning or Genesis
+selection/evaluation was launched. A future explicitly exploratory search could
+check robustness to alternate/ambiguous labels, but that is not a label repair.
+
+No external-drive access, network request, model/label overwrite or live change.
+Scripts, per-coin counts, examples, paired label arrays and summaries are saved.

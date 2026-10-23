@@ -1,0 +1,880 @@
+{
+  "corrected_capped_precision50_genesis_replay_20261014_v1": {
+    "book_sha256": "721d7f38b08ad5d5ddda1cbf8d685efc9356cd7671ad0b5b412780b36ea803df",
+    "all_closed": {
+      "n": 4817,
+      "net_mean_pct": -1.9973513888993857,
+      "net_quantiles_pct": {
+        "min": -100.05259803949895,
+        "p10": -20.18090531459795,
+        "p25": -15.138695020155051,
+        "median": -11.893482140464924,
+        "p75": 17.613890891073563,
+        "p90": 21.891575120055606,
+        "max": 165.16379098846176
+      },
+      "components_pp": {
+        "trigger_price_return": 1.0444245616547754,
+        "sell_delay": -0.4549365885950712,
+        "post_entry_anchor_offset": 0.02440091612447944,
+        "buy_fees": -1.1775927107426758,
+        "buy_impact": -0.012063981374082338,
+        "sell_impact": -0.012270005737492089,
+        "sell_fees": -1.1994171274899632,
+        "network_fees": -0.20989645273935595
+      },
+      "entry_delay_price_change_mean_pct": -2.2108426970352957,
+      "sell_delay_seconds_mean": 0.9009819030761719,
+      "buy_fee_bps_mean": 118.47104006643139,
+      "sell_fee_bps_mean": 120.82624039858834
+    },
+    "all_losers": {
+      "n": 2920,
+      "net_mean_pct": -16.527350469354786,
+      "net_quantiles_pct": {
+        "min": -100.05259803949895,
+        "p10": -23.468526545671562,
+        "p25": -17.63050875416931,
+        "median": -14.189912965269638,
+        "p75": -12.601472661049975,
+        "p90": -10.437839277580743,
+        "max": -0.10245375212832408
+      },
+      "components_pp": {
+        "trigger_price_return": -12.95642038139761,
+        "sell_delay": -1.3242870836554872,
+        "post_entry_anchor_offset": 0.021287285883256103,
+        "buy_fees": -1.0083656908725769,
+        "buy_impact": -0.010523799925577695,
+        "sell_impact": -0.009777384049401374,
+        "sell_fees": -1.0293841374410262,
+        "network_fees": -0.20987927789635785
+      },
+      "entry_delay_price_change_mean_pct": -2.2655628682086126,
+      "sell_delay_seconds_mean": 0.9009819030761719,
+      "buy_fee_bps_mean": 118.72431506849315,
+      "sell_fee_bps_mean": 121.5736301369863,
+      "cash_buy_fees_pp": -1.1728624007201964,
+      "entry_basis_and_fee_interaction_pp": 0.18578399573087567
+    },
+    "losers_by_reason": {
+      "lower": {
+        "n": 2872,
+        "net_mean_pct": -16.64223817730307,
+        "net_quantiles_pct": {
+          "min": -96.182061084543,
+          "p10": -23.536611902434103,
+          "p25": -17.678630811881106,
+          "median": -14.251652094333945,
+          "p75": -12.647650923854197,
+          "p90": -10.72209774346425,
+          "max": -0.4236212058568117
+        },
+        "components_pp": {
+          "trigger_price_return": -13.16627441250438,
+          "sell_delay": -1.2321201944930498,
+          "post_entry_anchor_offset": 0.02118500356186472,
+          "buy_fees": -1.0067909890740099,
+          "buy_impact": -0.010473279441387413,
+          "sell_impact": -0.00971908164457959,
+          "sell_fees": -1.028165957716377,
+          "network_fees": -0.20987926599115164
+        },
+        "entry_delay_price_change_mean_pct": -2.233449522791863,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 118.69777158774373,
+        "sell_fee_bps_mean": 121.59296657381616,
+        "cash_buy_fees_pp": -1.1726009431413402,
+        "entry_basis_and_fee_interaction_pp": 0.18699495762919505
+      },
+      "timeout": {
+        "n": 42,
+        "net_mean_pct": -6.36580796992692,
+        "net_quantiles_pct": {
+          "min": -12.424012066238225,
+          "p10": -11.700663989833426,
+          "p25": -9.816692259966283,
+          "median": -6.432437629137591,
+          "p75": -3.012380397511312,
+          "p90": -0.653327330334286,
+          "max": -0.10245375212832408
+        },
+        "components_pp": {
+          "trigger_price_return": -3.6241309858742325,
+          "sell_delay": -0.24965054583249846,
+          "post_entry_anchor_offset": 0.029397424145137584,
+          "buy_fees": -1.1409706033682279,
+          "buy_impact": -0.014530399814496935,
+          "sell_impact": -0.014295286214519065,
+          "sell_fees": -1.1417847255697406,
+          "network_fees": -0.20984284739834377
+        },
+        "entry_delay_price_change_mean_pct": -4.578630262788025,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 120.11904761904762,
+        "sell_fee_bps_mean": 120.23809523809524
+      },
+      "upper": {
+        "n": 6,
+        "net_mean_pct": -32.66523176076823,
+        "net_quantiles_pct": {
+          "min": -100.05259803949895,
+          "p10": -69.2955687254957,
+          "p25": -35.74249813369421,
+          "median": -22.358637515346786,
+          "p75": -10.477658704287329,
+          "p90": -6.3414890414621965,
+          "max": -4.500400054005977
+        },
+        "components_pp": {
+          "trigger_price_return": 22.167683406379727,
+          "sell_delay": -52.96396046083651,
+          "post_entry_anchor_offset": 0.013475455889428526,
+          "buy_fees": -0.8338885643170403,
+          "buy_impact": -0.006660072468890896,
+          "sell_impact": -0.0060594866682721045,
+          "sell_fees": -0.8256820487388186,
+          "network_fees": -0.21013999000784353
+        },
+        "entry_delay_price_change_mean_pct": -1.4456791123032684,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 121.66666666666667,
+        "sell_fee_bps_mean": 121.66666666666667
+      }
+    },
+    "all_trades_by_reason": {
+      "lower": {
+        "n": 2900,
+        "net_mean_pct": -16.405185068117028,
+        "net_quantiles_pct": {
+          "min": -96.182061084543,
+          "p10": -23.379031719558068,
+          "p25": -17.63505303145323,
+          "median": -14.201996014695089,
+          "p75": -12.625483781658248,
+          "p90": -10.481837337988637,
+          "max": 28.139457302968808
+        },
+        "components_pp": {
+          "trigger_price_return": -13.16017436681704,
+          "sell_delay": -0.9947559410936823,
+          "post_entry_anchor_offset": 0.02131620033906025,
+          "buy_fees": -1.0101257447234713,
+          "buy_impact": -0.010538063994727216,
+          "sell_impact": -0.009800103625969135,
+          "sell_fees": -1.0312252648747144,
+          "network_fees": -0.2098817833264852
+        },
+        "entry_delay_price_change_mean_pct": -2.258758662333214,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 118.74310344827586,
+        "sell_fee_bps_mean": 121.6051724137931
+      },
+      "timeout": {
+        "n": 65,
+        "net_mean_pct": -1.3568307416070946,
+        "net_quantiles_pct": {
+          "min": -12.424012066238225,
+          "p10": -11.131697358487791,
+          "p25": -7.668428515366224,
+          "median": -2.689781365100896,
+          "p75": 3.4869684311946507,
+          "p90": 11.693336408381853,
+          "max": 16.45606261751422
+        },
+        "components_pp": {
+          "trigger_price_return": 1.124716970270777,
+          "sell_delay": 0.012185983521276618,
+          "post_entry_anchor_offset": 0.02795435217547847,
+          "buy_fees": -1.1644584143642325,
+          "buy_impact": -0.013820407036200147,
+          "sell_impact": -0.013889457900628142,
+          "sell_fees": -1.119571778105706,
+          "network_fees": -0.20994799016785917
+        },
+        "entry_delay_price_change_mean_pct": -3.1150882042434995,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 116.76923076923077,
+        "sell_fee_bps_mean": 113.07692307692308
+      },
+      "upper": {
+        "n": 1852,
+        "net_mean_pct": 20.541030807459773,
+        "net_quantiles_pct": {
+          "min": -100.05259803949895,
+          "p10": 13.131228746310075,
+          "p25": 17.029778937984013,
+          "median": 18.647349898318513,
+          "p75": 22.062768289665367,
+          "p90": 27.820459544637156,
+          "max": 165.16379098846176
+        },
+        "components_pp": {
+          "trigger_price_return": 23.284229035741287,
+          "sell_delay": 0.37395820355309833,
+          "post_entry_anchor_offset": 0.029106478994026255,
+          "buy_fees": -1.4402859778702637,
+          "buy_impact": -0.014391731229423693,
+          "sell_impact": -0.016080724815684712,
+          "sell_fees": -1.4655868625300268,
+          "network_fees": -0.2099176143832396
+        },
+        "entry_delay_price_change_mean_pct": -2.104075819425956,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 118.10475161987041,
+        "sell_fee_bps_mean": 119.87850971922246
+      }
+    },
+    "worst_losers": [
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 3599,
+        "coin": 162,
+        "reason": "upper",
+        "net_return": -1.0005259803949895,
+        "components": {
+          "trigger_price_return": 0.2851705069344599,
+          "sell_delay": -1.283557246714869,
+          "post_entry_anchor_offset": 3.123514986918402e-06,
+          "buy_fees": -1.9166891512944982e-05,
+          "buy_impact": -1.5426132845395314e-06,
+          "sell_impact": -8.128565079644118e-08,
+          "sell_fees": -2.0173439040752973e-05,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": -0.014729027018344887,
+        "buy_fee_bps": 120,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 334,
+        "coin": 212,
+        "reason": "lower",
+        "net_return": -0.9618206108454299,
+        "components": {
+          "trigger_price_return": -0.1116013373862289,
+          "sell_delay": -0.8471215577774642,
+          "post_entry_anchor_offset": 8.067524480306898e-06,
+          "buy_fees": -0.0004895548023682112,
+          "buy_impact": -3.986480381331912e-06,
+          "sell_impact": -8.322676401891222e-07,
+          "sell_fees": -0.0005100097557490361,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0015127230482281373,
+        "buy_fee_bps": 120,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 1052,
+        "coin": 135,
+        "reason": "lower",
+        "net_return": -0.9579396404399702,
+        "components": {
+          "trigger_price_return": -0.11405061377791648,
+          "sell_delay": -0.8406948030641428,
+          "post_entry_anchor_offset": 7.858452301945373e-06,
+          "buy_fees": -0.000536716801459965,
+          "buy_impact": -3.883679923459127e-06,
+          "sell_impact": -8.991553401231342e-07,
+          "sell_fees": -0.0005591825134108715,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 120,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 4207,
+        "coin": 204,
+        "reason": "lower",
+        "net_return": -0.950730157662781,
+        "components": {
+          "trigger_price_return": -0.11647828567623186,
+          "sell_delay": -0.8315045779075134,
+          "post_entry_anchor_offset": 1.21124792261465e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -6.06205989305147e-06,
+          "sell_impact": -1.4562592210345112e-06,
+          "sell_fees": -0.0006504883390692794,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 3865,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9468935267952128,
+        "components": {
+          "trigger_price_return": -0.16839377340671113,
+          "sell_delay": -0.7750056713156148,
+          "post_entry_anchor_offset": 1.3632188903441034e-05,
+          "buy_fees": -0.0006989431563260661,
+          "buy_impact": -6.737626089527961e-06,
+          "sell_impact": -1.6029025352524723e-06,
+          "sell_fees": -0.0006990306767610913,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": -0.004206184176763772,
+        "buy_fee_bps": 125,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 3864,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9462600597953341,
+        "components": {
+          "trigger_price_return": -0.15890043768061501,
+          "sell_delay": -0.7838495578245741,
+          "post_entry_anchor_offset": 1.3867111647913877e-05,
+          "buy_fees": -0.0007069639776725123,
+          "buy_impact": -6.853703402264814e-06,
+          "sell_impact": -1.6978242584274537e-06,
+          "sell_fees": -0.0007070159963813894,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 125,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 3863,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9444223855827155,
+        "components": {
+          "trigger_price_return": -0.14200060432511197,
+          "sell_delay": -0.7995955982501147,
+          "post_entry_anchor_offset": 1.4465224996672299e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -7.23919910092189e-06,
+          "sell_impact": -1.772668028902345e-06,
+          "sell_fees": -0.0007302364652772561,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 3862,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9435580798038133,
+        "components": {
+          "trigger_price_return": -0.12919756597759935,
+          "sell_delay": -0.8115235372184101,
+          "post_entry_anchor_offset": 1.4791122904783682e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -7.402252324606621e-06,
+          "sell_impact": -1.8018335478784368e-06,
+          "sell_fees": -0.0007411637447576639,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 3861,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9428671395166676,
+        "components": {
+          "trigger_price_return": -0.11897230527370672,
+          "sell_delay": -0.8210490395574095,
+          "post_entry_anchor_offset": 1.5053352417936094e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -7.533451838055605e-06,
+          "sell_impact": -1.925061714830787e-06,
+          "sell_fees": -0.0007499896243379934,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_genesis_replay_20261014_v1",
+        "lot": 2980,
+        "coin": 148,
+        "reason": "lower",
+        "net_return": -0.9226296077789622,
+        "components": {
+          "trigger_price_return": -0.14319550742110632,
+          "sell_delay": -0.7763347189419575,
+          "post_entry_anchor_offset": 2.304225203984822e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -1.1530407574242422e-05,
+          "sell_impact": -3.3430881279984325e-06,
+          "sell_fees": -0.0010061502721575547,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      }
+    ]
+  },
+  "corrected_capped_precision50_liq500_genesis_20261014_v1": {
+    "book_sha256": "46c3802c54e38adecdbdf3b9e7daedb2b6581769b0c2a6ea077e4a83a470c5ed",
+    "all_closed": {
+      "n": 4860,
+      "net_mean_pct": -1.9721175595599594,
+      "net_quantiles_pct": {
+        "min": -100.05259803949895,
+        "p10": -20.22159682260264,
+        "p25": -15.139619636111085,
+        "median": -11.931212775670833,
+        "p75": 17.614828901625444,
+        "p90": 21.896559640618594,
+        "max": 168.97559381621053
+      },
+      "components_pp": {
+        "trigger_price_return": 1.0336533802919683,
+        "sell_delay": -0.4196417475165378,
+        "post_entry_anchor_offset": 0.024891325987801013,
+        "buy_fees": -1.1780904502400218,
+        "buy_impact": -0.012306340973657928,
+        "sell_impact": -0.012596029290512853,
+        "sell_fees": -1.1981688927619962,
+        "network_fees": -0.20985880505700213
+      },
+      "entry_delay_price_change_mean_pct": -2.2074509119882557,
+      "sell_delay_seconds_mean": 0.9009819030761719,
+      "buy_fee_bps_mean": 118.48662551440329,
+      "sell_fee_bps_mean": 120.69753086419753
+    },
+    "all_losers": {
+      "n": 2949,
+      "net_mean_pct": -16.55124886487876,
+      "net_quantiles_pct": {
+        "min": -100.05259803949895,
+        "p10": -23.471487418130774,
+        "p25": -17.632184620589623,
+        "median": -14.192161463162723,
+        "p75": -12.615186922147862,
+        "p90": -10.442347831066359,
+        "max": -0.10245375212832408
+      },
+      "components_pp": {
+        "trigger_price_return": -12.965961645626784,
+        "sell_delay": -1.3399658460436996,
+        "post_entry_anchor_offset": 0.021477146345547052,
+        "buy_fees": -1.0080481013923348,
+        "buy_impact": -0.010617695120886516,
+        "sell_impact": -0.009849616358361,
+        "sell_fees": -1.0284478163187265,
+        "network_fees": -0.20983529036351423
+      },
+      "entry_delay_price_change_mean_pct": -2.2591292917695323,
+      "sell_delay_seconds_mean": 0.9009819030761719,
+      "buy_fee_bps_mean": 118.7232960325534,
+      "sell_fee_bps_mean": 121.4649033570702,
+      "cash_buy_fees_pp": -1.1728519009733587,
+      "entry_basis_and_fee_interaction_pp": 0.18628094592657096
+    },
+    "losers_by_reason": {
+      "lower": {
+        "n": 2900,
+        "net_mean_pct": -16.664990220122274,
+        "net_quantiles_pct": {
+          "min": -96.182061084543,
+          "p10": -23.54235818046087,
+          "p25": -17.68485883583496,
+          "median": -14.261849137349076,
+          "p75": -12.654913887258845,
+          "p90": -10.737555641129232,
+          "max": -0.4236212058568117
+        },
+        "components_pp": {
+          "trigger_price_return": -13.188147484947532,
+          "sell_delay": -1.234301594310768,
+          "post_entry_anchor_offset": 0.021325565037080198,
+          "buy_fees": -1.0064851285974736,
+          "buy_impact": -0.010542832284982153,
+          "sell_impact": -0.009768895000192214,
+          "sell_fees": -1.0272354045835015,
+          "network_fees": -0.20983444543490282
+        },
+        "entry_delay_price_change_mean_pct": -2.227998529557736,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 118.69655172413793,
+        "sell_fee_bps_mean": 121.48275862068965,
+        "cash_buy_fees_pp": -1.1725883331471636,
+        "entry_basis_and_fee_interaction_pp": 0.18742876958677013
+      },
+      "timeout": {
+        "n": 42,
+        "net_mean_pct": -6.36580796992692,
+        "net_quantiles_pct": {
+          "min": -12.424012066238225,
+          "p10": -11.700663989833426,
+          "p25": -9.816692259966283,
+          "median": -6.432437629137591,
+          "p75": -3.012380397511312,
+          "p90": -0.653327330334286,
+          "max": -0.10245375212832408
+        },
+        "components_pp": {
+          "trigger_price_return": -3.6241309858742325,
+          "sell_delay": -0.24965054583249846,
+          "post_entry_anchor_offset": 0.029397424145137584,
+          "buy_fees": -1.1409706033682279,
+          "buy_impact": -0.014530399814496935,
+          "sell_impact": -0.014295286214519065,
+          "sell_fees": -1.1417847255697406,
+          "network_fees": -0.20984284739834377
+        },
+        "entry_delay_price_change_mean_pct": -4.578630262788025,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 120.11904761904762,
+        "sell_fee_bps_mean": 120.23809523809524
+      },
+      "upper": {
+        "n": 7,
+        "net_mean_pct": -30.542475633705283,
+        "net_quantiles_pct": {
+          "min": -100.05259803949895,
+          "p10": -63.14416286269504,
+          "p25": -32.94645685589598,
+          "median": -17.805938871327605,
+          "p75": -12.772739379656242,
+          "p90": -6.709706838953439,
+          "max": -4.500400054005977
+        },
+        "components_pp": {
+          "trigger_price_return": 23.03147354302561,
+          "sell_delay": -51.65704765095393,
+          "post_entry_anchor_offset": 0.03675345019855882,
+          "buy_fees": -0.8580303902651949,
+          "buy_impact": -0.01815607040531835,
+          "sell_impact": -0.016617302748480715,
+          "sell_fees": -0.8507112225486814,
+          "network_fees": -0.21013999000784353
+        },
+        "entry_delay_price_change_mean_pct": -1.2391535248313728,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 121.42857142857143,
+        "sell_fee_bps_mean": 121.42857142857143
+      }
+    },
+    "all_trades_by_reason": {
+      "lower": {
+        "n": 2928,
+        "net_mean_pct": -16.42998643807362,
+        "net_quantiles_pct": {
+          "min": -96.182061084543,
+          "p10": -23.3982614870368,
+          "p25": -17.64376070728918,
+          "median": -14.206382686986501,
+          "p75": -12.6295815114634,
+          "p90": -10.493790100620277,
+          "max": 28.139457302968808
+        },
+        "components_pp": {
+          "trigger_price_return": -13.181896604304876,
+          "sell_delay": -0.9991863572707883,
+          "post_entry_anchor_offset": 0.021454163033173438,
+          "buy_fees": -1.0097909194023855,
+          "buy_impact": -0.010606332191083508,
+          "sell_impact": -0.009848665823987475,
+          "sell_fees": -1.030274354804437,
+          "network_fees": -0.20983736730923425
+        },
+        "entry_delay_price_change_mean_pct": -2.25311776879287,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 118.74146174863388,
+        "sell_fee_bps_mean": 121.49590163934427
+      },
+      "timeout": {
+        "n": 66,
+        "net_mean_pct": -1.2031768758659964,
+        "net_quantiles_pct": {
+          "min": -12.424012066238225,
+          "p10": -11.12068182021158,
+          "p25": -7.6051790051237385,
+          "median": -2.3809438752861185,
+          "p75": 3.9958355507480197,
+          "p90": 11.670844074551365,
+          "max": 16.45606261751422
+        },
+        "components_pp": {
+          "trigger_price_return": 1.2846246867366236,
+          "sell_delay": 0.012001347407317897,
+          "post_entry_anchor_offset": 0.02786761143558375,
+          "buy_fees": -1.1874834400596304,
+          "buy_impact": -0.013775186807222098,
+          "sell_impact": -0.013852425975796405,
+          "sell_fees": -1.1026085693465286,
+          "network_fees": -0.20995089925634375
+        },
+        "entry_delay_price_change_mean_pct": -3.017181138808732,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 118.63636363636364,
+        "sell_fee_bps_mean": 111.36363636363636
+      },
+      "upper": {
+        "n": 1866,
+        "net_mean_pct": 20.68698747321828,
+        "net_quantiles_pct": {
+          "min": -100.05259803949895,
+          "p10": 13.096186852276315,
+          "p25": 17.03410782177817,
+          "median": 18.648537770515755,
+          "p75": 22.071412923504315,
+          "p90": 27.84625422841061,
+          "max": 168.97559381621053
+        },
+        "components_pp": {
+          "trigger_price_return": 23.330848583225634,
+          "sell_delay": 0.47447302906195665,
+          "post_entry_anchor_offset": 0.03017941724803461,
+          "buy_fees": -1.4418423735864878,
+          "buy_impact": -0.014921926123905879,
+          "sell_impact": -0.01686256629413429,
+          "sell_fees": -1.4649975039544694,
+          "network_fees": -0.20988918635834625
+        },
+        "entry_delay_price_change_mean_pct": -2.1071536174040855,
+        "sell_delay_seconds_mean": 0.9009819030761719,
+        "buy_fee_bps_mean": 118.08145766345123,
+        "sell_fee_bps_mean": 119.7749196141479
+      }
+    },
+    "worst_losers": [
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 3605,
+        "coin": 162,
+        "reason": "upper",
+        "net_return": -1.0005259803949895,
+        "components": {
+          "trigger_price_return": 0.2851705069344599,
+          "sell_delay": -1.283557246714869,
+          "post_entry_anchor_offset": 3.123514986918402e-06,
+          "buy_fees": -1.9166891512944982e-05,
+          "buy_impact": -1.5426132845395314e-06,
+          "sell_impact": -8.128565079644118e-08,
+          "sell_fees": -2.0173439040752973e-05,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": -0.014729027018344887,
+        "buy_fee_bps": 120,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 334,
+        "coin": 212,
+        "reason": "lower",
+        "net_return": -0.9618206108454299,
+        "components": {
+          "trigger_price_return": -0.1116013373862289,
+          "sell_delay": -0.8471215577774642,
+          "post_entry_anchor_offset": 8.067524480306898e-06,
+          "buy_fees": -0.0004895548023682112,
+          "buy_impact": -3.986480381331912e-06,
+          "sell_impact": -8.322676401891222e-07,
+          "sell_fees": -0.0005100097557490361,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0015127230482281373,
+        "buy_fee_bps": 120,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 1052,
+        "coin": 135,
+        "reason": "lower",
+        "net_return": -0.9579396404399702,
+        "components": {
+          "trigger_price_return": -0.11405061377791648,
+          "sell_delay": -0.8406948030641428,
+          "post_entry_anchor_offset": 7.858452301945373e-06,
+          "buy_fees": -0.000536716801459965,
+          "buy_impact": -3.883679923459127e-06,
+          "sell_impact": -8.991553401231342e-07,
+          "sell_fees": -0.0005591825134108715,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 120,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 4214,
+        "coin": 204,
+        "reason": "lower",
+        "net_return": -0.950730157662781,
+        "components": {
+          "trigger_price_return": -0.11647828567623186,
+          "sell_delay": -0.8315045779075134,
+          "post_entry_anchor_offset": 1.21124792261465e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -6.06205989305147e-06,
+          "sell_impact": -1.4562592210345112e-06,
+          "sell_fees": -0.0006504883390692794,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 3872,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9468935267952128,
+        "components": {
+          "trigger_price_return": -0.16839377340671113,
+          "sell_delay": -0.7750056713156148,
+          "post_entry_anchor_offset": 1.3632188903441034e-05,
+          "buy_fees": -0.0006989431563260661,
+          "buy_impact": -6.737626089527961e-06,
+          "sell_impact": -1.6029025352524723e-06,
+          "sell_fees": -0.0006990306767610913,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": -0.004206184176763772,
+        "buy_fee_bps": 125,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 3871,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9462600597953341,
+        "components": {
+          "trigger_price_return": -0.15890043768061501,
+          "sell_delay": -0.7838495578245741,
+          "post_entry_anchor_offset": 1.3867111647913877e-05,
+          "buy_fees": -0.0007069639776725123,
+          "buy_impact": -6.853703402264814e-06,
+          "sell_impact": -1.6978242584274537e-06,
+          "sell_fees": -0.0007070159963813894,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 125,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 3870,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9444223855827155,
+        "components": {
+          "trigger_price_return": -0.14200060432511197,
+          "sell_delay": -0.7995955982501147,
+          "post_entry_anchor_offset": 1.4465224996672299e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -7.23919910092189e-06,
+          "sell_impact": -1.772668028902345e-06,
+          "sell_fees": -0.0007302364652772561,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 3869,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9435580798038133,
+        "components": {
+          "trigger_price_return": -0.12919756597759935,
+          "sell_delay": -0.8115235372184101,
+          "post_entry_anchor_offset": 1.4791122904783682e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -7.402252324606621e-06,
+          "sell_impact": -1.8018335478784368e-06,
+          "sell_fees": -0.0007411637447576639,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 3868,
+        "coin": 92,
+        "reason": "lower",
+        "net_return": -0.9428671395166676,
+        "components": {
+          "trigger_price_return": -0.11897230527370672,
+          "sell_delay": -0.8210490395574095,
+          "post_entry_anchor_offset": 1.5053352417936094e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -7.533451838055605e-06,
+          "sell_impact": -1.925061714830787e-06,
+          "sell_fees": -0.0007499896243379934,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      },
+      {
+        "arm": "corrected_capped_precision50_liq500_genesis_20261014_v1",
+        "lot": 2983,
+        "coin": 148,
+        "reason": "lower",
+        "net_return": -0.9226296077789622,
+        "components": {
+          "trigger_price_return": -0.14319550742110632,
+          "sell_delay": -0.7763347189419575,
+          "post_entry_anchor_offset": 2.304225203984822e-05,
+          "buy_fees": 0.0,
+          "buy_impact": -1.1530407574242422e-05,
+          "sell_impact": -3.3430881279984325e-06,
+          "sell_fees": -0.0010061502721575547,
+          "network_fees": -0.002101399900078435
+        },
+        "sell_delay_seconds": 0.9009819030761719,
+        "entry_delay_price_change": 0.0,
+        "buy_fee_bps": 0,
+        "sell_fee_bps": 125
+      }
+    ]
+  }
+}

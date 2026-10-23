@@ -1,0 +1,5 @@
+{
+  "only_setting_changed": "liquidity_floor_usd: 1000 -> 500",
+  "shared_engine_hashes_unchanged": true,
+  "scope": "Physical spendable SOL-side floor. Approximate 1000 USD total for balanced pools; not literal total-value calculation with virtual reserves."
+}

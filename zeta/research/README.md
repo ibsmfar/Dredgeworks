@@ -2,7 +2,7 @@
 
 This is the research subdirectory of the [top-level Zeta project](../README.md). New live-engine work belongs in `../execution/`; historical research modules are not live launchers.
 
-[Small live pilot decisions and required execution measurements](LIVE_PILOT_PLAN_2026-10-05.md): $0.50 entries, $10 trading bankroll, $5 committed-capital cap, separate $5 fee budget. Full trading-bankroll loss accepted with notification; implementation/live launch not established.
+[Small live pilot decisions and required execution measurements](../../docs/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md): $0.50 entries, $10 trading bankroll, $5 committed-capital cap, separate $5 fee budget. Full trading-bankroll loss accepted with notification; implementation/live launch not established.
 
 **Current model: tuned Zeta,550rounds,cutoff .3391516388651443.**
 
@@ -19,7 +19,7 @@ Reference active equal-coin-weighted precision50.24%, recall45.43%, F1 .4771.
 Pooled-row metrics differ:40.61%,21.18%,.2784. Both populations must be labeled.
 No profitability claim or model deployment.
 
-[Research and staged improvement plan](RESEARCH_2026-10-03.md).
+[Research and staged improvement plan](../../docs/zeta/research/RESEARCH_2026-10-03.md).
 [Read-only audit](../generated/zeta_research_20261003/audit.json).
 
 Current status: research completed; no Zeta refit, feature addition, threshold
@@ -43,7 +43,7 @@ Source: `random_baseline.py`; protocol, individual picks, and plot saved.
 
 ## Authorized scaling run — October 3
 
-[Scaling protocol](SCALE_PLAN_2026-10-03.md): nested200/1000/5000 training coins,
+[Scaling protocol](../../docs/zeta/research/SCALE_PLAN_2026-10-03.md): nested200/1000/5000 training coins,
 500 cutoff-selection and1000 later evaluation coins excluding the previous400
 validation coins. Equal-coin evaluation is the standard; do not replace headline
 metrics with raw-row weighting. Current frozen24 features and274 rounds remain.

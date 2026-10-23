@@ -1,0 +1,28 @@
+{
+  "positive_label_orders": {
+    "submitted": 3016,
+    "filled": 1571,
+    "failed": 1445,
+    "failure_rate": 0.4791114058355438
+  },
+  "negative_label_orders": {
+    "submitted": 4434,
+    "filled": 3246,
+    "failed": 1188,
+    "failure_rate": 0.2679296346414073
+  },
+  "positive_filled_winning_rate": 0.991725015913431,
+  "negative_filled_winning_rate": 0.1044362292051756,
+  "first_filled_per_coin": {
+    "n": 148,
+    "win_rate": 0.4527027027027027,
+    "net_usd": -0.2426635779400001,
+    "note": "Descriptive baseline grouping, not counterfactual removal of repeats. Failed-buy fees excluded."
+  },
+  "repeat_fills": {
+    "n": 4669,
+    "win_rate": 0.39194688370100667,
+    "net_usd": -96.32973492359037,
+    "note": "Descriptive baseline grouping, not counterfactual removal of repeats. Failed-buy fees excluded."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "models": {
+    "original": {
+      "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_tune_20261004_v1/model.txt",
+      "sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f",
+      "cutoff": 0.4856208563234133,
+      "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_1_baseline_audit_20261010_v1/original_predictions.npz",
+      "prediction_sha256": "6b90f42a071686ecd1561cc50807cbc507bd3d5003c90d1ecce71acee3845d8e"
+    },
+    "equal_coin": {
+      "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/equal_coin/model.txt",
+      "sha256": "9b95b5ae0fad6f68cfbcbb439202d88b35e30aaed346631449107bf9a98ae0f4",
+      "cutoff": 0.43642426752730523,
+      "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/equal_coin_predictions.npz",
+      "prediction_sha256": "56d6e79ebd566eb61bbb4421f5d966699689426102999f26ba6872c11bd38546"
+    },
+    "unnormalized": {
+      "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/unnormalized/model.txt",
+      "sha256": "96f189439eff8516b111de654a071b2e947d5ec3d4ef80749c2721eaa2d6609b",
+      "cutoff": 0.4137037844122893,
+      "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/unnormalized_predictions.npz",
+      "prediction_sha256": "0cc21e722f86d529fe8edad40e2948941aa5c79182afe09122d81de2148f4ab0"
+    }
+  },
+  "development_cutoffs_sha256": "3528cf96cb1dbc572e698e56b2ff4d5a96b2af83b7690546df0fb7ace45b93a8",
+  "rate_grid": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "scope": 1000,
+  "ticket": 1,
+  "bank": 100,
+  "position_cap": 100,
+  "liquidity_floor": 1000,
+  "impact_budget": 0.01,
+  "policy_kernel_sha256": "0ecf73d9dd3c53e1fe8aa01b693ed9e09c61aea786b6f2d8e3f26818c9f25c72",
+  "risk_source_sha256": "c5a7b20fce8d1319f991578be5922d5a4146d656ae5b6352132be7579844617b",
+  "shared_pool_source_sha256": "b50bea85b205ffed2a0a8eb43ef1552c0b2ef647789f371d6063e74f5d9675b2",
+  "runner_sha256": "b846244adbe4439ec92d170dc1aaf953d3de8bdea5192d1ea74de3c0778dab5a",
+  "execution_policy": {
+    "impact_budget": 0.01,
+    "source_sha256": "c5a7b20fce8d1319f991578be5922d5a4146d656ae5b6352132be7579844617b",
+    "parent_kernel_sha256": "b50bea85b205ffed2a0a8eb43ef1552c0b2ef647789f371d6063e74f5d9675b2",
+    "policy_kernel_sha256": "0ecf73d9dd3c53e1fe8aa01b693ed9e09c61aea786b6f2d8e3f26818c9f25c72",
+    "models": {
+      "equal_coin": {
+        "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/equal_coin/model.txt",
+        "sha256": "9b95b5ae0fad6f68cfbcbb439202d88b35e30aaed346631449107bf9a98ae0f4",
+        "cutoff": 0.43642426752730523,
+        "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/equal_coin_predictions.npz",
+        "prediction_sha256": "56d6e79ebd566eb61bbb4421f5d966699689426102999f26ba6872c11bd38546"
+      },
+      "unnormalized": {
+        "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/unnormalized/model.txt",
+        "sha256": "96f189439eff8516b111de654a071b2e947d5ec3d4ef80749c2721eaa2d6609b",
+        "cutoff": 0.4137037844122893,
+        "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/unnormalized_predictions.npz",
+        "prediction_sha256": "0cc21e722f86d529fe8edad40e2948941aa5c79182afe09122d81de2148f4ab0"
+      }
+    },
+    "scope": 1000,
+    "ticket": 1,
+    "bank": 100,
+    "position_cap": 100,
+    "liquidity_floor_physical_usd": 1000,
+    "winning_definition": "Aggregate current AMM net sell proceeds allocated pro rata by token count; every existing lot must have proceeds above spent+buy submission fee+sell submission fee. ATA deposits excluded as separate locked assets.",
+    "pending": "One pending buy per coin; repeat entries allowed with open profitable inventory.",
+    "impact": "Fee-excluded average execution price versus current marginal AMM price. Proposed buy must be <=1%; entire token holding including new buy, quoted at post-buy pool, must be sellable and <=1%.",
+    "guard_timing": "At signal and delayed arrival; failed arrival risk guard charged one submission fee, no AMM fee. Hypothetical guard assumption, not deployed on-chain implementation.",
+    "execution": "Identical shared-epoch snapshot approximation, same fixed latency/fees/barriers and market marks as control.",
+    "policy_selection": "One fixed rule, no budget sweep, exposed Genesis diagnostic; no new training or live changes.",
+    "external_access": false
+  },
+  "account_scenarios": {
+    "existing": 0,
+    "ATA": 2039280
+  },
+  "external_access": false,
+  "selection": "No winner rate selected; descriptive predeclared sensitivity, previously exposed Genesis."
+}

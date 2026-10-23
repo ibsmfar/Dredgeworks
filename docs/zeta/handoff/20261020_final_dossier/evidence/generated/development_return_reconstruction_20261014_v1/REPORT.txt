@@ -1,0 +1,42 @@
+Development execution-return reconstruction attempt — 2026-10-14
+
+The validation gate failed. No profit cutoff was selected; no Genesis profit result was produced.
+
+Actual reconstruction attempted:
+Invert the saved active features into physical quote reserves and relative marginal
+pool prices. Recover effective reserve from the prior virtual-reserve estimate,
+and normalized token reserve as effective quote / marginal price. Convert USD
+quote amounts using each original cache's saved SOL/USD rate. Infer LP retention
+from consecutive reserve and signed-volume changes. Fit a per-coin total fee and
+token scale to the first chronological half of saved old-policy fills. Predict
+buy token quantities and sale proceeds on the later half without fitting to them.
+Saved old entry/exit timestamps are used as fill-validation fixtures only, not as
+corrected exit decisions. No model score or Genesis outcome influences this fit.
+
+Pre-coded diagnostic tolerance: each coin's held-out 95th percentile sale-proceeds
+error <=0.1% of the $1 ticket and token-quantity relative error <=0.1%.
+These are diagnostic tolerances, not proof of adequacy for profit selection.
+
+448 development coins attempted; 447 had >=20 closed fills, one did not.
+328 passed both checks; 119 failed at least one.
+118 failed sale-proceeds tolerance; 37 failed token-quantity tolerance (overlap).
+Median coin's 95th-percentile sale error: 0.000288% of ticket.
+Worst coin's 95th-percentile sale error: 1.933655% of ticket.
+Thus reconstruction often works extremely closely, but is not reliable across
+the full requested development population. Do not silently drop failed coins.
+
+Limitations and next technical work:
+The constant-fee continuous approximation omits fee-tier changes and integer
+rounding. Residuals alone do not establish which component caused each failure.
+Exact timestamp fixtures do not verify corrected exit crossing times; complete
+corrected-policy exits, failed orders, tail states and shared capital have not
+been reconstructed. Passing legacy-fill checks is necessary evidence, not a
+claim of verified corrected trade returns.
+
+A richer reconstruction must recover time-varying fee and reserve states using
+saved buy/sell quantity constraints, or receive complete chronological development
+tapes. It then needs independent fill and corrected-trigger validation before
+profit threshold selection. Missing histories are not proven noninvertible.
+
+No external drive, network, live engine or frozen model was accessed/modified.
+Evidence: probe.py, LEGACY_FILL_VALIDATION.json, SUMMARY.json.

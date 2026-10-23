@@ -1,0 +1,58 @@
+{
+  "models": {
+    "Old-Label Capped": {
+      "net_usd": -99.091107227,
+      "ending_cash_usd": 0.9088927998499999,
+      "closed": 2889,
+      "win_rate": 0.3430252682589131,
+      "failed_buys": 1099,
+      "network_fees_usd": 7.2256639,
+      "average_winner_usd": 0.18295688503200805,
+      "average_nonwinner_usd": -0.14712679715159113,
+      "last_entry_utc": "2026-08-30T09:48:14.864150+00:00",
+      "cutoff": 0.11185623382917653,
+      "unresolved": 0
+    },
+    "Corrected Capped": {
+      "net_usd": -99.01997136968998,
+      "ending_cash_usd": 0.98002865716,
+      "closed": 2643,
+      "win_rate": 0.34317063942489595,
+      "failed_buys": 1159,
+      "network_fees_usd": 6.7717615,
+      "average_winner_usd": 0.18811848017885335,
+      "average_nonwinner_usd": -0.15462308271423386,
+      "last_entry_utc": "2026-08-30T07:56:18.864150+00:00",
+      "cutoff": 0.22325062080171218,
+      "unresolved": 0
+    }
+  },
+  "matched_execution_parameters": true,
+  "shared_input_hashes_verified": 3008,
+  "same_development_selection_rule": true,
+  "training_match": {
+    "rows": 764292,
+    "labels_changed": 19388,
+    "old_positive": 135150,
+    "corrected_positive": 137392,
+    "identical_features_weights_order": true,
+    "cohort_identical": true,
+    "old_label_control": {
+      "train_compared": 763887,
+      "train_mismatch": 0,
+      "selection_compared": 1807958,
+      "selection_mismatch": 0
+    }
+  },
+  "interpretation": "Both nearly exhausted their bankroll. Ending PnL is constrained by cash depletion; a seven-cent difference is not meaningful evidence of improvement. This comparison isolates training-label choice within the same F1 selection and execution procedure, not under equal numeric cutoffs or equal trade counts.",
+  "limitations": [
+    "Same settings as previous full causal price-barrier replay.",
+    "Previously exposed Genesis; no cutoff optimization.",
+    "Zero extra feed delay; whole-second fills after recorded events.",
+    "Existing token accounts; zero setup cost.",
+    "Historical pool fee rates; 10000 lamports per submitted attempt.",
+    "Own impact resets at next historical snapshot; no reacting order flow/MEV.",
+    "Separate locked quote unknown; gate assumes zero.",
+    "Dollar cash book uses initial reference FX; entries use each tape daily FX."
+  ]
+}

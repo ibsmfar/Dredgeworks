@@ -213,7 +213,7 @@ def audit(out):
     control_ref=json.loads((control_path.parent/'result.json').read_text())
     assert cache_sha==control_ref['identity']['cache_sha256']; assert sha(control_path)==control_ref['checkpoint_sha256']
     variants,_,_=load_cache(SEARCH/'inputs.pt'); data=variants[False]
-    write(out/'protocol.json',dict(document='alpha/gru/TRIAGE_2026-09-30.md',cache_sha256=cache_sha,
+    write(out/'protocol.json',dict(document='docs/alpha/gru/TRIAGE_2026-09-30.md',cache_sha256=cache_sha,
           code_sha256=sha(Path(__file__)),test_loaded=False,seed=7,max_epochs=40,optimizer_updates='one per coin',
           treatments=['memory300','capacity128','recent120'],maximum_workers=2,control_checkpoint_sha256=sha(control_path)))
     checks={s:[cache_audit(c) for c in cs] for s,cs in data.items()}; write(out/'cache_audit.json',checks)

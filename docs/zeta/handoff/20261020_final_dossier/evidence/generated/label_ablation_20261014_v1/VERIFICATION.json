@@ -1,0 +1,7 @@
+{
+  "identical_evaluation_labels_weights_order": true,
+  "precision_independently_recomputed": true,
+  "all_named_model_hashes_verified": true,
+  "corrected_model_exact_reproduction": true,
+  "passed": true
+}

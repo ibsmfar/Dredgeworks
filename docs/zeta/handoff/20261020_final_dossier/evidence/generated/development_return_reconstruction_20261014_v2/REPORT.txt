@@ -1,0 +1,57 @@
+Reconstruction diagnosis and attempted fixes — 2026-10-14
+
+No profit cutoff selected and no Genesis profit test run. Full validation failed.
+
+What was checked:
+Used saved v1 fast-scenario buy amounts and sale proceeds to infer a token scale
+and changing effective fees. Validated reconstructed amounts against v2 slow-
+scenario saved fills, which use a different delay and stop. Some entry states
+and amounts overlap, so this is a cross-scenario consistency check, not an
+independent recovery of every pool field or a new economic holdout. Historical
+fill times are supplied as fixtures; corrected exit decisions remain unverified.
+
+Evidence of broken assumptions:
+1. The constant-per-coin fee approximation fails to reproduce many saved amounts.
+Allowing time-varying effective fee corrections substantially improves fit.
+These effective corrections can also absorb reserve-estimation errors: this does
+NOT independently prove the exact true historical fee changes.
+2. The reserve-invariant method assumes fixed virtual reserves and no unexplained
+reserve changes. One development coin has inferred virtual-reserve clusters near
+1648 and 3308 USD; another has a 963.86 USD quote change unexplained by the net
+swap-flow feature. The precise on-chain cause is not recoverable from this check.
+3. Accumulated invariant and locally inferred price paths diverge materially for
+some coins. Using local swap-price/reserve identities repairs some of these cases.
+
+Attempts and results:
+Unconstrained dynamic effective fees: 439/448 meet amount tolerances, but many
+inferred rates are invalid. This candidate was not accepted.
+Constrained dynamic fees (0 to 5 percent) with invariant reserve path: 432/448
+pass both amount checks and fee validity; 3 coins have infeasible fee bounds,
+and 13 have excessive errors.
+Constrained local-price path: 384/448 pass; many noisy state constraints fail.
+Across these alternatives, 437/448 pass at least one; 11 fail both. The union
+is a post-hoc diagnostic, not a validated policy or permission to exclude coins.
+A nearest-prior, rounded-fee hypothesis passed 312/448; rejected as a general fix.
+A moving-virtual-reserve hypothesis produced unstable/invalid states and was rejected.
+
+Tolerance in all amount checks: held-out 95th percentile sale-amount error at
+most 0.1 percent of the one-dollar ticket, and token-quantity relative error at
+most 0.1 percent. A 95th-percentile check permits outliers and does not certify
+worst-case trading losses. Earlier v1 used a different temporal validation split;
+its 328 passing coins are not directly interchangeable with these counts.
+
+Why profit selection is still blocked:
+We cannot yet distinguish all true reserve/fee changes from compensating fitted
+errors. Missing-state interpolation remains assumed. Fill consistency alone does
+not verify corrected barrier timestamps, unknown/failed orders, or a portfolio.
+The remaining unresolved coins must not silently be dropped, nor should fee
+bounds or tolerance be relaxed simply to obtain a profitable optimum.
+
+Next required evidence/work:
+Recover state-specific fee and reserve changes with additional saved constraints
+or original histories; verify corrected barrier-trigger and execution outcomes
+against complete tapes, then select cutoffs using development only. No proof
+of fundamental noninvertibility is claimed.
+
+Research scripts and every attempted output are preserved here. Frozen models,
+original caches and live engine were not modified; no external drive accessed.

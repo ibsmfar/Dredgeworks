@@ -1,12 +1,12 @@
 # Alpha GRU implementation and research diagnostics
 
-Current status: [local diagnosis](TRIAGE_2026-09-30.md) is in progress under new
+Current status: [local diagnosis](../../docs/alpha/gru/TRIAGE_2026-09-30.md) is in progress under new
 October 1 authorization, excluding extra practice/update frequency. The old
-[parallel exploratory search](SEARCH.md) remains stopped by the user;
+[parallel exploratory search](../../docs/alpha/gru/SEARCH.md) remains stopped by the user;
 monitoring paused. All16 initial fits and one finalist rerun finished; three reruns
 were interrupted. No automatic restart authorized. The eleven-input quiet-aware
 initial winner scored .3663 training / .3684 validation active macro-F1 in frozen
-replay. See the [current context and task handoff](../../ALPHA_STRATEGY_DESIGN_2026-09-16.md#40-september-30-update-current-authority-and-task-status).
+replay. See the [current context and task handoff](../../docs/ALPHA_STRATEGY_DESIGN_2026-09-16.md#40-september-30-update-current-authority-and-task-status).
 The nine-input scaffold described below is historical, not the latest experiment.
 
 Run from `/Users/ibrahim/anon_code/kill_trenches`:
@@ -35,7 +35,7 @@ Execution price is fee-exclusive quote exchanged divided by tokens exchanged.
 Approved zero-output SELL exception: positive tokens sold for zero quote retain
 the last positive price for price-derived context, without refreshing its timestamp.
 Such transaction-final events do not expose or score a forecast and do not enter
-the target price tape. See [policy and verification](ZERO_OUTPUT_POLICY.md).
+the target price tape. See [policy and verification](../../docs/alpha/gru/ZERO_OUTPUT_POLICY.md).
 A daily quote/USD rate must be supplied by the caller and available at the start
 of the graduation day; it stays fixed for that coin, including across midnight.
 Prices can remain quote-denominated internally because the constant conversion
@@ -119,13 +119,13 @@ Checkpoint helpers persist model configuration/weights and normalization state
 with a versioned schema, feature order and forecast contract. Synthetic roundtrips
 and reloading the first real trial checkpoint have been verified.
 
-The [one-coin trial harness](TRIAL.md) now supplies a read-only archive adapter,
+The [one-coin trial harness](../../docs/alpha/gru/TRIAL.md) now supplies a read-only archive adapter,
 rolling labels, a bounded sequential training pass and frozen-weight replay.
 One authorized real-coin epoch and frozen replay completed; see the
-[September 18 result](ONE_COIN_RESULT_2026-09-18.md). Probability loss did not improve.
+[September 18 result](../../docs/alpha/gru/ONE_COIN_RESULT_2026-09-18.md). Probability loss did not improve.
 Historical ownership enrichment, held-out evaluation, multi-coin training,
 backtesting, and live training/trading remain out of scope.
 
-The [multi-coin trainer](MULTICOIN.md) has subsequently been implemented and
+The [multi-coin trainer](../../docs/alpha/gru/MULTICOIN.md) has subsequently been implemented and
 synthetic-tested, but no multi-coin Emerald run or held-out evaluation has started.
 See that document for equal-coin updates, split guards and early stopping.

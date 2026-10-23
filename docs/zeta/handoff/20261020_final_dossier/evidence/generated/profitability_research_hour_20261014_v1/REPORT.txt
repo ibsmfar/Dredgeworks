@@ -1,0 +1,91 @@
+ZETA: WHERE WE ARE AFTER THE OFFLINE RESEARCH PASS
+
+Status: STOPPED ADAPTIVE GENESIS SEARCH. Profitability remains unproven.
+
+TEST-SET REUSE DISCLOSURE
+Cutoffs were selected on development data, but Genesis admission and profit results informed subsequent experiment design and branch prioritization, including liquidity-focused retraining and follow-up stresses. This is adaptive test-set contamination. These results cannot serve as unbiased held-out performance or justify picking a winning strategy. All follow-up selection must use training/development only; genuinely unseen verified data is required for final evaluation after the entire approach is frozen. Splitting or renaming already-exposed Genesis does not repair this. See TEST_SET_REUSE_AUDIT.json.
+No live deployment, paid API calls, collector restart, or external-drive access.
+
+Main finding
+The existing Corrected Capped model's usual policy loses heavily. Several changes produce small positive simulations. The clearest new direction is training on liquid active moments and selecting cutoffs on liquid development moments. The margin remains small, uncertain, and sensitive to the training fit and trading costs. These results do not prove either that a profitable strategy exists or that the data contains no useful signal.
+
+Scope and naming
+83 new replay scenarios, plus the reused audited baseline, are listed in ALL_RESULTS.txt and ALL_RESULTS.json. Instrumented admission replay is an additional exact-parity diagnostic, not a new strategy. Seven new research fits were predeclared across eligibility/weighting, model complexity, feature dependence, reserve features, and two seed replications. One additional control fit reproduced the existing Corrected Capped model byte-for-byte.
+
+"Corrected Capped" here means the corrected-label model trained on 745 locally recoverable training coins, with at most1,000 selected active examples per coin plus quiet examples. It does NOT mean the legacy old-label model trained on5,000 coins.
+
+All new fits use the same locally recoverable source cohort and reconstructed labels. Restricting its original764,292 capped training rows to active rows with at least$1,000 physical SOL-side liquidity leaves377,159 rows from476 coins. This recovers no additional coins. Coin weighting gives each eligible coin equal total training weight; moment weighting gives each eligible row equal weight.
+
+Screened development starts with438 coins and1,558,185 active examples. Adding the liquidity requirement leaves275 coins and1,424,494 examples. The original source development cohort had448 coins before screening. Training ends August18; development ends August24; Genesis covers August30–September3,2026. Train/development/Genesis mint sets have zero overlap. Genesis nevertheless has been repeatedly examined and is not an untouched final test.
+
+P50/P60/P70/P80 below refer to the required precision floor on DEVELOPMENT, with maximum recall and at least20 called coins. They are not guaranteed Genesis precision. For the new liquid-coin seed7 model, development P50 recall is only0.984%; P60 recall is0.331%. Good recall from the old broad F1 policy does not carry over to this selective, liquidity-screened population.
+
+Representative outcomes, $1 entries and$100 initial cash unless stated
+The portfolio cash book is denominated in SOL. Dollar PnL here converts net trading SOL at the initial$105.07/SOL reference. It excludes gains/losses from holding SOL against USD and is not terminal USD wealth. Entry sizes use each tape's daily FX; no terminal USD mark is claimed.
+Existing Corrected Capped baseline: $-99.34; 4,817 completed trades; 39.38% winners.
+Existing model, original screened-development P70: $-11.56; 619 completed trades; 43.62% winners.
+Existing model, original screened-development P80: $+0.93; 96 completed trades; 56.25% winners.
+Existing model, cutoff selected on liquid development P50: $-21.87; 1,053 completed trades; 42.36% winners.
+New liquid-coin model, seed7, P50: $+1.93; 703 completed trades; 46.94% winners.
+New liquid-coin model, seed7, P60: $+2.51; 218 completed trades; 50.00% winners.
+New liquid-moment model, P50: $-38.66; 3,151 completed trades; 44.43% winners.
+Simpler7-leaf trees on liquid rows, P50: $-37.81; 1,553 completed trades; 41.98% winners.
+Remove seven price-derived features, P50: $-0.32; 197 completed trades; 49.75% winners.
+Add causal physical-reserve changes, P50: $-9.05; 1,175 completed trades; 45.28% winners.
+New liquid-coin model,60-second signal spacing: $+3.60; 274 completed trades; 49.27% winners.
+New liquid-coin model,one open position per coin: $+0.03; 403 completed trades; 44.67% winners.
+New liquid-coin model,first qualifying signal per coin: $+0.91; 180 completed trades; 47.22% winners.
+
+Training-seed replication, same liquid-coin recipe and independent development cutoff selection
+Seed7: P50 $+1.93; 703 completed trades; 46.94% winners; P60 $+2.51; 218 completed trades; 50.00% winners.
+Seed 17: P50 $+4.93; 657 completed trades; 48.40% winners; P60 $+1.69; 292 completed trades; 49.66% winners.
+Seed 27: P50 $-0.68; 596 completed trades; 47.32% winners; P60 $+3.33; 419 completed trades; 50.12% winners.
+All fixed seeds are reported. None was selected by Genesis profit. These are repeated fits on the same data, not independent market tests.
+
+Why the positives are insufficient
+The existing model's P80 result has descriptive95% coin-bootstrap range $-5.38 to $+7.40. The new liquid-coin P50 result has range $-13.68 to $+17.58. Its60-second-spacing result has range $-5.78 to $+13.82. These ranges include losses. Resampling observed coin books does not correct for searching many variants, recompute altered bankroll paths, or capture unseen market regimes.
+
+For the new liquid-coin P50 model, average winner is$0.2160, average loser is$-0.1852; after failed-order fees, the observed payoff distribution needs about46.26% wins to break even. It realized46.94%. That is a thin cushion. Removing its five most profitable coin contributions leaves$-6.82; this is a concentration diagnostic, not a tradable rule.
+
+Doubling network fees: $-0.68; 690 completed trades; 46.38% winners.
+Both modeled delays changed to1.5seconds: $+4.28; 563 completed trades; 47.78% winners.
+Physical SOL-side floor raised to$5,000: $+3.52; 587 completed trades; 48.04% winners.
+Persistent own-impact stress: $+2.20; 704 completed trades; 47.02% winners.
+$5 ticket, same$100 bankroll: $+13.57; 706 completed trades; 47.03% winners.
+Larger-ticket dollars are not comparable without accounting for increased exposure. Improved results under longer delay are not evidence that waiting helps live trading: delayed arrivals change both fills and the selected trade population.
+
+What was actually wrong or misaligned
+1. The headline classification population was not the trading population. The baseline shows50.28% equal-coin label precision,40.76% precision over flagged moments, and32.61% positive labels among filled entries. These are different denominators, not contradictory calculations. Filled-entry trading win rate is39.38%; some negative labels still yield profitable timeouts or other exits.
+2. The fills select against future winners. Of positive-label submitted buys,1,445/3,016 failed (47.91%); of negative-label buys,1,188/4,434 failed (26.79%). Nevertheless,1,558/1,571 filled positive-label entries were profitable. A better predictor of accessible opportunities could matter. This is retrospective association, not an available oracle.
+3. Turnover is costly. Baseline direct pool and network fees total$127.17 across4,817 completed trades plus failed attempts, despite starting with$100. Adding those direct fees back to the same trade book gives+$27.83. That is an accounting decomposition, NOT a zero-fee counterfactual, and it does not restore tokens lost to buy fees or change admission/exit paths.
+4. Bankroll exhaustion concealed the full loss. With$10,000 available and the same$1 ticket and100-position limit, the baseline loses$440.52 over17,795 completed trades. More capacity is not a solution for that policy.
+5. High scores often occur below the liquidity gate. At the existing model's P80 cutoff,2,838/4,060 signals fail the$1,000 SOL-side check. Training and selecting on liquid rows addresses that mismatch more directly than simply lowering the floor.
+6. Repeating entries accounts for much of baseline turnover. First filled trades per baseline coin sum to-$0.24 before failed-order fees; repeat fills sum to-$96.33. Deleting those outcomes afterward is invalid. Causal cooldown,first-signal and single-position policies were replayed separately; reducing turnover alone did not establish a reliable edge.
+7. Price features remain based on the original representation. Removing them did not establish a profitable alternative. The added reserve features measure causal physical-liquidity changes; they are NOT claimed to be corrected marginal pool prices.
+
+Branches stopped
+Wider buy tolerance (2%,5%,10% versus1%) did not rescue the baseline. Cutting flat/negative trades after5 or10seconds, trailing after a10% rise, changing targets, and net-proceeds stops did not improve the tested P70 policy into profitability. Simple age/activity/buy-share filters selected on development failed on Genesis. Corrected Full and legacy5,000-coin model selective checks did not establish profit. Full results, including all losing settings, remain saved.
+
+Benchmarks
+First statically eligible entry per coin without a model: $-2.58; 348 completed trades; 45.69% winners.
+The existing model's P50 version: $-2.56; 374 completed trades; 47.06% winners.
+Causal random-entry controls, using a fixed development-derived0.16469% per-origin probability, lost about$99 for each of three fixed seeds. They traded substantially more often than the selective liquid-coin model before running out of cash; this is not a matched-trade-count significance test. Random controls and model policies differ in entry timing, exposure, and coin distribution.
+
+Cost verification and unresolved execution assumptions
+Saved historical live ledger:989/1,000 fill/failure events record10,000lamports in network fees;11 recordzero. This supports the historical fee setting, but is not a forecast of current congestion. Among452 recorded buy fills,406 have zero new deposits,45 have1,513,840lamports, and one has2,860,040. Applying1,513,840 per newly bought coin to the new liquid-coin P50 replay locks$34.83, leaves$67.10 cash, and preserves+$1.93 trading PnL. Locked refundable deposits are assets, not trading losses. No closure/refund process was simulated.
+
+The main simulator still assumes existing token accounts, historical fee rates,10,000lamports per attempt,1% minimum-output tolerance, roughly0.864second buy and0.901second sell delay, zero extra feed delay, and zero separate locked quote-fee balance. It enforces$1,000 physical SOL-side liquidity and1% entry/aggregate-exit impact limits. Stops are gross post-own-entry marginal-price triggers at+20%/-10%, with300second timeout, not guaranteed fill returns. Fees, failed orders, sell retries, and inventory are accounted for.
+
+Whole-second tape timestamps cannot establish subsecond execution accuracy.0.25second and0.864second buy-delay tests were identical; the1ms scenario must not be treated as a valid optimistic bound. The main replay resets our own impact at the next historical snapshot; historical traders do not react to us. Persistent-impact tests are stresses, not known counterfactual histories. Separate fee-balance offsets and reacting order flow remain unresolved.
+
+Verification
+Each replay validates1000 saved tape/cache manifests and9,986 model prediction fixtures, then audits integer swap/accounting records and entry/exit timing. All new completed strategy books must be complete with no unresolved positions. The instrumented baseline reproduces the previous book exactly. New reserve features pass5,000 prefix-invariance checks; they use no future rows. An initial equality assertion failed on matching NaNs in existing features; the test was corrected to treat matching NaNs as equal, with no model/feature/cutoff change. That failed attempt remains logged.
+
+FINAL_VERIFICATION.json records final source-hash, prediction-label/weight identity, and queue-completion checks. Model identities and file hashes are in MODEL_REGISTRY.json. All changes for this pass are under this research directory; existing production/model artifacts were preserved. Live readiness remains disabled and the Helius collector remains disabled.
+
+Decision
+Preserve all tested recipes as exploratory artifacts. The liquid-active recipe was motivated partly by Genesis diagnostics and is not an independently validated winner. Do not promote a model or cutoff based on these Genesis outcomes, deploy, or claim an optimal profit cutoff. Stop broad Genesis parameter hunting: this pass has identified useful mismatches, but repeated selection here cannot provide independent proof.
+
+The highest-value next evidence is verified chronological execution data for training/development and a genuinely new evaluation period, with the entry population and costs aligned to how trades are taken. Recovering more correct training coins may help, but this pass cannot assign an honest causal probability to data shortage versus model limitations versus residual reconstruction error. The measured results above are more defensible than invented percentages.
+
+Start with REPORT.txt and RESULTS.png. ALL_RESULTS.txt is the concise complete scenario table; ALL_RESULTS.json points to every exact protocol and trade book. No queued experiments should remain when this pass is marked complete.

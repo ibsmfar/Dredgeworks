@@ -2,7 +2,7 @@
 
 Canonical home for Zeta research, preserved results, and the new execution engine.
 
-**Next agent: start with [HANDOFF_2026-10-05.md](HANDOFF_2026-10-05.md).** It covers the work since the research freeze, artifact map, pilot decisions, verified checks and exact remaining blockers.
+**Next agent: start with [HANDOFF_2026-10-05.md](../docs/zeta/HANDOFF_2026-10-05.md).** It covers the work since the research freeze, artifact map, pilot decisions, verified checks and exact remaining blockers.
 
 | Location | Purpose |
 |---|---|
@@ -15,7 +15,7 @@ Canonical home for Zeta research, preserved results, and the new execution engin
 
 The authoritative identity is [research/FROZEN_CURRENT.json](research/FROZEN_CURRENT.json): 550 rounds, cutoff 0.3391516388651443, model SHA256 `5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f`. `research/BASELINE.json` describes an older model, not the live candidate.
 
-[Pilot decisions](research/LIVE_PILOT_PLAN_2026-10-05.md): $0.50 entries, $5 simultaneous committed acquisition capital, a fixed maximum of half the wallet's SOL at first verified balance snapshot, split two-thirds trading and one-third fees/setup. The initial balance and fixed allowance are pinned in local `execution/runtime/funding.json`. Record real fees, slippage, latency, failed orders and bankroll; bulk transaction archiving is deferred.
+[Pilot decisions](../docs/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md): $0.50 entries, $5 simultaneous committed acquisition capital, a fixed maximum of half the wallet's SOL at first verified balance snapshot, split two-thirds trading and one-third fees/setup. The initial balance and fixed allowance are pinned in local `execution/runtime/funding.json`. Record real fees, slippage, latency, failed orders and bankroll; bulk transaction archiving is deferred.
 
 [Reconstruction guide](frozen/zeta_20261004_v1/RECONSTRUCTION.md) preserves the full research history. Research dependencies still exist under Alpha and older decoder modules; the relocation does not claim those dependencies have been removed.
 
@@ -27,4 +27,4 @@ The frozen snapshot remains byte-for-byte unchanged, including its historical pa
 
 ## Execution implementation checkpoint
 
-[Engine documentation](execution/README.md) and [provider/version research](execution/PROVIDER_RESEARCH_2026-10-05.md). Twenty-three offline tests pass. Read-only provider preflight passed for Helius mainnet Enhanced WSS with transaction version 1 and Jupiter price access. Wallet funding is pinned in ignored local runtime state. No transaction submitted. Production builder/stream verification and explicit execution limits remain before live launch.
+[Engine documentation](execution/README.md) and [provider/version research](../docs/zeta/execution/PROVIDER_RESEARCH_2026-10-05.md). Twenty-three offline tests pass. Read-only provider preflight passed for Helius mainnet Enhanced WSS with transaction version 1 and Jupiter price access. Wallet funding is pinned in ignored local runtime state. No transaction submitted. Production builder/stream verification and explicit execution limits remain before live launch.

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "coins": 25,
+  "selection": "First 25 or fewer original Genesis cohort rows; no outcome selection",
+  "ticket_usd": 1,
+  "bank_usd": 100,
+  "setup_lamports": 0,
+  "policy": {
+    "liquidity_floor_usd": 1000.0,
+    "impact_limit": 0.01,
+    "buy_slippage_bps": 100,
+    "upper": 0.2,
+    "lower": -0.1,
+    "timeout": 300.0
+  },
+  "scenarios": {
+    "mean_proxy": {
+      "buy_delay": 0.8641496000036729,
+      "sell_delay": 0.9009818556034459,
+      "feed_delay": 0.0,
+      "fee": 10000,
+      "retry_delay": 1.0,
+      "max_sell_attempts": 3,
+      "impact": "epoch_reset",
+      "fail_first_sell": false
+    },
+    "slow_feed": {
+      "buy_delay": 1.4,
+      "sell_delay": 1.4,
+      "feed_delay": 1.0,
+      "fee": 10000,
+      "retry_delay": 1.0,
+      "max_sell_attempts": 3,
+      "impact": "epoch_reset",
+      "fail_first_sell": false
+    },
+    "failed_first_sell": {
+      "buy_delay": 0.8641496000036729,
+      "sell_delay": 0.9009818556034459,
+      "feed_delay": 0.0,
+      "fee": 10000,
+      "retry_delay": 1.0,
+      "max_sell_attempts": 3,
+      "impact": "epoch_reset",
+      "fail_first_sell": true
+    },
+    "persistent_impact_stress": {
+      "buy_delay": 0.8641496000036729,
+      "sell_delay": 0.9009818556034459,
+      "feed_delay": 0.0,
+      "fee": 10000,
+      "retry_delay": 1.0,
+      "max_sell_attempts": 3,
+      "impact": "persistent_delta_stress",
+      "fail_first_sell": false
+    }
+  },
+  "source_hashes": {
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/research/causal_replay/validate_local.py": "0bfbe522626dca8521ff391cf1ce45d121d9390439ea2b73c0a82433d572f08f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/research/causal_replay/engine.py": "9fb598e24ebaa16a4618ae65facbd567d5026d430d94ed8e5daa87b63133a31a",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/causal_policy.py": "00484f46921cc90b5c8fdb1340693d0842776bc6e1ba715aa0577dbcc0f1372f",
+    "/Users/ibrahim/anon_code/kill_trenches/zeta/research/execution_aware_v2/cash.py": "6d3e0718d921a7db30efe6c05c507961ea87653c77625fddb86f8d27903d606b"
+  },
+  "model_specs": {
+    "original": {
+      "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_tune_20261004_v1/model.txt",
+      "sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f",
+      "cutoff": 0.4856208563234133,
+      "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_1_baseline_audit_20261010_v1/original_predictions.npz",
+      "prediction_sha256": "6b90f42a071686ecd1561cc50807cbc507bd3d5003c90d1ecce71acee3845d8e"
+    },
+    "equal_coin": {
+      "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/equal_coin/model.txt",
+      "sha256": "9b95b5ae0fad6f68cfbcbb439202d88b35e30aaed346631449107bf9a98ae0f4",
+      "cutoff": 0.43642426752730523,
+      "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/equal_coin_predictions.npz",
+      "prediction_sha256": "56d6e79ebd566eb61bbb4421f5d966699689426102999f26ba6872c11bd38546"
+    },
+    "unnormalized": {
+      "model": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_3_20261010_reduced_v1/unnormalized/model.txt",
+      "sha256": "96f189439eff8516b111de654a071b2e947d5ec3d4ef80749c2721eaa2d6609b",
+      "cutoff": 0.4137037844122893,
+      "predictions": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_zeta_3_20261010_v1/unnormalized_predictions.npz",
+      "prediction_sha256": "0cc21e722f86d529fe8edad40e2948941aa5c79182afe09122d81de2148f4ab0"
+    }
+  },
+  "cutoffs": {
+    "original": {
+      "cutoff": 0.6521427159944071,
+      "requested_rate": 0.005,
+      "called_rows": 4791,
+      "actual_rate": 0.005000589716800249,
+      "scores_at_threshold": 1,
+      "development_scores_sha256": "9592fb112539bcf54e62dfd3dc25f32e0d698ed13e0ecb9328c2e22d7b353cdd"
+    },
+    "equal_coin": {
+      "cutoff": 0.43642426752730523,
+      "requested_rate": 0.005,
+      "called_rows": 4793,
+      "actual_rate": 0.005002677209898475,
+      "scores_at_threshold": 6,
+      "development_scores_sha256": "e19814565ca6a899cce195db9623a17e2f596f9ed2e6b9c196492ac021305bcb"
+    },
+    "unnormalized": {
+      "cutoff": 0.4137037844122893,
+      "requested_rate": 0.005,
+      "called_rows": 4791,
+      "actual_rate": 0.005000589716800249,
+      "scores_at_threshold": 1,
+      "development_scores_sha256": "226c4f12a840d8d07c42b5d33abc6bfa079236f1bc45070b9b96326014bace50"
+    }
+  },
+  "caveats": [
+    "Implementation diagnostic only; old-label models, no corrected-label fit.",
+    "Small previously exposed cohort; not a portfolio performance estimate.",
+    "Arrivals occur after all recorded transactions at that whole second.",
+    "Net liquidation barriers differ from gross marginal opportunity labels.",
+    "Zero extra feed delay and failure scenarios are assumptions, not calibration.",
+    "Historical 7-column tapes omit locked protocol/creator fee balances; assumed zero here.",
+    "Persistent delta is an intentionally imperfect stress, not a repaired counterfactual.",
+    "Existing accounts assumed; setup deposits are supported but not measured here.",
+    "No historical order flow response or MEV model."
+  ],
+  "external_access": false,
+  "retrained": false,
+  "live_enabled": false
+}

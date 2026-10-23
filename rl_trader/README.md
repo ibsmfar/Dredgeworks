@@ -1,10 +1,10 @@
 # One-Coin Recurrent RL Trader
 
 This package is the clean implementation of
-[`RL_COIN_TRADING_DOSSIER_2026-09-02.md`](../RL_COIN_TRADING_DOSSIER_2026-09-02.md).
+[`RL_COIN_TRADING_DOSSIER_2026-09-02.md`](../docs/RL_COIN_TRADING_DOSSIER_2026-09-02.md).
 It does not import the former LightGBM or four-minute Entry Evaluation systems.
 
-Current priority: [observed-price learning baseline](OBSERVED_PRICE_BASELINE_2026-09-04.md).
+Current priority: [observed-price learning baseline](../docs/rl_trader/OBSERVED_PRICE_BASELINE_2026-09-04.md).
 The user explicitly deferred detailed pool simulation: learn from actual swap
 prices and flow, simple paper fills/costs/liquidity limits, then test frozen-policy
 cost sensitivity. Virtual-reserve repairs are preserved but are NOT a blocker for
@@ -21,7 +21,7 @@ do not restart the physical-reserve-only rebuilds. Both training paths enforce
 the hold. Live `pool-state-v2` and `pool-state-v3-capture-unverified` recordings
 are also ineligible pending full causal readiness checks. The corrected passive
 collector is running; no policy is deployed. Read the
-[September 4 live integrity audit](LIVE_STREAM_INTEGRITY_AUDIT_2026-09-04.md)
+[September 4 live integrity audit](../docs/rl_trader/LIVE_STREAM_INTEGRITY_AUDIT_2026-09-04.md)
 before changing collector versions or admitting live campaigns.
 
 ## What now exists

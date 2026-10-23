@@ -4,7 +4,7 @@
 > normalization, storage, and integrity tooling in this directory may be reused.
 > The former supervised LightGBM/logistic targets and fixed-horizon training path
 > are historical only and must not be treated as the current agent. Current
-> specification: [`../RL_COIN_TRADING_DOSSIER_2026-09-02.md`](../RL_COIN_TRADING_DOSSIER_2026-09-02.md).
+> specification: [`../RL_COIN_TRADING_DOSSIER_2026-09-02.md`](../docs/RL_COIN_TRADING_DOSSIER_2026-09-02.md).
 
 ## Trajectory-v3 USD model smoke comparison
 

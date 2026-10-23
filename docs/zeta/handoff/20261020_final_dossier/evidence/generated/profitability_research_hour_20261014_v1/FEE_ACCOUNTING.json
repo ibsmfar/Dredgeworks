@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "closed": 4817,
+    "net_usd": -99.33889160153,
+    "buy_pool_fees_usd": 56.445032636789996,
+    "sell_pool_fees_usd": 57.83985107123999,
+    "network_fees_usd": 12.8889369,
+    "total_direct_fees_usd": 127.17382060802998,
+    "ex_post_addback_all_direct_fees_usd": 27.83492900649999,
+    "warning": "Accounting add-back on actual filled trades only. Not a zero-fee strategy rerun; does not restore entry quantity lost to buy fees or undo changed admission/exit paths."
+  },
+  "precision70": {
+    "closed": 619,
+    "net_usd": -11.55518840672,
+    "buy_pool_fees_usd": 6.549537399299999,
+    "sell_pool_fees_usd": 7.266618294739999,
+    "network_fees_usd": 1.5088051999999998,
+    "total_direct_fees_usd": 15.324960894039998,
+    "ex_post_addback_all_direct_fees_usd": 3.769772487319999,
+    "warning": "Accounting add-back on actual filled trades only. Not a zero-fee strategy rerun; does not restore entry quantity lost to buy fees or undo changed admission/exit paths."
+  },
+  "precision80": {
+    "closed": 96,
+    "net_usd": 0.9262327120899999,
+    "buy_pool_fees_usd": 1.0215306767399999,
+    "sell_pool_fees_usd": 1.11892069016,
+    "network_fees_usd": 0.22590049999999998,
+    "total_direct_fees_usd": 2.3663518668999997,
+    "ex_post_addback_all_direct_fees_usd": 3.2925845789899997,
+    "warning": "Accounting add-back on actual filled trades only. Not a zero-fee strategy rerun; does not restore entry quantity lost to buy fees or undo changed admission/exit paths."
+  }
+}

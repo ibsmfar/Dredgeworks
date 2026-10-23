@@ -1,0 +1,12 @@
+{
+  "capped": {
+    "cutoff": 0.8768098391678757,
+    "training_seconds": 47.23483896255493,
+    "model_sha256": "9ed92d17b92120a6638b108bbfdffb7eb384c136c86e110bf2e95af8ec6d073f"
+  },
+  "all_moments": {
+    "cutoff": 0.8754220499804235,
+    "training_seconds": 111.40094208717346,
+    "model_sha256": "5eaa0aacae8456fbf25bf6ade0dfd49b8ad21aaca658ad1f68dd13ba05566ff8"
+  }
+}

@@ -1,0 +1,24 @@
+Corrected models: development cutoff selection and Genesis evaluation
+
+F1 objective: maximize equal-coin weighted F1 over all distinct development scores.
+Development only selection; frozen policy written before reading Genesis predictions.
+No model fitting, engine edits, external-drive access, or network access.
+
+Corrected Capped
+Cutoff: 0.206800160457552
+development: precision 37.8770%; recall 89.5623%; F1 0.532387; weighted call rate 75.7849%; raw calls 990788
+genesis: precision 39.6408%; recall 91.2576%; F1 0.552723; weighted call rate 78.9309%; raw calls 2612190
+
+Corrected Full
+Cutoff: 0.2202519658183825
+development: precision 38.3787%; recall 88.5487%; F1 0.535485; weighted call rate 73.9476%; raw calls 948432
+genesis: precision 40.0282%; recall 89.7385%; F1 0.553620; weighted call rate 76.8660%; raw calls 2488598
+
+F1 classifies positive barrier outcomes; it does not maximize trading profit.
+Genesis is previously exposed evaluation data, not a fresh final holdout.
+Corrected development labels are reconstructed approximations.
+
+Profit branch: not selected. The 448 development feature sources and old return caches were checked. The legacy returns used old swap-average barrier triggers; they cannot be reused as corrected-policy returns. Full execution-state reconstruction and validation remain required. This is not a proof that reconstruction from combined saved summaries is impossible.
+See PROFIT_INPUT_AUDIT.json for exact coverage and missing validation.
+
+Evidence: F1_POLICY_FROZEN.json, F1_RESULTS.json, PREPARATION.json, PROFIT_INPUT_AUDIT.json.

@@ -1,6 +1,6 @@
 # Repository cleanup freeze
 
-For cleanup and portfolio preparation, read [CLEANUP_FREEZE.md](CLEANUP_FREEZE.md)
+For cleanup and portfolio preparation, read [CLEANUP_FREEZE.md](docs/CLEANUP_FREEZE.md)
 and `docs/cleanup_freeze/manifest.json` before moving, renaming or deleting files.
 This is a location freeze, not permission to resume historical workflows.
 
@@ -33,3 +33,7 @@ them. Test extractions with offline parity fixtures before migrating consumers.
 Canonical core subpackages are util/, decoding/, readers/, prices/ and ml/.
 Use those names for new imports; root module/core.archive aliases serve older
 callers. Keep package initializers light so decoding never imports ML or readers.
+
+Project reports and handoffs now live under docs/, mirroring their former
+repository paths. docs/relocations.json records moves and verified hashes.
+Keep the zeta/handoff compatibility link; packaged handoffs are unchanged.

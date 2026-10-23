@@ -1,0 +1,42 @@
+{
+  "model": "Corrected Capped",
+  "model_sha256": "9ed92d17b92120a6638b108bbfdffb7eb384c136c86e110bf2e95af8ec6d073f",
+  "cutoff": 0.3974916866967302,
+  "cutoff_source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/POLICIES_FROZEN.json",
+  "coins": 1000,
+  "ticket_usd": 1,
+  "bank_usd": 100,
+  "max_positions": 100,
+  "setup_lamports": 0,
+  "policy": {
+    "liquidity_floor_usd": 500.0,
+    "impact_limit": 0.01,
+    "buy_slippage_bps": 100,
+    "upper": 0.2,
+    "lower": -0.1,
+    "timeout": 300.0
+  },
+  "scenario": {
+    "buy_delay": 0.8641496000036729,
+    "sell_delay": 0.9009818556034459,
+    "feed_delay": 0.0,
+    "fee": 10000,
+    "retry_delay": 1.0,
+    "max_sell_attempts": 3,
+    "impact": "epoch_reset",
+    "fail_first_sell": false
+  },
+  "barriers": "Gross marginal pool price +20/-10 relative to post-own-entry-swap state; timeout 300 seconds from fill.",
+  "assumptions": [
+    "Same settings as previous full causal price-barrier replay.",
+    "Previously exposed Genesis; no cutoff optimization.",
+    "Zero extra feed delay; whole-second fills after recorded events.",
+    "Existing token accounts; zero setup cost.",
+    "Historical pool fee rates; 10000 lamports per submitted attempt.",
+    "Own impact resets at next historical snapshot; no reacting order flow/MEV.",
+    "Separate locked quote unknown; gate assumes zero.",
+    "Dollar cash book uses initial reference FX; entries use each tape daily FX."
+  ],
+  "external_access": false,
+  "live_enabled": false
+}

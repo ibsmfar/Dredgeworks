@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Corrected Capped",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/capped.txt",
+    "sha256": "9ed92d17b92120a6638b108bbfdffb7eb384c136c86e110bf2e95af8ec6d073f",
+    "status": "existing reference"
+  },
+  {
+    "name": "Corrected Full",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/all_moments.txt",
+    "sha256": "5eaa0aacae8456fbf25bf6ade0dfd49b8ad21aaca658ad1f68dd13ba05566ff8",
+    "status": "existing reference"
+  },
+  {
+    "name": "Legacy old labels,5000 coins",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_tune_20261004_v1/model.txt",
+    "sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f",
+    "status": "existing reference"
+  },
+  {
+    "name": "liquid_coin",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/liquid_training/liquid_coin.txt",
+    "sha256": "293bb97c54cc78611c98b3ae21cfe3bf81e752bba33ecc6fef85ad7a5d6005e8",
+    "cutoffs": {
+      "0.5": {
+        "cutoff": 0.6766824600051343,
+        "precision": 0.5001722404538731,
+        "recall": 0.009840149651554867,
+        "called_coins": 96
+      },
+      "0.6": {
+        "cutoff": 0.7876298307111828,
+        "precision": 0.6019749851012961,
+        "recall": 0.0033147873985426356,
+        "called_coins": 33
+      },
+      "top10pct": {
+        "cutoff": 0.4261689375273201,
+        "precision": 0.3568814248458326,
+        "recall": 0.1329303858172244,
+        "called_coins": 266
+      }
+    },
+    "status": "new offline research; not deployed"
+  },
+  {
+    "name": "liquid_moment",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/liquid_training/liquid_moment.txt",
+    "sha256": "6436f67565ede38bbdb1f61c203a120c44590093baaf833891bea76c33edb451",
+    "cutoffs": {
+      "0.5": {
+        "cutoff": 0.5754003737948216,
+        "precision": 0.500040170322166,
+        "recall": 0.016873015916046986,
+        "called_coins": 235
+      },
+      "0.6": {
+        "cutoff": 0.6596302214477685,
+        "precision": 0.6000438788942518,
+        "recall": 0.007414475984959593,
+        "called_coins": 139
+      },
+      "top10pct": {
+        "cutoff": 0.395074985680981,
+        "precision": 0.3897227097227097,
+        "recall": 0.15050166317404634,
+        "called_coins": 272
+      }
+    },
+    "status": "new offline research; not deployed"
+  },
+  {
+    "name": "shallow",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/feature_checks/shallow.txt",
+    "sha256": "ba5c50f4412445dc1ffc167d2b48995ea620801a610eb38d26608748b7cb7423",
+    "cutoffs": {
+      "0.5": {
+        "cutoff": 0.5527949733929276,
+        "precision": 0.5001802496347985,
+        "recall": 0.011596711512917916,
+        "called_coins": 145
+      },
+      "0.6": {
+        "cutoff": 0.5812081236999651,
+        "precision": 0.6005336343296738,
+        "recall": 0.006194135777876611,
+        "called_coins": 92
+      },
+      "top10pct": {
+        "cutoff": 0.38315200659124715,
+        "precision": 0.35559736610838844,
+        "recall": 0.13245158334176846,
+        "called_coins": 266
+      }
+    },
+    "status": "new offline research; not deployed"
+  },
+  {
+    "name": "no_price",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/feature_checks/no_price.txt",
+    "sha256": "c72128226cad933408028b8a981dc89398205a3aafa4499154e9c6314eb383fc",
+    "cutoffs": {
+      "0.5": {
+        "cutoff": 0.8014456005666301,
+        "precision": 0.5065627063494189,
+        "recall": 0.0020141588227228697,
+        "called_coins": 23
+      },
+      "top10pct": {
+        "cutoff": 0.4164899596702145,
+        "precision": 0.3298670621634394,
+        "recall": 0.12286780205884591,
+        "called_coins": 267
+      }
+    },
+    "status": "new offline research; not deployed"
+  },
+  {
+    "name": "reserve_momentum",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/reserve_features/reserve_momentum.txt",
+    "sha256": "dc348628c1d56c6f7039a957da7cc41fc955796ea91128ac7135b015159e05f9",
+    "cutoffs": {
+      "0.5": {
+        "cutoff": 0.624740725925525,
+        "precision": 0.5010433976072182,
+        "recall": 0.016395953377181412,
+        "called_coins": 152
+      },
+      "0.6": {
+        "cutoff": 0.7348050220087313,
+        "precision": 0.6000521132756362,
+        "recall": 0.005352945663207754,
+        "called_coins": 55
+      },
+      "top10pct": {
+        "cutoff": 0.42751697041646286,
+        "precision": 0.3619669005597186,
+        "recall": 0.13482431970621653,
+        "called_coins": 265
+      }
+    },
+    "status": "new offline research; not deployed"
+  },
+  {
+    "name": "liquid_coin_seed17",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/seed_checks/liquid_coin_seed17.txt",
+    "sha256": "20db4ca02fce5e278829e827d799a8d005d481c221b613dea9bdd46f61762f10",
+    "cutoffs": {
+      "0.5": {
+        "cutoff": 0.68018467809392,
+        "precision": 0.500451500479998,
+        "recall": 0.008490455010785582,
+        "called_coins": 85
+      },
+      "0.6": {
+        "cutoff": 0.7623572901080741,
+        "precision": 0.6035662769164878,
+        "recall": 0.00446676917864853,
+        "called_coins": 40
+      }
+    },
+    "status": "new offline research; not deployed"
+  },
+  {
+    "name": "liquid_coin_seed27",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/seed_checks/liquid_coin_seed27.txt",
+    "sha256": "0ee32d795b6541bc05a7ddeac63a173ea5778700c567290c4db2ec60c0e0a1e9",
+    "cutoffs": {
+      "0.5": {
+        "cutoff": 0.6986046286941582,
+        "precision": 0.5015688623443387,
+        "recall": 0.007076862637209625,
+        "called_coins": 72
+      },
+      "0.6": {
+        "cutoff": 0.7322692015411337,
+        "precision": 0.6026665977247643,
+        "recall": 0.005552717620834455,
+        "called_coins": 56
+      }
+    },
+    "status": "new offline research; not deployed"
+  }
+]

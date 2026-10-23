@@ -1,0 +1,34 @@
+{
+  "execution_tests": 181,
+  "replay_tests": 12,
+  "replay_books_completed": 12,
+  "scope_coins": 25,
+  "status": "offline_implementation_checkpoint_not_live_or_profitability_validation",
+  "model_retrained": false,
+  "external_drive_access": false,
+  "rpc_calls": false,
+  "launch_defaults_changed": false,
+  "source_sha256": {
+    "zeta/execution/causal_policy.py": "00484f46921cc90b5c8fdb1340693d0842776bc6e1ba715aa0577dbcc0f1372f",
+    "zeta/execution/policy_adapter.py": "de93ffc79e59b53e70afaaed146b6fadda8403759bd1795587e4a24005773a03",
+    "zeta/execution/feature_fx.py": "f7d6f4be0cf164f993bc5a451a5ae65f7d435fe28e7604c525aea6f070922c59",
+    "zeta/execution/direct_pumpswap.py": "94da9d5c49b72f12210b78e80b4d6a1c78aa3e6bbdddb3f35687693129c0f96d",
+    "zeta/execution/prepared_pumpswap.py": "4feaef7ff6b56cf27a179e3e0020caca9080672f0fb413c39fe6a088165336cd",
+    "zeta/execution/engine.py": "a78cc635c04faeaac6bb333125a83d168834a0ef2f5405758871c55c4aaf94a2",
+    "zeta/execution/market.py": "22192eede649c19710432218bb487828535087f958e64a23886ee314539b81c5",
+    "zeta/execution/runtime.py": "d4b0c6cb23b0616d38195d9d9a890844b585df9c928581b1ac53444a19830b4b",
+    "zeta/execution/tests/test_causal_policy.py": "86183f1c9dbfbab3cabf14ec5b945cfe29bb2788409224d92964651ee5dddfc1",
+    "zeta/research/causal_replay/engine.py": "9fb598e24ebaa16a4618ae65facbd567d5026d430d94ed8e5daa87b63133a31a",
+    "zeta/research/causal_replay/validate_local.py": "0bfbe522626dca8521ff391cf1ce45d121d9390439ea2b73c0a82433d572f08f",
+    "zeta/research/causal_replay/tests/test_engine.py": "0751fd2b1405db287716faab56b7c0965665cd09662c17f42a67586cbd8fd8a6",
+    "zeta/research/causal_replay/README.md": "9443f400f3801c0577655fc1ac98adf14559c93996660fee613755026012cb21"
+  },
+  "remaining": [
+    "Missing verified original-cohort reserve paths for corrected-label training",
+    "Historical locked fee balances omitted from seven-column tapes",
+    "Whole-second fill ordering and global cross-coin tie ordering are assumptions",
+    "Impact reset versus persistent delta are imperfect counterfactual approximations",
+    "Execution path opt-in only, not promoted to live",
+    "Sample has too few trades for profitability inference"
+  ]
+}

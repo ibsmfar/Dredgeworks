@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "chronological_train_selection": true,
+  "identical_evaluation_rows_and_labels": true,
+  "equal_coin_evaluation_mass": true,
+  "checks": {
+    "capped": {
+      "rounds": 550,
+      "features": 24,
+      "selection_call_rate": 0.010012962943443619,
+      "independent_precision": 0.8388579562800152,
+      "independent_recall": 0.025261286735309817
+    },
+    "all_moments": {
+      "rounds": 550,
+      "features": 24,
+      "selection_call_rate": 0.01002068058209594,
+      "independent_precision": 0.8361103540767247,
+      "independent_recall": 0.025855255497243455
+    }
+  },
+  "execution_replay_run": false
+}

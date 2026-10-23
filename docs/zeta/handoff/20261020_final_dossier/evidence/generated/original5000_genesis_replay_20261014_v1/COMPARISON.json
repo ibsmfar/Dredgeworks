@@ -1,0 +1,44 @@
+{
+  "results": {
+    "Original 5000": {
+      "net_usd": -99.04048103368999,
+      "closed": 2799,
+      "win_rate": 0.3394069310468024,
+      "cutoff": 0.10173079408451424,
+      "unresolved": 0
+    },
+    "Old-Label Capped": {
+      "net_usd": -99.091107227,
+      "closed": 2889,
+      "win_rate": 0.3430252682589131,
+      "cutoff": 0.11185623382917653,
+      "unresolved": 0
+    },
+    "Corrected Capped": {
+      "net_usd": -99.01997136968998,
+      "closed": 2643,
+      "win_rate": 0.34317063942489595,
+      "cutoff": 0.22325062080171218,
+      "unresolved": 0
+    }
+  },
+  "matched_simulator_protocol": true,
+  "shared_hashes_verified": 3007,
+  "training_differences": {
+    "parameters_identical": true,
+    "rounds": 550,
+    "training_rows_original": 6221307,
+    "training_rows_subset": 764292,
+    "training_coins_original": 5000,
+    "training_coins_subset": 745,
+    "other_differences": [
+      "Subset requires locally full, feature-parity-checked, single-swap histories and reconstructible corrected horizon; original cohort not subject to these new restrictions.",
+      "Eligibility masks before 1000-active-row sampling differ.",
+      "Feature histogram bins fitted on different training matrices.",
+      "Same weight rule but total mass scales with each training row count.",
+      "Original hyperparameter search used Aug22 development, so historical exposure remains."
+    ],
+    "not_pure_randomized_training_size_experiment": true
+  },
+  "inference": "The original 5000-coin model also nearly exhausts the bankroll under screened F1 cutoff selection. Small training cohort alone does not explain the failure; no causal share or probability is established. All ending losses are bounded by bankroll depletion."
+}

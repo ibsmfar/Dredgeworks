@@ -1,6 +1,6 @@
 # Zeta workspace
 
-- Read README.md, research/FROZEN_CURRENT.json and research/LIVE_PILOT_PLAN_2026-10-05.md first. Later direct user decisions take precedence.
+- Read README.md, research/FROZEN_CURRENT.json and ../docs/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md first. Later direct user decisions take precedence.
 - This top-level directory is the canonical Zeta home. Old Alpha Zeta paths are compatibility links, not duplicate implementations.
 - Preserve frozen snapshots and completed outputs. Do not edit snapshots, retrain, change features/cutoffs or restart old jobs as part of engine work.
 - Keep execution separate from research. Do not import research supervisors, replay modules or GRU/PyTorch modules into the live process. Extract only necessary logic and verify feature/prediction parity against preserved evidence.

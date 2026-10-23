@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "counts": {
+    "unknown_observation": 786,
+    "signals": 3465027,
+    "skip_liquidity": 79325,
+    "submitted_buys": 3856,
+    "skip_coin_pending": 28012,
+    "filled_buys": 2799,
+    "skip_existing_lot_not_profitable": 109074,
+    "closed": 2799,
+    "failed_buys": 1057,
+    "skip_cash": 3244760
+  },
+  "unknown": [],
+  "realized_lamports": -942614267,
+  "ending_cash_lamports": 9132188,
+  "setup_locked_lamports": 0,
+  "fees_lamports": 66550000,
+  "net_usd_fixed_fx": -99.04048103368999,
+  "win_rate": 0.3394069310468024,
+  "impact_resets": 4728,
+  "invalid_counterfactual_states": 0,
+  "unresolved_positions": 0,
+  "cutoff": 0.10173079408451424,
+  "initial_bank_usd": 100,
+  "ticket_usd": 1,
+  "signals_pre_admission": 3465027,
+  "recording_start": 1788063508,
+  "recording_end": 1788450733
+}

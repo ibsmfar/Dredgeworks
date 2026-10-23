@@ -1,0 +1,17 @@
+{
+  "at": 1792009621.242042,
+  "models": {
+    "Original 5000": {
+      "cutoff": 0.10173079408451424,
+      "model_sha256": "5915222a16d758768367b063dd43480aeb68937482d32057ce6bf267fe7d3f8f",
+      "development": {
+        "precision": 0.3508024420973509,
+        "recall": 0.9176188497575389,
+        "f1": 0.5075646955417604,
+        "rows": 1558185,
+        "coins": 438
+      }
+    }
+  },
+  "rule": "Maximum corrected-target F1 on identical screened development rows/weights; cutoff frozen before Genesis conversion."
+}

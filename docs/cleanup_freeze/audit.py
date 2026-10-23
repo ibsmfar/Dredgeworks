@@ -291,18 +291,73 @@ def build(root, output):
                       'missing_critical_paths_at_baseline': absent, 'parse_errors': parse_errors}, indent=2))
 
 
+def documentation_relocations(root):
+    """Load reviewed document moves without replacing the original baseline."""
+    path = root / 'docs/relocations.json'
+    if not path.is_file():
+        return {}, [], []
+    value = json.loads(path.read_text())
+    if value.get('schema') != 'documentation-relocations-v1':
+        raise ValueError('unsupported documentation relocation record')
+    files, directories, aliases = {}, value['directories'], value['compatibility_links']
+    for entry in value['files']:
+        source, target = entry['source'], entry['destination']
+        if (source.startswith('/') or posixpath.normpath(source) != source
+                or source.startswith('../') or target != 'docs/' + source
+                or not (source.startswith('zeta/handoff/') or source.endswith(('.md', '.txt')))
+                or source in files):
+            raise ValueError('unsafe or duplicate document relocation: ' + source)
+        files[source] = entry
+    for entry in directories:
+        if entry != {'source': 'zeta/handoff', 'destination': 'docs/zeta/handoff'}:
+            raise ValueError('unsupported documentation directory relocation')
+    for entry in aliases:
+        if entry != {'source': 'zeta/handoff', 'target': '../docs/zeta/handoff',
+                     'destination': 'docs/zeta/handoff'}:
+            raise ValueError('unsupported documentation compatibility alias')
+    return files, directories, aliases
+
+
 def check(root, output, strict=False):
     m = json.loads((output / 'manifest.json').read_text())
     errors, changed = [], []
+    try:
+        relocations, moved_directories, compatibility_links = documentation_relocations(root)
+    except (ValueError, KeyError, TypeError) as exc:
+        print(json.dumps({'status': 'FAIL', 'errors': ['invalid_document_relocations: ' + str(exc)]}))
+        return True
+
+    def current_location(path):
+        if path in relocations:
+            return relocations[path]['destination']
+        for entry in moved_directories:
+            if path == entry['source'] or path.startswith(entry['source'] + '/'):
+                return entry['destination'] + path[len(entry['source']):]
+        return path
+
+    for entry in relocations.values():
+        target = entry['destination']
+        if lexical(root, target) != target:
+            errors.append('relocated_document_alias_or_external_path: ' + target)
+        elif not (root / target).is_file():
+            errors.append('relocated_document_missing: ' + target)
+        elif sha(root / target) != entry['sha256']:
+            errors.append('relocated_document_content_changed: ' + target)
+    for entry in compatibility_links:
+        p = root / entry['source']
+        if (not p.is_symlink() or os.readlink(p) != entry['target']
+                or lexical(root, entry['source']) != entry['destination']):
+            errors.append('documentation_compatibility_link_changed: ' + entry['source'])
     if str(root) != m['repository_root']:
         errors.append('repository_root_changed')
     for e in m['files']:
         path = e['path']
-        canonical = lexical(root, path)
-        if canonical != path:
+        current = current_location(path)
+        canonical = lexical(root, current)
+        if canonical != current:
             errors.append('file_replaced_by_alias_or_external_path: ' + path)
             continue
-        p = root / path
+        p = root / current
         try:
             st = p.lstat()
         except FileNotFoundError:
@@ -323,11 +378,12 @@ def check(root, output, strict=False):
         if not p.is_symlink() or os.readlink(p) != e['target']:
             errors.append('symlink_changed: ' + e['path'])
     for e in m['directory_holds']:
-        canonical = lexical(root, e['path'])
-        if e['present_at_baseline'] and (canonical != e['path'] or not (root / e['path']).is_dir()):
+        current = current_location(e['path'])
+        canonical = lexical(root, current)
+        if e['present_at_baseline'] and (canonical != current or not (root / current).is_dir()):
             errors.append('held_directory_missing: ' + e['path'])
     print(json.dumps({'status': 'FAIL' if errors else 'PASS', 'errors': errors,
-                      'content_changes': changed,
+                      'content_changes': changed, 'relocated_files': len(relocations),
                       'limits': 'Directory holds are not recursive content verification; host configs are inventory only.'}, indent=2))
     return bool(errors)
 

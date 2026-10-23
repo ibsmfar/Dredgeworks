@@ -1,0 +1,18 @@
+{
+  "coins": 448,
+  "origins": 1625353,
+  "quarantined_coins": 10,
+  "specific_moment_coins": 78,
+  "retained_whole_coins": 360,
+  "retained_coins": 438,
+  "retained_origins": 1558185,
+  "excluded_origins": 67168,
+  "quarantined_origins": 52394,
+  "individual_exclusions_outside_quarantine": 14774,
+  "individual_disagreements_outside_quarantine": 2739,
+  "matching_but_unstable_outside_quarantine": 12035,
+  "original_labels_unchanged": true,
+  "parameter_search_started": false,
+  "verified_mask_partition": true,
+  "interpretation": "Provisional reconstruction quality partition, not known bad coins versus proven correct labels."
+}

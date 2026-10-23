@@ -1,0 +1,58 @@
+{
+  "data": {
+    "train_coins": 745,
+    "selection_coins": 448,
+    "capped_rows": 764292,
+    "full_rows": 2838706,
+    "selection_active_rows": 1625353,
+    "expanded_coins": 344,
+    "excluded_reasons": {
+      "multi_swap": 277,
+      "feature_parity_failed": 11,
+      "no_full_local_cache": 3977,
+      "no_complete_active_horizon": 2
+    },
+    "weight_total": 764292
+  },
+  "models": {
+    "capped": {
+      "AP": 0.5335789281921404,
+      "AUC": 0.684320453587684,
+      "logloss": 0.589836236101314,
+      "precision": 0.8388579562800159,
+      "recall": 0.02526128673531549,
+      "call_rate": 0.010324956431904996,
+      "raw_calls": 1192,
+      "cutoff": 0.8768098391678757
+    },
+    "all_moments": {
+      "AP": 0.5335333559032641,
+      "AUC": 0.6839537909462474,
+      "logloss": 0.5890579678578626,
+      "precision": 0.8361103540767252,
+      "recall": 0.025855255497249253,
+      "call_rate": 0.010602454550621416,
+      "raw_calls": 1178,
+      "cutoff": 0.8754220499804235
+    }
+  },
+  "paired_coin_bootstrap_95pct": {
+    "precision_difference_all_minus_capped": [
+      -0.020668194588506168,
+      0.01796343697558495
+    ],
+    "logloss_difference_all_minus_capped": [
+      -0.0022899129351919155,
+      0.0006241582964475183
+    ]
+  },
+  "evaluation_coins": 1000,
+  "evaluation_active_rows": 3967655,
+  "limitations": [
+    "Single fixed seed and previously exposed Genesis cohort; bootstrap measures coin variability conditional on these fits, not seed/day uncertainty.",
+    "Approximate reconstructed training and selection labels; exact tape-derived Genesis evaluation labels.",
+    "Matched smaller single-swap local-source cohort; result does not establish effect on entire original 4992-coin training cohort.",
+    "Common total sample weight and bin mapper control two incidental changes; this is a deliberate controlled ablation rather than byte-for-byte reproduction of the old training job.",
+    "No execution replay or profitability claim. Classification targets omit execution costs."
+  ]
+}

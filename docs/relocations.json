@@ -1,0 +1,2583 @@
+{
+  "schema": "documentation-relocations-v1",
+  "baseline_commit": "c607051d36fedac316ebf136ddfb7b5705918108",
+  "scope": "Standalone prose documents moved under docs; handoff packages moved as one unchanged tree. README/AGENTS entry points, requirements, operational inputs and artifact-embedded reports remain. Only local Markdown links were adjusted in standalone documents.",
+  "files": [
+    {
+      "source": "ALPHA_STRATEGY_DESIGN_2026-09-16.md",
+      "destination": "docs/ALPHA_STRATEGY_DESIGN_2026-09-16.md",
+      "before_sha256": "65a74203d81957362c918d3052a249d70df2bde8039d60f740ce83ab0594d378",
+      "sha256": "7471fd8f192058be5708c2692db0f5db9b217a45803ae2af73437fd619fb4fb8",
+      "bytes": 144849
+    },
+    {
+      "source": "BUNDLE_LAUNCH_ATTRIBUTION_SPEC_2026-09-02.md",
+      "destination": "docs/BUNDLE_LAUNCH_ATTRIBUTION_SPEC_2026-09-02.md",
+      "before_sha256": "1c2fff0a7ad5a4f99a0afe53bc83f8da74d915a1855b282072727f48a8648909",
+      "sha256": "1c2fff0a7ad5a4f99a0afe53bc83f8da74d915a1855b282072727f48a8648909",
+      "bytes": 22270
+    },
+    {
+      "source": "CLEANUP_FREEZE.md",
+      "destination": "docs/CLEANUP_FREEZE.md",
+      "before_sha256": "24fdf02419e31c291520bf20ab2b117a64e45eeaf0fba60e287a40ac9a4bc3fd",
+      "sha256": "24fdf02419e31c291520bf20ab2b117a64e45eeaf0fba60e287a40ac9a4bc3fd",
+      "bytes": 8581
+    },
+    {
+      "source": "CONSOLIDATED_RL_HANDOFF_2026-09-09.md",
+      "destination": "docs/CONSOLIDATED_RL_HANDOFF_2026-09-09.md",
+      "before_sha256": "644951133cc33863e9db120dd17d79c5ae0978395ed310f14fb18b8bfa786c11",
+      "sha256": "644951133cc33863e9db120dd17d79c5ae0978395ed310f14fb18b8bfa786c11",
+      "bytes": 29183
+    },
+    {
+      "source": "MASTER_CODEX_HANDOFF_2026-08-28.md",
+      "destination": "docs/MASTER_CODEX_HANDOFF_2026-08-28.md",
+      "before_sha256": "956d5d7575ff8f2e0eb4fb3eace26899df046b1688ebbce4f2016848d044866c",
+      "sha256": "956d5d7575ff8f2e0eb4fb3eace26899df046b1688ebbce4f2016848d044866c",
+      "bytes": 69727
+    },
+    {
+      "source": "RL_COIN_TRADING_DOSSIER_2026-09-02.md",
+      "destination": "docs/RL_COIN_TRADING_DOSSIER_2026-09-02.md",
+      "before_sha256": "f08a072b2a9363debcc831577651b9e695d80108984c72d583d177090b1d12d0",
+      "sha256": "f08a072b2a9363debcc831577651b9e695d80108984c72d583d177090b1d12d0",
+      "bytes": 73577
+    },
+    {
+      "source": "SEAGATE_DRIVE_INCIDENT_HANDOFF_2026-10-09.md",
+      "destination": "docs/SEAGATE_DRIVE_INCIDENT_HANDOFF_2026-10-09.md",
+      "before_sha256": "dd769e44e272bd61fe2a364bf2f502f3ca4e5081afce0c848cbfbcc2ef6ed3be",
+      "sha256": "dd769e44e272bd61fe2a364bf2f502f3ca4e5081afce0c848cbfbcc2ef6ed3be",
+      "bytes": 15464
+    },
+    {
+      "source": "STRATEGY1_RESEARCH_DOSSIER.md",
+      "destination": "docs/STRATEGY1_RESEARCH_DOSSIER.md",
+      "before_sha256": "73b465f672b15b38e466a1aff580a2e75189abc37e79048db880fd0d4a15f70d",
+      "sha256": "73b465f672b15b38e466a1aff580a2e75189abc37e79048db880fd0d4a15f70d",
+      "bytes": 47181
+    },
+    {
+      "source": "STRATEGY3_COPYTRADE_REPLAY.md",
+      "destination": "docs/STRATEGY3_COPYTRADE_REPLAY.md",
+      "before_sha256": "c4b78f27e49e122b1c9eb61fea06448c79a13fa0ce681e5db4a5848ace28072e",
+      "sha256": "c4b78f27e49e122b1c9eb61fea06448c79a13fa0ce681e5db4a5848ace28072e",
+      "bytes": 8690
+    },
+    {
+      "source": "STRATEGY4_CORPUS_2026-08-17.md",
+      "destination": "docs/STRATEGY4_CORPUS_2026-08-17.md",
+      "before_sha256": "660d7bedfbd1e6a6deb21b18297998700ceb136767f0daa0f98df9829e379c13",
+      "sha256": "660d7bedfbd1e6a6deb21b18297998700ceb136767f0daa0f98df9829e379c13",
+      "bytes": 3859
+    },
+    {
+      "source": "STRATEGY4_LIVE_PAPER.md",
+      "destination": "docs/STRATEGY4_LIVE_PAPER.md",
+      "before_sha256": "0d8566bf6dab1a7cb77e8b4461fbc2b32d2cfeb4cc28ce8cce4442775f4274e5",
+      "sha256": "0d8566bf6dab1a7cb77e8b4461fbc2b32d2cfeb4cc28ce8cce4442775f4274e5",
+      "bytes": 12692
+    },
+    {
+      "source": "STRATEGY5_MICROSCALP.md",
+      "destination": "docs/STRATEGY5_MICROSCALP.md",
+      "before_sha256": "7b16813d4f0adb4c09a6068fc2ef499823bf61a2ac984fc37c0b4e20e1d20931",
+      "sha256": "7b16813d4f0adb4c09a6068fc2ef499823bf61a2ac984fc37c0b4e20e1d20931",
+      "bytes": 2218
+    },
+    {
+      "source": "Strategy1.txt",
+      "destination": "docs/Strategy1.txt",
+      "before_sha256": "f459e5b90a8d99e14731680475d46f52a50ef602bc03359ed0c09865435a46b2",
+      "sha256": "f459e5b90a8d99e14731680475d46f52a50ef602bc03359ed0c09865435a46b2",
+      "bytes": 3666
+    },
+    {
+      "source": "Strategy3.txt",
+      "destination": "docs/Strategy3.txt",
+      "before_sha256": "d7485a0662e641980d2d7d36f805f97f232f6752c83dfc4feed16ae8c1d3d02b",
+      "sha256": "d7485a0662e641980d2d7d36f805f97f232f6752c83dfc4feed16ae8c1d3d02b",
+      "bytes": 4075
+    },
+    {
+      "source": "alpha/COHORT_SELECTION.md",
+      "destination": "docs/alpha/COHORT_SELECTION.md",
+      "before_sha256": "1c43c5a6137e050203e98117e1886298d7260acda202907cea95c262a90e3ef3",
+      "sha256": "1c43c5a6137e050203e98117e1886298d7260acda202907cea95c262a90e3ef3",
+      "bytes": 931
+    },
+    {
+      "source": "alpha/REVISITING_LIGHTGBM_2026-10-01.md",
+      "destination": "docs/alpha/REVISITING_LIGHTGBM_2026-10-01.md",
+      "before_sha256": "f2dd299679a6e64b38a233aa381c74dec098f24c90bd6bf7d034e9d5367349ba",
+      "sha256": "179929b7a91da7473db8bb94d85660d6ba7e72008d3d62eb85bc5e52cd1fb78b",
+      "bytes": 7888
+    },
+    {
+      "source": "alpha/gru/CLASS_WEIGHT_EXPERIMENT.md",
+      "destination": "docs/alpha/gru/CLASS_WEIGHT_EXPERIMENT.md",
+      "before_sha256": "ac38ef49d1910cb37b90fdc4606c5176fafa91a6a83362ed232d1f8ac327bab6",
+      "sha256": "ac38ef49d1910cb37b90fdc4606c5176fafa91a6a83362ed232d1f8ac327bab6",
+      "bytes": 3434
+    },
+    {
+      "source": "alpha/gru/CLASS_WEIGHT_RESULT_2026-09-30.md",
+      "destination": "docs/alpha/gru/CLASS_WEIGHT_RESULT_2026-09-30.md",
+      "before_sha256": "6bf213b1b7a4b3f538941c42bc3c9c1fb69ae87b872caee4c80b68e51c70ebe7",
+      "sha256": "2fb15cd1b4a9c4cfaad7f4725dffe8988be589a6c93f92ef3d6ef108cee3476f",
+      "bytes": 4546
+    },
+    {
+      "source": "alpha/gru/CONTINUOUS_RUN.md",
+      "destination": "docs/alpha/gru/CONTINUOUS_RUN.md",
+      "before_sha256": "ee2b6824232f7fe2b5597f0d58f3fb262a6e37e658e753ae52537404d0f49230",
+      "sha256": "ee2b6824232f7fe2b5597f0d58f3fb262a6e37e658e753ae52537404d0f49230",
+      "bytes": 5653
+    },
+    {
+      "source": "alpha/gru/LOCAL_COHORT.md",
+      "destination": "docs/alpha/gru/LOCAL_COHORT.md",
+      "before_sha256": "62ae6f8b131859a48e5e8045f62ef2aedf56f488408c37cb976365ab34b87d85",
+      "sha256": "62ae6f8b131859a48e5e8045f62ef2aedf56f488408c37cb976365ab34b87d85",
+      "bytes": 2464
+    },
+    {
+      "source": "alpha/gru/MULTICOIN.md",
+      "destination": "docs/alpha/gru/MULTICOIN.md",
+      "before_sha256": "88e5c8172b005c004b16500173493df56263d5ebeac750b6bb0a8a28c573d9a1",
+      "sha256": "88e5c8172b005c004b16500173493df56263d5ebeac750b6bb0a8a28c573d9a1",
+      "bytes": 7481
+    },
+    {
+      "source": "alpha/gru/MULTICOIN_PREFLIGHT_2026-09-18.md",
+      "destination": "docs/alpha/gru/MULTICOIN_PREFLIGHT_2026-09-18.md",
+      "before_sha256": "3dc26fbcc5aa21e06a63a8d9a7b1fad33f2ed508716d4d2c07ba2709f51fdaae",
+      "sha256": "ac793eb3bc9a18ef72fe1b0dbbe69925079ab4b81875c4a491787f43f84586e9",
+      "bytes": 3483
+    },
+    {
+      "source": "alpha/gru/MULTICOIN_RESULT_2026-09-18.md",
+      "destination": "docs/alpha/gru/MULTICOIN_RESULT_2026-09-18.md",
+      "before_sha256": "96e864371cf6e09e9f6c9f4fd18646e312f781b89a9baa80bcdf20993bafa492",
+      "sha256": "96e864371cf6e09e9f6c9f4fd18646e312f781b89a9baa80bcdf20993bafa492",
+      "bytes": 8107
+    },
+    {
+      "source": "alpha/gru/ONE_COIN_RESULT_2026-09-18.md",
+      "destination": "docs/alpha/gru/ONE_COIN_RESULT_2026-09-18.md",
+      "before_sha256": "6164027eeabf7f2ab3db60a7c616460a3a516bcc7d77f464bf0f9b041e8e0f00",
+      "sha256": "5373eb1a02ea0763ca48b30bc8265150d2306c9b88c7606ef1820d719ef3b3dd",
+      "bytes": 3260
+    },
+    {
+      "source": "alpha/gru/PROBABILITY_AUDIT_2026-09-30.md",
+      "destination": "docs/alpha/gru/PROBABILITY_AUDIT_2026-09-30.md",
+      "before_sha256": "3498d8f48978230180c81914d303924e29d29f0366168a3e4544c9f7dcf64808",
+      "sha256": "3498d8f48978230180c81914d303924e29d29f0366168a3e4544c9f7dcf64808",
+      "bytes": 5154
+    },
+    {
+      "source": "alpha/gru/QUIET_EXPERIMENT.md",
+      "destination": "docs/alpha/gru/QUIET_EXPERIMENT.md",
+      "before_sha256": "05b05497a2cb0edf4cfb5f7f475b62573597dfd47554fc85b8ebbe4f1f4e24e1",
+      "sha256": "05b05497a2cb0edf4cfb5f7f475b62573597dfd47554fc85b8ebbe4f1f4e24e1",
+      "bytes": 5168
+    },
+    {
+      "source": "alpha/gru/QUIET_RESULT_2026-09-29.md",
+      "destination": "docs/alpha/gru/QUIET_RESULT_2026-09-29.md",
+      "before_sha256": "7afe7e0caad9e10a2479dddc201d8ddc19c7c1cb997c4090326cf5613b938d80",
+      "sha256": "7afe7e0caad9e10a2479dddc201d8ddc19c7c1cb997c4090326cf5613b938d80",
+      "bytes": 8690
+    },
+    {
+      "source": "alpha/gru/REPEAT20_RESULT_2026-09-18.md",
+      "destination": "docs/alpha/gru/REPEAT20_RESULT_2026-09-18.md",
+      "before_sha256": "78915a2aeeb137ad95ee3f1bf7608cfa11e6005bafa2ed11fdf8f61b3d37f490",
+      "sha256": "fe6cad66ff49a86bd88eed3a04b837b5bfea813d9d68c0241ccf14a76c804d38",
+      "bytes": 3577
+    },
+    {
+      "source": "alpha/gru/SCALING_EXPERIMENT.md",
+      "destination": "docs/alpha/gru/SCALING_EXPERIMENT.md",
+      "before_sha256": "f1ebc693ff3793619f07367fb20af200af2ce1dbbcbae5f1acc9eeaae9a31ca1",
+      "sha256": "f1ebc693ff3793619f07367fb20af200af2ce1dbbcbae5f1acc9eeaae9a31ca1",
+      "bytes": 3157
+    },
+    {
+      "source": "alpha/gru/SCALING_RESULT_2026-09-30.md",
+      "destination": "docs/alpha/gru/SCALING_RESULT_2026-09-30.md",
+      "before_sha256": "8a23a3cf13c790867667af00b70406433df8e81e0edd46ea6940ccba650dbcff",
+      "sha256": "e44ada71ceb6b85fdbeab881c01a2412d5719c73552824120e10a11e4faa5f67",
+      "bytes": 5295
+    },
+    {
+      "source": "alpha/gru/SEARCH.md",
+      "destination": "docs/alpha/gru/SEARCH.md",
+      "before_sha256": "a78e593797505ce3ed007088358eb7e9a44f4f5eed2b89dc6bf05917f9515551",
+      "sha256": "a78e593797505ce3ed007088358eb7e9a44f4f5eed2b89dc6bf05917f9515551",
+      "bytes": 9107
+    },
+    {
+      "source": "alpha/gru/SECTION_OVERFIT_RESULT_2026-09-18.md",
+      "destination": "docs/alpha/gru/SECTION_OVERFIT_RESULT_2026-09-18.md",
+      "before_sha256": "5a25cfd6726aa753156f719af3086fc7632d9b14a4d48fd2f81bd283413cfb51",
+      "sha256": "e203a46070d2555dfb1b6b9508c9ed1aa41ed338170474094b3d658db6c9b2e6",
+      "bytes": 4029
+    },
+    {
+      "source": "alpha/gru/TEN_MINUTE_PLUS500_RESULT_2026-09-18.md",
+      "destination": "docs/alpha/gru/TEN_MINUTE_PLUS500_RESULT_2026-09-18.md",
+      "before_sha256": "1c9f69d7776c5fae1fd083a6cc1797c74890cf3c1b5ba0daa0453bcac15806f5",
+      "sha256": "e1ed3aba3eebe898c30403ab945fb87550305d7d468fe9684d99e32add285e17",
+      "bytes": 4494
+    },
+    {
+      "source": "alpha/gru/TEN_MINUTE_RESULT_2026-09-18.md",
+      "destination": "docs/alpha/gru/TEN_MINUTE_RESULT_2026-09-18.md",
+      "before_sha256": "a4dbdc897e0608410ea8301073636142b83ec45c1110f4e5506efe32cc99d4fb",
+      "sha256": "81a17d1574fad6e584a252da1b0f993f3d5d7feaa55bb6b88709d42623b9e8e3",
+      "bytes": 3891
+    },
+    {
+      "source": "alpha/gru/TRIAGE_2026-09-30.md",
+      "destination": "docs/alpha/gru/TRIAGE_2026-09-30.md",
+      "before_sha256": "550b47ab88e71483db6ddaa3667417c97b4807b7e21cf758c4909cd888e11c0c",
+      "sha256": "550b47ab88e71483db6ddaa3667417c97b4807b7e21cf758c4909cd888e11c0c",
+      "bytes": 2550
+    },
+    {
+      "source": "alpha/gru/TRIAL.md",
+      "destination": "docs/alpha/gru/TRIAL.md",
+      "before_sha256": "36b7b90349b0f435724c3fdd626a2a816964105cab32f06c839df6b8efbada6e",
+      "sha256": "36b7b90349b0f435724c3fdd626a2a816964105cab32f06c839df6b8efbada6e",
+      "bytes": 8180
+    },
+    {
+      "source": "alpha/gru/ZERO_OUTPUT_POLICY.md",
+      "destination": "docs/alpha/gru/ZERO_OUTPUT_POLICY.md",
+      "before_sha256": "855f87ce2b41b1992041b60ab20877a4997f830356c5a1df11e196182a124ecd",
+      "sha256": "855f87ce2b41b1992041b60ab20877a4997f830356c5a1df11e196182a124ecd",
+      "bytes": 3079
+    },
+    {
+      "source": "alpha/lightgbm/DIAGNOSIS_2026-10-01.md",
+      "destination": "docs/alpha/lightgbm/DIAGNOSIS_2026-10-01.md",
+      "before_sha256": "3f9f229d4eae49115ded57253ea2cc0bd9d42af3af33b5bcb7a4c3ef31747d47",
+      "sha256": "c480f5e205248a642311bfd78505d9bef311a0443240c6ec1889f7c51948c789",
+      "bytes": 6645
+    },
+    {
+      "source": "alpha/lightgbm/FIXED_RESULT_2026-10-01.md",
+      "destination": "docs/alpha/lightgbm/FIXED_RESULT_2026-10-01.md",
+      "before_sha256": "0799d27c1c55d9ed1e09159c2704be8d51bcfaf365c8ff1e90662b0dd69c0b45",
+      "sha256": "16001cd8246211261cdeec1edd941b7c6a1d4f89b53fdbb00ca59fd9ed8141b4",
+      "bytes": 5064
+    },
+    {
+      "source": "alpha/lightgbm/GAIN_STRUCTURAL_REVIEW_2026-10-01.md",
+      "destination": "docs/alpha/lightgbm/GAIN_STRUCTURAL_REVIEW_2026-10-01.md",
+      "before_sha256": "1bd6c5d1ea084899a3878ec28d649b43433aed4983a56babdeae29307faaaadd",
+      "sha256": "1bd6c5d1ea084899a3878ec28d649b43433aed4983a56babdeae29307faaaadd",
+      "bytes": 6539
+    },
+    {
+      "source": "alpha/lightgbm/MULTIDAY_PLAN_2026-10-01.md",
+      "destination": "docs/alpha/lightgbm/MULTIDAY_PLAN_2026-10-01.md",
+      "before_sha256": "3de24c5fcfd0ed548c3e256312c8117743025516acfef3434b7c2a9346306235",
+      "sha256": "3de24c5fcfd0ed548c3e256312c8117743025516acfef3434b7c2a9346306235",
+      "bytes": 8349
+    },
+    {
+      "source": "alpha/lightgbm/TUNING_2026-10-01.md",
+      "destination": "docs/alpha/lightgbm/TUNING_2026-10-01.md",
+      "before_sha256": "4a9f2de044d4162be715d537ab29b73f23a38ce8ecf52306af5c81f40b21f8ac",
+      "sha256": "1aa40b90aa4f50efb534e821c1ea5563eee98a50d40030dfaa67e06bbf9aa295",
+      "bytes": 2351
+    },
+    {
+      "source": "alpha/lightgbm/TUNING_RESULT_2026-10-01.md",
+      "destination": "docs/alpha/lightgbm/TUNING_RESULT_2026-10-01.md",
+      "before_sha256": "9397ee0727a6ccfec3bdeb8a00b34f170a6b22a37041828d05eb940df0340351",
+      "sha256": "a6e7bd49088ce679309578b92033ad1f07e8ea6c0d887ce83ac4fb46e3bd2ac9",
+      "bytes": 4276
+    },
+    {
+      "source": "alpha/lightgbm/UNITS_CHECK_2026-10-01.md",
+      "destination": "docs/alpha/lightgbm/UNITS_CHECK_2026-10-01.md",
+      "before_sha256": "52cef3ac7d023e6acf0308e94713be3652ace0780118226ff350453652d9683e",
+      "sha256": "18f9c50683bfc61b93dbc2bc1378ba98fcb024054f573b311778b1c0131a00fe",
+      "bytes": 1861
+    },
+    {
+      "source": "main_objectives.txt",
+      "destination": "docs/main_objectives.txt",
+      "before_sha256": "9376dc9d51fd350cb4144bb82dbaaf906ea3a4fed4931b62845616137b392eaf",
+      "sha256": "9376dc9d51fd350cb4144bb82dbaaf906ea3a4fed4931b62845616137b392eaf",
+      "bytes": 1061
+    },
+    {
+      "source": "ml_pipeline/ENRICHMENT_POLICY.md",
+      "destination": "docs/ml_pipeline/ENRICHMENT_POLICY.md",
+      "before_sha256": "71337f214febe4c31dca0bbe71c1a59be5f62f792d24e707248d752694f891f2",
+      "sha256": "71337f214febe4c31dca0bbe71c1a59be5f62f792d24e707248d752694f891f2",
+      "bytes": 7996
+    },
+    {
+      "source": "ml_pipeline/MODEL_DEVELOPMENT.md",
+      "destination": "docs/ml_pipeline/MODEL_DEVELOPMENT.md",
+      "before_sha256": "993a7e7ce0e4c716d1e0a8e8ee4ce792bf94c5c02a73b9a7bd141022f6bee55b",
+      "sha256": "993a7e7ce0e4c716d1e0a8e8ee4ce792bf94c5c02a73b9a7bd141022f6bee55b",
+      "bytes": 32360
+    },
+    {
+      "source": "ml_pipeline/RECENT_WORK.txt",
+      "destination": "docs/ml_pipeline/RECENT_WORK.txt",
+      "before_sha256": "79bd0d0e5ace4408e5f170e3c55b1b6cc4326191f5e339f33ee47fe53e36deb1",
+      "sha256": "79bd0d0e5ace4408e5f170e3c55b1b6cc4326191f5e339f33ee47fe53e36deb1",
+      "bytes": 12049
+    },
+    {
+      "source": "ml_pipeline/STAGED_FETCH_ARCHIVE.md",
+      "destination": "docs/ml_pipeline/STAGED_FETCH_ARCHIVE.md",
+      "before_sha256": "15abc9e15b77a115e2b40561a7c73e1f11fe03f2a623a2c1faef4928cb1a0a0f",
+      "sha256": "15abc9e15b77a115e2b40561a7c73e1f11fe03f2a623a2c1faef4928cb1a0a0f",
+      "bytes": 2648
+    },
+    {
+      "source": "rl_trader/CONTINUOUS_IMPROVEMENT_2026-09-05.md",
+      "destination": "docs/rl_trader/CONTINUOUS_IMPROVEMENT_2026-09-05.md",
+      "before_sha256": "77388a381e2160afbdc87be35c3b933cfd4ae1c9c97ed12a117dc61892561a74",
+      "sha256": "77388a381e2160afbdc87be35c3b933cfd4ae1c9c97ed12a117dc61892561a74",
+      "bytes": 6623
+    },
+    {
+      "source": "rl_trader/CONTROLLED_LEARNING_CHECK_2026-09-05.md",
+      "destination": "docs/rl_trader/CONTROLLED_LEARNING_CHECK_2026-09-05.md",
+      "before_sha256": "84ea0cb10c0d3a7fda390c3fd7831387410fe23a95ed82ca23c3f8e71c5faada",
+      "sha256": "84ea0cb10c0d3a7fda390c3fd7831387410fe23a95ed82ca23c3f8e71c5faada",
+      "bytes": 3715
+    },
+    {
+      "source": "rl_trader/DIAGNOSTIC_INVESTIGATION_2026-09-05.md",
+      "destination": "docs/rl_trader/DIAGNOSTIC_INVESTIGATION_2026-09-05.md",
+      "before_sha256": "535649d2f1a32b73b2e701ed7234e6502e95e312a976e81afbe430f3b8cdcae3",
+      "sha256": "535649d2f1a32b73b2e701ed7234e6502e95e312a976e81afbe430f3b8cdcae3",
+      "bytes": 16011
+    },
+    {
+      "source": "rl_trader/ENTRY_SAMPLING_2026-09-05.md",
+      "destination": "docs/rl_trader/ENTRY_SAMPLING_2026-09-05.md",
+      "before_sha256": "4d61fda61b6ce8b82bdd01c1a37facfd646aa476643b00029def4728979a7567",
+      "sha256": "4d61fda61b6ce8b82bdd01c1a37facfd646aa476643b00029def4728979a7567",
+      "bytes": 10085
+    },
+    {
+      "source": "rl_trader/FRESH_VALIDATION_2026-09-05.md",
+      "destination": "docs/rl_trader/FRESH_VALIDATION_2026-09-05.md",
+      "before_sha256": "b7eaf9219e79825b5b17be7b903c9ff8ce5dc4a0b24db508d5c39e6c77a754d8",
+      "sha256": "b7eaf9219e79825b5b17be7b903c9ff8ce5dc4a0b24db508d5c39e6c77a754d8",
+      "bytes": 21581
+    },
+    {
+      "source": "rl_trader/LIVE_STREAM_INTEGRITY_AUDIT_2026-09-04.md",
+      "destination": "docs/rl_trader/LIVE_STREAM_INTEGRITY_AUDIT_2026-09-04.md",
+      "before_sha256": "76271f3158187fd287baeee2c06fdd83324aad4744bbd1e89b58a91ce8879145",
+      "sha256": "76271f3158187fd287baeee2c06fdd83324aad4744bbd1e89b58a91ce8879145",
+      "bytes": 19913
+    },
+    {
+      "source": "rl_trader/OBSERVED_PRICE_BASELINE_2026-09-04.md",
+      "destination": "docs/rl_trader/OBSERVED_PRICE_BASELINE_2026-09-04.md",
+      "before_sha256": "c14f20ee510d0c66471d71dd778667b99c9d2b938f00f02fb668761b4b70480f",
+      "sha256": "c14f20ee510d0c66471d71dd778667b99c9d2b938f00f02fb668761b4b70480f",
+      "bytes": 5769
+    },
+    {
+      "source": "rl_trader/REVERSAL_LEARNING_CHECK_2026-09-05.md",
+      "destination": "docs/rl_trader/REVERSAL_LEARNING_CHECK_2026-09-05.md",
+      "before_sha256": "ffbc95429aad4032fbf75104c2c62e91fc7488115e7c0899e7805f3cd1cde128",
+      "sha256": "ffbc95429aad4032fbf75104c2c62e91fc7488115e7c0899e7805f3cd1cde128",
+      "bytes": 5828
+    },
+    {
+      "source": "rl_trader/VIRTUAL_RESERVE_REPAIR_2026-09-04.md",
+      "destination": "docs/rl_trader/VIRTUAL_RESERVE_REPAIR_2026-09-04.md",
+      "before_sha256": "ca2109024e1b52f798a57d15340502feab3660bdc49e1ae1921a5e92f89ea5a1",
+      "sha256": "ca2109024e1b52f798a57d15340502feab3660bdc49e1ae1921a5e92f89ea5a1",
+      "bytes": 11154
+    },
+    {
+      "source": "strategy.txt",
+      "destination": "docs/strategy.txt",
+      "before_sha256": "fb661180e6cc6aa7455d128d76fbad28a8200e88d345c8e0667e3675fcd5c1e5",
+      "sha256": "fb661180e6cc6aa7455d128d76fbad28a8200e88d345c8e0667e3675fcd5c1e5",
+      "bytes": 16165
+    },
+    {
+      "source": "zeta/HANDOFF_2026-10-05.md",
+      "destination": "docs/zeta/HANDOFF_2026-10-05.md",
+      "before_sha256": "45c57a6f4825e12b5367acb5eb0a1c30b7c5aa52d45ef47f333baf07764215ac",
+      "sha256": "45c57a6f4825e12b5367acb5eb0a1c30b7c5aa52d45ef47f333baf07764215ac",
+      "bytes": 58301
+    },
+    {
+      "source": "zeta/execution/ACTIVATION_CATCHUP_2026-10-05.md",
+      "destination": "docs/zeta/execution/ACTIVATION_CATCHUP_2026-10-05.md",
+      "before_sha256": "597e34fbbf692a15abef361bed440184d2183b059d45d7b31f9d9d2f0d38dd2e",
+      "sha256": "597e34fbbf692a15abef361bed440184d2183b059d45d7b31f9d9d2f0d38dd2e",
+      "bytes": 4237
+    },
+    {
+      "source": "zeta/execution/BOUNDED_STOP_2026-10-05.md",
+      "destination": "docs/zeta/execution/BOUNDED_STOP_2026-10-05.md",
+      "before_sha256": "e567c261a1576532b7ef3f5b4c277eb0199e3dee943e7b691fe033a16af46e4d",
+      "sha256": "e567c261a1576532b7ef3f5b4c277eb0199e3dee943e7b691fe033a16af46e4d",
+      "bytes": 2795
+    },
+    {
+      "source": "zeta/execution/DEPOSIT_RECOVERY_2026-10-05.md",
+      "destination": "docs/zeta/execution/DEPOSIT_RECOVERY_2026-10-05.md",
+      "before_sha256": "0089013307ad9788f73e7801aa0b3192b69ddc8800fa490a5563b82680b05b5c",
+      "sha256": "0089013307ad9788f73e7801aa0b3192b69ddc8800fa490a5563b82680b05b5c",
+      "bytes": 4297
+    },
+    {
+      "source": "zeta/execution/DIRECT_PUMPSWAP_2026-10-05.md",
+      "destination": "docs/zeta/execution/DIRECT_PUMPSWAP_2026-10-05.md",
+      "before_sha256": "e10848c57f60b8a1bdd8f200578382b26f68c98b2ce9dead2eae07fff69056d5",
+      "sha256": "e10848c57f60b8a1bdd8f200578382b26f68c98b2ce9dead2eae07fff69056d5",
+      "bytes": 5264
+    },
+    {
+      "source": "zeta/execution/FINAL_PAPER_2026-10-05.md",
+      "destination": "docs/zeta/execution/FINAL_PAPER_2026-10-05.md",
+      "before_sha256": "bfd938bde593c0581107e0c4dbde793662de342504352c118c2620672727f297",
+      "sha256": "bfd938bde593c0581107e0c4dbde793662de342504352c118c2620672727f297",
+      "bytes": 4122
+    },
+    {
+      "source": "zeta/execution/HOUR_PARALLEL_PAPER_2026-10-05.md",
+      "destination": "docs/zeta/execution/HOUR_PARALLEL_PAPER_2026-10-05.md",
+      "before_sha256": "67264f0dc45ac63885c77f42ad6610d5dbdbbf250fca6fc0b3ee3199dd5e255d",
+      "sha256": "67264f0dc45ac63885c77f42ad6610d5dbdbbf250fca6fc0b3ee3199dd5e255d",
+      "bytes": 8388
+    },
+    {
+      "source": "zeta/execution/LIFECYCLE_2026-10-05.md",
+      "destination": "docs/zeta/execution/LIFECYCLE_2026-10-05.md",
+      "before_sha256": "6ed52d0a8210b578be7fcaaeca4e3036d1366f0f157a74b261d1c8e50d38f842",
+      "sha256": "6ed52d0a8210b578be7fcaaeca4e3036d1366f0f157a74b261d1c8e50d38f842",
+      "bytes": 5986
+    },
+    {
+      "source": "zeta/execution/OPERATOR_LAUNCH_2026-10-05.md",
+      "destination": "docs/zeta/execution/OPERATOR_LAUNCH_2026-10-05.md",
+      "before_sha256": "d4499ba7cf6b4d1a7619230b54564176907a17a2a7cb3532cf6e2bd3c1a123cd",
+      "sha256": "d4499ba7cf6b4d1a7619230b54564176907a17a2a7cb3532cf6e2bd3c1a123cd",
+      "bytes": 4211
+    },
+    {
+      "source": "zeta/execution/ORDERS_2026-10-05.md",
+      "destination": "docs/zeta/execution/ORDERS_2026-10-05.md",
+      "before_sha256": "858ab408acbe01bc6449af9e9aaf31203552e261176ff88b9b84c929a10f82f5",
+      "sha256": "858ab408acbe01bc6449af9e9aaf31203552e261176ff88b9b84c929a10f82f5",
+      "bytes": 3498
+    },
+    {
+      "source": "zeta/execution/PAPER_PATH_2026-10-05.md",
+      "destination": "docs/zeta/execution/PAPER_PATH_2026-10-05.md",
+      "before_sha256": "324c97cf1d14a5563e62eb2bda9db81f510bdfc0057a8e93abfae3b01bc16943",
+      "sha256": "324c97cf1d14a5563e62eb2bda9db81f510bdfc0057a8e93abfae3b01bc16943",
+      "bytes": 3925
+    },
+    {
+      "source": "zeta/execution/PROVIDER_RESEARCH_2026-10-05.md",
+      "destination": "docs/zeta/execution/PROVIDER_RESEARCH_2026-10-05.md",
+      "before_sha256": "d1267abc980b221e9d7588088b45da2a52cbc433be23004f2c27df77ad7fd8a0",
+      "sha256": "d1267abc980b221e9d7588088b45da2a52cbc433be23004f2c27df77ad7fd8a0",
+      "bytes": 1976
+    },
+    {
+      "source": "zeta/execution/SUFFIX_RESOLUTION_2026-10-05.md",
+      "destination": "docs/zeta/execution/SUFFIX_RESOLUTION_2026-10-05.md",
+      "before_sha256": "63e9fa22d40a449ab8bac4bd1bbf817dd3c9b73ac5694a244a8179b81d852177",
+      "sha256": "63e9fa22d40a449ab8bac4bd1bbf817dd3c9b73ac5694a244a8179b81d852177",
+      "bytes": 4239
+    },
+    {
+      "source": "zeta/execution/TARGETED_STREAM_2026-10-05.md",
+      "destination": "docs/zeta/execution/TARGETED_STREAM_2026-10-05.md",
+      "before_sha256": "47c4976d9b7565eaa8cde4a5ac41bc5805a32d53ada239f49e29b4141044231d",
+      "sha256": "47c4976d9b7565eaa8cde4a5ac41bc5805a32d53ada239f49e29b4141044231d",
+      "bytes": 4882
+    },
+    {
+      "source": "zeta/execution/VALIDATION_2026-10-05.md",
+      "destination": "docs/zeta/execution/VALIDATION_2026-10-05.md",
+      "before_sha256": "b0294f054e0d98612ffc58b06f35ffcdd6ee18d353d92ee1d17e53e0cfb016bc",
+      "sha256": "b0294f054e0d98612ffc58b06f35ffcdd6ee18d353d92ee1d17e53e0cfb016bc",
+      "bytes": 8340
+    },
+    {
+      "source": "zeta/motivations.txt",
+      "destination": "docs/zeta/motivations.txt",
+      "before_sha256": "af992a6702dbd8edd7342e58fe21b8856aea90234d12c6b4edd28e053aa3434e",
+      "sha256": "af992a6702dbd8edd7342e58fe21b8856aea90234d12c6b4edd28e053aa3434e",
+      "bytes": 2302
+    },
+    {
+      "source": "zeta/research/LIVE_PILOT_PLAN_2026-10-05.md",
+      "destination": "docs/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md",
+      "before_sha256": "c1bf5ed062876d9dec386db6f8950e918fdf19aa2fa24e4c7af9174059ff7467",
+      "sha256": "c1bf5ed062876d9dec386db6f8950e918fdf19aa2fa24e4c7af9174059ff7467",
+      "bytes": 4881
+    },
+    {
+      "source": "zeta/research/RESEARCH_2026-10-03.md",
+      "destination": "docs/zeta/research/RESEARCH_2026-10-03.md",
+      "before_sha256": "c53cd195a4be415f31fccd7aaf8d4fa97d3d8c1dfeb88c15c0432bd7bb69e43b",
+      "sha256": "5f2fb5e31bced6bc22a8879c688b27f4933e49969b53668876340b1aae20bad1",
+      "bytes": 19974
+    },
+    {
+      "source": "zeta/research/SCALE_PLAN_2026-10-03.md",
+      "destination": "docs/zeta/research/SCALE_PLAN_2026-10-03.md",
+      "before_sha256": "d5d7021ea7c2c2c418d829716168a1f5831aade706f941103953cc52ba6a4282",
+      "sha256": "d5d7021ea7c2c2c418d829716168a1f5831aade706f941103953cc52ba6a4282",
+      "bytes": 4268
+    },
+    {
+      "source": "zeta/research/TUNE_PLAN_2026-10-04.md",
+      "destination": "docs/zeta/research/TUNE_PLAN_2026-10-04.md",
+      "before_sha256": "7f6e6c67cb91ca5ad1a4ee17e0f6c8d4a8de9d070c934361a2bad83963970679",
+      "sha256": "7f6e6c67cb91ca5ad1a4ee17e0f6c8d4a8de9d070c934361a2bad83963970679",
+      "bytes": 9268
+    },
+    {
+      "source": "zeta/research/UNSEEN_PLAN_2026-10-04.md",
+      "destination": "docs/zeta/research/UNSEEN_PLAN_2026-10-04.md",
+      "before_sha256": "54ade098c5759d1d3bfa2dd7e4500b20a32683d0c0270e84d436bd324d497f43",
+      "sha256": "54ade098c5759d1d3bfa2dd7e4500b20a32683d0c0270e84d436bd324d497f43",
+      "bytes": 2840
+    },
+    {
+      "source": "zeta/handoff/Zeta_final_dossier_20261020.zip.sha256",
+      "destination": "docs/zeta/handoff/Zeta_final_dossier_20261020.zip.sha256",
+      "before_sha256": "1758aa13c1fa85bdbca15f3b42e9ad7872dda252d8a5a49e09b61af46ad71b26",
+      "sha256": "1758aa13c1fa85bdbca15f3b42e9ad7872dda252d8a5a49e09b61af46ad71b26",
+      "bytes": 98,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/Zeta_full_handoff_20261013.zip",
+      "destination": "docs/zeta/handoff/Zeta_full_handoff_20261013.zip",
+      "before_sha256": "6a60582b596a3ba674b02f85f4b8e5001b0f548a0f5a666e93ffa6260cedc9d4",
+      "sha256": "6a60582b596a3ba674b02f85f4b8e5001b0f548a0f5a666e93ffa6260cedc9d4",
+      "bytes": 735412,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/Zeta_final_dossier_20261020.zip",
+      "destination": "docs/zeta/handoff/Zeta_final_dossier_20261020.zip",
+      "before_sha256": "5c1ebf29076ff58cd666710a2bdeb561d722b8fa60e1d2d9e87bba14794acf9f",
+      "sha256": "5c1ebf29076ff58cd666710a2bdeb561d722b8fa60e1d2d9e87bba14794acf9f",
+      "bytes": 3570871,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/evidence.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/evidence.json",
+      "before_sha256": "a597aa00a8d73cc96418bef5b4614dd156f90347d3a07a289ed793e51dc2d636",
+      "sha256": "a597aa00a8d73cc96418bef5b4614dd156f90347d3a07a289ed793e51dc2d636",
+      "bytes": 1489,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/README.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/README.md",
+      "before_sha256": "87072ab4e0624606285ef8ba3673c738db94ccd27ad372ef7bf5308f976ce574",
+      "sha256": "87072ab4e0624606285ef8ba3673c738db94ccd27ad372ef7bf5308f976ce574",
+      "bytes": 704,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/manifest.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/manifest.json",
+      "before_sha256": "ba146a8a6d66c1293a5f61583df948a139aee4e7ef30de60dae3712d7c312987",
+      "sha256": "ba146a8a6d66c1293a5f61583df948a139aee4e7ef30de60dae3712d7c312987",
+      "bytes": 8163,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/HANDOFF_2026-10-05.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/HANDOFF_2026-10-05.md",
+      "before_sha256": "7cecc418546275a0a00aa0dc972c2d02f2000379c0715a0508a539ae7170e9a3",
+      "sha256": "7cecc418546275a0a00aa0dc972c2d02f2000379c0715a0508a539ae7170e9a3",
+      "bytes": 20590,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/README.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/README.md",
+      "before_sha256": "54488e9c83256d0ca3e17aee77cd653c840aa9f98517791a5e8524055ce9977b",
+      "sha256": "54488e9c83256d0ca3e17aee77cd653c840aa9f98517791a5e8524055ce9977b",
+      "bytes": 2758,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/.gitignore",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/.gitignore",
+      "before_sha256": "3489fc0f145451a7a069cf6b0199254d81b334a38a7a0ae060482b0ebcbbc60e",
+      "sha256": "3489fc0f145451a7a069cf6b0199254d81b334a38a7a0ae060482b0ebcbbc60e",
+      "bytes": 96,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/REORGANIZATION_2026-10-05.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/REORGANIZATION_2026-10-05.json",
+      "before_sha256": "018992525f146545f51899fcc24aabde6503bbf1ac6c6efdda5c63b6c95a7766",
+      "sha256": "018992525f146545f51899fcc24aabde6503bbf1ac6c6efdda5c63b6c95a7766",
+      "bytes": 3136,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/AGENTS.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/AGENTS.md",
+      "before_sha256": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b",
+      "sha256": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b",
+      "bytes": 1681,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/REPORT.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/REPORT.md",
+      "before_sha256": "b669af5582f7a6589473eb362cd781a8b2ea90e8cf22dffb0ee87680aaa5c962",
+      "sha256": "b669af5582f7a6589473eb362cd781a8b2ea90e8cf22dffb0ee87680aaa5c962",
+      "bytes": 1706,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/cohort.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/cohort.json",
+      "before_sha256": "762b39d8a1faff79d4b7e516277a79efe478a4b846ade2d32ea3032b4babaacf",
+      "sha256": "762b39d8a1faff79d4b7e516277a79efe478a4b846ade2d32ea3032b4babaacf",
+      "bytes": 479128,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/results.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/results.json",
+      "before_sha256": "6e30ed7cf54a9ea33cd51b854ce6155c03fc90c2eba0141706e67df556a8dd97",
+      "sha256": "6e30ed7cf54a9ea33cd51b854ce6155c03fc90c2eba0141706e67df556a8dd97",
+      "bytes": 3938,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/COMPLETE.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/COMPLETE.json",
+      "before_sha256": "37a5fcf7cd14e4bd3ab7bf14d587bfc3f8f69cb914bf3e6f2a0983fa040fc899",
+      "sha256": "37a5fcf7cd14e4bd3ab7bf14d587bfc3f8f69cb914bf3e6f2a0983fa040fc899",
+      "bytes": 93,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/protocol.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/protocol.json",
+      "before_sha256": "3b3b5711a279535cb8d6deb105a6459fd669f08211d59cc9e5afed7eadc3b5be",
+      "sha256": "3b3b5711a279535cb8d6deb105a6459fd669f08211d59cc9e5afed7eadc3b5be",
+      "bytes": 826,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/verification.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/verification.json",
+      "before_sha256": "26ae59cc15b52e3f9ab01c0726219431a8c490b9da068cd3857f1d08e359208b",
+      "sha256": "26ae59cc15b52e3f9ab01c0726219431a8c490b9da068cd3857f1d08e359208b",
+      "bytes": 189,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/outlier_sensitivity.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/outlier_sensitivity.json",
+      "before_sha256": "38c4b8abd7ee4124978c52971ed0fdf52aaa74ed9fb603a57bd34382ac0bdfd0",
+      "sha256": "38c4b8abd7ee4124978c52971ed0fdf52aaa74ed9fb603a57bd34382ac0bdfd0",
+      "bytes": 343,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/holding_times.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/holding_times.json",
+      "before_sha256": "d257ece1dd97a4502193cbcb8638d9e634869f5b42296e5c83e23bf537616410",
+      "sha256": "d257ece1dd97a4502193cbcb8638d9e634869f5b42296e5c83e23bf537616410",
+      "bytes": 302,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/REPORT.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/REPORT.md",
+      "before_sha256": "dac78cf677ae40734dc89c3aa6dec5478d939c6ef5a76481c952ddabdb89a2be",
+      "sha256": "dac78cf677ae40734dc89c3aa6dec5478d939c6ef5a76481c952ddabdb89a2be",
+      "bytes": 1691,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/results.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/results.json",
+      "before_sha256": "72407f73eb4b5f22c4c64f7f7eeb95658f1ca53260b11f1551c1deefce8ab19a",
+      "sha256": "72407f73eb4b5f22c4c64f7f7eeb95658f1ca53260b11f1551c1deefce8ab19a",
+      "bytes": 1619,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/verification.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/bankroll100/verification.json",
+      "before_sha256": "e64a98a9d8c0b879cd41529970c56e5dfd1759ed0af257f57b6ce5ee429370dd",
+      "sha256": "e64a98a9d8c0b879cd41529970c56e5dfd1759ed0af257f57b6ce5ee429370dd",
+      "bytes": 208,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/cap200/REPORT.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/cap200/REPORT.md",
+      "before_sha256": "62b53fc6b41791aa7f6a874296b706e94ffe90e52638986c9a3383781835fb76",
+      "sha256": "62b53fc6b41791aa7f6a874296b706e94ffe90e52638986c9a3383781835fb76",
+      "bytes": 1157,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/cap200/results.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/generated/zeta_unseen_replay_20261004_v1/cap200/results.json",
+      "before_sha256": "0991c0a6d77f2d72688c205ecbe9302fba6d0acd31cc60c8e6a10d552b3bae7d",
+      "sha256": "0991c0a6d77f2d72688c205ecbe9302fba6d0acd31cc60c8e6a10d552b3bae7d",
+      "bytes": 2148,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md",
+      "before_sha256": "c1bf5ed062876d9dec386db6f8950e918fdf19aa2fa24e4c7af9174059ff7467",
+      "sha256": "c1bf5ed062876d9dec386db6f8950e918fdf19aa2fa24e4c7af9174059ff7467",
+      "bytes": 4881,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/research/unseen_replay.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/research/unseen_replay.py",
+      "before_sha256": "1b3ea82dc0f927ec82551e487ef12bcc96f1ead2fd2b3637bba20e903afd38f4",
+      "sha256": "1b3ea82dc0f927ec82551e487ef12bcc96f1ead2fd2b3637bba20e903afd38f4",
+      "bytes": 5048,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/research/FROZEN_CURRENT.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/research/FROZEN_CURRENT.json",
+      "before_sha256": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd",
+      "sha256": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd",
+      "bytes": 720,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/research/bankroll_replay.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/research/bankroll_replay.py",
+      "before_sha256": "5ce254f44191f3b8c20da55da1d92062759f660603c58be6ce0206c8c38250de",
+      "sha256": "5ce254f44191f3b8c20da55da1d92062759f660603c58be6ce0206c8c38250de",
+      "bytes": 5114,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/config.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/config.py",
+      "before_sha256": "ec3dbef5cdebfc107c00cb0bf8112de65a87c84431c9a5f35d034f0f1014b931",
+      "sha256": "ec3dbef5cdebfc107c00cb0bf8112de65a87c84431c9a5f35d034f0f1014b931",
+      "bytes": 2934,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/transport.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/transport.py",
+      "before_sha256": "7db46d00a5d9c132e0a86417e852f73dcf10adc37244e0709776ee14cfb3cf33",
+      "sha256": "7db46d00a5d9c132e0a86417e852f73dcf10adc37244e0709776ee14cfb3cf33",
+      "bytes": 2364,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/market.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/market.py",
+      "before_sha256": "fba5682a191ecc76650be64af830dffd1817ec316388b4e55bd90552494e879a",
+      "sha256": "fba5682a191ecc76650be64af830dffd1817ec316388b4e55bd90552494e879a",
+      "bytes": 5187,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/ledger.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/ledger.py",
+      "before_sha256": "65df720dc3ff0b5c064bdbb156cbb905dae025ca9235672bad0694509dda8794",
+      "sha256": "65df720dc3ff0b5c064bdbb156cbb905dae025ca9235672bad0694509dda8794",
+      "bytes": 1592,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/__init__.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/__init__.py",
+      "before_sha256": "33f8eae2f86eb31a0c8c69601fc6709658b4edf8437be99495a9fee2b9988aba",
+      "sha256": "33f8eae2f86eb31a0c8c69601fc6709658b4edf8437be99495a9fee2b9988aba",
+      "bytes": 84,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/features.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/features.py",
+      "before_sha256": "b2fb9cc502721f7ba8f9003cec8145b16b3872c391415f1480dd1ccba5e4c8f2",
+      "sha256": "b2fb9cc502721f7ba8f9003cec8145b16b3872c391415f1480dd1ccba5e4c8f2",
+      "bytes": 5136,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/runtime.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/runtime.py",
+      "before_sha256": "0ea493b9e2fca327cca24c8c66c38200b8a7fd4ba73d414d8c1c78c9672a8a51",
+      "sha256": "0ea493b9e2fca327cca24c8c66c38200b8a7fd4ba73d414d8c1c78c9672a8a51",
+      "bytes": 9065,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/model.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/model.py",
+      "before_sha256": "dbc81d23e57b22e486d74cf6a8b0c5f6f52b625374de4411c1344b0f850da580",
+      "sha256": "dbc81d23e57b22e486d74cf6a8b0c5f6f52b625374de4411c1344b0f850da580",
+      "bytes": 1109,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/README.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/README.md",
+      "before_sha256": "20ac97c44cc10a6fc8bbc9b9be705a1657c472f44f16b749d6edcee1218e048f",
+      "sha256": "20ac97c44cc10a6fc8bbc9b9be705a1657c472f44f16b749d6edcee1218e048f",
+      "bytes": 5965,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/PROVIDER_RESEARCH_2026-10-05.md",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/PROVIDER_RESEARCH_2026-10-05.md",
+      "before_sha256": "d1267abc980b221e9d7588088b45da2a52cbc433be23004f2c27df77ad7fd8a0",
+      "sha256": "d1267abc980b221e9d7588088b45da2a52cbc433be23004f2c27df77ad7fd8a0",
+      "bytes": 1976,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/engine.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/engine.py",
+      "before_sha256": "c6db244ba1d5afb0b77902f8e19dbf214b3df7277f4e2f8ffd085cc019265b2e",
+      "sha256": "c6db244ba1d5afb0b77902f8e19dbf214b3df7277f4e2f8ffd085cc019265b2e",
+      "bytes": 11263,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/readiness.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/readiness.json",
+      "before_sha256": "6eed4960ec492f43e1b13ce51bb7e1c74fe1802319fa066e32ac7ef2c30415a1",
+      "sha256": "6eed4960ec492f43e1b13ce51bb7e1c74fe1802319fa066e32ac7ef2c30415a1",
+      "bytes": 862,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/base58.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/base58.py",
+      "before_sha256": "a02ebce7699eac9b9a93da18e846996e11fdff4c1df5bedf0bb4ae59c19df81c",
+      "sha256": "a02ebce7699eac9b9a93da18e846996e11fdff4c1df5bedf0bb4ae59c19df81c",
+      "bytes": 413,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/versions.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/versions.py",
+      "before_sha256": "f44fd977ad3eb846bf7647dc48e79d47967c184f0793fae53d2191b5b18adef3",
+      "sha256": "f44fd977ad3eb846bf7647dc48e79d47967c184f0793fae53d2191b5b18adef3",
+      "bytes": 1744,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/broker.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/broker.py",
+      "before_sha256": "d3e216d1e4c85515e6d3feca71fc2cf33132c9563b59f05190019c0d7b8de8d4",
+      "sha256": "d3e216d1e4c85515e6d3feca71fc2cf33132c9563b59f05190019c0d7b8de8d4",
+      "bytes": 9431,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/__main__.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/__main__.py",
+      "before_sha256": "c86f4e1a305c408c2e17ca52daba6142b34cf23cab7dee55117737b23fb792ac",
+      "sha256": "c86f4e1a305c408c2e17ca52daba6142b34cf23cab7dee55117737b23fb792ac",
+      "bytes": 3570,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/report.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/report.py",
+      "before_sha256": "19042db10a7f10676610ac8fc0704b598a91c7d6423ff6c02edd0e9f61afe50c",
+      "sha256": "19042db10a7f10676610ac8fc0704b598a91c7d6423ff6c02edd0e9f61afe50c",
+      "bytes": 1694,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/preflight.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/preflight.py",
+      "before_sha256": "98607c8e1db4c0654f8f20c82c2b33d9b133f79680d12fc1db09465b00741e89",
+      "sha256": "98607c8e1db4c0654f8f20c82c2b33d9b133f79680d12fc1db09465b00741e89",
+      "bytes": 2760,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/pump_events.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/pump_events.py",
+      "before_sha256": "bd9bb5beac463ac49b8471d3e86172ede4450077306e4080034e28287e8ef21b",
+      "sha256": "bd9bb5beac463ac49b8471d3e86172ede4450077306e4080034e28287e8ef21b",
+      "bytes": 7349,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/requirements.lock",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/requirements.lock",
+      "before_sha256": "f3f26872bb1a63e64acc4f4eec9a8f1fb7899bdec78901d0a2fb2ec101d143fe",
+      "sha256": "f3f26872bb1a63e64acc4f4eec9a8f1fb7899bdec78901d0a2fb2ec101d143fe",
+      "bytes": 306,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_engine.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_engine.py",
+      "before_sha256": "2284603f4d125b7e23d7c1ad54aec1724d45ca1b637d4a3bb8a89eb2e067b73f",
+      "sha256": "2284603f4d125b7e23d7c1ad54aec1724d45ca1b637d4a3bb8a89eb2e067b73f",
+      "bytes": 3867,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_features.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_features.py",
+      "before_sha256": "eed21dbe62457d251ce96ea61bb52544cac43a55075b03d5f7b2bf77a9d8a89c",
+      "sha256": "eed21dbe62457d251ce96ea61bb52544cac43a55075b03d5f7b2bf77a9d8a89c",
+      "bytes": 1093,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_runtime.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_runtime.py",
+      "before_sha256": "66a0a93ed0520f2b765eef800b6a30e5ebe746895661fdd4e05b0566467b8786",
+      "sha256": "66a0a93ed0520f2b765eef800b6a30e5ebe746895661fdd4e05b0566467b8786",
+      "bytes": 2356,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_versions.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_versions.py",
+      "before_sha256": "f891a754c8bef5792221ba8b3617dbf536d992dcce3a99989d1cfb8ac4308594",
+      "sha256": "f891a754c8bef5792221ba8b3617dbf536d992dcce3a99989d1cfb8ac4308594",
+      "bytes": 1250,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/reference_generator.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/reference_generator.py",
+      "before_sha256": "a193c0dbe9cb7e0cb5fd320cc4faec6333b4119830b50f4a4dc00eedfdadd1f9",
+      "sha256": "a193c0dbe9cb7e0cb5fd320cc4faec6333b4119830b50f4a4dc00eedfdadd1f9",
+      "bytes": 2266,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_events.py",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/test_events.py",
+      "before_sha256": "b3d9c03e666103829252f2d26fde55b914b1357041c1029911c39ca8c8d08a07",
+      "sha256": "b3d9c03e666103829252f2d26fde55b914b1357041c1029911c39ca8c8d08a07",
+      "bytes": 946,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/fixtures/features.json",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/fixtures/features.json",
+      "before_sha256": "719d04300ed1c89a7a7be61ec36c48454bef22007defbd402ff184dfdb266c12",
+      "sha256": "719d04300ed1c89a7a7be61ec36c48454bef22007defbd402ff184dfdb266c12",
+      "bytes": 95994,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/fixtures/expected.npy",
+      "destination": "docs/zeta/handoff/20261005_execution_checkpoint/source/zeta/execution/tests/fixtures/expected.npy",
+      "before_sha256": "a4f23a2fb5f06a212fcc201182ae5c3d2e505c08085f216f319d5235e31c4dbc",
+      "sha256": "a4f23a2fb5f06a212fcc201182ae5c3d2e505c08085f216f319d5235e31c4dbc",
+      "bytes": 28928,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/DOSSIER.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/DOSSIER.txt",
+      "before_sha256": "fbbb9fd91a1eb01494c8c96a118aa623f697e57a4f4dc602906e9a23f9341c31",
+      "sha256": "fbbb9fd91a1eb01494c8c96a118aa623f697e57a4f4dc602906e9a23f9341c31",
+      "bytes": 42821,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/EVIDENCE_REPORTS.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/EVIDENCE_REPORTS.txt",
+      "before_sha256": "910be8e5c9e228175b6d0d84aac9767f6698de9614ad4fa90bf6782d0977d25b",
+      "sha256": "910be8e5c9e228175b6d0d84aac9767f6698de9614ad4fa90bf6782d0977d25b",
+      "bytes": 78633,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/SOURCE_MAP.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/SOURCE_MAP.json",
+      "before_sha256": "2ea7bc572e2af2cc4acd00daa52b64fbf8c2a376b88d2b461c28aa61b7222d12",
+      "sha256": "2ea7bc572e2af2cc4acd00daa52b64fbf8c2a376b88d2b461c28aa61b7222d12",
+      "bytes": 29448,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/START_HERE.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/START_HERE.txt",
+      "before_sha256": "9dea6cd5af2e9b93302589625dc25b1994ff622ce51f38fa542c123773b19732",
+      "sha256": "9dea6cd5af2e9b93302589625dc25b1994ff622ce51f38fa542c123773b19732",
+      "bytes": 852,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/MANIFEST.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/MANIFEST.json",
+      "before_sha256": "8939caeed65ea128a91e6f50da0ef2e1906a97809daacc266e82df21f4dc3b8f",
+      "sha256": "8939caeed65ea128a91e6f50da0ef2e1906a97809daacc266e82df21f4dc3b8f",
+      "bytes": 26189,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/VERIFICATION.json",
+      "before_sha256": "bc76984aebadab17696aa898f357f5f1a1015d5303c88dbb7c258176a6e89292",
+      "sha256": "bc76984aebadab17696aa898f357f5f1a1015d5303c88dbb7c258176a6e89292",
+      "bytes": 579,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/EXPERIMENT_INDEX.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/EXPERIMENT_INDEX.json",
+      "before_sha256": "97122dd11da4f08a02648c7cec1d251f29a47220c0b3b8021514b1cbe7d2a94a",
+      "sha256": "97122dd11da4f08a02648c7cec1d251f29a47220c0b3b8021514b1cbe7d2a94a",
+      "bytes": 1142161,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/README.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/README.md",
+      "before_sha256": "54488e9c83256d0ca3e17aee77cd653c840aa9f98517791a5e8524055ce9977b",
+      "sha256": "54488e9c83256d0ca3e17aee77cd653c840aa9f98517791a5e8524055ce9977b",
+      "bytes": 2758,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/motivations.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/motivations.txt",
+      "before_sha256": "af992a6702dbd8edd7342e58fe21b8856aea90234d12c6b4edd28e053aa3434e",
+      "sha256": "af992a6702dbd8edd7342e58fe21b8856aea90234d12c6b4edd28e053aa3434e",
+      "bytes": 2302,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/AGENTS.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/AGENTS.md",
+      "before_sha256": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b",
+      "sha256": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b",
+      "bytes": 1681,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/SUMMARY.json",
+      "before_sha256": "2d9d6cb3b92805a3e6f2ca004619b0d17602b7d4c3146755b5810e0394923072",
+      "sha256": "2d9d6cb3b92805a3e6f2ca004619b0d17602b7d4c3146755b5810e0394923072",
+      "bytes": 819,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PARITY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PARITY.json",
+      "before_sha256": "a4836550f8a437d2d5d4ef6389aa2233a9f5fc3328cdd1738150d0291c5b9042",
+      "sha256": "a4836550f8a437d2d5d4ef6389aa2233a9f5fc3328cdd1738150d0291c5b9042",
+      "bytes": 262,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/COMPARISON.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/COMPARISON.json",
+      "before_sha256": "f1dd297cd5c65ab6f1cd89c97d1ef72d5f7a3ffe547808eb0a3e9c48d5ef3f09",
+      "sha256": "f1dd297cd5c65ab6f1cd89c97d1ef72d5f7a3ffe547808eb0a3e9c48d5ef3f09",
+      "bytes": 972,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PROTOCOL.json",
+      "before_sha256": "45d391e69b3d4131c9b48d72aa9f12f215a6469b6651c5d5f95f8fb1d62e0c01",
+      "sha256": "45d391e69b3d4131c9b48d72aa9f12f215a6469b6651c5d5f95f8fb1d62e0c01",
+      "bytes": 1546,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_label_return_gap_20261013_v1/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_label_return_gap_20261013_v1/VERIFICATION.json",
+      "before_sha256": "8617789f464f25aae1e803488454f4543c17a3cb4b63403aa41f6b848a590d44",
+      "sha256": "8617789f464f25aae1e803488454f4543c17a3cb4b63403aa41f6b848a590d44",
+      "bytes": 336,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/POLICIES_FROZEN.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/POLICIES_FROZEN.json",
+      "before_sha256": "f4742e0ca9dcd12564e1d483e078968ef680c98bfcdcf7f023a88978a446bd68",
+      "sha256": "f4742e0ca9dcd12564e1d483e078968ef680c98bfcdcf7f023a88978a446bd68",
+      "bytes": 1274,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/RESULTS.json",
+      "before_sha256": "2b345db9a0ac8628fdc9cd344eab04847daeeecd5b037f7ac76322d4137c9641",
+      "sha256": "2b345db9a0ac8628fdc9cd344eab04847daeeecd5b037f7ac76322d4137c9641",
+      "bytes": 2139,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/COMPARISON.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/COMPARISON.json",
+      "before_sha256": "a54790437a503e98ebd33749a785e69ab9694adac18b404cc1686b8f83a1a50c",
+      "sha256": "a54790437a503e98ebd33749a785e69ab9694adac18b404cc1686b8f83a1a50c",
+      "bytes": 4234,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/REPORT.txt",
+      "before_sha256": "86dbf6d1bacc3f7d0cbc3221e2c84d711b341ba26678c02c4d8548441192dc61",
+      "sha256": "86dbf6d1bacc3f7d0cbc3221e2c84d711b341ba26678c02c4d8548441192dc61",
+      "bytes": 2196,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/PROTOCOL.json",
+      "before_sha256": "b24971aa6f0609421432480394d93d3ce9467f72cc0915f10270a6f2b7126665",
+      "sha256": "b24971aa6f0609421432480394d93d3ce9467f72cc0915f10270a6f2b7126665",
+      "bytes": 1929,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_precision50_comparison_20261014_v1/VERIFICATION.json",
+      "before_sha256": "ddde5bb1a400e5d596b4ce00271917818bf7a3dde8d1027637a9750c854c1361",
+      "sha256": "ddde5bb1a400e5d596b4ce00271917818bf7a3dde8d1027637a9750c854c1361",
+      "bytes": 288,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_development_metrics_20261014_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_development_metrics_20261014_v1/RESULTS.json",
+      "before_sha256": "f838d7d471738cfd2a2a807ed0c8a09fd189ffe9b73794d7bee806e6d5b2c660",
+      "sha256": "f838d7d471738cfd2a2a807ed0c8a09fd189ffe9b73794d7bee806e6d5b2c660",
+      "bytes": 1893,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/SUMMARY.json",
+      "before_sha256": "9a168a9de059d16e286b49c02f63eda6358be47a25e8f80799d1b1a6f64124cc",
+      "sha256": "9a168a9de059d16e286b49c02f63eda6358be47a25e8f80799d1b1a6f64124cc",
+      "bytes": 823,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/COMPARISON.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/COMPARISON.json",
+      "before_sha256": "7ed3409102f709cca2de1ff8392cc2b0372961d74add8207c5016921d54f1678",
+      "sha256": "7ed3409102f709cca2de1ff8392cc2b0372961d74add8207c5016921d54f1678",
+      "bytes": 1742,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/REPORT.txt",
+      "before_sha256": "55c50447e8183210abec6d62b7a84389c65bdfe1310554ea3ea5f7ba292fbfe8",
+      "sha256": "55c50447e8183210abec6d62b7a84389c65bdfe1310554ea3ea5f7ba292fbfe8",
+      "bytes": 2501,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/original5000_genesis_replay_20261014_v1/PROTOCOL.json",
+      "before_sha256": "f5e2bf29abc57e47fcbaaef835c2f0b5a4638875194b74b5c8da82742344d88f",
+      "sha256": "f5e2bf29abc57e47fcbaaef835c2f0b5a4638875194b74b5c8da82742344d88f",
+      "bytes": 1538,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
+      "before_sha256": "11c4adc43d1144e1d881b1df5f23c39d3a34e9c5fa2061647a7d7586ccc8b398",
+      "sha256": "11c4adc43d1144e1d881b1df5f23c39d3a34e9c5fa2061647a7d7586ccc8b398",
+      "bytes": 816,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+      "before_sha256": "648a64013b392234d2b92ddac341fb922060be0b81b79f69b73a308f9945f041",
+      "sha256": "648a64013b392234d2b92ddac341fb922060be0b81b79f69b73a308f9945f041",
+      "bytes": 225,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
+      "before_sha256": "f80f357d532cdd27d223e67471f3863d38f4effdf0dacef389748378bfd736b1",
+      "sha256": "f80f357d532cdd27d223e67471f3863d38f4effdf0dacef389748378bfd736b1",
+      "bytes": 1547,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/original5000_screened_f1_20261014_v1/POLICIES_FROZEN.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/original5000_screened_f1_20261014_v1/POLICIES_FROZEN.json",
+      "before_sha256": "1c5ef5055c9f6dfda7e79e67ff36ea8cfb28284646b43fcac6009fd8590695d9",
+      "sha256": "1c5ef5055c9f6dfda7e79e67ff36ea8cfb28284646b43fcac6009fd8590695d9",
+      "bytes": 525,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/original5000_screened_f1_20261014_v1/CLASSIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/original5000_screened_f1_20261014_v1/CLASSIFICATION.json",
+      "before_sha256": "da8c7173e6f52b70d75168b26d8363ece8f2789c2cb283272491bd84a03be5ec",
+      "sha256": "da8c7173e6f52b70d75168b26d8363ece8f2789c2cb283272491bd84a03be5ec",
+      "bytes": 155,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/original5000_screened_f1_20261014_v1/TRAINING_DIFFERENCES.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/original5000_screened_f1_20261014_v1/TRAINING_DIFFERENCES.json",
+      "before_sha256": "d743c1727ac3550f9ed64092dc4ac06ec5c903b9f440947d303a489ba0319bfd",
+      "sha256": "d743c1727ac3550f9ed64092dc4ac06ec5c903b9f440947d303a489ba0319bfd",
+      "bytes": 756,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/MODEL_NAMES.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/MODEL_NAMES.json",
+      "before_sha256": "49404b4243e345ffffbd482ff6ac43812fcc07727fd2b41eb6ad71b84e8bfbb3",
+      "sha256": "49404b4243e345ffffbd482ff6ac43812fcc07727fd2b41eb6ad71b84e8bfbb3",
+      "bytes": 1284,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/RESULTS.json",
+      "before_sha256": "d37e2d791603e26f04af24c4dbf11e7df702cc4e0ab5e7f6af72c47d691b634e",
+      "sha256": "d37e2d791603e26f04af24c4dbf11e7df702cc4e0ab5e7f6af72c47d691b634e",
+      "bytes": 1781,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/REPORT.txt",
+      "before_sha256": "e072fa3681c46f8c497abb3c51f47c8b1c1b56bf35e55b2934c976b1dec9c257",
+      "sha256": "e072fa3681c46f8c497abb3c51f47c8b1c1b56bf35e55b2934c976b1dec9c257",
+      "bytes": 2461,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/PROTOCOL.json",
+      "before_sha256": "73044c3cbfd94008d66ce9ef6ec55ac3b2a7f1882a6d0dc8eec38a642bc625e9",
+      "sha256": "73044c3cbfd94008d66ce9ef6ec55ac3b2a7f1882a6d0dc8eec38a642bc625e9",
+      "bytes": 2334,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/label_ablation_20261014_v1/VERIFICATION.json",
+      "before_sha256": "eca948afc1ea39c5264dfcef0218f96587e42779020979cf40ad5e97e8559054",
+      "sha256": "eca948afc1ea39c5264dfcef0218f96587e42779020979cf40ad5e97e8559054",
+      "bytes": 209,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/wallet_recent_five_20261014_v1/summary.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/wallet_recent_five_20261014_v1/summary.json",
+      "before_sha256": "b0b70744e9b2088ffe9c71598510ef12ee6d66ea30bdd5fc023fe5b6bbe8414a",
+      "sha256": "b0b70744e9b2088ffe9c71598510ef12ee6d66ea30bdd5fc023fe5b6bbe8414a",
+      "bytes": 4778,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/wallet_recent_five_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/wallet_recent_five_20261014_v1/REPORT.txt",
+      "before_sha256": "2a61e82098ce99f8b5c31a41bc8637b111128d17bc09dcd67658337aec35c72a",
+      "sha256": "2a61e82098ce99f8b5c31a41bc8637b111128d17bc09dcd67658337aec35c72a",
+      "bytes": 6403,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_label_stability_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_label_stability_20261014_v1/SUMMARY.json",
+      "before_sha256": "274d90c6adf5bf14dd854a7a45b2e0d33ced3447197553c0111927d4a2320cc8",
+      "sha256": "274d90c6adf5bf14dd854a7a45b2e0d33ced3447197553c0111927d4a2320cc8",
+      "bytes": 1657,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_label_stability_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_label_stability_20261014_v1/REPORT.txt",
+      "before_sha256": "63379dfa3122e1142e4acfa81cbf645fb44ffd1d509ddd13875e899a15bfe83a",
+      "sha256": "63379dfa3122e1142e4acfa81cbf645fb44ffd1d509ddd13875e899a15bfe83a",
+      "bytes": 2821,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_label_stability_20261014_v1/TOP4_SAVED_MCAP_OBSERVATIONS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_label_stability_20261014_v1/TOP4_SAVED_MCAP_OBSERVATIONS.json",
+      "before_sha256": "2e0b40fa8df032246ff39487f1a1ac961f5cce355a161a584d83b50d587a8e47",
+      "sha256": "2e0b40fa8df032246ff39487f1a1ac961f5cce355a161a584d83b50d587a8e47",
+      "bytes": 6304,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v1/SUMMARY.json",
+      "before_sha256": "da276353bbc6250c053461fb8f820535c5a2ebdf321fe24cc646e8ed9b8671e9",
+      "sha256": "da276353bbc6250c053461fb8f820535c5a2ebdf321fe24cc646e8ed9b8671e9",
+      "bytes": 679,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v1/REPORT.txt",
+      "before_sha256": "f5fddaa442fc3d797426f627f55cda29f76b3bcdc9c3a114dd430fe7a55605b6",
+      "sha256": "f5fddaa442fc3d797426f627f55cda29f76b3bcdc9c3a114dd430fe7a55605b6",
+      "bytes": 2579,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/POLICIES_FROZEN.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/POLICIES_FROZEN.json",
+      "before_sha256": "5f1fdc0bedd653bdb8d5619e972ce8e70cbf6cc0ec0bce2f58fbdd418c683141",
+      "sha256": "5f1fdc0bedd653bdb8d5619e972ce8e70cbf6cc0ec0bce2f58fbdd418c683141",
+      "bytes": 374,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/RESULTS.json",
+      "before_sha256": "4e9275dc61df874179c7f2b2dced2be7db8bd9f271f2640da25f47a7d422ffa1",
+      "sha256": "4e9275dc61df874179c7f2b2dced2be7db8bd9f271f2640da25f47a7d422ffa1",
+      "bytes": 2034,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/REPORT.txt",
+      "before_sha256": "52f07737c4efa472bdb88812872d4f291b73f70d39b105d10571f7017bd36bb7",
+      "sha256": "52f07737c4efa472bdb88812872d4f291b73f70d39b105d10571f7017bd36bb7",
+      "bytes": 3228,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/PROTOCOL.json",
+      "before_sha256": "1265462dfe598dd6feb487b487f32dfc89e985dfb22d82878933072fdb4e7420",
+      "sha256": "1265462dfe598dd6feb487b487f32dfc89e985dfb22d82878933072fdb4e7420",
+      "bytes": 2155,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/cap_ablation_20261014_v1/VERIFICATION.json",
+      "before_sha256": "6b6a0831df59eed1cdebb6f16ad749770998edce8c24b845878f7de88fab41a4",
+      "sha256": "6b6a0831df59eed1cdebb6f16ad749770998edce8c24b845878f7de88fab41a4",
+      "bytes": 636,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v3/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v3/SUMMARY.json",
+      "before_sha256": "fce29f3d8ceb3c83c533ce257fde79c0974ab38f1940a51b7c8752bbc815eb13",
+      "sha256": "fce29f3d8ceb3c83c533ce257fde79c0974ab38f1940a51b7c8752bbc815eb13",
+      "bytes": 6556,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v3/IMPLEMENTATION_VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v3/IMPLEMENTATION_VERIFICATION.json",
+      "before_sha256": "36656828021288b9c64d29be2f3f6c6c98099605c63afe4a032265b617ae68ff",
+      "sha256": "36656828021288b9c64d29be2f3f6c6c98099605c63afe4a032265b617ae68ff",
+      "bytes": 2227,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v3/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v3/PROTOCOL.json",
+      "before_sha256": "aa07d2ea7f8c3c67a746798bb7dacf966412911ed8cb1e1a767dacc3121496d2",
+      "sha256": "aa07d2ea7f8c3c67a746798bb7dacf966412911ed8cb1e1a767dacc3121496d2",
+      "bytes": 5324,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
+      "before_sha256": "a663f251bc32d972277172e29634510e1ea546bd7a4873adc43425f829444872",
+      "sha256": "a663f251bc32d972277172e29634510e1ea546bd7a4873adc43425f829444872",
+      "bytes": 790,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+      "before_sha256": "2d56927cc9996b9331601194ca39cb960126e670d72ed3374970adbbdef36b03",
+      "sha256": "2d56927cc9996b9331601194ca39cb960126e670d72ed3374970adbbdef36b03",
+      "bytes": 232,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
+      "before_sha256": "0e6429b1b15b9b754a220fa11e29a9ca4a6aedcda545452ec2175b2d3a8e7e30",
+      "sha256": "0e6429b1b15b9b754a220fa11e29a9ca4a6aedcda545452ec2175b2d3a8e7e30",
+      "bytes": 1547,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/relabel_local_availability_20261013_v1/REPORT.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/relabel_local_availability_20261013_v1/REPORT.json",
+      "before_sha256": "2adf93bf6f526698de32a042e5df8495065c4f7f10913676322b9f07b28e1afe",
+      "sha256": "2adf93bf6f526698de32a042e5df8495065c4f7f10913676322b9f07b28e1afe",
+      "bytes": 2313,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v2/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v2/SUMMARY.json",
+      "before_sha256": "fce29f3d8ceb3c83c533ce257fde79c0974ab38f1940a51b7c8752bbc815eb13",
+      "sha256": "fce29f3d8ceb3c83c533ce257fde79c0974ab38f1940a51b7c8752bbc815eb13",
+      "bytes": 6556,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v2/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v2/PROTOCOL.json",
+      "before_sha256": "a95457a33358909f1330aca43ac78e598612baedbdcfcd722ba2091582b01f2a",
+      "sha256": "a95457a33358909f1330aca43ac78e598612baedbdcfcd722ba2091582b01f2a",
+      "bytes": 5324,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/POLICIES_FROZEN.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/POLICIES_FROZEN.json",
+      "before_sha256": "3ad38aba34da4f70e16dc6b41394d07dc6532be9867c4480d6653c878768fc05",
+      "sha256": "3ad38aba34da4f70e16dc6b41394d07dc6532be9867c4480d6653c878768fc05",
+      "bytes": 1140,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/RESULTS.json",
+      "before_sha256": "99d42b612880c9a4660b8eeb580e003549bae0b25c020d310d1a2939793850cc",
+      "sha256": "99d42b612880c9a4660b8eeb580e003549bae0b25c020d310d1a2939793850cc",
+      "bytes": 2008,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt",
+      "before_sha256": "f43cef0fe366c98cceda90ef7a232394e416d82021a1b73469372f4d330bb87d",
+      "sha256": "f43cef0fe366c98cceda90ef7a232394e416d82021a1b73469372f4d330bb87d",
+      "bytes": 2010,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/PROTOCOL.json",
+      "before_sha256": "a1e6ae21d21d731cfdf21d82c429014c7faa754e86f5efac44a6149351da41ff",
+      "sha256": "a1e6ae21d21d731cfdf21d82c429014c7faa754e86f5efac44a6149351da41ff",
+      "bytes": 1892,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/screened_matched_label_comparison_20261014_v1/VERIFICATION.json",
+      "before_sha256": "ddde5bb1a400e5d596b4ce00271917818bf7a3dde8d1027637a9750c854c1361",
+      "sha256": "ddde5bb1a400e5d596b4ce00271917818bf7a3dde8d1027637a9750c854c1361",
+      "bytes": 288,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/SUMMARY.json",
+      "before_sha256": "25e0e6c3221194972dde28bc0843d570b928b1bdd0f2f31dc44986fe1cc34dbb",
+      "sha256": "25e0e6c3221194972dde28bc0843d570b928b1bdd0f2f31dc44986fe1cc34dbb",
+      "bytes": 3169,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/FEE_SCHEMA_SAMPLE.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/FEE_SCHEMA_SAMPLE.json",
+      "before_sha256": "932f185b82d078b15684375586f33809a9a2feb41c2d93bd79a61ffc38035408",
+      "sha256": "932f185b82d078b15684375586f33809a9a2feb41c2d93bd79a61ffc38035408",
+      "bytes": 766,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/FEATURE_INVERSION_VS_RAW.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/FEATURE_INVERSION_VS_RAW.json",
+      "before_sha256": "24ccf5354747a0098348cd779febb5061e1c259fb7e00fa6d2ebdec113c30f69",
+      "sha256": "24ccf5354747a0098348cd779febb5061e1c259fb7e00fa6d2ebdec113c30f69",
+      "bytes": 15409,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/SCREENED_BENCHMARK.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/SCREENED_BENCHMARK.json",
+      "before_sha256": "27630d349715d525c9849addb9371c1af67aa73bd17c974314e55f0f25d6083d",
+      "sha256": "27630d349715d525c9849addb9371c1af67aa73bd17c974314e55f0f25d6083d",
+      "bytes": 297682,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt",
+      "before_sha256": "7aaf6bb540db021e2c6f3f23e2d238a79122258162a92bfb7889d095b00b587a",
+      "sha256": "7aaf6bb540db021e2c6f3f23e2d238a79122258162a92bfb7889d095b00b587a",
+      "bytes": 4475,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/protocol.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/protocol.json",
+      "before_sha256": "38d3164743bec5ecf84af474fed9cf9eae0d74b7071b28bdae29d7ee741fbdb9",
+      "sha256": "38d3164743bec5ecf84af474fed9cf9eae0d74b7071b28bdae29d7ee741fbdb9",
+      "bytes": 1149,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/SCREENING.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/local_train_dev_execution_audit_20261014_v3/SCREENING.json",
+      "before_sha256": "ef40021579528d666065b809601c62df1cae6f939052de0533ccf38cae4a6927",
+      "sha256": "ef40021579528d666065b809601c62df1cae6f939052de0533ccf38cae4a6927",
+      "bytes": 227610,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/TEST_SET_REUSE_AUDIT.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/TEST_SET_REUSE_AUDIT.json",
+      "before_sha256": "6f45ed9d475c9aec4c01c444aa56dd2e3c1cc50200cde080c4ffcb6923f25906",
+      "sha256": "6f45ed9d475c9aec4c01c444aa56dd2e3c1cc50200cde080c4ffcb6923f25906",
+      "bytes": 1683,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/ADMISSION_FINDINGS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/ADMISSION_FINDINGS.json",
+      "before_sha256": "fe5123a56a4d73f5fc4cc5176cf5f90227e36954d692c39ff9a238f737e6b11a",
+      "sha256": "fe5123a56a4d73f5fc4cc5176cf5f90227e36954d692c39ff9a238f737e6b11a",
+      "bytes": 834,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/MODEL_REGISTRY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/MODEL_REGISTRY.json",
+      "before_sha256": "821db3740cf2b135f6f5dd937163ed5071db7af54e7783a7e251699513b01414",
+      "sha256": "821db3740cf2b135f6f5dd937163ed5071db7af54e7783a7e251699513b01414",
+      "bytes": 6239,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt",
+      "before_sha256": "064cba7816e79f949ce217750e875e6795454f5b173e5eccb75c84d4df2ebb5e",
+      "sha256": "064cba7816e79f949ce217750e875e6795454f5b173e5eccb75c84d4df2ebb5e",
+      "bytes": 8329,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/FINAL_VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/FINAL_VERIFICATION.json",
+      "before_sha256": "9b234e2ea866f5786dd4530fdf9821634da3f3748d4d8104fe0b62fbc921fbbc",
+      "sha256": "9b234e2ea866f5786dd4530fdf9821634da3f3748d4d8104fe0b62fbc921fbbc",
+      "bytes": 4278,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/FEE_ACCOUNTING.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/FEE_ACCOUNTING.json",
+      "before_sha256": "25b2177d0ec9f9cc702a8e0f9f0dd39dc0c994fb2855c20f814937cbb022b168",
+      "sha256": "25b2177d0ec9f9cc702a8e0f9f0dd39dc0c994fb2855c20f814937cbb022b168",
+      "bytes": 1507,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/REPORT.txt",
+      "before_sha256": "4469a9f3156ff867a9324f6502fe1ebbb1d1e48e89ce80fbdf8b2ff6c97232c5",
+      "sha256": "4469a9f3156ff867a9324f6502fe1ebbb1d1e48e89ce80fbdf8b2ff6c97232c5",
+      "bytes": 13702,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/PROTOCOL.json",
+      "before_sha256": "1704613469506f808765ee5211bfcd84e3c2fd747a3a60a997fdb851b99341ea",
+      "sha256": "1704613469506f808765ee5211bfcd84e3c2fd747a3a60a997fdb851b99341ea",
+      "bytes": 1982,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.json",
+      "before_sha256": "a7b895f6739a1165987a7b5046a987908df757fbbbfb155a239889c57bb51eb5",
+      "sha256": "a7b895f6739a1165987a7b5046a987908df757fbbbfb155a239889c57bb51eb5",
+      "bytes": 220486,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_devrate_sensitivity_20261013_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_devrate_sensitivity_20261013_v1/RESULTS.json",
+      "before_sha256": "50e9cadc24b1b6ea0cb5173d9bf092770724ca1e1318e5bed1859272a80eb176",
+      "sha256": "50e9cadc24b1b6ea0cb5173d9bf092770724ca1e1318e5bed1859272a80eb176",
+      "bytes": 26596,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_devrate_sensitivity_20261013_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_devrate_sensitivity_20261013_v1/PROTOCOL.json",
+      "before_sha256": "a138586e0e3c1ce936c8a8d499c90733af60a25ae713d4fc41d0bf47a73a41be",
+      "sha256": "a138586e0e3c1ce936c8a8d499c90733af60a25ae713d4fc41d0bf47a73a41be",
+      "bytes": 4869,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_stop_path_audit_20261014_v1/COMPARISON.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_stop_path_audit_20261014_v1/COMPARISON.json",
+      "before_sha256": "c0baeda711826d66f0bdfef114e77434bde74dd1b2a8deef500cadac7165c581",
+      "sha256": "c0baeda711826d66f0bdfef114e77434bde74dd1b2a8deef500cadac7165c581",
+      "bytes": 3962,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt",
+      "before_sha256": "4fb572a42a571984c7dbcf5542167a2c2c1ff13648f4b98e380c08e38b559eb0",
+      "sha256": "4fb572a42a571984c7dbcf5542167a2c2c1ff13648f4b98e380c08e38b559eb0",
+      "bytes": 2391,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_stop_path_audit_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_stop_path_audit_20261014_v1/PROTOCOL.json",
+      "before_sha256": "f80f357d532cdd27d223e67471f3863d38f4effdf0dacef389748378bfd736b1",
+      "sha256": "f80f357d532cdd27d223e67471f3863d38f4effdf0dacef389748378bfd736b1",
+      "bytes": 1547,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/SUMMARY.json",
+      "before_sha256": "9e91a7889f7b91a9c3a3f4d43bc1af8a2f48e924f1c811c2b0c8ff12ba5f7f34",
+      "sha256": "9e91a7889f7b91a9c3a3f4d43bc1af8a2f48e924f1c811c2b0c8ff12ba5f7f34",
+      "bytes": 636,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/QUARANTINE.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/QUARANTINE.json",
+      "before_sha256": "4170b6100acc0922d96758fd6162a314c454790b4a428519cb17da09d51f5229",
+      "sha256": "4170b6100acc0922d96758fd6162a314c454790b4a428519cb17da09d51f5229",
+      "bytes": 5639,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/REPORT.txt",
+      "before_sha256": "632c541ba828ea4d5432718d4e146c03ee7fa88e489b9fce6657f230fb1384c1",
+      "sha256": "632c541ba828ea4d5432718d4e146c03ee7fa88e489b9fce6657f230fb1384c1",
+      "bytes": 3232,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/PROTOCOL.json",
+      "before_sha256": "31b8bbdcecdd96044f9095403650a4a415f79a1b7a3830c7d78a90fd7aa309a4",
+      "sha256": "31b8bbdcecdd96044f9095403650a4a415f79a1b7a3830c7d78a90fd7aa309a4",
+      "bytes": 1404,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v2/VERIFICATION.json",
+      "before_sha256": "f1235b38026547b07c44e61ccbcfbee16e759f07d0e06ac31c9fb81c99f4aa29",
+      "sha256": "f1235b38026547b07c44e61ccbcfbee16e759f07d0e06ac31c9fb81c99f4aa29",
+      "bytes": 159,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/SUMMARY.json",
+      "before_sha256": "3c464d3f94fba7dd9ea428ac0193c4bb487ba147a46fbb0ee1e3e398f8f0494b",
+      "sha256": "3c464d3f94fba7dd9ea428ac0193c4bb487ba147a46fbb0ee1e3e398f8f0494b",
+      "bytes": 818,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/MATCHED_COMPARISON.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/MATCHED_COMPARISON.json",
+      "before_sha256": "a9ea2e539cb82c35de2cdb2e2b976da5ca5cf556adaf9dcf450c3f44b850261e",
+      "sha256": "a9ea2e539cb82c35de2cdb2e2b976da5ca5cf556adaf9dcf450c3f44b850261e",
+      "bytes": 2321,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt",
+      "before_sha256": "25926dea94dfe805c43e76c6e1f7d2121406175d5150fed429aef72aadaee881",
+      "sha256": "25926dea94dfe805c43e76c6e1f7d2121406175d5150fed429aef72aadaee881",
+      "bytes": 2253,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/old_label_capped_genesis_replay_20261014_v1/PROTOCOL.json",
+      "before_sha256": "0f67c5142516bc5541597966b06f9db3b0c0aedadb5bfd92c9e07992c5d2481d",
+      "sha256": "0f67c5142516bc5541597966b06f9db3b0c0aedadb5bfd92c9e07992c5d2481d",
+      "bytes": 1550,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_postswap_label_audit_20261013_v1/REPORT.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_postswap_label_audit_20261013_v1/REPORT.json",
+      "before_sha256": "c98f3f1bfe1d8844a901733db7e89fc6efa888346d30f41d8c9ca4fb5abb8149",
+      "sha256": "c98f3f1bfe1d8844a901733db7e89fc6efa888346d30f41d8c9ca4fb5abb8149",
+      "bytes": 5315220,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json",
+      "before_sha256": "36ef82bd43b77d3a4751c2b0b4fd4d1123d680568601019d46b186566a616a53",
+      "sha256": "36ef82bd43b77d3a4751c2b0b4fd4d1123d680568601019d46b186566a616a53",
+      "bytes": 674,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v2/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v2/SUMMARY.json",
+      "before_sha256": "dce42760c61c50bc0658d9376916bd93c9f55a0dbe129ac29ab77e2b44c52524",
+      "sha256": "dce42760c61c50bc0658d9376916bd93c9f55a0dbe129ac29ab77e2b44c52524",
+      "bytes": 509,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v2/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_return_reconstruction_20261014_v2/REPORT.txt",
+      "before_sha256": "7ad2e0f0f26afac7411640d0348ea8c506caadc1753d4d4221bf8b81fc97eca3",
+      "sha256": "7ad2e0f0f26afac7411640d0348ea8c506caadc1753d4d4221bf8b81fc97eca3",
+      "bytes": 3508,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v1/SUMMARY.json",
+      "before_sha256": "fce29f3d8ceb3c83c533ce257fde79c0974ab38f1940a51b7c8752bbc815eb13",
+      "sha256": "fce29f3d8ceb3c83c533ce257fde79c0974ab38f1940a51b7c8752bbc815eb13",
+      "bytes": 6556,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/causal_replay_checkpoint_20261013_v1/PROTOCOL.json",
+      "before_sha256": "ffca2d280939b880b5af04469bd376e0df539c9b0f29b51f0de544a22afe84d6",
+      "sha256": "ffca2d280939b880b5af04469bd376e0df539c9b0f29b51f0de544a22afe84d6",
+      "bytes": 5324,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_trade_breakdown_20261014_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_precision50_trade_breakdown_20261014_v1/RESULTS.json",
+      "before_sha256": "4f5e402a397336bdc22030a0ef86a2eed7199cab808a930a356fc11a76c17ece",
+      "sha256": "4f5e402a397336bdc22030a0ef86a2eed7199cab808a930a356fc11a76c17ece",
+      "bytes": 9114,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/SUMMARY.json",
+      "before_sha256": "757adbb6079fe6080aae3fad9a3a2f3a88eb58127eccc7ad5cb1cbf6dd53e3ca",
+      "sha256": "757adbb6079fe6080aae3fad9a3a2f3a88eb58127eccc7ad5cb1cbf6dd53e3ca",
+      "bytes": 823,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+      "before_sha256": "1a0379096e1fab26705d637797aff0eca2aeddfb86b76b5fe048b11f1e26624b",
+      "sha256": "1a0379096e1fab26705d637797aff0eca2aeddfb86b76b5fe048b11f1e26624b",
+      "bytes": 403,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt",
+      "before_sha256": "c10eaa8dbdeb06caf7412fd73b6b71012036e1c95c69ef6a25de87758d034bbd",
+      "sha256": "c10eaa8dbdeb06caf7412fd73b6b71012036e1c95c69ef6a25de87758d034bbd",
+      "bytes": 2237,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_genesis_replay_20261014_v1/PROTOCOL.json",
+      "before_sha256": "c58cf890231d28488b88fec0002dab9f0bcb2794ce37718acd5a883eaf93738a",
+      "sha256": "c58cf890231d28488b88fec0002dab9f0bcb2794ce37718acd5a883eaf93738a",
+      "bytes": 1550,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/REPORT.txt",
+      "before_sha256": "5b960f984bfb57358c1d31448e590e8661161b7cf08521e6a7d7f0b7ff1582e2",
+      "sha256": "5b960f984bfb57358c1d31448e590e8661161b7cf08521e6a7d7f0b7ff1582e2",
+      "bytes": 1578,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/F1_RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/F1_RESULTS.json",
+      "before_sha256": "bfd59eda24cdaff2e458a7398a40ce7890752982323bf4a9087f682d2e0cd56d",
+      "sha256": "bfd59eda24cdaff2e458a7398a40ce7890752982323bf4a9087f682d2e0cd56d",
+      "bytes": 1861,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/F1_POLICY_FROZEN.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/F1_POLICY_FROZEN.json",
+      "before_sha256": "bb9840be9ebf8d3b4d65c059ddc5ab67aa424f1a23724488d782445b47ad4e9d",
+      "sha256": "bb9840be9ebf8d3b4d65c059ddc5ab67aa424f1a23724488d782445b47ad4e9d",
+      "bytes": 2118,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/PROFIT_INPUT_AUDIT.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_cutoff_development_20261014_v1/PROFIT_INPUT_AUDIT.json",
+      "before_sha256": "0950945944e570e233e9cf80a2359b6367a1409e9105e2cf9def17e37be20c3e",
+      "sha256": "0950945944e570e233e9cf80a2359b6367a1409e9105e2cf9def17e37be20c3e",
+      "bytes": 4293,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_preflight_20261013_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_preflight_20261013_v1/SUMMARY.json",
+      "before_sha256": "1fe0d5324e93df68cdc3802d60051090fa98ec1814d1dd2473fdbcb04aa00ee0",
+      "sha256": "1fe0d5324e93df68cdc3802d60051090fa98ec1814d1dd2473fdbcb04aa00ee0",
+      "bytes": 1608,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_preflight_20261013_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_preflight_20261013_v1/PROTOCOL.json",
+      "before_sha256": "ec3ab0b83c186bcdad996394edae8f13baf7fe35b6d6b4078b064a93ddf36e5b",
+      "sha256": "ec3ab0b83c186bcdad996394edae8f13baf7fe35b6d6b4078b064a93ddf36e5b",
+      "bytes": 5082,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt",
+      "before_sha256": "86b9cdffc7682baa64bb0f4e07f62a6e5d09b0390ec06a7dcceb50dd1ba377ca",
+      "sha256": "86b9cdffc7682baa64bb0f4e07f62a6e5d09b0390ec06a7dcceb50dd1ba377ca",
+      "bytes": 1211,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_loss_attribution_20261014_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_loss_attribution_20261014_v1/RESULTS.json",
+      "before_sha256": "9283409a1858f31cf095ff24ba4065136e40d47866e5fc32793d1c6cc2aa91be",
+      "sha256": "9283409a1858f31cf095ff24ba4065136e40d47866e5fc32793d1c6cc2aa91be",
+      "bytes": 32934,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_loss_attribution_20261014_v1/HOLD_TIMES.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/corrected_capped_loss_attribution_20261014_v1/HOLD_TIMES.json",
+      "before_sha256": "adb3eaea5a31d8033a4223b5f20c11d5008e498bc5554609507daec776ea311b",
+      "sha256": "adb3eaea5a31d8033a4223b5f20c11d5008e498bc5554609507daec776ea311b",
+      "bytes": 1959,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_barriers_20261013_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_barriers_20261013_v1/SUMMARY.json",
+      "before_sha256": "466462cded032d80db7718bdaf7f04fc1d9e6b3d48a9e73f6421b71930ed6bad",
+      "sha256": "466462cded032d80db7718bdaf7f04fc1d9e6b3d48a9e73f6421b71930ed6bad",
+      "bytes": 1943,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_barriers_20261013_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/genesis_causal_price_barriers_20261013_v1/PROTOCOL.json",
+      "before_sha256": "12239d9c734656bcbf42c9c63ccfd9fcf3021d24e3b365b4828201b9604693ad",
+      "sha256": "12239d9c734656bcbf42c9c63ccfd9fcf3021d24e3b365b4828201b9604693ad",
+      "bytes": 5090,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt",
+      "before_sha256": "3312616700e7edf8c49fee30dbd4a91b5c02d5a9ef7a573b085c36e673c08342",
+      "sha256": "3312616700e7edf8c49fee30dbd4a91b5c02d5a9ef7a573b085c36e673c08342",
+      "bytes": 4639,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/invertibility_audit_20261013_v1/REPORT.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/invertibility_audit_20261013_v1/REPORT.json",
+      "before_sha256": "652cbf50d63461d92c16bb62a6f633500cecad0d19c01464d9023fbf6ff28255",
+      "sha256": "652cbf50d63461d92c16bb62a6f633500cecad0d19c01464d9023fbf6ff28255",
+      "bytes": 6746,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/zeta_scale_20261003_v1/protocol.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/zeta_scale_20261003_v1/protocol.json",
+      "before_sha256": "87133089277b681506f74bf5e6fdbb1a803660ab5129561f8d5e4b2ffb94661f",
+      "sha256": "87133089277b681506f74bf5e6fdbb1a803660ab5129561f8d5e4b2ffb94661f",
+      "bytes": 8313863,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v1/SUMMARY.json",
+      "before_sha256": "f75ffd0b7597fb1e4fb81d7db570e0960a3316413d15876b1afd6b7befd1d0a6",
+      "sha256": "f75ffd0b7597fb1e4fb81d7db570e0960a3316413d15876b1afd6b7befd1d0a6",
+      "bytes": 637,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v1/QUARANTINE.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v1/QUARANTINE.json",
+      "before_sha256": "f03a257807d3cffa500033af8011f8eee0e0136c6d95b0e97587aa42797c83b2",
+      "sha256": "f03a257807d3cffa500033af8011f8eee0e0136c6d95b0e97587aa42797c83b2",
+      "bytes": 25399,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/generated/development_quality_partition_20261014_v1/PROTOCOL.json",
+      "before_sha256": "5eaef4513f27732c1a6ba148cd190ba31deb62c953b4bd94a591004de19519c6",
+      "sha256": "5eaef4513f27732c1a6ba148cd190ba31deb62c953b4bd94a591004de19519c6",
+      "bytes": 1357,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/research/LIVE_PILOT_PLAN_2026-10-05.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/research/LIVE_PILOT_PLAN_2026-10-05.md",
+      "before_sha256": "c1bf5ed062876d9dec386db6f8950e918fdf19aa2fa24e4c7af9174059ff7467",
+      "sha256": "c1bf5ed062876d9dec386db6f8950e918fdf19aa2fa24e4c7af9174059ff7467",
+      "bytes": 4881,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/research/FROZEN_CURRENT.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/research/FROZEN_CURRENT.json",
+      "before_sha256": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd",
+      "sha256": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd",
+      "bytes": 720,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/research/causal_replay/README.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/research/causal_replay/README.md",
+      "before_sha256": "36f7892cd28d3eb212e7411b1d6b7074365990e92f5cd3ad4ba764213ea3bddf",
+      "sha256": "36f7892cd28d3eb212e7411b1d6b7074365990e92f5cd3ad4ba764213ea3bddf",
+      "bytes": 12766,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/evidence/execution/README.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/evidence/execution/README.md",
+      "before_sha256": "91eddaee02d77bf80dce8046002e4a37c5ff571a8afa6f88acf8839a412b6af6",
+      "sha256": "91eddaee02d77bf80dce8046002e4a37c5ff571a8afa6f88acf8839a412b6af6",
+      "bytes": 14220,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/Zeta_full_handoff_20261013.zip",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/Zeta_full_handoff_20261013.zip",
+      "before_sha256": "6a60582b596a3ba674b02f85f4b8e5001b0f548a0f5a666e93ffa6260cedc9d4",
+      "sha256": "6a60582b596a3ba674b02f85f4b8e5001b0f548a0f5a666e93ffa6260cedc9d4",
+      "bytes": 735412,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md",
+      "before_sha256": "80d0e56cdf1c072afcdefa74966a631487d885aa88785546246b9b83b9652be1",
+      "sha256": "80d0e56cdf1c072afcdefa74966a631487d885aa88785546246b9b83b9652be1",
+      "bytes": 70156,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/PROCESS_OBSERVATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/PROCESS_OBSERVATION.json",
+      "before_sha256": "4323d350c2cd377a1c30cd7e5aed37c8cf0b7b831eb0a317cd1895a7c7bf3bb4",
+      "sha256": "4323d350c2cd377a1c30cd7e5aed37c8cf0b7b831eb0a317cd1895a7c7bf3bb4",
+      "bytes": 248,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/ARTIFACT_INDEX.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/ARTIFACT_INDEX.json",
+      "before_sha256": "2a3d4e27d0a23d08be4efeb37f9acc97337360413a1830b1583fdb85cf923604",
+      "sha256": "2a3d4e27d0a23d08be4efeb37f9acc97337360413a1830b1583fdb85cf923604",
+      "bytes": 10156,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/03_STORAGE_AND_MAC_INCIDENT.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/03_STORAGE_AND_MAC_INCIDENT.md",
+      "before_sha256": "3c36119d2294a250fa3841d2a678572b66a13711ef871b66bab93711117f5679",
+      "sha256": "3c36119d2294a250fa3841d2a678572b66a13711ef871b66bab93711117f5679",
+      "bytes": 11353,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md",
+      "before_sha256": "373a6a897fe748fc69341eee44da313700f1dcde764ffb6c69f3280277af136b",
+      "sha256": "373a6a897fe748fc69341eee44da313700f1dcde764ffb6c69f3280277af136b",
+      "bytes": 13473,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/EXPERIMENT_LEDGER.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/EXPERIMENT_LEDGER.json",
+      "before_sha256": "ecb69284456a9143ff39c9c62098f9c105bafd43df4cb46930cdbaa915151d1d",
+      "sha256": "ecb69284456a9143ff39c9c62098f9c105bafd43df4cb46930cdbaa915151d1d",
+      "bytes": 542500,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/01_RESEARCH_AND_MODEL_HISTORY.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/01_RESEARCH_AND_MODEL_HISTORY.md",
+      "before_sha256": "6ac5b90c70e46fa74fc330cd9f875c10cfad7ac9c9a591b48523be5f9d5a5c3a",
+      "sha256": "6ac5b90c70e46fa74fc330cd9f875c10cfad7ac9c9a591b48523be5f9d5a5c3a",
+      "bytes": 13476,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/MANIFEST.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/MANIFEST.json",
+      "before_sha256": "1ffaf5eb6ebf2d7f96360c1492b42ecc67ac1efd0ef3f84aab4fc3fb48f31216",
+      "sha256": "1ffaf5eb6ebf2d7f96360c1492b42ecc67ac1efd0ef3f84aab4fc3fb48f31216",
+      "bytes": 50669,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/VERIFICATION.json",
+      "before_sha256": "5699578757b5cb68c1c5296d17a7b2880fc6c3ff152639e21f54772a556eb500",
+      "sha256": "5699578757b5cb68c1c5296d17a7b2880fc6c3ff152639e21f54772a556eb500",
+      "bytes": 852,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/00_START_HERE.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/00_START_HERE.md",
+      "before_sha256": "b64238cbe4c941a164699c3945795cbf42ae53a553919dc62d68de0814e9a4db",
+      "sha256": "b64238cbe4c941a164699c3945795cbf42ae53a553919dc62d68de0814e9a4db",
+      "bytes": 8849,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261020_final_dossier/historical/20261013_full_context/02_SIMULATION_FEES_AND_EXPERIMENTS.md",
+      "destination": "docs/zeta/handoff/20261020_final_dossier/historical/20261013_full_context/02_SIMULATION_FEES_AND_EXPERIMENTS.md",
+      "before_sha256": "13eac4c026f34e262bb802362e5141c9bc6c1819edc4bd7846cf3767ff45be58",
+      "sha256": "13eac4c026f34e262bb802362e5141c9bc6c1819edc4bd7846cf3767ff45be58",
+      "bytes": 20424,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/build_handoff.py",
+      "destination": "docs/zeta/handoff/20261013_full_context/build_handoff.py",
+      "before_sha256": "a4f8a51e676fb792c8ba21f65f496c20eb37b45381475fdc61de096f5ddf7f40",
+      "sha256": "a4f8a51e676fb792c8ba21f65f496c20eb37b45381475fdc61de096f5ddf7f40",
+      "bytes": 85728,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md",
+      "before_sha256": "80d0e56cdf1c072afcdefa74966a631487d885aa88785546246b9b83b9652be1",
+      "sha256": "80d0e56cdf1c072afcdefa74966a631487d885aa88785546246b9b83b9652be1",
+      "bytes": 70156,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/PROCESS_OBSERVATION.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/PROCESS_OBSERVATION.json",
+      "before_sha256": "4323d350c2cd377a1c30cd7e5aed37c8cf0b7b831eb0a317cd1895a7c7bf3bb4",
+      "sha256": "4323d350c2cd377a1c30cd7e5aed37c8cf0b7b831eb0a317cd1895a7c7bf3bb4",
+      "bytes": 248,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/ARTIFACT_INDEX.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/ARTIFACT_INDEX.json",
+      "before_sha256": "2a3d4e27d0a23d08be4efeb37f9acc97337360413a1830b1583fdb85cf923604",
+      "sha256": "2a3d4e27d0a23d08be4efeb37f9acc97337360413a1830b1583fdb85cf923604",
+      "bytes": 10156,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/03_STORAGE_AND_MAC_INCIDENT.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/03_STORAGE_AND_MAC_INCIDENT.md",
+      "before_sha256": "3c36119d2294a250fa3841d2a678572b66a13711ef871b66bab93711117f5679",
+      "sha256": "3c36119d2294a250fa3841d2a678572b66a13711ef871b66bab93711117f5679",
+      "bytes": 11353,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md",
+      "before_sha256": "373a6a897fe748fc69341eee44da313700f1dcde764ffb6c69f3280277af136b",
+      "sha256": "373a6a897fe748fc69341eee44da313700f1dcde764ffb6c69f3280277af136b",
+      "bytes": 13473,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/EXPERIMENT_LEDGER.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/EXPERIMENT_LEDGER.json",
+      "before_sha256": "ecb69284456a9143ff39c9c62098f9c105bafd43df4cb46930cdbaa915151d1d",
+      "sha256": "ecb69284456a9143ff39c9c62098f9c105bafd43df4cb46930cdbaa915151d1d",
+      "bytes": 542500,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/01_RESEARCH_AND_MODEL_HISTORY.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/01_RESEARCH_AND_MODEL_HISTORY.md",
+      "before_sha256": "6ac5b90c70e46fa74fc330cd9f875c10cfad7ac9c9a591b48523be5f9d5a5c3a",
+      "sha256": "6ac5b90c70e46fa74fc330cd9f875c10cfad7ac9c9a591b48523be5f9d5a5c3a",
+      "bytes": 13476,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/MANIFEST.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/MANIFEST.json",
+      "before_sha256": "1ffaf5eb6ebf2d7f96360c1492b42ecc67ac1efd0ef3f84aab4fc3fb48f31216",
+      "sha256": "1ffaf5eb6ebf2d7f96360c1492b42ecc67ac1efd0ef3f84aab4fc3fb48f31216",
+      "bytes": 50669,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/VERIFICATION.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/VERIFICATION.json",
+      "before_sha256": "5699578757b5cb68c1c5296d17a7b2880fc6c3ff152639e21f54772a556eb500",
+      "sha256": "5699578757b5cb68c1c5296d17a7b2880fc6c3ff152639e21f54772a556eb500",
+      "bytes": 852,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/00_START_HERE.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/00_START_HERE.md",
+      "before_sha256": "b64238cbe4c941a164699c3945795cbf42ae53a553919dc62d68de0814e9a4db",
+      "sha256": "b64238cbe4c941a164699c3945795cbf42ae53a553919dc62d68de0814e9a4db",
+      "bytes": 8849,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/02_SIMULATION_FEES_AND_EXPERIMENTS.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/02_SIMULATION_FEES_AND_EXPERIMENTS.md",
+      "before_sha256": "13eac4c026f34e262bb802362e5141c9bc6c1819edc4bd7846cf3767ff45be58",
+      "sha256": "13eac4c026f34e262bb802362e5141c9bc6c1819edc4bd7846cf3767ff45be58",
+      "bytes": 20424,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/downside_v3_README.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/downside_v3_README.md",
+      "before_sha256": "be60ee05195774168cb16cebb63ebc7986cc442b4edde66e37ac907c5ea0eb73",
+      "sha256": "be60ee05195774168cb16cebb63ebc7986cc442b4edde66e37ac907c5ea0eb73",
+      "bytes": 17773,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/LABEL_RETURN_GAP_SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/LABEL_RETURN_GAP_SUMMARY.json",
+      "before_sha256": "28c9fd2e6bae234ef384d64002c14a4622ea2dbb1611eea31bbb511039d58699",
+      "sha256": "28c9fd2e6bae234ef384d64002c14a4622ea2dbb1611eea31bbb511039d58699",
+      "bytes": 19897,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/execution_aware_v2_README.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/execution_aware_v2_README.md",
+      "before_sha256": "ec41bee1cef84ec6bc4803225ac254f1a8bee8f302653105bc5cc06dd330cc9e",
+      "sha256": "ec41bee1cef84ec6bc4803225ac254f1a8bee8f302653105bc5cc06dd330cc9e",
+      "bytes": 12092,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/MODEL_SETTINGS.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/MODEL_SETTINGS.json",
+      "before_sha256": "e461872383baa39ab59a53517355176d4981404ce0e1649f02e9f4ad3d97755e",
+      "sha256": "e461872383baa39ab59a53517355176d4981404ce0e1649f02e9f4ad3d97755e",
+      "bytes": 1551,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/LABEL_AUDIT_SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/LABEL_AUDIT_SUMMARY.json",
+      "before_sha256": "8abd178e273676c349e610e2856d0e186a00a702c5371c1f64f9bd32a21d8506",
+      "sha256": "8abd178e273676c349e610e2856d0e186a00a702c5371c1f64f9bd32a21d8506",
+      "bytes": 12408,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/EXCLUDED_COINS.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/EXCLUDED_COINS.json",
+      "before_sha256": "41ae8d0e3797c27ac49ddcf839a0020595ef9b38c425d5a3ee6dd0738dc647a2",
+      "sha256": "41ae8d0e3797c27ac49ddcf839a0020595ef9b38c425d5a3ee6dd0738dc647a2",
+      "bytes": 41288,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/AGENTS.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/AGENTS.md",
+      "before_sha256": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b",
+      "sha256": "a83bac854d74a206b8fecfdc41f4c057bfc0ea0c29dc677b4b0afce46ffa575b",
+      "bytes": 1681,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/FROZEN_CURRENT.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/FROZEN_CURRENT.json",
+      "before_sha256": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd",
+      "sha256": "30c02b0defa394214f179381aca12527d4ea66abe79f2b83ace888558bcc57cd",
+      "bytes": 720,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/RAW_SPOOL_MATCHES.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/RAW_SPOOL_MATCHES.json",
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/REPORT.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/REPORT.json",
+      "before_sha256": "2adf93bf6f526698de32a042e5df8495065c4f7f10913676322b9f07b28e1afe",
+      "sha256": "2adf93bf6f526698de32a042e5df8495065c4f7f10913676322b9f07b28e1afe",
+      "bytes": 2313,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/LOCAL_DB_MATCHES.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/LOCAL_DB_MATCHES.json",
+      "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/INVENTORY.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/relabel_local_availability_20261013_v1/INVENTORY.json",
+      "before_sha256": "dbd6c1fab0ff40cd65d5276492075b2b9c049c06c5e5ba02eab9064ff029a595",
+      "sha256": "dbd6c1fab0ff40cd65d5276492075b2b9c049c06c5e5ba02eab9064ff029a595",
+      "bytes": 19455,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/paragon_comparison_20261009T231152Z.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/paragon_comparison_20261009T231152Z.json",
+      "before_sha256": "87c1c3f6e7f01270647300e54faa3faff025e2576c70d70de25a1c95fc2278ea",
+      "sha256": "87c1c3f6e7f01270647300e54faa3faff025e2576c70d70de25a1c95fc2278ea",
+      "bytes": 805,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/ntfs_lookup_logs_20261009T225955Z.txt",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/ntfs_lookup_logs_20261009T225955Z.txt",
+      "before_sha256": "7f89efc5351de24745254ba523b05dad1a6cf5417cef39b6b502346907e2e1ab",
+      "sha256": "7f89efc5351de24745254ba523b05dad1a6cf5417cef39b6b502346907e2e1ab",
+      "bytes": 2039,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/usb_descriptor_20261009T234803Z.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/usb_descriptor_20261009T234803Z.json",
+      "before_sha256": "a0896a70afb65830b8564034695c5572c2edd24aba13c910ad299242405cf4c3",
+      "sha256": "a0896a70afb65830b8564034695c5572c2edd24aba13c910ad299242405cf4c3",
+      "bytes": 3629,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/raw_vs_ntfs_20261009T225349Z.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/raw_vs_ntfs_20261009T225349Z.json",
+      "before_sha256": "6bec151c442cdcbda6f1fa8276e44f4e0d7191abbc5ff64405d3ae77b41d755b",
+      "sha256": "6bec151c442cdcbda6f1fa8276e44f4e0d7191abbc5ff64405d3ae77b41d755b",
+      "bytes": 333,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/elimination_20261009T225955Z.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/elimination_20261009T225955Z.json",
+      "before_sha256": "1eafe3da56aa68021058026a8042162fb43e6fe627c3ab83600ee0186ddb60a5",
+      "sha256": "1eafe3da56aa68021058026a8042162fb43e6fe627c3ab83600ee0186ddb60a5",
+      "bytes": 1056,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/COMPLETE.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/COMPLETE.json",
+      "before_sha256": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3",
+      "sha256": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3",
+      "bytes": 243,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/paragon_probe_20261010T044904Z.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/paragon_probe_20261010T044904Z.json",
+      "before_sha256": "6e0e62810837251bc7e58c17fd0893197236223d7cf0fa07be44e801e4d441a2",
+      "sha256": "6e0e62810837251bc7e58c17fd0893197236223d7cf0fa07be44e801e4d441a2",
+      "bytes": 651,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/aug11_20261009T225400Z.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/aug11_20261009T225400Z.json",
+      "before_sha256": "571b90a485088b7cf0c6961cb26361ed6d554897fa4fcee376941cb51314eb71",
+      "sha256": "571b90a485088b7cf0c6961cb26361ed6d554897fa4fcee376941cb51314eb71",
+      "bytes": 516,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/file_comparison_20261009T225545Z.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/file_comparison_20261009T225545Z.json",
+      "before_sha256": "4c5954afd4215691734d58e40d111be7c9186afdc066e781031ebd4e49ffee6f",
+      "sha256": "4c5954afd4215691734d58e40d111be7c9186afdc066e781031ebd4e49ffee6f",
+      "bytes": 2325,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/status.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/storage_diagnostic_20261009/status.json",
+      "before_sha256": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3",
+      "sha256": "5cec07b1f7cecd90cd1bdf37d396c608cea10d3280048898135a21cf73ce95d3",
+      "bytes": 243,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_matched_devrate_20261012_v1/DEVELOPMENT_CUTOFFS.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_matched_devrate_20261012_v1/DEVELOPMENT_CUTOFFS.json",
+      "before_sha256": "69d184a1a4eebf9d9b6145437d3f72e43d95ea09502a10be86e1da00c8ee08c6",
+      "sha256": "69d184a1a4eebf9d9b6145437d3f72e43d95ea09502a10be86e1da00c8ee08c6",
+      "bytes": 1648,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_matched_devrate_20261012_v1/OUT_OF_TRAINING_CLASSIFICATION.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_matched_devrate_20261012_v1/OUT_OF_TRAINING_CLASSIFICATION.json",
+      "before_sha256": "551fba84d675f0ca47556364c486b9ba43f4597c20a94bd7a4642ce54289aa51",
+      "sha256": "551fba84d675f0ca47556364c486b9ba43f4597c20a94bd7a4642ce54289aa51",
+      "bytes": 1111,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/fee_field_verification_20261012_v1/REPORT.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/fee_field_verification_20261012_v1/REPORT.json",
+      "before_sha256": "4f69d1c36760cc4b917e09db5fc188a70eb60f6ba7d5f557b46030fd53db60c2",
+      "sha256": "4f69d1c36760cc4b917e09db5fc188a70eb60f6ba7d5f557b46030fd53db60c2",
+      "bytes": 273382,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_devrate_sensitivity_20261013_v1/RESULTS.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_devrate_sensitivity_20261013_v1/RESULTS.json",
+      "before_sha256": "50e9cadc24b1b6ea0cb5173d9bf092770724ca1e1318e5bed1859272a80eb176",
+      "sha256": "50e9cadc24b1b6ea0cb5173d9bf092770724ca1e1318e5bed1859272a80eb176",
+      "bytes": 26596,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_devrate_sensitivity_20261013_v1/DEVELOPMENT_CUTOFFS.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_devrate_sensitivity_20261013_v1/DEVELOPMENT_CUTOFFS.json",
+      "before_sha256": "3528cf96cb1dbc572e698e56b2ff4d5a96b2af83b7690546df0fb7ace45b93a8",
+      "sha256": "3528cf96cb1dbc572e698e56b2ff4d5a96b2af83b7690546df0fb7ace45b93a8",
+      "bytes": 3134,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/liquidity_analysis_20261011_v1/SUMMARY.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/liquidity_analysis_20261011_v1/SUMMARY.json",
+      "before_sha256": "ea8249c37c25d266ab245883e08dca9f3a0e8dd594c2b67d8f285c121ea8feaf",
+      "sha256": "ea8249c37c25d266ab245883e08dca9f3a0e8dd594c2b67d8f285c121ea8feaf",
+      "bytes": 143694,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_ticket1_cost_attribution_20261012_v1/REPORT.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_ticket1_cost_attribution_20261012_v1/REPORT.json",
+      "before_sha256": "df425f9e42215184da9558b5bfe889d0de9fb962ca5e8b5ec867618aa5038196",
+      "sha256": "df425f9e42215184da9558b5bfe889d0de9fb962ca5e8b5ec867618aa5038196",
+      "bytes": 848082,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/mark_to_market_20261012_v1/DROP_ATTRIBUTION.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/mark_to_market_20261012_v1/DROP_ATTRIBUTION.json",
+      "before_sha256": "5de6856bd19c01e7d8d59519a302ec09d255ffad75f14f74f5d29e545fac8820",
+      "sha256": "5de6856bd19c01e7d8d59519a302ec09d255ffad75f14f74f5d29e545fac8820",
+      "bytes": 83233,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/mark_to_market_20261012_v1/HOLD_TIMES.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/mark_to_market_20261012_v1/HOLD_TIMES.json",
+      "before_sha256": "e88eb763745ad98f85b48c39f444e3ef5496f767a6a6b34c3e00cb9357e7b72f",
+      "sha256": "e88eb763745ad98f85b48c39f444e3ef5496f767a6a6b34c3e00cb9357e7b72f",
+      "bytes": 2253,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/label_audit.png",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/label_audit.png",
+      "before_sha256": "eeff0399bf823394f785923e73282c2b97cd421f5b10042acead5dace22b1150",
+      "sha256": "eeff0399bf823394f785923e73282c2b97cd421f5b10042acead5dace22b1150",
+      "bytes": 86485,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/COMPLETE.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/COMPLETE.json",
+      "before_sha256": "1af16853ce33a0fce6658f25f5c80960605c702f64b2aa2fcfa927fcd6f8db0e",
+      "sha256": "1af16853ce33a0fce6658f25f5c80960605c702f64b2aa2fcfa927fcd6f8db0e",
+      "bytes": 1105,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json",
+      "before_sha256": "36ef82bd43b77d3a4751c2b0b4fd4d1123d680568601019d46b186566a616a53",
+      "sha256": "36ef82bd43b77d3a4751c2b0b4fd4d1123d680568601019d46b186566a616a53",
+      "bytes": 674,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/CONTROL.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_postswap_label_audit_20261013_v1/CONTROL.json",
+      "before_sha256": "2f1919ba38a79d2de37c618dba4dfc9e11c6edec8dc6e095d52ac14d7d2ca5cb",
+      "sha256": "2f1919ba38a79d2de37c618dba4dfc9e11c6edec8dc6e095d52ac14d7d2ca5cb",
+      "bytes": 4287,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/zeta_3_20261010_reduced_v1/COMPLETE.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/zeta_3_20261010_reduced_v1/COMPLETE.json",
+      "before_sha256": "3102d06434f791f346028903451f19e55f91faadc92c73d5a9cf7da0d7cd1115",
+      "sha256": "3102d06434f791f346028903451f19e55f91faadc92c73d5a9cf7da0d7cd1115",
+      "bytes": 341,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/zeta_3_20261010_reduced_v1/TRAIN_MATRIX_PARITY.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/zeta_3_20261010_reduced_v1/TRAIN_MATRIX_PARITY.json",
+      "before_sha256": "81ffd4e2a81651f1eca0b0523134c5797ac60008164df0491b846683362624a6",
+      "sha256": "81ffd4e2a81651f1eca0b0523134c5797ac60008164df0491b846683362624a6",
+      "bytes": 198,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/zeta_3_20261010_reduced_v1/VALIDATION_REPORT.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/zeta_3_20261010_reduced_v1/VALIDATION_REPORT.json",
+      "before_sha256": "fdbbd4bd878b90b28a12079423cfd6a17b42fbf86618a1e7f0023809b28ebb9c",
+      "sha256": "fdbbd4bd878b90b28a12079423cfd6a17b42fbf86618a1e7f0023809b28ebb9c",
+      "bytes": 9858,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_first_swap_liquidity_20261010_v1/REPORT.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_first_swap_liquidity_20261010_v1/REPORT.json",
+      "before_sha256": "79cb47e92da00462a4fb20714430ab5c0e846c63151567d24ca7b2f6fea0b02c",
+      "sha256": "79cb47e92da00462a4fb20714430ab5c0e846c63151567d24ca7b2f6fea0b02c",
+      "bytes": 556971,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/evidence/genesis_pnl_reconciliation_20261012_v1/CONTROLLED_ACCOUNTING.json",
+      "destination": "docs/zeta/handoff/20261013_full_context/evidence/genesis_pnl_reconciliation_20261012_v1/CONTROLLED_ACCOUNTING.json",
+      "before_sha256": "322a4a8f0bd4fcc0148fbc1a61362660c5bbbee58d23ba078962d33de70d567e",
+      "sha256": "322a4a8f0bd4fcc0148fbc1a61362660c5bbbee58d23ba078962d33de70d567e",
+      "bytes": 563,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/legacy/Seagate_20261009_historical.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/legacy/Seagate_20261009_historical.md",
+      "before_sha256": "dd769e44e272bd61fe2a364bf2f502f3ca4e5081afce0c848cbfbcc2ef6ed3be",
+      "sha256": "dd769e44e272bd61fe2a364bf2f502f3ca4e5081afce0c848cbfbcc2ef6ed3be",
+      "bytes": 15464,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/legacy/Zeta_3_20261010_historical.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/legacy/Zeta_3_20261010_historical.md",
+      "before_sha256": "ac08e477f63435c39cbfd77df84aaba75234d014bee0776886eef3a940060211",
+      "sha256": "ac08e477f63435c39cbfd77df84aaba75234d014bee0776886eef3a940060211",
+      "bytes": 79641,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/legacy/Frozen_research_reconstruction_historical.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/legacy/Frozen_research_reconstruction_historical.md",
+      "before_sha256": "1c91a516968a68e488652c01875c8126b061e64b671520d6d4ec84e1806f09c0",
+      "sha256": "1c91a516968a68e488652c01875c8126b061e64b671520d6d4ec84e1806f09c0",
+      "bytes": 14469,
+      "immutable_bundle": true
+    },
+    {
+      "source": "zeta/handoff/20261013_full_context/legacy/Zeta_execution_20261005_historical.md",
+      "destination": "docs/zeta/handoff/20261013_full_context/legacy/Zeta_execution_20261005_historical.md",
+      "before_sha256": "45c57a6f4825e12b5367acb5eb0a1c30b7c5aa52d45ef47f333baf07764215ac",
+      "sha256": "45c57a6f4825e12b5367acb5eb0a1c30b7c5aa52d45ef47f333baf07764215ac",
+      "bytes": 58301,
+      "immutable_bundle": true
+    }
+  ],
+  "directories": [
+    {
+      "source": "zeta/handoff",
+      "destination": "docs/zeta/handoff"
+    }
+  ],
+  "compatibility_links": [
+    {
+      "source": "zeta/handoff",
+      "target": "../docs/zeta/handoff",
+      "destination": "docs/zeta/handoff"
+    }
+  ],
+  "updated_entrypoints": [
+    "README.md",
+    "alpha/README.md",
+    "alpha/gru/README.md",
+    "ml_lab/README.md",
+    "ml_pipeline/README.md",
+    "rl_trader/README.md",
+    "zeta/README.md",
+    "zeta/execution/README.md",
+    "zeta/research/README.md"
+  ]
+}

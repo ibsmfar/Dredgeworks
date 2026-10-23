@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Old-Label Capped",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/old_label_capped.txt",
+    "sha256": "645b317c129941e8ff00068e2212ff239edea5bf22ffdff968958827f71c83da",
+    "meaning": "Old swap-average labels; up to 1000 active moments per coin",
+    "training_coins": 745,
+    "scope": "Local 745-coin label study; distinct from original full-cohort Zeta models"
+  },
+  {
+    "name": "Corrected Capped",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/capped.txt",
+    "sha256": "9ed92d17b92120a6638b108bbfdffb7eb384c136c86e110bf2e95af8ec6d073f",
+    "meaning": "Corrected post-swap labels; same capped rows",
+    "training_coins": 745,
+    "scope": "Local 745-coin label study; distinct from original full-cohort Zeta models"
+  },
+  {
+    "name": "Corrected Full",
+    "path": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/all_moments.txt",
+    "sha256": "5eaa0aacae8456fbf25bf6ade0dfd49b8ad21aaca658ad1f68dd13ba05566ff8",
+    "meaning": "Corrected post-swap labels; all eligible moments from the same 745 coins",
+    "training_coins": 745,
+    "scope": "Local 745-coin label study; distinct from original full-cohort Zeta models"
+  }
+]

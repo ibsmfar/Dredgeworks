@@ -10,11 +10,11 @@ October 6 submission latency update: shared submission and exact-byte rebroadcas
 
 October 6 builder latency update: cache pool discovery only, then validate its identity and mutable configuration against a fresh account batch for every buy/sell. Blockhash retrieval overlaps account preparation; fee lookup overlaps explicit simulation. Pending blockhash tasks are cleaned up on failure/cancellation. Subsequent orders use five RPC requests with three sequential wait stages instead of six sequential requests. A first order uses six requests with four wait stages. An isolated 50ms-per-RPC fixture measured ~205ms cold and ~156ms warm builds versus 300ms of prior sequential RPC waiting; this is synthetic evidence, not measured live execution. Evidence: `evidence/builder_latency_20261006/mock_benchmark.json`. Explicit simulation/accounting, fee/setup limits, exact sell quantities and zero sell minimum remain. The one-submission fast path still requires continuously maintained account state and replacing simulation-dependent accounting.
 
-Latest transport update: [targeted stream implementation and 60-second check](TARGETED_STREAM_2026-10-05.md). Broad subscriptions removed from engine/probes; 38 tests pass. Activation catch-up and swap schemas remain blockers.
+Latest transport update: [targeted stream implementation and 60-second check](../../docs/zeta/execution/TARGETED_STREAM_2026-10-05.md). Broad subscriptions removed from engine/probes; 38 tests pass. Activation catch-up and swap schemas remain blockers.
 
-Latest: [October 5 production probe and corrections](VALIDATION_2026-10-05.md). 34 offline tests pass. Five-minute paper probe observed three graduations but no predictions: deployed swap schemas remain unresolved. No trades signed or sent.
+Latest: [October 5 production probe and corrections](../../docs/zeta/execution/VALIDATION_2026-10-05.md). 34 offline tests pass. Five-minute paper probe observed three graduations but no predictions: deployed swap schemas remain unresolved. No trades signed or sent.
 
-Continuation guide: [../HANDOFF_2026-10-05.md](../HANDOFF_2026-10-05.md).
+Continuation guide: [../HANDOFF_2026-10-05.md](../../docs/zeta/HANDOFF_2026-10-05.md).
 
 Status: implemented and offline-tested; provider connectivity verified. **Not live-validated or launched.** Twenty-three tests pass, including 300 causal feature references and 1,000 frozen prediction fixtures. Do not interpret that as proof of obtainable fills or sub-second execution.
 
@@ -63,23 +63,23 @@ Environment: `zeta/.venv`, dependencies pinned in `requirements.lock`; recreate 
 
 23 offline tests pass. Updated Buy/Sell holder reward fields and CreatePool creator fee fields from the official PumpSwap IDL. A bounded mainnet probe still found 7 decoding errors among 20 transactions: an observed BuyEvent has 8 bytes beyond that published schema. Unknown suffixes remain rejected; do not silently truncate. Live execution remains disabled until schema semantics and remaining readiness checks are resolved. No transactions signed or sent by the probes.
 
-Latest continuation: [activation catch-up](ACTIVATION_CATCHUP_2026-10-05.md). 47 offline tests pass; one bounded production catch-up retrieved history, but deployed event decoding still prevents inference. Live remains disabled.
+Latest continuation: [activation catch-up](../../docs/zeta/execution/ACTIVATION_CATCHUP_2026-10-05.md). 47 offline tests pass; one bounded production catch-up retrieved history, but deployed event decoding still prevents inference. Live remains disabled.
 
-[Schema resolution](SUFFIX_RESOLUTION_2026-10-05.md): deployed creator-fee tail decoded, 50 tests and 281 production reserve checks pass. Latest probe still had an activation catch-up failure; no inference/trades.
+[Schema resolution](../../docs/zeta/execution/SUFFIX_RESOLUTION_2026-10-05.md): deployed creator-fee tail decoded, 50 tests and 281 production reserve checks pass. Latest probe still had an activation catch-up failure; no inference/trades.
 
-Current: [complete paper path](PAPER_PATH_2026-10-05.md) verified on bounded production feed. 53 tests pass; real signing remains disabled pending order validation and limits.
+Current: [complete paper path](../../docs/zeta/execution/PAPER_PATH_2026-10-05.md) verified on bounded production feed. 53 tests pass; real signing remains disabled pending order validation and limits.
 
-Latest order checkpoint: [ORDERS_2026-10-05.md](ORDERS_2026-10-05.md). CLI defaults now use finite pilot caps (100 bps, 10,000 lamports fee, 5,000,000 setup); live signing remains disabled. Unsigned buy and atomic buy/sell production simulations passed; no real orders sent.
+Latest order checkpoint: [ORDERS_2026-10-05.md](../../docs/zeta/execution/ORDERS_2026-10-05.md). CLI defaults now use finite pilot caps (100 bps, 10,000 lamports fee, 5,000,000 setup); live signing remains disabled. Unsigned buy and atomic buy/sell production simulations passed; no real orders sent.
 
-Latest lifecycle checkpoint: [LIFECYCLE_2026-10-05.md](LIFECYCLE_2026-10-05.md). 69 tests, five-minute cost-scenario paper run completed; both-side setup reservations enforced. `probe(300, costs=True)` opts into synthetic fee/deposit charges. Signing remains disabled.
+Latest lifecycle checkpoint: [LIFECYCLE_2026-10-05.md](../../docs/zeta/execution/LIFECYCLE_2026-10-05.md). 69 tests, five-minute cost-scenario paper run completed; both-side setup reservations enforced. `probe(300, costs=True)` opts into synthetic fee/deposit charges. Signing remains disabled.
 
 User correction: speculative setup holds removed; 20,000-lamport round-trip network reservation only at entry, simulated setup allocated before sending. 70 tests pass. Older cost-probe results retain the prior reservation policy.
 
-Latest: [FINAL_PAPER_2026-10-05.md](FINAL_PAPER_2026-10-05.md). `probe(300, costs=True, orders=True)` samples bounded unsigned buy builds beside paper fills. No signing or submission. Shared creator/holder fee reconstruction corrected and checked against confirmed history; 73 tests pass.
+Latest: [FINAL_PAPER_2026-10-05.md](../../docs/zeta/execution/FINAL_PAPER_2026-10-05.md). `probe(300, costs=True, orders=True)` samples bounded unsigned buy builds beside paper fills. No signing or submission. Shared creator/holder fee reconstruction corrected and checked against confirmed history; 73 tests pass.
 
-Latest: [BOUNDED_STOP_2026-10-05.md](BOUNDED_STOP_2026-10-05.md). `run` defaults to a persisted five-minute entry window, followed by continued exit/receipt management until drained; no automatic restart extension. 77 tests pass. Shared-fee repair now verified on fresh live transactions. Signing remains disabled.
+Latest: [BOUNDED_STOP_2026-10-05.md](../../docs/zeta/execution/BOUNDED_STOP_2026-10-05.md). `run` defaults to a persisted five-minute entry window, followed by continued exit/receipt management until drained; no automatic restart extension. 77 tests pass. Shared-fee repair now verified on fresh live transactions. Signing remains disabled.
 
-User-operated launch: [OPERATOR_LAUNCH_2026-10-05.md](OPERATOR_LAUNCH_2026-10-05.md). `run --live-pilot --entry-seconds 300` enables the explicitly selected bounded pilot with automatic signing/submission. 81 tests pass; actual real fills remain unverified. This supersedes prior statements that every live launch is disabled.
+User-operated launch: [OPERATOR_LAUNCH_2026-10-05.md](../../docs/zeta/execution/OPERATOR_LAUNCH_2026-10-05.md). `run --live-pilot --entry-seconds 300` enables the explicitly selected bounded pilot with automatic signing/submission. 81 tests pass; actual real fills remain unverified. This supersedes prior statements that every live launch is disabled.
 
 Direct-builder verification and current limitations: `DIRECT_PUMPSWAP_2026-10-05.md`. Earlier Jupiter readiness notes below are historical.
 

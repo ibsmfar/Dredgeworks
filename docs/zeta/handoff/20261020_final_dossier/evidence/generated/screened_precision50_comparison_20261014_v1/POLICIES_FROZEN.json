@@ -1,0 +1,42 @@
+{
+  "at": 1792010715.953946,
+  "models": {
+    "Old-Label Capped": {
+      "cutoff": 0.5974069116653675,
+      "development": {
+        "precision": 0.5000149007063065,
+        "recall": 0.1220881570608985,
+        "f1": 0.19625654292496628,
+        "call_rate": 0.07858365595138403,
+        "raw_calls": 12072,
+        "AP": 0.4180078987907168,
+        "AUC": 0.609230043899928,
+        "logloss": 0.6578193626579812,
+        "rows": 1558185,
+        "coins": 438,
+        "called_coins": 389,
+        "eligible_thresholds": 10406
+      },
+      "model_sha256": "645b317c129941e8ff00068e2212ff239edea5bf22ffdff968958827f71c83da"
+    },
+    "Corrected Capped": {
+      "cutoff": 0.3974916866967302,
+      "development": {
+        "precision": 0.5000061635152729,
+        "recall": 0.4332235465279882,
+        "f1": 0.4642253479776126,
+        "call_rate": 0.2788549343816505,
+        "raw_calls": 117287,
+        "AP": 0.519570898603451,
+        "AUC": 0.6860668044402572,
+        "logloss": 0.5722765691451969,
+        "rows": 1558185,
+        "coins": 438,
+        "called_coins": 434,
+        "eligible_thresholds": 106020
+      },
+      "model_sha256": "9ed92d17b92120a6638b108bbfdffb7eb384c136c86e110bf2e95af8ec6d073f"
+    }
+  },
+  "genesis_read_for_this_run": false
+}

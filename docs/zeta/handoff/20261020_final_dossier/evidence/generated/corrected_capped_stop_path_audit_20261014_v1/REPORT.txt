@@ -1,0 +1,17 @@
+Corrected Capped: early paths and stop sensitivity
+
+Fixed: 745-coin model, development precision-floor cutoff 0.3974916866967302, 1000 Genesis coins, $100 bank, $1 tickets, $1000 SOL-side liquidity floor, +20% gross marginal-price target, 300-second timeout, unchanged fees/delays/impact rules. Only the stop threshold changes.
+Baseline trace book exactly reproduced the prior saved book. All four books completed with independent arithmetic, trigger-condition, arrival-index and input hash checks. No live changes or requests.
+
+Stop | closed trades | win rate | mean winner USD | mean loser USD | net per completed trade incl failed-buy fees | total net USD
+-0.05 | 4261 | 29.875616% | 0.194331 | -0.115152 | -0.023240 | -99.026188
+-0.075 | 4484 | 34.768064% | 0.200222 | -0.139728 | -0.022084 | -99.024241
+-0.10 | 4817 | 39.381358% | 0.203885 | -0.165528 | -0.020623 | -99.338892
+-0.15 | 4310 | 45.406032% | 0.204554 | -0.211121 | -0.022976 | -99.025356
+
+All scenarios exhausted usable cash; total PnL is censored near the bankroll limit. Per-trade summaries also cover different admitted trade populations. They do not establish a causal ranking on identical entries.
+Early paths: plot shows mean and middle 50% of gross marginal-price return among positions still open (exit not yet submitted) at each landmark. Values use last known simulator state, not a future interpolation. Exited trades are excluded; denominators shrink from 4413 at 1s to 1310 at 30s. Eventual win/loss grouping is hindsight, not a live signal.
+At 5 seconds mean price returns: eventual winners +4.578%, losers +0.699%; middle 50% ranges overlap. Price-only descriptive AUC 0.684 at 5 seconds is not independently validated.
+Of 1897 baseline eventual winners, 497 (26.20%) crossed -5%, 245 (12.91%) crossed -7.5% before exit submission. This includes winners whose original stop triggered and sale benefited from subsequent movement.
+Among common signal origins in baseline and -5% replay, 281/1213 baseline winners became losers; for -7.5%, 163/1467. These matched groups exclude trades no longer admitted and can have different entry pool states.
+Tighter stops improve payoff ratio but sacrifice win rate; wider -15% improves win rate but increases average loss. None of the tested scenarios produced positive net results. No new stop selected. Genesis is exposed; these are exploratory simulation diagnostics.

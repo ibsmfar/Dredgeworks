@@ -1,0 +1,16 @@
+{
+  "at": 1792027836.422204,
+  "status": "STOPPED_ADAPTIVE_GENESIS_SEARCH",
+  "reason": "Human user explicitly requires no test-set elements used for optimization. This pass selected cutoffs on development, but Genesis admission/PnL results informed subsequent experiment design and branch prioritization. Genesis is adaptively contaminated.",
+  "what_is_valid": "Recorded simulated books, accounting audits, input identities, and descriptive diagnostics remain factual conditional results.",
+  "what_is_not_valid": "Unbiased held-out profitability estimates, choosing a winning strategy/seed/cutoff by Genesis PnL, or treating the observed gains as independently validated.",
+  "next_protocol": {
+    "training_and_selection": "Use training and development only for all model, feature, cutoff, entry/exit policy and execution-setting choices. Any internal development split must be by coin and chronological where possible.",
+    "profit_selection_blocker": "Verified development execution returns are still unavailable; reconstructed label metrics alone cannot establish an optimal profit policy.",
+    "final_evaluation": "Freeze code, model, features, universe, thresholds, fees, delays, sizing and acceptance criteria before accessing genuinely new verified evaluation data.",
+    "genesis": "Retired from confirmatory testing. No further adaptive profitability experiments on it. A new split of already-exposed Genesis is not a fresh holdout.",
+    "no_workaround": "Do not invent a fresh test set from previously inspected coins, select best existing model by Genesis, restart collectors, or call paid APIs."
+  },
+  "all_replays_finished": true,
+  "queued_followups": false
+}

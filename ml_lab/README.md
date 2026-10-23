@@ -3,7 +3,7 @@
 > **OBSOLETE FOR CURRENT POLICY DEVELOPMENT (2026-09-02).** This directory
 > contains historical supervised candidate-label and Entry Evaluation work. Do
 > not resume, train, or deploy it as the current trading intelligence. Read
-> [`../RL_COIN_TRADING_DOSSIER_2026-09-02.md`](../RL_COIN_TRADING_DOSSIER_2026-09-02.md).
+> [`../RL_COIN_TRADING_DOSSIER_2026-09-02.md`](../docs/RL_COIN_TRADING_DOSSIER_2026-09-02.md).
 > Preserve these files for provenance until an explicit, reviewed archive or
 > deletion operation is authorized.
 

@@ -1,0 +1,254 @@
+{
+  "original_mean_proxy": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 279,
+      "skip_liquidity": 273,
+      "submitted_buys": 5,
+      "filled_buys": 4,
+      "closed": 4,
+      "skip_coin_pending": 1,
+      "failed_buys": 1
+    },
+    "unknown": [],
+    "realized_lamports": -8195085,
+    "ending_cash_lamports": 943551370,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 90000,
+    "net_usd_fixed_fx": -0.86105758095,
+    "win_rate": 0.25,
+    "impact_resets": 8,
+    "invalid_counterfactual_states": 0
+  },
+  "original_slow_feed": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 279,
+      "skip_liquidity": 273,
+      "submitted_buys": 5,
+      "failed_buys": 2,
+      "filled_buys": 3,
+      "closed": 3,
+      "skip_coin_pending": 1
+    },
+    "unknown": [],
+    "realized_lamports": -3418768,
+    "ending_cash_lamports": 948327687,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 80000,
+    "net_usd_fixed_fx": -0.35920995376,
+    "win_rate": 0.0,
+    "impact_resets": 6,
+    "invalid_counterfactual_states": 0
+  },
+  "original_failed_first_sell": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 279,
+      "skip_liquidity": 273,
+      "submitted_buys": 5,
+      "filled_buys": 4,
+      "failed_sells": 4,
+      "closed": 4,
+      "skip_coin_pending": 1,
+      "failed_buys": 1
+    },
+    "unknown": [],
+    "realized_lamports": -10571164,
+    "ending_cash_lamports": 941175291,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 130000,
+    "net_usd_fixed_fx": -1.11071220148,
+    "win_rate": 0.25,
+    "impact_resets": 8,
+    "invalid_counterfactual_states": 0
+  },
+  "original_persistent_impact_stress": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 279,
+      "skip_liquidity": 273,
+      "submitted_buys": 5,
+      "filled_buys": 4,
+      "closed": 4,
+      "skip_coin_pending": 1,
+      "failed_buys": 1
+    },
+    "unknown": [],
+    "realized_lamports": -8179909,
+    "ending_cash_lamports": 943566546,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 90000,
+    "net_usd_fixed_fx": -0.85946303863,
+    "win_rate": 0.25,
+    "impact_resets": 11635,
+    "invalid_counterfactual_states": 0
+  },
+  "equal_coin_mean_proxy": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 66,
+      "skip_liquidity": 63,
+      "submitted_buys": 3,
+      "filled_buys": 3,
+      "closed": 3
+    },
+    "unknown": [],
+    "realized_lamports": -2052707,
+    "ending_cash_lamports": 949693748,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 60000,
+    "net_usd_fixed_fx": -0.21567792448999998,
+    "win_rate": 0.3333333333333333,
+    "impact_resets": 6,
+    "invalid_counterfactual_states": 0
+  },
+  "equal_coin_slow_feed": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 66,
+      "skip_liquidity": 63,
+      "submitted_buys": 3,
+      "failed_buys": 1,
+      "filled_buys": 2,
+      "closed": 2
+    },
+    "unknown": [],
+    "realized_lamports": -1932284,
+    "ending_cash_lamports": 949814171,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 50000,
+    "net_usd_fixed_fx": -0.20302507988,
+    "win_rate": 0.0,
+    "impact_resets": 4,
+    "invalid_counterfactual_states": 0
+  },
+  "equal_coin_failed_first_sell": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 66,
+      "skip_liquidity": 63,
+      "submitted_buys": 3,
+      "filled_buys": 3,
+      "failed_sells": 3,
+      "closed": 3
+    },
+    "unknown": [],
+    "realized_lamports": -1727471,
+    "ending_cash_lamports": 950018984,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 90000,
+    "net_usd_fixed_fx": -0.18150537797,
+    "win_rate": 0.3333333333333333,
+    "impact_resets": 6,
+    "invalid_counterfactual_states": 0
+  },
+  "equal_coin_persistent_impact_stress": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 66,
+      "skip_liquidity": 63,
+      "submitted_buys": 3,
+      "filled_buys": 3,
+      "closed": 3
+    },
+    "unknown": [],
+    "realized_lamports": -2044505,
+    "ending_cash_lamports": 949701950,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 60000,
+    "net_usd_fixed_fx": -0.21481614035,
+    "win_rate": 0.3333333333333333,
+    "impact_resets": 11408,
+    "invalid_counterfactual_states": 0
+  },
+  "unnormalized_mean_proxy": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 79,
+      "skip_liquidity": 77,
+      "submitted_buys": 2,
+      "filled_buys": 2,
+      "closed": 2
+    },
+    "unknown": [],
+    "realized_lamports": -2080120,
+    "ending_cash_lamports": 949666335,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 40000,
+    "net_usd_fixed_fx": -0.21855820839999998,
+    "win_rate": 0.0,
+    "impact_resets": 4,
+    "invalid_counterfactual_states": 0
+  },
+  "unnormalized_slow_feed": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 79,
+      "skip_liquidity": 77,
+      "submitted_buys": 2,
+      "filled_buys": 2,
+      "closed": 2
+    },
+    "unknown": [],
+    "realized_lamports": -1922284,
+    "ending_cash_lamports": 949824171,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 40000,
+    "net_usd_fixed_fx": -0.20197437988,
+    "win_rate": 0.0,
+    "impact_resets": 4,
+    "invalid_counterfactual_states": 0
+  },
+  "unnormalized_failed_first_sell": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 79,
+      "skip_liquidity": 77,
+      "submitted_buys": 2,
+      "filled_buys": 2,
+      "failed_sells": 2,
+      "closed": 2
+    },
+    "unknown": [],
+    "realized_lamports": -1841341,
+    "ending_cash_lamports": 949905114,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 60000,
+    "net_usd_fixed_fx": -0.19346969886999998,
+    "win_rate": 0.0,
+    "impact_resets": 4,
+    "invalid_counterfactual_states": 0
+  },
+  "unnormalized_persistent_impact_stress": {
+    "complete": true,
+    "counts": {
+      "unknown_observation": 21,
+      "signals": 79,
+      "skip_liquidity": 77,
+      "submitted_buys": 2,
+      "filled_buys": 2,
+      "closed": 2
+    },
+    "unknown": [],
+    "realized_lamports": -2073915,
+    "ending_cash_lamports": 949672540,
+    "setup_locked_lamports": 0,
+    "fees_lamports": 40000,
+    "net_usd_fixed_fx": -0.21790624904999997,
+    "win_rate": 0.0,
+    "impact_resets": 10781,
+    "invalid_counterfactual_states": 0
+  }
+}

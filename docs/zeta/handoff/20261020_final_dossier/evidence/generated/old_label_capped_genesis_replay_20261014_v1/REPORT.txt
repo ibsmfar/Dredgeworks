@@ -1,0 +1,19 @@
+Matched execution comparison — Old-Label Capped vs Corrected Capped
+
+Same 745 training coins and 764,292 training feature rows, weights, settings and seed. Only training labels changed. Both numerical cutoffs independently maximize F1 against the same corrected targets on the same 438 screened development coins. Cutoffs frozen before Genesis use.
+
+Same full 1000-coin Genesis tape cohort, simulator code, $100 bankroll, $1 tickets, admission rules, pool fees, transaction fees, delays, post-own-swap price barriers and timeout. Protocol equality verified excluding only model identity/hash and numeric cutoff. Common source/data hashes match.
+
+Old-Label Capped
+Cutoff 0.11185623382917653; net PnL $-99.09; ending cash $0.91; closed trades 2889; win rate 34.3025%; failed buys 1099; network fees $7.2257; unresolved 0.
+Average winner $0.1830; average nonwinner $-0.1471; last filled entry 2026-08-30T09:48:14.864150+00:00.
+
+Corrected Capped
+Cutoff 0.22325062080171218; net PnL $-99.02; ending cash $0.98; closed trades 2643; win rate 34.3171%; failed buys 1159; network fees $6.7718; unresolved 0.
+Average winner $0.1881; average nonwinner $-0.1546; last filled entry 2026-08-30T07:56:18.864150+00:00.
+
+Both runs effectively exhausted the bankroll. Corrected final PnL is about seven cents higher; this is not economically meaningful. Cash depletion limits both ending losses, so these final balances alone do not quantify all differences in underlying signal quality. Classification improvements did not rescue this F1-selected trading policy in the matched simulation.
+
+Verification: 9986 model prediction fixtures per arm; input digests and ordered signal mapping; independent recorded-order integer arithmetic and arrival-index checks; cash-flow reconciliation; no unresolved inventory. Old run all inputs rechecked after simulation.
+
+Offline assumptions retained: previously exposed Genesis; zero extra feed delay; whole-second arrival ordering; existing token accounts; impact resets at next historical state; unknown separate locked quote treated as zero; no responding order flow or MEV. Daily FX sizes entries, fixed initial FX reports PnL. Results are not measured live profits. No live changes, external-drive reads, retraining or tuning.

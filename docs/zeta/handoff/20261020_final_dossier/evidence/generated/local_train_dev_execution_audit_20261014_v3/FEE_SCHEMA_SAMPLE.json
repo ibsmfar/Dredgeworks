@@ -1,0 +1,14 @@
+{
+  "scope": "Deterministic first/middle/last-page sample per development raw window; not a complete fee-layout sweep",
+  "counts": {
+    "swaps": 11353,
+    "nonzero_buyback_fee": 11342,
+    "missing_buyback_fee_field": 0,
+    "buys": 6471,
+    "user_transfer_totals_checked": 6417,
+    "multi_swap_excluded": 54
+  },
+  "pump_cpi_transfer_mismatches": 0,
+  "examples": [],
+  "interpretation": "Compare integer fee totals to actual parsed SPL transfers invoked directly by PumpSwap; outer router transfers are excluded. Buyback is included within the protocol allocation in the observed sample, not an extra fee. The earlier event-field check was invalid: user_quote_amount_in on buy_exact_quote_in is the fee-exclusive input; its mismatch is not an engine error."
+}

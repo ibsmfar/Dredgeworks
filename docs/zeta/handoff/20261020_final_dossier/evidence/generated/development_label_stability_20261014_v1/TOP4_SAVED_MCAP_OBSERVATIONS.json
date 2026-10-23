@@ -1,0 +1,133 @@
+{
+  "scope": "Maximum recorded in matching local data/*/trajectories NPZ mark-price and activation snapshots; partial windows, not whole-history or corrected pool-price peak. Supply verified in bundle_fingerprints. Duplicate snapshots retained for provenance.",
+  "coins": {
+    "2e73ZbGjzS4zMtbBzXjtCrq5zt7Jak4ATYdZEXowpump": {
+      "disagreements": 2663,
+      "files": [],
+      "supply": 1000000000.0,
+      "highest_saved_observation": null
+    },
+    "S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump": {
+      "disagreements": 1237,
+      "files": [
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v3/market/trajectories/historical-S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump-1787397000.npz",
+          "peak_mcap_usd": 148071.6423486471,
+          "peak_timestamp_ms": 1787397047000,
+          "start_ms": 1787397001000,
+          "end_ms": 1787397520000,
+          "source": "historical_helius"
+        },
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v5/observed_market_repaired/trajectories/observed-S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump-1787393678.npz",
+          "peak_mcap_usd": 266628.30840046034,
+          "peak_timestamp_ms": 1787397016000,
+          "start_ms": 1787393679000,
+          "end_ms": 1787397520000,
+          "source": "historical_observed_swaps"
+        },
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v6/frozen_cohort_v1/trajectories/observed-S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump-1787393678.npz",
+          "peak_mcap_usd": 232883.5915483392,
+          "peak_timestamp_ms": 1787396849000,
+          "start_ms": 1787393679000,
+          "end_ms": 1787397520000,
+          "source": "historical_observed_swaps"
+        },
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v6/observed_market/trajectories/observed-S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump-1787393678.npz",
+          "peak_mcap_usd": 232883.5915483392,
+          "peak_timestamp_ms": 1787396849000,
+          "start_ms": 1787393679000,
+          "end_ms": 1787397520000,
+          "source": "historical_observed_swaps"
+        }
+      ],
+      "supply": 1000000000.0,
+      "highest_saved_observation": {
+        "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v5/observed_market_repaired/trajectories/observed-S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump-1787393678.npz",
+        "peak_mcap_usd": 266628.30840046034,
+        "peak_timestamp_ms": 1787397016000,
+        "start_ms": 1787393679000,
+        "end_ms": 1787397520000,
+        "source": "historical_observed_swaps"
+      }
+    },
+    "F8eRk43os9q2qcUrbZnKdVyLH8XN8sTP16sN7CFKpump": {
+      "disagreements": 580,
+      "files": [
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v3/market/trajectories/historical-F8eRk43os9q2qcUrbZnKdVyLH8XN8sTP16sN7CFKpump-1787411554.npz",
+          "peak_mcap_usd": 144836.08733820045,
+          "peak_timestamp_ms": 1787411566000,
+          "start_ms": 1787411555000,
+          "end_ms": 1787412284000,
+          "source": "historical_helius"
+        },
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v6/frozen_cohort_v1/trajectories/observed-F8eRk43os9q2qcUrbZnKdVyLH8XN8sTP16sN7CFKpump-1787411554.npz",
+          "peak_mcap_usd": 160427.3619247051,
+          "peak_timestamp_ms": 1787411566000,
+          "start_ms": 1787411555000,
+          "end_ms": 1787412287000,
+          "source": "historical_observed_swaps"
+        },
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v6/observed_market/trajectories/observed-F8eRk43os9q2qcUrbZnKdVyLH8XN8sTP16sN7CFKpump-1787411554.npz",
+          "peak_mcap_usd": 160427.3619247051,
+          "peak_timestamp_ms": 1787411566000,
+          "start_ms": 1787411555000,
+          "end_ms": 1787412287000,
+          "source": "historical_observed_swaps"
+        }
+      ],
+      "supply": 1000000000.0,
+      "highest_saved_observation": {
+        "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v6/frozen_cohort_v1/trajectories/observed-F8eRk43os9q2qcUrbZnKdVyLH8XN8sTP16sN7CFKpump-1787411554.npz",
+        "peak_mcap_usd": 160427.3619247051,
+        "peak_timestamp_ms": 1787411566000,
+        "start_ms": 1787411555000,
+        "end_ms": 1787412287000,
+        "source": "historical_observed_swaps"
+      }
+    },
+    "FpgyXFTkmBFECHxAVMXexUjd9XVQyLkPsFSaLZoEpump": {
+      "disagreements": 579,
+      "files": [
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v5/observed_market_repaired/trajectories/observed-FpgyXFTkmBFECHxAVMXexUjd9XVQyLkPsFSaLZoEpump-1787466433.npz",
+          "peak_mcap_usd": 128601.6806674453,
+          "peak_timestamp_ms": 1787466433000,
+          "start_ms": 1787466434000,
+          "end_ms": 1787470364000,
+          "source": "historical_observed_swaps"
+        },
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v6/frozen_cohort_v1/trajectories/observed-FpgyXFTkmBFECHxAVMXexUjd9XVQyLkPsFSaLZoEpump-1787466433.npz",
+          "peak_mcap_usd": 128601.6806674453,
+          "peak_timestamp_ms": 1787466433000,
+          "start_ms": 1787466434000,
+          "end_ms": 1787470364000,
+          "source": "historical_observed_swaps"
+        },
+        {
+          "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v6/observed_market/trajectories/observed-FpgyXFTkmBFECHxAVMXexUjd9XVQyLkPsFSaLZoEpump-1787466433.npz",
+          "peak_mcap_usd": 128601.6806674453,
+          "peak_timestamp_ms": 1787466433000,
+          "start_ms": 1787466434000,
+          "end_ms": 1787470364000,
+          "source": "historical_observed_swaps"
+        }
+      ],
+      "supply": 1000000000.0,
+      "highest_saved_observation": {
+        "path": "/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v5/observed_market_repaired/trajectories/observed-FpgyXFTkmBFECHxAVMXexUjd9XVQyLkPsFSaLZoEpump-1787466433.npz",
+        "peak_mcap_usd": 128601.6806674453,
+        "peak_timestamp_ms": 1787466433000,
+        "start_ms": 1787466434000,
+        "end_ms": 1787470364000,
+        "source": "historical_observed_swaps"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "models": {
+    "Corrected Capped": {
+      "cutoff": 0.206800160457552,
+      "development": {
+        "precision": 0.37876964274983144,
+        "recall": 0.8956234024266482,
+        "f1": 0.5323867035519678,
+        "call_rate": 0.7578494766255139,
+        "raw_calls": 990788,
+        "called_coins": 448,
+        "rows": 1625353,
+        "coins": 448
+      },
+      "genesis": {
+        "precision": 0.39640846353013043,
+        "recall": 0.9125756934815517,
+        "f1": 0.552722852404602,
+        "call_rate": 0.7893092022431154,
+        "raw_calls": 2612190,
+        "called_coins": 1000,
+        "rows": 3967655,
+        "coins": 1000
+      },
+      "genesis_sha256": "566a6c70c830c8d0d797c470ad34faa3ac9bc6496993796abe95a320234c2aa3"
+    },
+    "Corrected Full": {
+      "cutoff": 0.2202519658183825,
+      "development": {
+        "precision": 0.38378702520000524,
+        "recall": 0.8854865451441148,
+        "f1": 0.5354846346061621,
+        "call_rate": 0.7394764786763179,
+        "raw_calls": 948432,
+        "called_coins": 448,
+        "rows": 1625353,
+        "coins": 448
+      },
+      "genesis": {
+        "precision": 0.40028186358022627,
+        "recall": 0.8973852318607127,
+        "f1": 0.5536196983349159,
+        "call_rate": 0.7686598421504974,
+        "raw_calls": 2488598,
+        "called_coins": 1000,
+        "rows": 3967655,
+        "coins": 1000
+      },
+      "genesis_sha256": "4c4d3cd59cbcf1bf6c0bf79f379cffbf125f7dc4a3ee15a766cdb28c3f21f92e"
+    }
+  },
+  "policy_sha256": "bb9840be9ebf8d3b4d65c059ddc5ab67aa424f1a23724488d782445b47ad4e9d",
+  "verified": true,
+  "limitations": [
+    "F1 is classification quality, not profit.",
+    "Development labels reconstructed; Genesis labels tape-derived.",
+    "Previously exposed Genesis; no fresh holdout claim.",
+    "No model retraining or live execution changes."
+  ]
+}

@@ -1,0 +1,29 @@
+Development quality partition — 2026-10-14
+
+Provisional quality recommendation, not proof of wrong coins or correct retained labels. v2 supersedes v1 screening because v1 included discrepancies after both labels had already resolved. Original artifacts unchanged. No model score, market cap, or Genesis used.
+
+Rule: flag relative price movement discrepancies exceeding 1% between local and invariant reconstructions before BOTH first-touch labels resolve (or timeout at 300s). Invalid price prefixes are flagged too. Quarantine whole coins if more than 10% of eligible origins are flagged. Otherwise exclude flagged origins and disputed binary labels individually. These research thresholds were specified before counts were known; they are not empirically certified error cutoffs.
+
+Results: 10 quarantined coins / 52,394 origins; 78 other coins have 14,774 individual exclusions (2,739 label disagreements and 12,035 agreeing but unstable price-prefix origins). 360 coins retain every eligible origin. Retain 438 coins and 1,558,185 / 1,625,353 origins (95.87%).
+
+Quarantine: mint | unstable target-prefix share | eligible origins | binary disagreements
+BsHHnDZZDesNhQKjTfC2GGgWNPD9jTx6XcWGBUWkTtRr | 24.25% | 2973 | 133
+S78t3tTkXk78xPsMDb8Z1j4zd2RXwacwUzrP7FHpump | 10.45% | 17268 | 1237
+EuMUKwaALD69ULNdQaQciKyWXQyoc5WywrqMyw6Hpump | 18.97% | 253 | 0
+4urRBVZoLyoDXVtqogdhtGuG8rtC4GWbj3PeKzPFpump | 56.74% | 6868 | 45
+4Mxvw8wEknmBwF69YA724F32dVStrCDtTsnjm7Vupump | 27.16% | 707 | 9
+DuhwVcTFeRCLLRx8rppLr1eWRFRz1zi9S74aXqzvpump | 23.33% | 1719 | 8
+GMnMLBmet424A6FtVoLfhc8HN7Ziv8F2VPdRqxABpump | 12.23% | 605 | 0
+5vwZ9CwY8Uxu5dAn65wt4reT7gehQDjAQsdj4neTpump | 30.39% | 1267 | 17
+2e73ZbGjzS4zMtbBzXjtCrq5zt7Jak4ATYdZEXowpump | 89.27% | 19522 | 2663
+GPHzySB7NvHSnrd5tRzfyaLSb9LMxDzatbFd3zqhpump | 16.75% | 1212 | 0
+
+Among the largest four disagreement counts: quarantine 2e73Zb and S78t3t; preserve stable parts of F8eRk43 (1,619 origins excluded) and FpgyXFT (1,238 excluded).
+
+Sensitivity at fixed 10% affected coverage: 0.5% price tolerance quarantines 15 coins, 1% quarantines 10, 2% quarantines 9. At 1% tolerance, coverage thresholds 5%, 10%, 20% quarantine 20, 10, 6 coins. Borderline decisions are policy-dependent. Full grid: SENSITIVITY.json.
+
+Both reconstructions can agree and still be wrong; the alternate local method has documented failures. This screen detects uncertainty, not ground truth. Fee-fill failure alone does not justify label exclusion. No assertion that every quarantined coin is truly corrupt or that retained labels are certified. Exclusion changes the scoring population and must be disclosed alongside all-coin sensitivity results. Training labels remain unaudited here.
+
+Exact per-origin masks, original-cache row mapping and re-normalized equal-coin weights: development_masks.npz. Human-readable individual exclusions: MOMENT_EXCLUSIONS.jsonl. Full coin categories: COINS.json. No model retraining or parameter search launched; old models/cutoffs are unchanged.
+
+Verification: source hashes rechecked; regenerated original/alternate labels match stored arrays; up to 20 direct price-prefix scans per coin validate extrema calculation; mask partition is exact; retained per-coin weights sum to 1.

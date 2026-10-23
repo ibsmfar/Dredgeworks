@@ -1,0 +1,113 @@
+{
+  "status": "audit_complete_no_training_or_deployment",
+  "conclusion": "A substantial local reconstruction route works empirically. Earlier categorical claims that saved caches cannot rebuild corrected labels were too strong. Exact complete original-cohort recovery is not established.",
+  "external_access": false,
+  "network_access": false,
+  "target": "Post-transaction marginal pool price +20% before -10% within 300 seconds; excludes fees, own ticket impact and latency. This is the corrected diagnostic target, not executable-net-profit labels.",
+  "inventory": {
+    "npz_files": 67649,
+    "npz_groups": 423,
+    "scope": "All repository nonhidden directories, no directory symlinks, no external paths; NPZ member names read for every file. Not every raw JSON decoded.",
+    "other_formats": "39,874 file names grouped; 33 matching compressed cache headers inspected; nine small overlapping raw caches decoded. inputs.pt inspected with weights_only and zero cohort overlap. Does not claim every JSON/SQLite/archive payload or every file outside repository was read.",
+    "retained_cohort_counts": {
+      "train_coins": 4992,
+      "train_capped_coins": 2434,
+      "train_older_full_cache_coins": 800,
+      "train_fuller_cache_coins": 382,
+      "selection_coins": 468,
+      "selection_capped_coins": 0,
+      "selection_older_full_cache_coins": 188,
+      "selection_fuller_cache_coins": 15,
+      "evaluation_coins": 963,
+      "evaluation_capped_coins": 0,
+      "evaluation_older_full_cache_coins": 0,
+      "evaluation_fuller_cache_coins": 0
+    }
+  },
+  "methods": {
+    "swap_formula": "Invert float32 log reserve, signed volume, relative average price. Infer invariant virtual reserve from consecutive single-swap relations, estimate LP fees from reserve changes, then post_price=avg_price*(Q+V)/(Q-d-LP+V). Approximate; multi-swap and integer rounding affect result.",
+    "reserve_invariant": "R=Q+V; K_i/K_(i-1)=R_i/(R_i-LP_i) for a single ideal constant-product swap; log relative spot=2 log R-cumulative log K. Constant scale cancels in barrier labels. Aggregate multi-swap fees and float32 input inversion remain approximations.",
+    "independence": "reconstruct.py accepts feature matrix only; no true reserves/labels/Genesis tapes. Tape truth is used only for validation. The 1000-coin Genesis benchmark informed iterative method development; this is engineering reconstruction validation, not an unseen predictive-model test."
+  },
+  "verification": {
+    "full_tape_reference_labels_recomputed": 3967655,
+    "independent_direct_horizon_scans": 19911,
+    "feature_swap_formula": {
+      "independent_reference_scans": 19911,
+      "all_compared": 3967653,
+      "all_outcome_mismatch": 7215,
+      "all_binary_mismatch": 6745,
+      "covered_compared": 3955321,
+      "covered_outcome_mismatch": 7046,
+      "covered_binary_mismatch": 6696,
+      "sparse_covered_compared": 221235,
+      "sparse_covered_outcome_mismatch": 845,
+      "sparse_covered_binary_mismatch": 775,
+      "oracle_full_origin_mismatch": 169,
+      "oracle_full_origin_covered_mismatch": 0,
+      "oracle_sparse_covered_mismatch": 15713,
+      "reference_labels_reproduced": 3967655,
+      "unknown_feature_labels": 2
+    },
+    "feature_reserve_invariant": {
+      "compared": 3955321,
+      "binary_mismatch": 96,
+      "outcome_mismatch": 182,
+      "unknown": 2
+    },
+    "feature_reserve_invariant_binary_agreement": 0.9999757288978568,
+    "additional": {
+      "sparse_rows": 582775,
+      "sparse_covered_rows": 580140,
+      "quiet_compared": 421868,
+      "quiet_binary_mismatch": 5,
+      "quiet_outcome_mismatch": 10
+    },
+    "selected_signals": {
+      "original": {
+        "covered_calls": 74599,
+        "binary_mismatch": 0
+      },
+      "equal_coin": {
+        "covered_calls": 12791,
+        "binary_mismatch": 0
+      },
+      "unnormalized": {
+        "covered_calls": 9876,
+        "binary_mismatch": 0
+      }
+    },
+    "full_cached_origin_oracle_covered_mismatch": 0,
+    "oracle_sampling_control": {
+      "sampled_covered_origins": 580140,
+      "outcome_mismatches": 15713,
+      "note": "Even perfect prices at 1000 sampled origins lose first-touch events between samples. This is a missing-observation control, not a universal inverse-impossibility proof."
+    }
+  },
+  "training_candidates": {
+    "coins": 4992,
+    "candidate_coins": 2928,
+    "candidate_active_rows": 3265911,
+    "sampled_or_at_cap": 2063,
+    "no_virtual_fit": 1487,
+    "older_full_cache_used": 382,
+    "candidate_with_multi_swap_transactions": 85
+  },
+  "partial_raw_cache": {
+    "files": 9,
+    "mints": 7,
+    "matched_origin_observations": 3214,
+    "old_control_mismatches": 2,
+    "raw_corrected_observations": 3214,
+    "qualification": "Overlapping files duplicate origins. Provisional only; failing old-label controls and missing pagination proofs prevent promotion."
+  },
+  "remaining": [
+    "2,928 original training coins are reconstruction candidates, not certified training examples; 3,265,911 active source rows may include extra older-cache origins. 85 candidate coins contain multi-swap transactions, requiring careful source handling.",
+    "2,063 coins still have sampled or cap-sized histories in the chosen local sources; one additional unsampled coin lacks enough transitions for this virtual-reserve fit. No blanket proof rules out another joint inverse method recovering more.",
+    "Caches omit terminal observation tails. Only horizons ending by the last cached active origin were used for headline comparison. Exclude or independently source uncovered horizons.",
+    "Float32 rounding, aggregate swaps, LP changes, invariant virtual-reserve assumption and historical regime differences prevent a bit-exact label guarantee. 96 observed binary errors must not be hidden.",
+    "Saved outcome/severity/entry/exit summaries add constraints. Single buy quote alone has an exact nonunique-state witness. 2,827,739 active buy rows have zero intervening transactions; 4,986,041 have intervening transactions, and 1,721,489 have identical token outputs in all three timing scenarios. A full joint integer solver across all summaries was not implemented, so no all-fields noninvertibility theorem is claimed.",
+    "Corrected post-price labels do not establish profitability. Corrected stop-severity weights and consistent executable replay targets are separate dependencies."
+  ],
+  "next_step": "Build a separate conservative training dataset from locally reconstructable original-cohort coins, preserving original chronological split, explicit missing-data exclusions, quiet-origin policy and fee/rounding sensitivity. Keep Genesis as reconstruction reference, not training fallback. No model fit was run."
+}

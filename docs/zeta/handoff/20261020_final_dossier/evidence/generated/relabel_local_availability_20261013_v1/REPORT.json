@@ -1,0 +1,48 @@
+{
+  "conclusion": "Insufficient verified local histories to rebuild the corrected target for the retained original training/development/evaluation cohorts. No retraining launched.",
+  "cohorts": {
+    "train": 4992,
+    "selection": 468,
+    "evaluation": 963
+  },
+  "saved_original_features": {
+    "train": 4992,
+    "selection": 468,
+    "evaluation": 963
+  },
+  "saved_severity_summaries": {
+    "train": 4992,
+    "selection": 468,
+    "evaluation": 963
+  },
+  "full_decoded_genesis_tapes": {
+    "count": 1000,
+    "cohort_overlap": 0,
+    "split_overlap": {
+      "train": 0,
+      "selection": 0,
+      "evaluation": 0
+    },
+    "keys": [
+      "times",
+      "pools",
+      "valid",
+      "market",
+      "prices",
+      "signal_state",
+      "signal_age"
+    ]
+  },
+  "local_raw_spool_cohort_matches": 0,
+  "universe_sqlite_raw_transaction_matches": 0,
+  "live_stream_sqlite_raw_transaction_matches": 0,
+  "older_trajectory_warning": "Some old RL reserve trajectories overlap a few cohort coins. Provenance, ordering, source completeness, virtual reserves and decision-origin parity are not established for the corrected target. They do not supply the full original cohort.",
+  "old_zeta2_outcomes_warning": "6500 per-coin execution outcome caches exist, including all6423 retained coins, but contain feature/origin arrays and scenario result summaries rather than chronological pool tapes. They cannot reconstruct arbitrary corrected barrier paths or their four-second deterioration weights.",
+  "inventory_scope": "Local zeta/generated, alpha/generated, data, ml_lab, analysis, ml_pipeline, rl_trader and acquisition_sprint_20260907; directory symlinks skipped. NPZ headers sampled by directory; cohort names compared. Local raw-spool window IDs joined against read-only universe SQLite; indexed raw transaction queries checked all retained mints and source windows. Older unrelated raw caches were inspected only with bounded samples, not claimed fully validated.",
+  "external_access": false,
+  "requirements": [
+    "Chronological post-transaction physical/virtual token and SOL reserves or raw transactions that reproduce them",
+    "Full label horizon coverage plus corrected stop-crossing four-second severity",
+    "Exact mapping to saved training/development/evaluation feature origins"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "models": {
+    "Corrected Capped": {
+      "cutoff": 0.206800160457552,
+      "original_development": {
+        "precision": 0.37876964274983144,
+        "recall": 0.8956234024266456,
+        "f1": 0.5323867035519675,
+        "call_rate": 0.7578494766255139,
+        "positive_prevalence": 0.3205034334094491
+      },
+      "screened_development": {
+        "precision": 0.3805620457594168,
+        "recall": 0.8980454804107696,
+        "f1": 0.5345847231695885,
+        "call_rate": 0.7594767737556537,
+        "positive_prevalence": 0.32184119961832086
+      },
+      "screened_raw_calls": 940447
+    },
+    "Corrected Full": {
+      "cutoff": 0.2202519658183825,
+      "original_development": {
+        "precision": 0.38378702520000524,
+        "recall": 0.8854865451441124,
+        "f1": 0.5354846346061617,
+        "call_rate": 0.7394764786763179,
+        "positive_prevalence": 0.3205034334094491
+      },
+      "screened_development": {
+        "precision": 0.3855766768771836,
+        "recall": 0.8880304071388067,
+        "f1": 0.5376914397661665,
+        "call_rate": 0.7412397810102395,
+        "positive_prevalence": 0.32184119961832086
+      },
+      "screened_raw_calls": 899124
+    }
+  },
+  "original_coins": 448,
+  "screened_coins": 438,
+  "original_rows": 1625353,
+  "screened_rows": 1558185,
+  "cutoff_reselected": false,
+  "model_retrained": false,
+  "genesis_used": false,
+  "interpretation": "Existing full-development F1 cutoffs kept fixed. Equal coin weights renormalized on retained origins. Population change is not model improvement.",
+  "inputs": {
+    "zeta/generated/development_quality_partition_20261014_v2/development_masks.npz": "c7336cb1fb6affe3818bc4824788b3b77526b119765b59480cf8c9b9dbe24440",
+    "zeta/generated/corrected_cutoff_development_20261014_v1/F1_POLICY_FROZEN.json": "bb9840be9ebf8d3b4d65c059ddc5ab67aa424f1a23724488d782445b47ad4e9d"
+  }
+}

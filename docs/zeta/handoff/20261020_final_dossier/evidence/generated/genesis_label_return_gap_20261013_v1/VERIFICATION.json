@@ -1,0 +1,9 @@
+{
+  "exact_signal_serial_mapping_verified": true,
+  "model_price_return_feature_matches_swap_average_price_ratios": true,
+  "checked_closed_trades": 1264,
+  "maximum_log_return_float_error": 2.2880087069410138e-07,
+  "original_cache_labels_used": true,
+  "confusion_counts_reconcile_actual_win_rates": true,
+  "external_access": false
+}

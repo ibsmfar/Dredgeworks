@@ -1,0 +1,316 @@
+{
+  "scope": "Corrected Capped, precision50 cutoff, Genesis simulation",
+  "market_cap_basis": "Estimated total-supply valuation immediately BEFORE our entry swap; historical saved supply, daily SOL/USD; assumes 6 token decimals, not independently verified from saved mint accounts. Not verified circulating market cap.",
+  "age_basis": "Both since saved creation timestamp and since graduation; the model uses graduation age.",
+  "winners": {
+    "trades": 1897,
+    "share": 0.3938135769150924,
+    "win_rate": 1.0,
+    "net_usd": 386.77041208295,
+    "mean_net_usd": 0.20388529893671586,
+    "mean_return": 0.20368277137684568,
+    "median_return": 0.18554951344712065
+  },
+  "losers": {
+    "trades": 2920,
+    "share": 0.6061864230849077,
+    "win_rate": 0.0,
+    "net_usd": -483.34281058447993,
+    "mean_net_usd": -0.16552835978920546,
+    "mean_return": -0.16527350469354785,
+    "median_return": -0.14189912965269638
+  },
+  "breakeven": 0,
+  "all_closed": {
+    "trades": 4817,
+    "share": 1.0,
+    "win_rate": 0.3938135769150924,
+    "net_usd": -96.57239850152999,
+    "mean_net_usd": -0.020048245485059162,
+    "mean_return": -0.019973513888993856,
+    "median_return": -0.11893482140464924
+  },
+  "failed_buys": 2633,
+  "failed_buy_fees_usd": 2.7664931,
+  "market_cap": [
+    {
+      "lower": 0,
+      "upper": 25000,
+      "trades": 1121,
+      "share": 0.2327174589993772,
+      "win_rate": 0.3514719000892061,
+      "net_usd": -42.03545944465,
+      "mean_net_usd": -0.037498179700847456,
+      "mean_return": -0.03748437904046005,
+      "median_return": -0.1292006852665074
+    },
+    {
+      "lower": 25000,
+      "upper": 50000,
+      "trades": 1916,
+      "share": 0.39775794062694625,
+      "win_rate": 0.4024008350730689,
+      "net_usd": -29.399208329609994,
+      "mean_net_usd": -0.015344054451779747,
+      "mean_return": -0.015210834993572293,
+      "median_return": -0.12219593137458346
+    },
+    {
+      "lower": 50000,
+      "upper": 100000,
+      "trades": 1171,
+      "share": 0.24309736350425576,
+      "win_rate": 0.4252775405636208,
+      "net_usd": -13.985996831029999,
+      "mean_net_usd": -0.011943635210102475,
+      "mean_return": -0.011882835711128381,
+      "median_return": -0.10561867051783222
+    },
+    {
+      "lower": 100000,
+      "upper": 250000,
+      "trades": 515,
+      "share": 0.10691301640024911,
+      "win_rate": 0.40194174757281553,
+      "net_usd": -6.4692812558499995,
+      "mean_net_usd": -0.012561711176407767,
+      "mean_return": -0.012526630321888247,
+      "median_return": -0.10521215470716204
+    },
+    {
+      "lower": 250000,
+      "upper": 500000,
+      "trades": 67,
+      "share": 0.013909072036537264,
+      "win_rate": 0.2537313432835821,
+      "net_usd": -4.60368166139,
+      "mean_net_usd": -0.06871166658791045,
+      "mean_return": -0.06871166332067087,
+      "median_return": -0.1210636445734237
+    },
+    {
+      "lower": 500000,
+      "upper": 1000000,
+      "trades": 19,
+      "share": 0.003944363711853851,
+      "win_rate": 0.47368421052631576,
+      "net_usd": 0.8141552785799998,
+      "mean_net_usd": 0.04285027781999999,
+      "mean_return": 0.04285027578246939,
+      "median_return": -0.06512837189314592
+    },
+    {
+      "lower": 1000000,
+      "upper": null,
+      "trades": 8,
+      "share": 0.001660784720780569,
+      "win_rate": 0.125,
+      "net_usd": -0.8929262575799999,
+      "mean_net_usd": -0.11161578219749999,
+      "mean_return": -0.1116157768901698,
+      "median_return": -0.13547310129325402
+    }
+  ],
+  "age_creation": [
+    {
+      "lower": 0,
+      "upper": 1,
+      "trades": 192,
+      "share": 0.03985883329873365,
+      "win_rate": 0.359375,
+      "net_usd": -5.369357536900001,
+      "mean_net_usd": -0.027965403838020837,
+      "mean_return": -0.027858539103577534,
+      "median_return": -0.11290727100125927
+    },
+    {
+      "lower": 1,
+      "upper": 5,
+      "trades": 880,
+      "share": 0.18268631928586257,
+      "win_rate": 0.39090909090909093,
+      "net_usd": -19.458717610849998,
+      "mean_net_usd": -0.022112179103238636,
+      "mean_return": -0.02199437454434744,
+      "median_return": -0.11730140326231828
+    },
+    {
+      "lower": 5,
+      "upper": 15,
+      "trades": 1348,
+      "share": 0.2798422254515259,
+      "win_rate": 0.42729970326409494,
+      "net_usd": -12.92800938597,
+      "mean_net_usd": -0.009590511413924332,
+      "mean_return": -0.00950850698303415,
+      "median_return": -0.11407953693551802
+    },
+    {
+      "lower": 15,
+      "upper": 30,
+      "trades": 873,
+      "share": 0.18123313265517957,
+      "win_rate": 0.4215349369988545,
+      "net_usd": -8.98084322499,
+      "mean_net_usd": -0.01028733473652921,
+      "mean_return": -0.010239254508467778,
+      "median_return": -0.11152129269716253
+    },
+    {
+      "lower": 30,
+      "upper": 60,
+      "trades": 813,
+      "share": 0.1687772472493253,
+      "win_rate": 0.3296432964329643,
+      "net_usd": -35.46995382196,
+      "mean_net_usd": -0.04362847948580566,
+      "mean_return": -0.04356726768663891,
+      "median_return": -0.12753353965578018
+    },
+    {
+      "lower": 60,
+      "upper": 180,
+      "trades": 401,
+      "share": 0.08324683412912601,
+      "win_rate": 0.3865336658354115,
+      "net_usd": -8.946647352929997,
+      "mean_net_usd": -0.022310841279127174,
+      "mean_return": -0.022227263735282186,
+      "median_return": -0.11787981358481486
+    },
+    {
+      "lower": 180,
+      "upper": 360,
+      "trades": 103,
+      "share": 0.021382603280049824,
+      "win_rate": 0.36893203883495146,
+      "net_usd": -1.9879529790400001,
+      "mean_net_usd": -0.01930051435961165,
+      "mean_return": -0.019300513441872242,
+      "median_return": -0.11231793339928227
+    },
+    {
+      "lower": 360,
+      "upper": 720,
+      "trades": 42,
+      "share": 0.008719119784097987,
+      "win_rate": 0.2619047619047619,
+      "net_usd": -1.8305570683399996,
+      "mean_net_usd": -0.04358469210333332,
+      "mean_return": -0.04358469003088132,
+      "median_return": -0.11825128855215122
+    },
+    {
+      "lower": 720,
+      "upper": null,
+      "trades": 165,
+      "share": 0.034253684866099234,
+      "win_rate": 0.4121212121212121,
+      "net_usd": -1.6003595205499996,
+      "mean_net_usd": -0.009699148609393938,
+      "mean_return": -0.009699148148199445,
+      "median_return": -0.11561366393257028
+    }
+  ],
+  "age_graduation": [
+    {
+      "lower": 0,
+      "upper": 1,
+      "trades": 514,
+      "share": 0.10670541831015155,
+      "win_rate": 0.3754863813229572,
+      "net_usd": -11.913386431309998,
+      "mean_net_usd": -0.023177794613443575,
+      "mean_return": -0.02314929595283299,
+      "median_return": -0.11393790258225273
+    },
+    {
+      "lower": 1,
+      "upper": 5,
+      "trades": 1219,
+      "share": 0.2530620718289392,
+      "win_rate": 0.4265791632485644,
+      "net_usd": -14.246109909219998,
+      "mean_net_usd": -0.011686718547350285,
+      "mean_return": -0.011592880606882702,
+      "median_return": -0.10878001652751021
+    },
+    {
+      "lower": 5,
+      "upper": 15,
+      "trades": 1449,
+      "share": 0.30080963255138055,
+      "win_rate": 0.39061421670117324,
+      "net_usd": -32.56275938356,
+      "mean_net_usd": -0.022472573763671497,
+      "mean_return": -0.02234346591938759,
+      "median_return": -0.12367274268936108
+    },
+    {
+      "lower": 15,
+      "upper": 30,
+      "trades": 796,
+      "share": 0.16524807971766658,
+      "win_rate": 0.41959798994974873,
+      "net_usd": -6.502345629079999,
+      "mean_net_usd": -0.008168775915929646,
+      "mean_return": -0.00811366714669887,
+      "median_return": -0.11156552716505919
+    },
+    {
+      "lower": 30,
+      "upper": 60,
+      "trades": 583,
+      "share": 0.12102968652688395,
+      "win_rate": 0.3241852487135506,
+      "net_usd": -25.33130297446,
+      "mean_net_usd": -0.0434499193386964,
+      "mean_return": -0.04344991727265283,
+      "median_return": -0.12720004749163774
+    },
+    {
+      "lower": 60,
+      "upper": 180,
+      "trades": 219,
+      "share": 0.04546398173136807,
+      "win_rate": 0.3744292237442922,
+      "net_usd": -5.14991842162,
+      "mean_net_usd": -0.02351560923114155,
+      "mean_return": -0.023515608112974384,
+      "median_return": -0.11065604128830524
+    },
+    {
+      "lower": 180,
+      "upper": 360,
+      "trades": 29,
+      "share": 0.006020344612829562,
+      "win_rate": 0.4482758620689655,
+      "net_usd": -0.06044824198000001,
+      "mean_net_usd": -0.0020844221372413796,
+      "mean_return": -0.002084422038127112,
+      "median_return": -0.06074043876179214
+    },
+    {
+      "lower": 360,
+      "upper": 720,
+      "trades": 8,
+      "share": 0.001660784720780569,
+      "win_rate": 0.0,
+      "net_usd": -0.8061275103,
+      "mean_net_usd": -0.1007659387875,
+      "mean_return": -0.10076593399607983,
+      "median_return": -0.1112121242368635
+    },
+    {
+      "lower": 720,
+      "upper": null,
+      "trades": 0,
+      "share": 0.0,
+      "win_rate": null,
+      "net_usd": 0.0,
+      "mean_net_usd": null,
+      "mean_return": null,
+      "median_return": null
+    }
+  ]
+}

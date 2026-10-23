@@ -3,13 +3,13 @@
 > **Current ML direction (2026-09-02):** the supervised LightGBM probability
 > heads and four-minute Entry Evaluation experiment are retired as the central
 > trading approach. New agents must begin with
-> [`RL_COIN_TRADING_DOSSIER_2026-09-02.md`](RL_COIN_TRADING_DOSSIER_2026-09-02.md).
+> [`RL_COIN_TRADING_DOSSIER_2026-09-02.md`](docs/RL_COIN_TRADING_DOSSIER_2026-09-02.md).
 > Historical collection, decoding, storage, and audit code remains valid evidence;
 > old supervised models and thresholds do not define the new policy.
 
 An evidence-first Solana research system for studying Pump.fun launch behaviour. Collection is tiered to preserve the price/liquidity path and strategically useful transaction detail without paying to retain every repetitive program log.
 
-The exhaustive research chronology, evidence, simulations, forward-test verdict, limitations and restart protocol are in [`STRATEGY1_RESEARCH_DOSSIER.md`](STRATEGY1_RESEARCH_DOSSIER.md).
+The exhaustive research chronology, evidence, simulations, forward-test verdict, limitations and restart protocol are in [`STRATEGY1_RESEARCH_DOSSIER.md`](docs/STRATEGY1_RESEARCH_DOSSIER.md).
 
 ## Why Rust
 

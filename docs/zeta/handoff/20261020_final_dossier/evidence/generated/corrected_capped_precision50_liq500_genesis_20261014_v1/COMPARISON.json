@@ -1,0 +1,38 @@
+{
+  "sol_floor_1000": {
+    "net_usd": -99.33889160153,
+    "ending_cash_usd": 0.6611084253199999,
+    "win_rate": 0.3938135769150924,
+    "counts": {
+      "unknown_observation": 786,
+      "signals": 447342,
+      "skip_liquidity": 43732,
+      "submitted_buys": 7450,
+      "skip_coin_pending": 33451,
+      "failed_buys": 2633,
+      "filled_buys": 4817,
+      "skip_existing_lot_not_profitable": 44636,
+      "closed": 4817,
+      "skip_cash": 318073
+    },
+    "unresolved": 0
+  },
+  "sol_floor_500": {
+    "net_usd": -99.04745757661999,
+    "ending_cash_usd": 0.95254245023,
+    "win_rate": 0.3932098765432099,
+    "counts": {
+      "unknown_observation": 786,
+      "signals": 447342,
+      "skip_liquidity": 43294,
+      "submitted_buys": 7520,
+      "skip_coin_pending": 33594,
+      "failed_buys": 2660,
+      "filled_buys": 4860,
+      "skip_existing_lot_not_profitable": 44832,
+      "closed": 4860,
+      "skip_cash": 318102
+    },
+    "unresolved": 0
+  }
+}
