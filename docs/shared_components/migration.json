@@ -112,5 +112,417 @@
     "core/reference_market.py": "8bd5b8c6b9f8b63417bf38b12e7389b23284ff5f8e2528836784626298e0f94b",
     "core/research_io.py": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
     "core/window_features.py": "a789c823914c9a78a09c51b4056e4821d3eeb9ffe160f9fa9447d4ba21086560"
+  },
+  "archive_readers": {
+    "baseline_commit": "ab3cb9c8e70be0a3fa689906b34d3c0c5a4142f7",
+    "scope": "Verified read contracts extracted to core/archive; writer and collection orchestration retained; old imports and CLIs preserved.",
+    "modified_sources": [
+      {
+        "path": "alpha/feature_eda.py",
+        "before_sha256": "0f29dbf37a715ad756fbfbf36a02061f91e5ddc1c0964027c23fc81e4a82c005",
+        "after_sha256": "4ba6469cb6a064640072eb0b3b9c321793996a93b3f8e9dbf58a700c093b5724"
+      },
+      {
+        "path": "alpha/gru/archive.py",
+        "before_sha256": "38fe168b4e1a7e7dc63be7ae4e7f858089265d9a2237707a6ace69cc59773a11",
+        "after_sha256": "4151fadbea5ba643c41c6fe82574d771a05d875bce9db9f121b416bf32c4a6f6"
+      },
+      {
+        "path": "alpha/summarize_first10.py",
+        "before_sha256": "29135c71ee76c96bbc00865e640cd2a31c34e612e85f044bbd0e36bad02d3490",
+        "after_sha256": "9b6535aa906cabbea4e820c8dcb170ce508d5fad9f388fb6d5f7b2cab809b6ec"
+      },
+      {
+        "path": "ml_pipeline/archive_day_shard.py",
+        "before_sha256": "203fdf38ec50958166e43952caac2332cf47aa4be75e450be94cf4217930dcad",
+        "after_sha256": "e614e21b3c6b2a6cff8aa1bcb043e16802d8812167d8f3d650f2e0da8035e948"
+      },
+      {
+        "path": "ml_pipeline/archive_training_source.py",
+        "before_sha256": "986f1ee2badf71e71d258fcc1912a52983f1d6e34fa2553591beddac58fde845",
+        "after_sha256": "6562d5fc061b409446ff0dbc9ec772e7dad6ce3169d43c0c0c4470322884bc41"
+      },
+      {
+        "path": "ml_pipeline/day_archive_reader.py",
+        "before_sha256": "d420c3bdd2223f630f960bf2869d3f6c1ce53a60dbac20aa67ef33bd6370135a",
+        "after_sha256": "8f7916e8e70221549467de01fe6a026774e8d8276b7a49974883b3242df3a554"
+      },
+      {
+        "path": "ml_pipeline/decode_enrichment_windows.py",
+        "before_sha256": "3f277d43adf11565751ac6179d53ee615da8e252dc1b386899e6457d77730c06",
+        "after_sha256": "fe14ad0d0f138e7ad26abcedb8dd2ff251acd96610ee73f4d409f3765b50fdf1"
+      },
+      {
+        "path": "ml_pipeline/legacy_completion_snapshot.py",
+        "before_sha256": "19f6647cd5f5057ef069d2f4711c63a98f6a8e545a9c15a351ad7ad795331d64",
+        "after_sha256": "55870101f6bbfd59b5ff15741602ffccad9acf4e6b3155f383e10e773962b6af"
+      },
+      {
+        "path": "ml_pipeline/sharded_spool_v3.py",
+        "before_sha256": "b18ba51956e410fdcff8851c006cb211b5aeca39ea976c5b6b6c844439e003ba",
+        "after_sha256": "5c46c71622bb35422f00f4bceae85ef2205748eba7998a42bf65c6bfb15fc527"
+      },
+      {
+        "path": "ml_pipeline/spool_enrichment_pages.py",
+        "before_sha256": "83815163b86fa2a06833d92cca5205e40771b6a762059617e6d9e1ca951efa0e",
+        "after_sha256": "12b2a646054c99cba5767fff50052f87a29617c09f842b900a7810297e899aef"
+      },
+      {
+        "path": "rl_trader/curve_corpus.py",
+        "before_sha256": "a11a074f3f027cd67b80b5d47e5c6af3e35a5dfb8df485ba1a2a50d3bba40bca",
+        "after_sha256": "4802868eb26290700f1f331675ee7ec13887d601a9ef9a8e468fa026505e0975"
+      },
+      {
+        "path": "rl_trader/historical_materialize.py",
+        "before_sha256": "e39d8e01d09fed2e24f74125d4f98dfd4517a113bea0b56227ca87e7cc426c87",
+        "after_sha256": "b3d1206d9d409e8d66009947147f0731d9258e6bdf7603ca399e85b909955404"
+      },
+      {
+        "path": "zeta/research/execution_aware_v2/pipeline.py",
+        "before_sha256": "a1584412e8755ff2ee515c7bb1e5552e355feb655a9cd7b33c6ac3df474a9edc",
+        "after_sha256": "a88a9221c2f0d84dad839951fa1d089becd089188b07acd8d37d38a6c691b5ca"
+      }
+    ],
+    "canonical_sources": {
+      "core/archive/__init__.py": "4b66a3c989065bd9455261914257dac802994a4eee79f69ae84e341fdaec6118",
+      "core/archive/day_reader.py": "ba92f9f8761497dc83d49c70994755514f2af81a58e787c49dcd49b45f9a4904",
+      "core/archive/hsp3.py": "f4523bb5c2839500814dd96ffb93adb2f675d468686d525300df479276c86998",
+      "core/archive/manifests.py": "f750bb4df53df801c44569f7580bcdff86d80b0c3f7db2f88b7fcaafbfd5ee20",
+      "core/archive/retained.py": "e009242dc9b12db96bb05b35fdfead5acd408ea3b88fdf916fa8472b0332e902",
+      "core/archive/source.py": "e87cbb6154a32fec7551e5685bf57a2877765c7e19d9c545ba0cc2f19412c0c2",
+      "core/archive/spool_pages.py": "9b1dd8c36e6ec921c24b24a22ea22fe43977bda53719973a8819cc88b683d651",
+      "core/archive/transactions.py": "6faff16c73a59de3fd563c6facba9c9567d2f35d2d4a625f65e7c7138dc85251"
+    }
+  },
+  "utilities": {
+    "baseline_commit": "ab3cb9c8e70be0a3fa689906b34d3c0c5a4142f7",
+    "scope": "Utility implementations moved to core/util; old core module names retained as import shims. Current consumer imports and future source-fingerprint paths updated.",
+    "modified_sources": [
+      {
+        "path": "alpha/barrier_lightgbm/small_trial.py",
+        "before_sha256": "32b0c03b3c21c9e3ac0179b4a7263ed943adb92c1d22742e07770468069a903e",
+        "after_sha256": "7bca0603bda48028b9b72820682176a477d67216875594d9a1e52998f3d636b7"
+      },
+      {
+        "path": "core/base58.py",
+        "before_sha256": "3498105ea0c7b0f0ff025f48e0a63008245e1e0be32478db020308675a781823",
+        "after_sha256": "5610c7f0759f82bf81a3ef5e8a0566cd341bf52dc6f9dc56d6c88af57631d432"
+      },
+      {
+        "path": "core/pumpswap.py",
+        "before_sha256": "d968c2615266324a66440a0044d19d3561c6635f652cae4a95fc287c47768630",
+        "after_sha256": "53c5c465ceb9b40834801e70eedac426f553fd8a1c5bf7a9b4e0c7e69df85a5b"
+      },
+      {
+        "path": "core/research_io.py",
+        "before_sha256": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
+        "after_sha256": "2efd169206d83a30f9fca439b6aec381920e21e5ab12817751c6891b204e472c"
+      },
+      {
+        "path": "docs/shared_components/verify_migration.py",
+        "before_sha256": "84f2b211a05126c8d9cbc7056efd1dde4f21a6405a715c1ff0ab6926f471c262",
+        "after_sha256": "b2500f6bec2d50c42141411591821573f9e9628b9937bc2b38e5704ed6716953"
+      },
+      {
+        "path": "ml_pipeline/probe_pump_migrations_helius.py",
+        "before_sha256": "fd21cb14c89981989a58e608af1654a29737177442f55b2a7e695e3b367396d3",
+        "after_sha256": "298aa2b4dab0b18a9dcfc8e5184833dc959c7e08330ebc447b4fe74ea7e3f29f"
+      },
+      {
+        "path": "rl_trader/pumpswap_events.py",
+        "before_sha256": "0f208717d6c7b4e1849a9e460ddc779ea8dcbae9d36ae149cae2fbc1db7cee96",
+        "after_sha256": "8ee52be0bd2c4e279304cce03485a75bdf08ff7570b2f5eb27c6bcb9dff41dcb"
+      },
+      {
+        "path": "tests/test_shared_components.py",
+        "before_sha256": "d95070de2f5b63ffbea0b703018eeaa950b1d91bc842c9e95a290e972ebc2532",
+        "after_sha256": "fd2323fc26c58bf5a0f2e6dfec9bf5607b5c6444370ed6e1b02b4660bb62c45d"
+      },
+      {
+        "path": "zeta/execution/base58.py",
+        "before_sha256": "bdd94db1ac07f2b2b0dac8a714e7bba1792134d1f5f05154a692ff1cafb01815",
+        "after_sha256": "2f064c7731b04c2465eb57cfdca57bfdb73f5a92e66fb9a757dc7a2be3a5e7d7"
+      },
+      {
+        "path": "zeta/execution/pump_events.py",
+        "before_sha256": "19c864966f41a023420f2bfe0d424aefd18ef5006212c7ebd3ee05853551a879",
+        "after_sha256": "cd072aee3e91705d28a753a27a2d4129aba0c106d02c9dce2728950b065c48bc"
+      },
+      {
+        "path": "zeta/research/audit.py",
+        "before_sha256": "b0cb49e33d210ca30e65bd50c6fa64c010c729360c381accd2150e492f1d8527",
+        "after_sha256": "2bd1ae334d2d4134b06d603ce60c98528fda18d8a4db4d82893f5b51b233408b"
+      }
+    ],
+    "canonical_sources": {
+      "core/util/__init__.py": "fc67727a402907ee7684a63b3cc6f8f8708cdd20bd2395e6cf773446d098e76c",
+      "core/util/base58.py": "3498105ea0c7b0f0ff025f48e0a63008245e1e0be32478db020308675a781823",
+      "core/util/research_io.py": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267"
+    }
+  },
+  "current_layout": {
+    "baseline_commit": "ab3cb9c8e70be0a3fa689906b34d3c0c5a4142f7",
+    "scope": "Final maintained layout: core/util, decoding, readers, prices, ml. Prior sections retain earlier extraction records; this section is authoritative for current paths and content. Legacy module and class aliases remain available.",
+    "modified_sources": [
+      {
+        "path": "alpha/barrier_lightgbm/labels.py",
+        "before_sha256": "56cad078c70782029c88dbfe04556cbfc1b8cfec1ef8ba4419940a08608c9ed8",
+        "after_sha256": "f63bc73a7134446071279cb4d3c5b266e83adf77239ac5010937752c14d14015"
+      },
+      {
+        "path": "alpha/barrier_lightgbm/small_trial.py",
+        "before_sha256": "32b0c03b3c21c9e3ac0179b4a7263ed943adb92c1d22742e07770468069a903e",
+        "after_sha256": "3c12277a24962a765ba31d83624aafab92895ee3149c6ddfa266693b256cadc2"
+      },
+      {
+        "path": "alpha/feature_eda.py",
+        "before_sha256": "0f29dbf37a715ad756fbfbf36a02061f91e5ddc1c0964027c23fc81e4a82c005",
+        "after_sha256": "0be6d8e97384b8ae2d11f72c4626b9f4991e86e47a93abaa818f76807be87924"
+      },
+      {
+        "path": "alpha/gru/archive.py",
+        "before_sha256": "38fe168b4e1a7e7dc63be7ae4e7f858089265d9a2237707a6ace69cc59773a11",
+        "after_sha256": "017fa5f956b2cba76bca471cb9ef64a8cb9d63ce3528f3dff59824e5dae6ec4b"
+      },
+      {
+        "path": "alpha/lightgbm/fixed_trial.py",
+        "before_sha256": "5a762fb4517c6830285cded3691becb25232733f7eb5b6cb613b5195a0b55022",
+        "after_sha256": "f4b9e4f2099d7ddad51177cafd90478a83675322bbe8c4875d05f1bab3c30d9a"
+      },
+      {
+        "path": "alpha/lightgbm/multiday_data.py",
+        "before_sha256": "b7703a8e3833d41c898b1caf075832dd5dce0faa59f49119c4ac4ed06fe93daf",
+        "after_sha256": "f6a566f42da9878295f868dfe4c0bb8b51f87dc692578cc243151276a0339c42"
+      },
+      {
+        "path": "alpha/summarize_first10.py",
+        "before_sha256": "29135c71ee76c96bbc00865e640cd2a31c34e612e85f044bbd0e36bad02d3490",
+        "after_sha256": "fc0b25127aee8d53596adddf1d3940ceee20c115c0dee2ff0b20dda1557e6747"
+      },
+      {
+        "path": "core/barrier_labels.py",
+        "before_sha256": "543ecfe3d120872c6267acd3928f565adf07c16d361b708ed02f3f3d4f4fe145",
+        "after_sha256": "e9a6f34cd6c7381f4e3451e63ea138e4b14ad3b8e8d76395d432d2d37f7d956f"
+      },
+      {
+        "path": "core/barrier_metrics.py",
+        "before_sha256": "d9583b16e9f025b464629aff20a62d251e96434a69d727d7ce23cbf6c4a0f902",
+        "after_sha256": "b87c43343f888839ab2abebec78a4cd91ef5a17780a1ba9573ec0efc7c3d86e9"
+      },
+      {
+        "path": "core/base58.py",
+        "before_sha256": "3498105ea0c7b0f0ff025f48e0a63008245e1e0be32478db020308675a781823",
+        "after_sha256": "5610c7f0759f82bf81a3ef5e8a0566cd341bf52dc6f9dc56d6c88af57631d432"
+      },
+      {
+        "path": "core/pumpswap.py",
+        "before_sha256": "d968c2615266324a66440a0044d19d3561c6635f652cae4a95fc287c47768630",
+        "after_sha256": "bd3c63a16d69db6222bbd7e9c362515ea598aaf05d8c5ac92942300fe2b1dfa0"
+      },
+      {
+        "path": "core/reference_market.py",
+        "before_sha256": "8bd5b8c6b9f8b63417bf38b12e7389b23284ff5f8e2528836784626298e0f94b",
+        "after_sha256": "72d85bc73660d3b39773afac652aff0dffcf78c4520a36e310e650d632b6cb60"
+      },
+      {
+        "path": "core/research_io.py",
+        "before_sha256": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
+        "after_sha256": "2efd169206d83a30f9fca439b6aec381920e21e5ab12817751c6891b204e472c"
+      },
+      {
+        "path": "core/window_features.py",
+        "before_sha256": "a789c823914c9a78a09c51b4056e4821d3eeb9ffe160f9fa9447d4ba21086560",
+        "after_sha256": "661815ed0e17bbf7129ed127d0ccad26bb06099311e71f0011bc046f0de3be29"
+      },
+      {
+        "path": "docs/shared_components/verify_migration.py",
+        "before_sha256": "84f2b211a05126c8d9cbc7056efd1dde4f21a6405a715c1ff0ab6926f471c262",
+        "after_sha256": "53db6fb0c83b9cb1163a0e06fec86408384d7b8c60e6adfa05022d1575e8bbfb"
+      },
+      {
+        "path": "ml_pipeline/archive_day_shard.py",
+        "before_sha256": "203fdf38ec50958166e43952caac2332cf47aa4be75e450be94cf4217930dcad",
+        "after_sha256": "3fbe6315e2905b4825795de8d5be28c353bd805b622cdb7a542958e0538a783b"
+      },
+      {
+        "path": "ml_pipeline/archive_training_source.py",
+        "before_sha256": "986f1ee2badf71e71d258fcc1912a52983f1d6e34fa2553591beddac58fde845",
+        "after_sha256": "0d4e086bb527d52cca74f23be4b72bc253aabab1bb79370a796c592252058530"
+      },
+      {
+        "path": "ml_pipeline/day_archive_reader.py",
+        "before_sha256": "d420c3bdd2223f630f960bf2869d3f6c1ce53a60dbac20aa67ef33bd6370135a",
+        "after_sha256": "35698ebc882bc16ebd2d9116b04277d92a702d15e1fc4014aa5f38cd8e871d39"
+      },
+      {
+        "path": "ml_pipeline/decode_enrichment_windows.py",
+        "before_sha256": "3f277d43adf11565751ac6179d53ee615da8e252dc1b386899e6457d77730c06",
+        "after_sha256": "b9097099de8bf6ef815673b64149c2be2e2f3ece20cbca587fba2dd18a35b9b1"
+      },
+      {
+        "path": "ml_pipeline/legacy_completion_snapshot.py",
+        "before_sha256": "19f6647cd5f5057ef069d2f4711c63a98f6a8e545a9c15a351ad7ad795331d64",
+        "after_sha256": "8174828420bf54ac9784caa4e9921322a2bb2aa5a8894c3c8991be9a8deff913"
+      },
+      {
+        "path": "ml_pipeline/probe_pump_migrations_helius.py",
+        "before_sha256": "fd21cb14c89981989a58e608af1654a29737177442f55b2a7e695e3b367396d3",
+        "after_sha256": "298aa2b4dab0b18a9dcfc8e5184833dc959c7e08330ebc447b4fe74ea7e3f29f"
+      },
+      {
+        "path": "ml_pipeline/reference_market.py",
+        "before_sha256": "940fe74dab031c14090885973b6151b4f4266baad22ac5bab7fcc1ebc5fba3c5",
+        "after_sha256": "15f1c827fb35432c419080f4b2c3e510def11b5c4b5f26947c66b2a17930b469"
+      },
+      {
+        "path": "ml_pipeline/sharded_spool_v3.py",
+        "before_sha256": "b18ba51956e410fdcff8851c006cb211b5aeca39ea976c5b6b6c844439e003ba",
+        "after_sha256": "e5f7faee3e966f438aa5faa252c75d1b670bcd5af92f428ea6f140e0166bbcca"
+      },
+      {
+        "path": "ml_pipeline/spool_enrichment_pages.py",
+        "before_sha256": "83815163b86fa2a06833d92cca5205e40771b6a762059617e6d9e1ca951efa0e",
+        "after_sha256": "80355d3749df6eab28a424b9201426e846ea5549b134cc74f3cebd20031388bc"
+      },
+      {
+        "path": "rl_trader/curve_corpus.py",
+        "before_sha256": "a11a074f3f027cd67b80b5d47e5c6af3e35a5dfb8df485ba1a2a50d3bba40bca",
+        "after_sha256": "3c09c62c0e30b9be28e3d830b4ad6963bdcb05c58d5e6fc6cf29154f5b0009de"
+      },
+      {
+        "path": "rl_trader/historical_materialize.py",
+        "before_sha256": "e39d8e01d09fed2e24f74125d4f98dfd4517a113bea0b56227ca87e7cc426c87",
+        "after_sha256": "8d6f1ea2c8c59a05b75dd849d7770392c9b202667ebabeebc6bbe88755446138"
+      },
+      {
+        "path": "rl_trader/pumpswap_events.py",
+        "before_sha256": "0f208717d6c7b4e1849a9e460ddc779ea8dcbae9d36ae149cae2fbc1db7cee96",
+        "after_sha256": "bb382d7f65f88fb582bf36165b4acd352ceb36565c434de1794224c18c2b9611"
+      },
+      {
+        "path": "tests/test_shared_components.py",
+        "before_sha256": "d95070de2f5b63ffbea0b703018eeaa950b1d91bc842c9e95a290e972ebc2532",
+        "after_sha256": "e441f8a12f175bc00111db61b889efc9ce89e79d60a46f60705fb7410b29693f"
+      },
+      {
+        "path": "zeta/execution/base58.py",
+        "before_sha256": "bdd94db1ac07f2b2b0dac8a714e7bba1792134d1f5f05154a692ff1cafb01815",
+        "after_sha256": "2f064c7731b04c2465eb57cfdca57bfdb73f5a92e66fb9a757dc7a2be3a5e7d7"
+      },
+      {
+        "path": "zeta/execution/pump_events.py",
+        "before_sha256": "19c864966f41a023420f2bfe0d424aefd18ef5006212c7ebd3ee05853551a879",
+        "after_sha256": "0cb615b613e7bb5513df3720559c603f9400bc69643ea47cc3aed701b1287c69"
+      },
+      {
+        "path": "zeta/research/audit.py",
+        "before_sha256": "b0cb49e33d210ca30e65bd50c6fa64c010c729360c381accd2150e492f1d8527",
+        "after_sha256": "b7d5d4d8d0dbea9cf5d94b4857fed1944af07fff97cfa20ee4b37b757cec5f09"
+      },
+      {
+        "path": "zeta/research/execution_aware_v2/pipeline.py",
+        "before_sha256": "a1584412e8755ff2ee515c7bb1e5552e355feb655a9cd7b33c6ac3df474a9edc",
+        "after_sha256": "f919f90f39c2ca4157c5640f890204c635d44ec39f5a36faacc0886456c740b9"
+      },
+      {
+        "path": "zeta/research/scale.py",
+        "before_sha256": "822c674c953b15a9c8c50508c45edd339790ff5bd6b5044cf08d040fefe43936",
+        "after_sha256": "60e33ccc6870ba2d4c66ef2d26e0fd92ce2ea7a1b08fc7f5bad0e8d57a8704dc"
+      },
+      {
+        "path": "zeta/research/scale_report.py",
+        "before_sha256": "338fec2bdd62e94e206524e5d087552b92618b33a4080cfa9e9ed2b41cbbd61f",
+        "after_sha256": "e4499af4ffd325342826e7108331fba258f91b9dae3f0654b3fac135e64053cc"
+      },
+      {
+        "path": "zeta/research/tune.py",
+        "before_sha256": "b522a9a6c9a481b2a5c0bddbf85fdb94812e9035ec56b8ddf2d803626eaf001d",
+        "after_sha256": "606c5faac7946fad22af263fe348970f9ace39698b06795a02b4c819635d8a0d"
+      },
+      {
+        "path": "zeta/research/tune_diagnostics.py",
+        "before_sha256": "d7e7674e5d7a5b1568d56badd44f2aaced48ad5398728cf2b34f37eadb01520e",
+        "after_sha256": "a8a1266ee65e676182be0d993cc8956c4badec3440e7981652957da48b160088"
+      },
+      {
+        "path": "zeta/research/tune_report.py",
+        "before_sha256": "c6d15a19fc9a4cd37be3affffdd02de3bc51c5b3a75393b7e4b6d772009eded7",
+        "after_sha256": "3fae178088baa30c42ab2ea4bb6274e843edca0bdc9ebf0f0e754968eca32300"
+      },
+      {
+        "path": "zeta/research/unseen.py",
+        "before_sha256": "c7469a21229434e267bd91f9767ae0081845801606b903c8bc0463d12a09c5f2",
+        "after_sha256": "978feeeef9230201de6884675a5e7360dde38ad557e3f8c02c6ea73133865444"
+      }
+    ],
+    "canonical_sources": {
+      "core/__init__.py": "31bb715e3454988b0b6b2196b58e1127596f0e05a9283d906fedba9525d00428",
+      "core/archive/__init__.py": "25dce97616b42f2cb9a007b60578fdf15b12ba89fb2c5c3c73b095a0f90b9cbc",
+      "core/archive/day_reader.py": "77642c55a873db56e092a40b6a20ad6b5ddde392ed1db69425a920448098afa2",
+      "core/archive/hsp3.py": "0681356b2e33d1e9dd3c3907d6c8fb5c4062320b7604f65c8884df2ae18cdb47",
+      "core/archive/manifests.py": "220a877e32caca6915c9c20f05e88a738d7193fad81f6fd912639ee6fee999a8",
+      "core/archive/retained.py": "2d6976e071c1bb2fa7cee9770ab09d62f564d4ad9d1635df1ff33cec9ce430cd",
+      "core/archive/source.py": "c6ed7bd8b046175e3e82c2c925e59c5a2914139da7f089f99b72fcd3bc46f5a4",
+      "core/archive/spool_pages.py": "ae2b798c9ecb3d20f3ce069251ba02c2d113e7851db26d79c0707d69b9b6cf65",
+      "core/archive/transactions.py": "71def8c952d708497d85ceeb247cab1dc4b48ddf515b489cbcd3fca6ae0d0f85",
+      "core/barrier_labels.py": "e9a6f34cd6c7381f4e3451e63ea138e4b14ad3b8e8d76395d432d2d37f7d956f",
+      "core/barrier_metrics.py": "b87c43343f888839ab2abebec78a4cd91ef5a17780a1ba9573ec0efc7c3d86e9",
+      "core/base58.py": "5610c7f0759f82bf81a3ef5e8a0566cd341bf52dc6f9dc56d6c88af57631d432",
+      "core/decoding/__init__.py": "dd26738703fba7db98ae181ce50876fc6ac807ef2f2543dff99f35933172ea17",
+      "core/decoding/pumpswap.py": "ac9500d6d4454119b8c54ea00931feee38687512ac546ff5e9e4b56e7f0da4b0",
+      "core/ml/__init__.py": "299583398a648d0bc1d44de1868362be7d4a4a4aa9618ba064c8db94ba7cc556",
+      "core/ml/barrier_labels.py": "543ecfe3d120872c6267acd3928f565adf07c16d361b708ed02f3f3d4f4fe145",
+      "core/ml/barrier_metrics.py": "d9583b16e9f025b464629aff20a62d251e96434a69d727d7ce23cbf6c4a0f902",
+      "core/ml/window_features.py": "a789c823914c9a78a09c51b4056e4821d3eeb9ffe160f9fa9447d4ba21086560",
+      "core/prices/__init__.py": "77fa009abcf96ef4d4a6927f6579d18c0f3655fd992395e313537566a8ab3cd0",
+      "core/prices/reference_market.py": "8bd5b8c6b9f8b63417bf38b12e7389b23284ff5f8e2528836784626298e0f94b",
+      "core/pumpswap.py": "bd3c63a16d69db6222bbd7e9c362515ea598aaf05d8c5ac92942300fe2b1dfa0",
+      "core/readers/__init__.py": "4b66a3c989065bd9455261914257dac802994a4eee79f69ae84e341fdaec6118",
+      "core/readers/day_reader.py": "ba92f9f8761497dc83d49c70994755514f2af81a58e787c49dcd49b45f9a4904",
+      "core/readers/hsp3.py": "f4523bb5c2839500814dd96ffb93adb2f675d468686d525300df479276c86998",
+      "core/readers/manifests.py": "f750bb4df53df801c44569f7580bcdff86d80b0c3f7db2f88b7fcaafbfd5ee20",
+      "core/readers/retained.py": "e009242dc9b12db96bb05b35fdfead5acd408ea3b88fdf916fa8472b0332e902",
+      "core/readers/source.py": "e87cbb6154a32fec7551e5685bf57a2877765c7e19d9c545ba0cc2f19412c0c2",
+      "core/readers/spool_pages.py": "9b1dd8c36e6ec921c24b24a22ea22fe43977bda53719973a8819cc88b683d651",
+      "core/readers/transactions.py": "6faff16c73a59de3fd563c6facba9c9567d2f35d2d4a625f65e7c7138dc85251",
+      "core/reference_market.py": "72d85bc73660d3b39773afac652aff0dffcf78c4520a36e310e650d632b6cb60",
+      "core/research_io.py": "2efd169206d83a30f9fca439b6aec381920e21e5ab12817751c6891b204e472c",
+      "core/util/__init__.py": "fc67727a402907ee7684a63b3cc6f8f8708cdd20bd2395e6cf773446d098e76c",
+      "core/util/base58.py": "3498105ea0c7b0f0ff025f48e0a63008245e1e0be32478db020308675a781823",
+      "core/util/research_io.py": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
+      "core/window_features.py": "661815ed0e17bbf7129ed127d0ccad26bb06099311e71f0011bc046f0de3be29"
+    },
+    "added_sources": {
+      "core/archive/__init__.py": "25dce97616b42f2cb9a007b60578fdf15b12ba89fb2c5c3c73b095a0f90b9cbc",
+      "core/archive/day_reader.py": "77642c55a873db56e092a40b6a20ad6b5ddde392ed1db69425a920448098afa2",
+      "core/archive/hsp3.py": "0681356b2e33d1e9dd3c3907d6c8fb5c4062320b7604f65c8884df2ae18cdb47",
+      "core/archive/manifests.py": "220a877e32caca6915c9c20f05e88a738d7193fad81f6fd912639ee6fee999a8",
+      "core/archive/retained.py": "2d6976e071c1bb2fa7cee9770ab09d62f564d4ad9d1635df1ff33cec9ce430cd",
+      "core/archive/source.py": "c6ed7bd8b046175e3e82c2c925e59c5a2914139da7f089f99b72fcd3bc46f5a4",
+      "core/archive/spool_pages.py": "ae2b798c9ecb3d20f3ce069251ba02c2d113e7851db26d79c0707d69b9b6cf65",
+      "core/archive/transactions.py": "71def8c952d708497d85ceeb247cab1dc4b48ddf515b489cbcd3fca6ae0d0f85",
+      "core/decoding/__init__.py": "dd26738703fba7db98ae181ce50876fc6ac807ef2f2543dff99f35933172ea17",
+      "core/decoding/pumpswap.py": "ac9500d6d4454119b8c54ea00931feee38687512ac546ff5e9e4b56e7f0da4b0",
+      "core/ml/__init__.py": "299583398a648d0bc1d44de1868362be7d4a4a4aa9618ba064c8db94ba7cc556",
+      "core/ml/barrier_labels.py": "543ecfe3d120872c6267acd3928f565adf07c16d361b708ed02f3f3d4f4fe145",
+      "core/ml/barrier_metrics.py": "d9583b16e9f025b464629aff20a62d251e96434a69d727d7ce23cbf6c4a0f902",
+      "core/ml/window_features.py": "a789c823914c9a78a09c51b4056e4821d3eeb9ffe160f9fa9447d4ba21086560",
+      "core/prices/__init__.py": "77fa009abcf96ef4d4a6927f6579d18c0f3655fd992395e313537566a8ab3cd0",
+      "core/prices/reference_market.py": "8bd5b8c6b9f8b63417bf38b12e7389b23284ff5f8e2528836784626298e0f94b",
+      "core/readers/__init__.py": "4b66a3c989065bd9455261914257dac802994a4eee79f69ae84e341fdaec6118",
+      "core/readers/day_reader.py": "ba92f9f8761497dc83d49c70994755514f2af81a58e787c49dcd49b45f9a4904",
+      "core/readers/hsp3.py": "f4523bb5c2839500814dd96ffb93adb2f675d468686d525300df479276c86998",
+      "core/readers/manifests.py": "f750bb4df53df801c44569f7580bcdff86d80b0c3f7db2f88b7fcaafbfd5ee20",
+      "core/readers/retained.py": "e009242dc9b12db96bb05b35fdfead5acd408ea3b88fdf916fa8472b0332e902",
+      "core/readers/source.py": "e87cbb6154a32fec7551e5685bf57a2877765c7e19d9c545ba0cc2f19412c0c2",
+      "core/readers/spool_pages.py": "9b1dd8c36e6ec921c24b24a22ea22fe43977bda53719973a8819cc88b683d651",
+      "core/readers/transactions.py": "6faff16c73a59de3fd563c6facba9c9567d2f35d2d4a625f65e7c7138dc85251",
+      "core/util/__init__.py": "fc67727a402907ee7684a63b3cc6f8f8708cdd20bd2395e6cf773446d098e76c",
+      "core/util/base58.py": "3498105ea0c7b0f0ff025f48e0a63008245e1e0be32478db020308675a781823",
+      "core/util/research_io.py": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
+      "docs/shared_components/verify_archive_migration.py": "d93b59c41ac722fcb113de9c9f092a80d0e6af064a20891142dfc4c5f3926f14",
+      "tests/test_archive_components.py": "4bbedcf13d5c361a537a06c31a6b42d1e10fe7d01a2ff78f5588158be572691d",
+      "tests/test_core_layout.py": "2abdb00250aba73326f2b7913df198dcead668ce150f0594ea129bfb79959c9b"
+    }
   }
 }

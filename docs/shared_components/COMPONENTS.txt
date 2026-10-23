@@ -6,56 +6,67 @@ Do not edit the root portfolio README as part of this migration.
 
 COMPLETED EXTRACTIONS
 
-1. base58.py -- dependency-free public transaction encoding. The Helius probe
+1. util/base58.py -- dependency-free public transaction encoding. The Helius probe
    and Zeta execution retain compatibility imports. Standalone ml_pipeline
    entry points bootstrap the repository root only when needed.
-2. pumpswap.py -- ordered CPI/log parsing, with explicit September and October
+2. decoding/pumpswap.py -- ordered CPI/log parsing, with explicit September and October
    schema profiles. RL and Alpha retain September semantics; Zeta retains the
    October audited fee suffixes. Unknown suffixes still fail. Execution imports
    no research, provider, NumPy, Torch or model modules through this component.
-3. reference_market.py -- completed-candle lookup, causal returns/volatility,
+3. prices/reference_market.py -- completed-candle lookup, causal returns/volatility,
    cached JSON loading. ml_pipeline/reference_market.py retains old import names;
    legacy bare-module pickle lookup remains available.
-4. window_features.py -- extras/context and their ordered feature names, taken
+4. ml/window_features.py -- extras/context and their ordered feature names, taken
    from fixed_trial.py and multiday_data.py. Same-second ordering, missing values,
    array dtypes and numerical operations are preserved. Three Zeta consumers use
    these directly; checksum-locked downside_v3/run.py still uses old interfaces.
-5. barrier_labels.py -- the original first-touch labeler, including its original
+5. ml/barrier_labels.py -- the original first-touch labeler, including its original
    default barriers, horizon and incomplete-tail policy. No corrected-label engine
    was replaced with this version. Historical alpha path remains an import shim.
-6. barrier_metrics.py -- equal-coin active/quiet weights, threshold decisions,
+6. ml/barrier_metrics.py -- equal-coin active/quiet weights, threshold decisions,
    probability scores, threshold selection and whole-coin bootstrap. Seven Zeta
    consumers no longer import these from a historical training trial. The trial
    wrapper preserves its configurable FLOORS. sklearn loads only when scoring.
-7. research_io.py -- original barrier-trial SHA256 and atomic JSON writer.
+7. util/research_io.py -- original barrier-trial SHA256 and atomic JSON writer.
    This writer's newline, NaN rejection, temporary-name and parent-directory
    behavior are preserved; differently behaving writers have not been merged.
 
+8. readers/ -- shared verified readers and raw transaction loading:
+   hsp3.py (record constants/checksum decoder), spool_pages.py (legacy codecs,
+   paths and metadata), manifests.py (day/snapshot validation), day_reader.py,
+   source.py (legacy/HSP3/cache page iteration), retained.py (bounded retained
+   transaction loading), transactions.py (slot ordering and coin-window pages).
+   Existing ml_pipeline modules retain imported names and CLI entry points.
+   Full reader compatibility modules alias the canonical module so monkeypatches
+   and both bare/package import names refer to the same implementation. Writers,
+   network acquisition and research-specific Swap conversion stay outside core.
+   Alpha's CoinSource delegates page reads/order to core. Active Alpha/RL readers
+   and Zeta's execution-aware ordering now import the shared layer directly.
+
 SHARED FAMILIES STILL TO MIGRATE
 
-8. Acquisition calendars, RPC and discovery:
+9. Acquisition calendars, RPC and discovery:
    ml_pipeline/backfill_daily.py (day_window, RpcClient),
    probe_pump_migrations_helius.py (migration decoding), ml_db.py and provider
    helpers. Consumers include acquisition_sprint, ml_lab and RL. Separate pure
    date helpers from network clients before moving orchestration or CLI defaults.
-9. Raw storage and integrity:
-   sharded_spool_v3.py, archive_day_shard.py, archive_training_source.py,
-   day_archive_reader.py, spool_enrichment_pages.py and checkpoint versions.
-   These are the existing implementations to preserve. Extract record contracts
-   and verified read interfaces together; keep disk paths, checkpoint formats,
-   compression boundaries and recovery behavior fixed. Never test against the
-   external archive during housekeeping.
-10. Transaction normalization, coverage and reference conversion:
+10. Storage writers, recovery and checkpoints:
+    The reader contracts have moved to core/readers. ShardWriter,
+    BoundedShardPipeline, checkpoint durability and archive-copy orchestration
+    remain in their existing modules. Keep these entry points and formats fixed;
+    there is no need to move running acquisition machinery to use shared readers.
+11. Transaction normalization, coverage and reference conversion:
     decode_enrichment_windows.py, materialize_trajectory_v2.py, bundle_state.py,
     RL historical_materialize.py. Normalize quote identities/order/coverage as
     separate contracts; avoid pulling database/RPC orchestration into pure code.
-11. Research archive/cohort/replay adapters:
+12. Research archive/cohort/replay adapters:
     alpha/gru/archive.py (CoinSource/helpers), cohort_preflight.py,
     alpha/summarize_first10.py, alpha/gru/features.py and quiet.py (prepare).
-    Zeta still uses these. GRU naming does not mean they are disposable model
-    code. Separate ordered raw records, state construction and quiet-row policy
-    from Torch tensors/training before migrating their consumers.
-12. Execution, replay and accounting:
+    Zeta still uses these. Ordered raw records/page reads now live in core/readers;
+    CoinSource still owns research-specific Swap conversion and cohort helpers.
+    Separate that state construction and quiet-row policy from Torch/training
+    before migrating the remaining research adapters.
+13. Execution, replay and accounting:
     Rust src/ shared modules and Strategy4/5 binaries, the separate watcher crate,
     analysis/killtrenches_analysis paper execution, RL execution.py, and Zeta's
     execution modules. These are multiple implementations with distinct state,
@@ -65,8 +76,8 @@ SHARED FAMILIES STILL TO MIGRATE
 
 ADDITIONAL DUPLICATE CANDIDATES
 
-common_imports.json records 518 scanned local Python files, 1,259 resolved static
-import edges, 158 targets with multiple importers, and nine identical-function
+common_imports.json records 551 scanned local Python files, 1,292 resolved static
+import edges, 166 targets with multiple importers, and 9 identical-function
 AST groups. These counts describe source relationships, not 158 distinct required
 packages. Exact clones include Gamma pilot orchestration, provider curl helpers,
 atomic_json variants and snapshot diagnostic helpers. Some depend on different
@@ -81,9 +92,10 @@ VALIDATION AND PROVENANCE
 migration.json preserves the original Git revision plus before/after source
 hashes and canonical package hashes. No original result, snapshot, dataset,
 compatibility link, service path or environment was moved. The original cleanup
-baseline was not rebuilt; its checker passes with the 20 reviewed source changes
-reported as content changes. Strict-content mode intentionally reports those
-changes against the old baseline.
+baseline was not rebuilt; its checker reports reviewed source changes. The
+archive_readers section records the second migration separately, against the
+committed first extraction; original first-migration hashes remain unchanged.
+Strict-content mode intentionally reports those changes against the old baseline.
 
 Verification commands (repository root; all offline):
 
@@ -105,3 +117,28 @@ focused suites pass 200 tests (181 execution, 19 decoder/reference), plus one
 rolling-feature test, 15 materialization/parity tests and history_checks.
 The 14 historical-materialization tests also pass.
 These are code-contract checks, not a claim of a resumed or profitable strategy.
+
+Archive-reader verification (second migration):
+
+  PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-rl/bin/python -m unittest discover -s tests -p test_archive_components.py
+  python3 docs/shared_components/verify_archive_migration.py
+
+Seven archive fixture tests cover independent imports, legacy module/pickle/CLI
+compatibility, both legacy codecs, checksums, ordering, coverage and retained-page
+identity. The 51 extracted constants/classes/functions match their original ASTs;
+the coin-page iterator body matches after the explicit dependency substitutions.
+Existing archive/writer/recovery, legacy refetch, decoder, materializer and selected
+Alpha adapter checks pass. No original archive, dataset or external drive was read.
+
+Utility layout: base58 and research I/O implementations live under core/util.
+The former core.base58/core.research_io imports forward to the same functions.
+
+Canonical layout: util/, decoding/, readers/, prices/, ml/. Legacy core module
+names and core.archive remain forwarding aliases. New imports use canonical
+paths; source fingerprints name the canonical implementation files. No saved
+experiment hash or frozen snapshot is rewritten for the layout change.
+
+Layout verification: tests/test_core_layout.py checks every maintained absolute
+core import and literal source-fingerprint path, legacy module identity in both
+import orders, and historical pickle class references. Current paths and hashes
+are in migration.json/current_layout; earlier sections retain prior-stage records.

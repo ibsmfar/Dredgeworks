@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
-from core import pumpswap, window_features, barrier_labels, barrier_metrics, base58
+from core.decoding import pumpswap
+from core.ml import window_features, barrier_labels, barrier_metrics
+from core.util import base58
 
 BASE = json.loads((Path(__file__).with_name('migration.json')).read_text())['baseline_commit']
 checks = 0

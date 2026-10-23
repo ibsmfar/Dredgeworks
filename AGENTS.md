@@ -29,3 +29,7 @@ Keep legacy import interfaces and explicit historical schema versions. Shared
 execution utilities must not import strategy/research/model modules. Preserve
 checksum-locked experiment scripts; do not rewrite old protocol hashes to resume
 them. Test extractions with offline parity fixtures before migrating consumers.
+
+Canonical core subpackages are util/, decoding/, readers/, prices/ and ml/.
+Use those names for new imports; root module/core.archive aliases serve older
+callers. Keep package initializers light so decoding never imports ML or readers.

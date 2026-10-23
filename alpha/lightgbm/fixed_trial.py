@@ -8,7 +8,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'alpha/generated/lightgbm_fixed_20261001_v1'
 CACHE=ROOT/'alpha/generated/search_20260930_v1/inputs.pt'
-from core.window_features import EXTRA, extras
+from core.ml.window_features import EXTRA, extras
 PARAMS=dict(objective='multiclass',num_class=5,n_estimators=300,learning_rate=.04,num_leaves=15,max_depth=5,min_child_samples=200,subsample=.8,subsample_freq=1,colsample_bytree=.8,reg_alpha=1.,reg_lambda=5.,random_state=7,n_jobs=2,deterministic=True,force_col_wise=True,verbosity=-1)
 def sha(p):
     h=hashlib.sha256()

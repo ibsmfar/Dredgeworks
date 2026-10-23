@@ -1,11 +1,11 @@
 """Compatibility interface for the preserved september PumpSwap schema.
 
-Canonical implementation: core.pumpswap. Historical schema
+Canonical implementation: core.decoding.pumpswap. Historical schema
 selection is deliberate; extending it requires a separate protocol change.
 """
-from core import pumpswap as _shared
-from core.base58 import b58decode, b58encode
-from core.pumpswap import (
+from core.decoding import pumpswap as _shared
+from core.util.base58 import b58decode, b58encode
+from core.decoding.pumpswap import (
     PROGRAM, EVENT_CPI_PREFIX, DISCRIMINATORS, _fields, _PARTIES, _FEES,
 )
 

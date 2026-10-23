@@ -1,6 +1,6 @@
 {
-  "scope": "Static imports and identical AST functions in tracked local Python source plus the new shared package; excludes dependencies, generated/frozen/evidence/handoff/snapshot trees. Dynamic imports, host bindings and Rust modules require separate review.",
-  "files_scanned": 518,
+  "scope": "Static imports and identical AST functions in maintained tracked Python source plus new core/test/verification modules. Excludes dependencies, generated/frozen/evidence/handoff/snapshot trees. Dynamic compatibility aliases, host bindings and Rust require separate review.",
+  "files_scanned": 551,
   "parse_errors": [],
   "shared_targets": [
     {
@@ -540,26 +540,6 @@
       ]
     },
     {
-      "target": "ml_pipeline/spool_enrichment_pages.py",
-      "consumers": [
-        "ml_pipeline/archive_daily.py",
-        "ml_pipeline/archive_day_shard.py",
-        "ml_pipeline/archive_training_source.py",
-        "ml_pipeline/build_legacy_ingestion_cache.py",
-        "ml_pipeline/import_enrichment_spool.py",
-        "ml_pipeline/legacy_completion_snapshot.py",
-        "ml_pipeline/repair_native_sol_materializations.py",
-        "ml_pipeline/spool_enrichment_sharded.py",
-        "ml_pipeline/stage_archived_training_day.py",
-        "ml_pipeline/test_archive_training_source.py",
-        "ml_pipeline/test_spool_enrichment_sharded.py",
-        "ml_pipeline/test_spool_pipeline.py",
-        "ml_pipeline/verify_enrichment_decode.py",
-        "rl_trader/historical_materialize.py",
-        "rl_trader/tests/test_historical_materialize.py"
-      ]
-    },
-    {
       "target": "rl_trader/fresh_validation_prepare.py",
       "consumers": [
         "rl_trader/entry_sampling_experiment.py",
@@ -597,25 +577,6 @@
         "zeta/execution/tests/test_runtime.py",
         "zeta/execution/tests/test_sign_submit.py",
         "zeta/execution/tests/test_wallet23.py"
-      ]
-    },
-    {
-      "target": "ml_pipeline/archive_day_shard.py",
-      "consumers": [
-        "alpha/feature_eda.py",
-        "alpha/summarize_first10.py",
-        "ml_pipeline/archive_legacy_cache.py",
-        "ml_pipeline/archive_training_source.py",
-        "ml_pipeline/day_archive_reader.py",
-        "ml_pipeline/prepare_archived_model_days.py",
-        "ml_pipeline/repair_native_sol_materializations.py",
-        "ml_pipeline/run_recent_rl_enrichment.py",
-        "ml_pipeline/test_archive_day_shard.py",
-        "ml_pipeline/test_archive_training_source.py",
-        "rl_trader/curve_corpus.py",
-        "rl_trader/fresh_validation_audit.py",
-        "rl_trader/historical_materialize.py",
-        "rl_trader/observed_repair.py"
       ]
     },
     {
@@ -711,21 +672,37 @@
       ]
     },
     {
+      "target": "ml_pipeline/spool_enrichment_pages.py",
+      "consumers": [
+        "ml_pipeline/archive_daily.py",
+        "ml_pipeline/archive_day_shard.py",
+        "ml_pipeline/build_legacy_ingestion_cache.py",
+        "ml_pipeline/import_enrichment_spool.py",
+        "ml_pipeline/legacy_completion_snapshot.py",
+        "ml_pipeline/repair_native_sol_materializations.py",
+        "ml_pipeline/spool_enrichment_sharded.py",
+        "ml_pipeline/stage_archived_training_day.py",
+        "ml_pipeline/test_archive_training_source.py",
+        "ml_pipeline/test_spool_enrichment_sharded.py",
+        "ml_pipeline/test_spool_pipeline.py",
+        "ml_pipeline/verify_enrichment_decode.py",
+        "rl_trader/tests/test_historical_materialize.py"
+      ]
+    },
+    {
       "target": "ml_pipeline/sharded_spool_v3.py",
       "consumers": [
-        "alpha/summarize_first10.py",
         "ml_pipeline/archive_day_shard.py",
-        "ml_pipeline/archive_training_source.py",
         "ml_pipeline/build_legacy_ingestion_cache.py",
         "ml_pipeline/compare_sharded_caches.py",
-        "ml_pipeline/day_archive_reader.py",
         "ml_pipeline/repair_native_sol_materializations.py",
         "ml_pipeline/spool_enrichment_sharded.py",
         "ml_pipeline/test_archive_day_shard.py",
         "ml_pipeline/test_archive_training_source.py",
         "ml_pipeline/test_legacy_refetch.py",
         "ml_pipeline/test_sharded_spool_v3.py",
-        "ml_pipeline/test_spool_enrichment_sharded.py"
+        "ml_pipeline/test_spool_enrichment_sharded.py",
+        "tests/test_archive_components.py"
       ]
     },
     {
@@ -758,6 +735,21 @@
         "zeta/execution/tests/test_order_lifecycle.py",
         "zeta/execution/tests/test_runtime.py",
         "zeta/execution/tests/test_sign_submit.py"
+      ]
+    },
+    {
+      "target": "core/readers/__init__.py",
+      "consumers": [
+        "core/archive/day_reader.py",
+        "core/archive/hsp3.py",
+        "core/archive/manifests.py",
+        "core/archive/retained.py",
+        "core/archive/source.py",
+        "core/archive/spool_pages.py",
+        "core/archive/transactions.py",
+        "ml_pipeline/archive_training_source.py",
+        "ml_pipeline/day_archive_reader.py",
+        "tests/test_archive_components.py"
       ]
     },
     {
@@ -816,6 +808,20 @@
         "alpha/gru/run_trial.py",
         "alpha/gru/test_trial.py",
         "alpha/gru/test_zero_output.py"
+      ]
+    },
+    {
+      "target": "core/ml/barrier_metrics.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/small_trial.py",
+        "tests/test_shared_components.py",
+        "zeta/research/audit.py",
+        "zeta/research/scale.py",
+        "zeta/research/scale_report.py",
+        "zeta/research/tune.py",
+        "zeta/research/tune_diagnostics.py",
+        "zeta/research/tune_report.py",
+        "zeta/research/unseen.py"
       ]
     },
     {
@@ -942,29 +948,29 @@
       ]
     },
     {
-      "target": "core/barrier_metrics.py",
+      "target": "core/readers/manifests.py",
       "consumers": [
-        "alpha/barrier_lightgbm/small_trial.py",
-        "zeta/research/audit.py",
-        "zeta/research/scale.py",
-        "zeta/research/scale_report.py",
-        "zeta/research/tune.py",
-        "zeta/research/tune_diagnostics.py",
-        "zeta/research/tune_report.py",
-        "zeta/research/unseen.py"
+        "alpha/feature_eda.py",
+        "alpha/summarize_first10.py",
+        "core/readers/day_reader.py",
+        "core/readers/source.py",
+        "ml_pipeline/archive_day_shard.py",
+        "ml_pipeline/legacy_completion_snapshot.py",
+        "rl_trader/curve_corpus.py",
+        "rl_trader/historical_materialize.py"
       ]
     },
     {
-      "target": "ml_pipeline/legacy_completion_snapshot.py",
+      "target": "ml_pipeline/archive_day_shard.py",
       "consumers": [
-        "ml_pipeline/archive_day_shard.py",
         "ml_pipeline/archive_legacy_cache.py",
-        "ml_pipeline/archive_training_source.py",
-        "ml_pipeline/build_legacy_ingestion_cache.py",
+        "ml_pipeline/prepare_archived_model_days.py",
         "ml_pipeline/repair_native_sol_materializations.py",
-        "ml_pipeline/spool_enrichment_sharded.py",
-        "ml_pipeline/test_legacy_completion_snapshot.py",
-        "ml_pipeline/test_legacy_refetch.py"
+        "ml_pipeline/run_recent_rl_enrichment.py",
+        "ml_pipeline/test_archive_day_shard.py",
+        "ml_pipeline/test_archive_training_source.py",
+        "rl_trader/fresh_validation_audit.py",
+        "rl_trader/observed_repair.py"
       ]
     },
     {
@@ -1057,6 +1063,18 @@
       ]
     },
     {
+      "target": "ml_pipeline/legacy_completion_snapshot.py",
+      "consumers": [
+        "ml_pipeline/archive_day_shard.py",
+        "ml_pipeline/archive_legacy_cache.py",
+        "ml_pipeline/build_legacy_ingestion_cache.py",
+        "ml_pipeline/repair_native_sol_materializations.py",
+        "ml_pipeline/spool_enrichment_sharded.py",
+        "ml_pipeline/test_legacy_completion_snapshot.py",
+        "ml_pipeline/test_legacy_refetch.py"
+      ]
+    },
+    {
       "target": "ml_pipeline/materialize_trajectory_v2.py",
       "consumers": [
         "ml_pipeline/audit_strategy4_entry_from_hsp3.py",
@@ -1066,6 +1084,18 @@
         "ml_pipeline/test_materialize_trajectory_v2.py",
         "rl_trader/curve_corpus.py",
         "rl_trader/historical_materialize.py"
+      ]
+    },
+    {
+      "target": "rl_trader/__init__.py",
+      "consumers": [
+        "rl_trader/entry_sampling_experiment.py",
+        "rl_trader/frozen_action_trace.py",
+        "rl_trader/loss_smoothing_screen.py",
+        "rl_trader/return_tail_screen.py",
+        "rl_trader/target_refresh_screen.py",
+        "rl_trader/tests/test_return_tail_screen.py",
+        "tests/test_shared_components.py"
       ]
     },
     {
@@ -1103,25 +1133,25 @@
       ]
     },
     {
-      "target": "ml_pipeline/archive_training_source.py",
+      "target": "core/util/base58.py",
       "consumers": [
-        "ml_pipeline/build_legacy_ingestion_cache.py",
-        "ml_pipeline/materialize_archive_trajectory.py",
-        "ml_pipeline/stage_archived_training_day.py",
-        "rl_trader/curve_corpus.py",
-        "rl_trader/fresh_validation_audit.py",
-        "rl_trader/historical_materialize.py"
+        "core/base58.py",
+        "core/decoding/pumpswap.py",
+        "ml_pipeline/probe_pump_migrations_helius.py",
+        "rl_trader/pumpswap_events.py",
+        "zeta/execution/base58.py",
+        "zeta/execution/pump_events.py"
       ]
     },
     {
-      "target": "rl_trader/__init__.py",
+      "target": "ml_pipeline/reference_market.py",
       "consumers": [
-        "rl_trader/entry_sampling_experiment.py",
-        "rl_trader/frozen_action_trace.py",
-        "rl_trader/loss_smoothing_screen.py",
-        "rl_trader/return_tail_screen.py",
-        "rl_trader/target_refresh_screen.py",
-        "rl_trader/tests/test_return_tail_screen.py"
+        "ml_pipeline/materialize_archive_trajectory.py",
+        "ml_pipeline/materialize_trajectory_v2.py",
+        "ml_pipeline/repair_native_sol_materializations.py",
+        "ml_pipeline/test_reference_market.py",
+        "rl_trader/historical_materialize.py",
+        "tests/test_shared_components.py"
       ]
     },
     {
@@ -1188,13 +1218,23 @@
       ]
     },
     {
-      "target": "core/base58.py",
+      "target": "core/readers/hsp3.py",
       "consumers": [
-        "core/pumpswap.py",
-        "ml_pipeline/probe_pump_migrations_helius.py",
-        "rl_trader/pumpswap_events.py",
-        "zeta/execution/base58.py",
-        "zeta/execution/pump_events.py"
+        "alpha/summarize_first10.py",
+        "core/readers/day_reader.py",
+        "core/readers/source.py",
+        "core/readers/transactions.py",
+        "ml_pipeline/sharded_spool_v3.py"
+      ]
+    },
+    {
+      "target": "core/readers/spool_pages.py",
+      "consumers": [
+        "core/readers/manifests.py",
+        "core/readers/retained.py",
+        "core/readers/source.py",
+        "ml_pipeline/spool_enrichment_pages.py",
+        "rl_trader/historical_materialize.py"
       ]
     },
     {
@@ -1214,16 +1254,6 @@
         "ml_pipeline/bundle_state_store.py",
         "ml_pipeline/test_bundle_state.py",
         "ml_pipeline/trajectory_features_v2.py",
-        "rl_trader/historical_materialize.py"
-      ]
-    },
-    {
-      "target": "ml_pipeline/reference_market.py",
-      "consumers": [
-        "ml_pipeline/materialize_archive_trajectory.py",
-        "ml_pipeline/materialize_trajectory_v2.py",
-        "ml_pipeline/repair_native_sol_materializations.py",
-        "ml_pipeline/test_reference_market.py",
         "rl_trader/historical_materialize.py"
       ]
     },
@@ -1332,7 +1362,16 @@
       ]
     },
     {
-      "target": "core/window_features.py",
+      "target": "core/decoding/__init__.py",
+      "consumers": [
+        "docs/shared_components/verify_migration.py",
+        "rl_trader/pumpswap_events.py",
+        "tests/test_shared_components.py",
+        "zeta/execution/pump_events.py"
+      ]
+    },
+    {
+      "target": "core/ml/window_features.py",
       "consumers": [
         "alpha/lightgbm/fixed_trial.py",
         "alpha/lightgbm/multiday_data.py",
@@ -1347,6 +1386,15 @@
         "ml_lab/recover_first_observation_outcomes.py",
         "ml_lab/recover_rejected_outcomes_via_dex_pools.py",
         "ml_lab/test_compact_strategy4_historical_outcomes.py"
+      ]
+    },
+    {
+      "target": "ml_pipeline/archive_training_source.py",
+      "consumers": [
+        "ml_pipeline/build_legacy_ingestion_cache.py",
+        "ml_pipeline/materialize_archive_trajectory.py",
+        "ml_pipeline/stage_archived_training_day.py",
+        "rl_trader/fresh_validation_audit.py"
       ]
     },
     {
@@ -1547,11 +1595,27 @@
       ]
     },
     {
-      "target": "core/pumpswap.py",
+      "target": "core/decoding/pumpswap.py",
       "consumers": [
         "alpha/summarize_first10.py",
         "rl_trader/pumpswap_events.py",
         "zeta/execution/pump_events.py"
+      ]
+    },
+    {
+      "target": "core/ml/barrier_labels.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/labels.py",
+        "tests/test_shared_components.py",
+        "zeta/research/scale.py"
+      ]
+    },
+    {
+      "target": "core/util/research_io.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/small_trial.py",
+        "core/research_io.py",
+        "zeta/research/audit.py"
       ]
     },
     {
@@ -1568,14 +1632,6 @@
         "ml_lab/build_all_first_pool_map.py",
         "ml_lab/recover_robust_first_outcomes.py",
         "ml_lab/recover_zero_flow_via_dex_pools.py"
-      ]
-    },
-    {
-      "target": "ml_pipeline/day_archive_reader.py",
-      "consumers": [
-        "alpha/feature_eda.py",
-        "ml_pipeline/archive_training_source.py",
-        "ml_pipeline/test_archive_day_shard.py"
       ]
     },
     {
@@ -1754,24 +1810,38 @@
       ]
     },
     {
-      "target": "core/__init__.py",
+      "target": "core/readers/day_reader.py",
       "consumers": [
-        "rl_trader/pumpswap_events.py",
-        "zeta/execution/pump_events.py"
+        "alpha/feature_eda.py",
+        "core/readers/source.py"
       ]
     },
     {
-      "target": "core/barrier_labels.py",
+      "target": "core/readers/retained.py",
       "consumers": [
-        "alpha/barrier_lightgbm/labels.py",
-        "zeta/research/scale.py"
+        "ml_pipeline/decode_enrichment_windows.py",
+        "rl_trader/historical_materialize.py"
       ]
     },
     {
-      "target": "core/research_io.py",
+      "target": "core/readers/source.py",
       "consumers": [
-        "alpha/barrier_lightgbm/small_trial.py",
-        "zeta/research/audit.py"
+        "rl_trader/curve_corpus.py",
+        "rl_trader/historical_materialize.py"
+      ]
+    },
+    {
+      "target": "core/readers/transactions.py",
+      "consumers": [
+        "alpha/gru/archive.py",
+        "zeta/research/execution_aware_v2/pipeline.py"
+      ]
+    },
+    {
+      "target": "core/util/__init__.py",
+      "consumers": [
+        "docs/shared_components/verify_migration.py",
+        "tests/test_shared_components.py"
       ]
     },
     {
@@ -2241,8 +2311,8 @@
     {
       "consumer": "alpha/barrier_lightgbm/labels.py",
       "line": 2,
-      "target": "core/barrier_labels.py",
-      "spelling": "core.barrier_labels"
+      "target": "core/ml/barrier_labels.py",
+      "spelling": "core.ml.barrier_labels"
     },
     {
       "consumer": "alpha/barrier_lightgbm/small_report.py",
@@ -2265,20 +2335,20 @@
     {
       "consumer": "alpha/barrier_lightgbm/small_trial.py",
       "line": 23,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "alpha/barrier_lightgbm/small_trial.py",
       "line": 24,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "alpha/barrier_lightgbm/small_trial.py",
       "line": 25,
-      "target": "core/research_io.py",
-      "spelling": "core.research_io"
+      "target": "core/util/research_io.py",
+      "spelling": "core.util.research_io"
     },
     {
       "consumer": "alpha/barrier_lightgbm/small_trial.py",
@@ -2289,14 +2359,14 @@
     {
       "consumer": "alpha/feature_eda.py",
       "line": 33,
-      "target": "ml_pipeline/archive_day_shard.py",
-      "spelling": "archive_day_shard"
+      "target": "core/readers/manifests.py",
+      "spelling": "core.readers.manifests"
     },
     {
       "consumer": "alpha/feature_eda.py",
       "line": 34,
-      "target": "ml_pipeline/day_archive_reader.py",
-      "spelling": "day_archive_reader"
+      "target": "core/readers/day_reader.py",
+      "spelling": "core.readers.day_reader"
     },
     {
       "consumer": "alpha/feature_eda.py",
@@ -2609,6 +2679,12 @@
       "line": 6,
       "target": "alpha/gru/features.py",
       "spelling": "features"
+    },
+    {
+      "consumer": "alpha/gru/archive.py",
+      "line": 7,
+      "target": "core/readers/transactions.py",
+      "spelling": "core.readers.transactions"
     },
     {
       "consumer": "alpha/gru/class_weight_trial.py",
@@ -3393,8 +3469,8 @@
     {
       "consumer": "alpha/lightgbm/fixed_trial.py",
       "line": 11,
-      "target": "core/window_features.py",
-      "spelling": "core.window_features"
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
     },
     {
       "consumer": "alpha/lightgbm/fixed_trial.py",
@@ -3441,8 +3517,8 @@
     {
       "consumer": "alpha/lightgbm/multiday_data.py",
       "line": 15,
-      "target": "core/window_features.py",
-      "spelling": "core.window_features"
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
     },
     {
       "consumer": "alpha/lightgbm/multiday_experiments.py",
@@ -3495,14 +3571,14 @@
     {
       "consumer": "alpha/summarize_first10.py",
       "line": 26,
-      "target": "ml_pipeline/sharded_spool_v3.py",
-      "spelling": "sharded_spool_v3"
+      "target": "core/readers/hsp3.py",
+      "spelling": "core.readers.hsp3"
     },
     {
       "consumer": "alpha/summarize_first10.py",
       "line": 27,
-      "target": "ml_pipeline/archive_day_shard.py",
-      "spelling": "archive_day_shard"
+      "target": "core/readers/manifests.py",
+      "spelling": "core.readers.manifests"
     },
     {
       "consumer": "alpha/summarize_first10.py",
@@ -3513,8 +3589,8 @@
     {
       "consumer": "alpha/summarize_first10.py",
       "line": 29,
-      "target": "core/pumpswap.py",
-      "spelling": "core.pumpswap"
+      "target": "core/decoding/pumpswap.py",
+      "spelling": "core.decoding.pumpswap"
     },
     {
       "consumer": "alpha/test_feature_eda.py",
@@ -3787,6 +3863,138 @@
       "spelling": "killtrenches_analysis.strategy1"
     },
     {
+      "consumer": "core/archive/day_reader.py",
+      "line": 3,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "core/archive/hsp3.py",
+      "line": 3,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "core/archive/manifests.py",
+      "line": 3,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "core/archive/retained.py",
+      "line": 3,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "core/archive/source.py",
+      "line": 3,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "core/archive/spool_pages.py",
+      "line": 3,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "core/archive/transactions.py",
+      "line": 3,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "core/base58.py",
+      "line": 2,
+      "target": "core/util/base58.py",
+      "spelling": "util.base58"
+    },
+    {
+      "consumer": "core/decoding/pumpswap.py",
+      "line": 13,
+      "target": "core/util/base58.py",
+      "spelling": "util.base58"
+    },
+    {
+      "consumer": "core/readers/day_reader.py",
+      "line": 14,
+      "target": "core/readers/manifests.py",
+      "spelling": "manifests"
+    },
+    {
+      "consumer": "core/readers/day_reader.py",
+      "line": 15,
+      "target": "core/readers/hsp3.py",
+      "spelling": "hsp3"
+    },
+    {
+      "consumer": "core/readers/manifests.py",
+      "line": 8,
+      "target": "core/readers/spool_pages.py",
+      "spelling": "spool_pages"
+    },
+    {
+      "consumer": "core/readers/retained.py",
+      "line": 9,
+      "target": "core/readers/spool_pages.py",
+      "spelling": "spool_pages"
+    },
+    {
+      "consumer": "core/readers/source.py",
+      "line": 29,
+      "target": "core/readers/manifests.py",
+      "spelling": "manifests"
+    },
+    {
+      "consumer": "core/readers/source.py",
+      "line": 30,
+      "target": "core/readers/day_reader.py",
+      "spelling": "day_reader"
+    },
+    {
+      "consumer": "core/readers/source.py",
+      "line": 31,
+      "target": "core/readers/hsp3.py",
+      "spelling": "hsp3"
+    },
+    {
+      "consumer": "core/readers/source.py",
+      "line": 32,
+      "target": "core/readers/spool_pages.py",
+      "spelling": "spool_pages"
+    },
+    {
+      "consumer": "core/readers/transactions.py",
+      "line": 5,
+      "target": "core/readers/hsp3.py",
+      "spelling": "hsp3"
+    },
+    {
+      "consumer": "core/research_io.py",
+      "line": 2,
+      "target": "core/util/research_io.py",
+      "spelling": "util.research_io"
+    },
+    {
+      "consumer": "docs/shared_components/verify_migration.py",
+      "line": 21,
+      "target": "core/decoding/__init__.py",
+      "spelling": "core.decoding"
+    },
+    {
+      "consumer": "docs/shared_components/verify_migration.py",
+      "line": 22,
+      "target": "core/ml/__init__.py",
+      "spelling": "core.ml"
+    },
+    {
+      "consumer": "docs/shared_components/verify_migration.py",
+      "line": 23,
+      "target": "core/util/__init__.py",
+      "spelling": "core.util"
+    },
+    {
       "consumer": "ml_lab/backfill_strategy4_candidate_outcomes.py",
       "line": 27,
       "target": "ml_pipeline/backfill_daily.py",
@@ -4010,37 +4218,43 @@
     },
     {
       "consumer": "ml_pipeline/archive_day_shard.py",
-      "line": 21,
+      "line": 19,
+      "target": "core/readers/manifests.py",
+      "spelling": "core.readers.manifests"
+    },
+    {
+      "consumer": "ml_pipeline/archive_day_shard.py",
+      "line": 34,
       "target": "ml_pipeline/backfill_daily.py",
       "spelling": "backfill_daily"
     },
     {
       "consumer": "ml_pipeline/archive_day_shard.py",
-      "line": 22,
+      "line": 35,
       "target": "ml_pipeline/sharded_spool_v3.py",
       "spelling": "sharded_spool_v3"
     },
     {
       "consumer": "ml_pipeline/archive_day_shard.py",
-      "line": 23,
+      "line": 36,
       "target": "ml_pipeline/spool_checkpoint_v2.py",
       "spelling": "spool_checkpoint_v2"
     },
     {
       "consumer": "ml_pipeline/archive_day_shard.py",
-      "line": 24,
+      "line": 37,
       "target": "ml_pipeline/spool_enrichment_pages.py",
       "spelling": "spool_enrichment_pages"
     },
     {
       "consumer": "ml_pipeline/archive_day_shard.py",
-      "line": 25,
+      "line": 38,
       "target": "ml_pipeline/spool_enrichment_sharded.py",
       "spelling": "spool_enrichment_sharded"
     },
     {
       "consumer": "ml_pipeline/archive_day_shard.py",
-      "line": 26,
+      "line": 39,
       "target": "ml_pipeline/legacy_completion_snapshot.py",
       "spelling": "legacy_completion_snapshot"
     },
@@ -4070,33 +4284,9 @@
     },
     {
       "consumer": "ml_pipeline/archive_training_source.py",
-      "line": 29,
-      "target": "ml_pipeline/archive_day_shard.py",
-      "spelling": "archive_day_shard"
-    },
-    {
-      "consumer": "ml_pipeline/archive_training_source.py",
-      "line": 30,
-      "target": "ml_pipeline/day_archive_reader.py",
-      "spelling": "day_archive_reader"
-    },
-    {
-      "consumer": "ml_pipeline/archive_training_source.py",
-      "line": 31,
-      "target": "ml_pipeline/legacy_completion_snapshot.py",
-      "spelling": "legacy_completion_snapshot"
-    },
-    {
-      "consumer": "ml_pipeline/archive_training_source.py",
-      "line": 32,
-      "target": "ml_pipeline/sharded_spool_v3.py",
-      "spelling": "sharded_spool_v3"
-    },
-    {
-      "consumer": "ml_pipeline/archive_training_source.py",
-      "line": 33,
-      "target": "ml_pipeline/spool_enrichment_pages.py",
-      "spelling": "spool_enrichment_pages"
+      "line": 11,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
     },
     {
       "consumer": "ml_pipeline/audit_enrichment_bounds.py",
@@ -4250,31 +4440,31 @@
     },
     {
       "consumer": "ml_pipeline/day_archive_reader.py",
-      "line": 14,
-      "target": "ml_pipeline/archive_day_shard.py",
-      "spelling": "archive_day_shard"
-    },
-    {
-      "consumer": "ml_pipeline/day_archive_reader.py",
-      "line": 15,
-      "target": "ml_pipeline/sharded_spool_v3.py",
-      "spelling": "sharded_spool_v3"
+      "line": 11,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
     },
     {
       "consumer": "ml_pipeline/decode_enrichment_windows.py",
-      "line": 25,
+      "line": 22,
+      "target": "core/readers/retained.py",
+      "spelling": "core.readers.retained"
+    },
+    {
+      "consumer": "ml_pipeline/decode_enrichment_windows.py",
+      "line": 35,
       "target": "ml_pipeline/backfill_daily.py",
       "spelling": "backfill_daily"
     },
     {
       "consumer": "ml_pipeline/decode_enrichment_windows.py",
-      "line": 26,
+      "line": 36,
       "target": "ml_pipeline/ml_db.py",
       "spelling": "ml_db"
     },
     {
       "consumer": "ml_pipeline/decode_enrichment_windows.py",
-      "line": 27,
+      "line": 37,
       "target": "ml_pipeline/probe_pump_migrations_helius.py",
       "spelling": "probe_pump_migrations_helius"
     },
@@ -4328,13 +4518,19 @@
     },
     {
       "consumer": "ml_pipeline/legacy_completion_snapshot.py",
-      "line": 23,
+      "line": 21,
+      "target": "core/readers/manifests.py",
+      "spelling": "core.readers.manifests"
+    },
+    {
+      "consumer": "ml_pipeline/legacy_completion_snapshot.py",
+      "line": 33,
       "target": "ml_pipeline/backfill_daily.py",
       "spelling": "backfill_daily"
     },
     {
       "consumer": "ml_pipeline/legacy_completion_snapshot.py",
-      "line": 24,
+      "line": 34,
       "target": "ml_pipeline/spool_enrichment_pages.py",
       "spelling": "spool_enrichment_pages"
     },
@@ -4467,14 +4663,14 @@
     {
       "consumer": "ml_pipeline/probe_pump_migrations_helius.py",
       "line": 42,
-      "target": "core/base58.py",
-      "spelling": "core.base58"
+      "target": "core/util/base58.py",
+      "spelling": "core.util.base58"
     },
     {
       "consumer": "ml_pipeline/reference_market.py",
       "line": 10,
-      "target": "core/reference_market.py",
-      "spelling": "core.reference_market"
+      "target": "core/prices/reference_market.py",
+      "spelling": "core.prices.reference_market"
     },
     {
       "consumer": "ml_pipeline/repair_native_sol_materializations.py",
@@ -4586,31 +4782,43 @@
     },
     {
       "consumer": "ml_pipeline/sharded_spool_v3.py",
-      "line": 28,
+      "line": 21,
+      "target": "core/readers/hsp3.py",
+      "spelling": "core.readers.hsp3"
+    },
+    {
+      "consumer": "ml_pipeline/sharded_spool_v3.py",
+      "line": 41,
       "target": "ml_pipeline/spool_checkpoint_v2.py",
       "spelling": "spool_checkpoint_v2"
     },
     {
       "consumer": "ml_pipeline/spool_enrichment_pages.py",
-      "line": 29,
+      "line": 20,
+      "target": "core/readers/spool_pages.py",
+      "spelling": "core.readers.spool_pages"
+    },
+    {
+      "consumer": "ml_pipeline/spool_enrichment_pages.py",
+      "line": 43,
       "target": "ml_pipeline/backfill_daily.py",
       "spelling": "backfill_daily"
     },
     {
       "consumer": "ml_pipeline/spool_enrichment_pages.py",
-      "line": 30,
+      "line": 44,
       "target": "ml_pipeline/decode_enrichment_windows.py",
       "spelling": "decode_enrichment_windows"
     },
     {
       "consumer": "ml_pipeline/spool_enrichment_pages.py",
-      "line": 37,
+      "line": 51,
       "target": "ml_pipeline/ml_db.py",
       "spelling": "ml_db"
     },
     {
       "consumer": "ml_pipeline/spool_enrichment_pages.py",
-      "line": 38,
+      "line": 52,
       "target": "ml_pipeline/probe_pump_migrations_helius.py",
       "spelling": "probe_pump_migrations_helius"
     },
@@ -5409,14 +5617,14 @@
     {
       "consumer": "rl_trader/curve_corpus.py",
       "line": 12,
-      "target": "ml_pipeline/archive_training_source.py",
-      "spelling": "archive_training_source"
+      "target": "core/readers/source.py",
+      "spelling": "core.readers.source"
     },
     {
       "consumer": "rl_trader/curve_corpus.py",
       "line": 13,
-      "target": "ml_pipeline/archive_day_shard.py",
-      "spelling": "archive_day_shard"
+      "target": "core/readers/manifests.py",
+      "spelling": "core.readers.manifests"
     },
     {
       "consumer": "rl_trader/curve_corpus.py",
@@ -5924,15 +6132,21 @@
     },
     {
       "consumer": "rl_trader/historical_materialize.py",
+      "line": 15,
+      "target": "core/readers/manifests.py",
+      "spelling": "core.readers.manifests"
+    },
+    {
+      "consumer": "rl_trader/historical_materialize.py",
       "line": 16,
-      "target": "ml_pipeline/archive_day_shard.py",
-      "spelling": "archive_day_shard"
+      "target": "core/readers/retained.py",
+      "spelling": "core.readers.retained"
     },
     {
       "consumer": "rl_trader/historical_materialize.py",
       "line": 17,
-      "target": "ml_pipeline/archive_training_source.py",
-      "spelling": "archive_training_source"
+      "target": "core/readers/source.py",
+      "spelling": "core.readers.source"
     },
     {
       "consumer": "rl_trader/historical_materialize.py",
@@ -5967,8 +6181,8 @@
     {
       "consumer": "rl_trader/historical_materialize.py",
       "line": 30,
-      "target": "ml_pipeline/spool_enrichment_pages.py",
-      "spelling": "spool_enrichment_pages"
+      "target": "core/readers/spool_pages.py",
+      "spelling": "core.readers.spool_pages"
     },
     {
       "consumer": "rl_trader/historical_materialize.py",
@@ -6375,20 +6589,20 @@
     {
       "consumer": "rl_trader/pumpswap_events.py",
       "line": 6,
-      "target": "core/__init__.py",
-      "spelling": "core"
+      "target": "core/decoding/__init__.py",
+      "spelling": "core.decoding"
     },
     {
       "consumer": "rl_trader/pumpswap_events.py",
       "line": 7,
-      "target": "core/base58.py",
-      "spelling": "core.base58"
+      "target": "core/util/base58.py",
+      "spelling": "core.util.base58"
     },
     {
       "consumer": "rl_trader/pumpswap_events.py",
       "line": 8,
-      "target": "core/pumpswap.py",
-      "spelling": "core.pumpswap"
+      "target": "core/decoding/pumpswap.py",
+      "spelling": "core.decoding.pumpswap"
     },
     {
       "consumer": "rl_trader/real_one_step_experiment.py",
@@ -7711,6 +7925,60 @@
       "spelling": "trainer"
     },
     {
+      "consumer": "tests/test_archive_components.py",
+      "line": 15,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
+      "consumer": "tests/test_archive_components.py",
+      "line": 16,
+      "target": "ml_pipeline/sharded_spool_v3.py",
+      "spelling": "sharded_spool_v3"
+    },
+    {
+      "consumer": "tests/test_shared_components.py",
+      "line": 10,
+      "target": "core/decoding/__init__.py",
+      "spelling": "core.decoding"
+    },
+    {
+      "consumer": "tests/test_shared_components.py",
+      "line": 11,
+      "target": "core/util/__init__.py",
+      "spelling": "core.util"
+    },
+    {
+      "consumer": "tests/test_shared_components.py",
+      "line": 25,
+      "target": "rl_trader/__init__.py",
+      "spelling": "rl_trader"
+    },
+    {
+      "consumer": "tests/test_shared_components.py",
+      "line": 26,
+      "target": "zeta/execution/__init__.py",
+      "spelling": "zeta.execution"
+    },
+    {
+      "consumer": "tests/test_shared_components.py",
+      "line": 73,
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
+    },
+    {
+      "consumer": "tests/test_shared_components.py",
+      "line": 80,
+      "target": "core/ml/barrier_labels.py",
+      "spelling": "core.ml.barrier_labels"
+    },
+    {
+      "consumer": "tests/test_shared_components.py",
+      "line": 95,
+      "target": "ml_pipeline/reference_market.py",
+      "spelling": "ml_pipeline.reference_market"
+    },
+    {
       "consumer": "zeta/execution/__main__.py",
       "line": 3,
       "target": "zeta/execution/config.py",
@@ -7785,8 +8053,8 @@
     {
       "consumer": "zeta/execution/base58.py",
       "line": 2,
-      "target": "core/base58.py",
-      "spelling": "core.base58"
+      "target": "core/util/base58.py",
+      "spelling": "core.util.base58"
     },
     {
       "consumer": "zeta/execution/broker.py",
@@ -8049,20 +8317,20 @@
     {
       "consumer": "zeta/execution/pump_events.py",
       "line": 6,
-      "target": "core/__init__.py",
-      "spelling": "core"
+      "target": "core/decoding/__init__.py",
+      "spelling": "core.decoding"
     },
     {
       "consumer": "zeta/execution/pump_events.py",
       "line": 7,
-      "target": "core/base58.py",
-      "spelling": "core.base58"
+      "target": "core/util/base58.py",
+      "spelling": "core.util.base58"
     },
     {
       "consumer": "zeta/execution/pump_events.py",
       "line": 8,
-      "target": "core/pumpswap.py",
-      "spelling": "core.pumpswap"
+      "target": "core/decoding/pumpswap.py",
+      "spelling": "core.decoding.pumpswap"
     },
     {
       "consumer": "zeta/execution/report.py",
@@ -8829,14 +9097,14 @@
     {
       "consumer": "zeta/research/audit.py",
       "line": 5,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "zeta/research/audit.py",
       "line": 6,
-      "target": "core/research_io.py",
-      "spelling": "core.research_io"
+      "target": "core/util/research_io.py",
+      "spelling": "core.util.research_io"
     },
     {
       "consumer": "zeta/research/causal_replay/engine.py",
@@ -9441,30 +9709,36 @@
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
       "line": 110,
+      "target": "core/readers/transactions.py",
+      "spelling": "core.readers.transactions"
+    },
+    {
+      "consumer": "zeta/research/execution_aware_v2/pipeline.py",
+      "line": 111,
       "target": "alpha/gru/features.py",
       "spelling": "alpha.gru.features"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
-      "line": 150,
+      "line": 151,
       "target": "alpha/gru/quiet.py",
       "spelling": "alpha.gru.quiet"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
-      "line": 151,
-      "target": "core/window_features.py",
-      "spelling": "core.window_features"
-    },
-    {
-      "consumer": "zeta/research/execution_aware_v2/pipeline.py",
       "line": 152,
-      "target": "core/window_features.py",
-      "spelling": "core.window_features"
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
-      "line": 204,
+      "line": 153,
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
+    },
+    {
+      "consumer": "zeta/research/execution_aware_v2/pipeline.py",
+      "line": 205,
       "target": "alpha/gru/archive.py",
       "spelling": "alpha.gru.archive"
     },
@@ -9543,26 +9817,26 @@
     {
       "consumer": "zeta/research/scale.py",
       "line": 63,
-      "target": "core/window_features.py",
-      "spelling": "core.window_features"
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
     },
     {
       "consumer": "zeta/research/scale.py",
       "line": 64,
-      "target": "core/window_features.py",
-      "spelling": "core.window_features"
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
     },
     {
       "consumer": "zeta/research/scale.py",
       "line": 65,
-      "target": "core/barrier_labels.py",
-      "spelling": "core.barrier_labels"
+      "target": "core/ml/barrier_labels.py",
+      "spelling": "core.ml.barrier_labels"
     },
     {
       "consumer": "zeta/research/scale.py",
       "line": 179,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "zeta/research/scale_health.py",
@@ -9579,8 +9853,8 @@
     {
       "consumer": "zeta/research/scale_report.py",
       "line": 11,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "zeta/research/scale_verify.py",
@@ -9597,8 +9871,8 @@
     {
       "consumer": "zeta/research/tune.py",
       "line": 10,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "zeta/research/tune_complexity.py",
@@ -9615,8 +9889,8 @@
     {
       "consumer": "zeta/research/tune_diagnostics.py",
       "line": 12,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "zeta/research/tune_health.py",
@@ -9633,8 +9907,8 @@
     {
       "consumer": "zeta/research/tune_report.py",
       "line": 10,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "zeta/research/tune_report_document.py",
@@ -9651,20 +9925,14 @@
     {
       "consumer": "zeta/research/unseen.py",
       "line": 24,
-      "target": "core/barrier_metrics.py",
-      "spelling": "core.barrier_metrics"
+      "target": "core/ml/barrier_metrics.py",
+      "spelling": "core.ml.barrier_metrics"
     },
     {
       "consumer": "zeta/research/unseen_replay.py",
       "line": 5,
       "target": "zeta/research/capped_replay.py",
       "spelling": "capped_replay"
-    },
-    {
-      "consumer": "core/pumpswap.py",
-      "line": 13,
-      "target": "core/base58.py",
-      "spelling": "base58"
     }
   ]
 }

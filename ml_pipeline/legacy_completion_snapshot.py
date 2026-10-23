@@ -10,6 +10,16 @@ walk or re-read the NTFS page files.
 
 from __future__ import annotations
 
+# Keep direct scripts and PYTHONPATH=ml_pipeline imports working.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _root = str(_Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+
+from core.readers.manifests import SNAPSHOT_VERSION, load_snapshot
+
 import argparse
 import csv
 import hashlib
@@ -22,9 +32,6 @@ from typing import Any
 
 from backfill_daily import day_window, descending_dates
 from spool_enrichment_pages import DEFAULT_DB, load_windows
-
-
-SNAPSHOT_VERSION = "legacy-page-spool-completion-v1"
 
 
 def sha256_file(path: Path) -> str:
@@ -116,29 +123,6 @@ def read_completed(log_path: Path, expected_ids: set[int]) -> list[dict[str, int
                 )
             completed[window_id] = record
     return [completed[key] for key in sorted(completed)]
-
-
-def load_snapshot(
-    path: Path, *, policy: str | None = None, process_date: date | None = None
-) -> dict[str, Any]:
-    value = json.loads(path.read_text())
-    if value.get("version") != SNAPSHOT_VERSION:
-        raise RuntimeError(f"unsupported legacy completion snapshot: {path}")
-    if value.get("status") != "complete":
-        raise RuntimeError(f"legacy completion snapshot is not committed: {path}")
-    if policy is not None and value.get("policy_version") != policy:
-        raise RuntimeError(f"legacy completion policy mismatch: {path}")
-    if process_date is not None and value.get("date") != process_date.isoformat():
-        raise RuntimeError(f"legacy completion date mismatch: {path}")
-    records = value.get("window_records")
-    if not isinstance(records, list):
-        raise RuntimeError(f"legacy completion records are invalid: {path}")
-    ids = [int(row["window_id"]) for row in records]
-    if ids != sorted(set(ids)):
-        raise RuntimeError(f"legacy completion IDs are duplicated/unsorted: {path}")
-    if len(ids) != int(value.get("completed_windows", -1)):
-        raise RuntimeError(f"legacy completion count mismatch: {path}")
-    return value
 
 
 def parse_args() -> argparse.Namespace:

@@ -9,6 +9,20 @@ prefix of a window; the spool starts at the next saved pagination token.
 
 from __future__ import annotations
 
+# Keep direct scripts and PYTHONPATH=ml_pipeline imports working.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _root = str(_Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+
+from core.readers.spool_pages import (
+    DEFAULT_SPOOL, SPOOL_VERSION, COMPRESSION_STATE, PageMeta, safe_policy,
+    window_dir, page_paths, zstd_decompressor, decode_page_bytes, load_meta,
+    verify_spooled_page, load_verified_spooled_page, read_verified_spooled_page,
+)
+
 import argparse
 import hashlib
 import json
@@ -39,12 +53,9 @@ from probe_pump_migrations_helius import get_api_key
 
 
 DEFAULT_DB = Path("data/ml_universe/universe.sqlite")
-DEFAULT_SPOOL = Path("data/ml_universe/raw_page_spool")
 MAX_WORKERS = 256
-SPOOL_VERSION = "helius-full-page-v1"
 DEFAULT_COMPRESSION_CODEC = "zstd-json-v1"
 MIN_FREE_DISK_BYTES = 15 * 1024**3
-COMPRESSION_STATE = threading.local()
 
 
 def zstd_compressor() -> zstd.ZstdCompressor:
@@ -53,14 +64,6 @@ def zstd_compressor() -> zstd.ZstdCompressor:
         compressor = zstd.ZstdCompressor(level=6)
         COMPRESSION_STATE.compressor = compressor
     return compressor
-
-
-def zstd_decompressor() -> zstd.ZstdDecompressor:
-    decompressor = getattr(COMPRESSION_STATE, "decompressor", None)
-    if decompressor is None:
-        decompressor = zstd.ZstdDecompressor()
-        COMPRESSION_STATE.decompressor = decompressor
-    return decompressor
 
 
 @dataclass(frozen=True)
@@ -73,22 +76,6 @@ class Window:
     db_pages: int
     db_transactions: int
     db_token: str | None
-
-
-@dataclass(frozen=True)
-class PageMeta:
-    window_id: int
-    page_ordinal: int
-    request_token: str | None
-    response_token: str | None
-    transactions_received: int
-    first_block_time: int | None
-    last_block_time: int | None
-    rpc_credits: int
-    compressed_bytes: int
-    sha256: str
-    data_file: str
-    compression_codec: str = "zlib-json-v1"
 
 
 def parse_args() -> argparse.Namespace:
@@ -105,19 +92,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-rpc-credits", type=int)
     parser.add_argument("--execute", action="store_true")
     return parser.parse_args()
-
-
-def safe_policy(value: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_.-]+", "_", value)
-
-
-def window_dir(root: Path, policy: str, window_id: int) -> Path:
-    return root / safe_policy(policy) / str(window_id)
-
-
-def page_paths(directory: Path, ordinal: int) -> tuple[Path, Path]:
-    stem = f"{ordinal:08d}"
-    return directory / f"{stem}.json.zst", directory / f"{stem}.meta.json"
 
 
 def atomic_write(path: Path, payload: bytes, *, durable: bool = True) -> None:
@@ -140,58 +114,6 @@ def encode_page(transactions: Sequence[dict[str, Any]]) -> bytes:
     # On real pilot pages zstd-6 was about 32% smaller than zlib-6 while still
     # compressing much faster than the network can deliver pages.
     return zstd_compressor().compress(raw)
-
-
-def decode_page_bytes(compressed: bytes, codec: str) -> dict[str, Any]:
-    if codec == "zstd-json-v1":
-        raw = zstd_decompressor().decompress(compressed)
-    elif codec == "zlib-json-v1":
-        raw = zlib.decompress(compressed)
-    else:
-        raise RuntimeError(f"unsupported spool compression codec: {codec}")
-    return json.loads(raw)
-
-
-def load_meta(path: Path) -> PageMeta:
-    return PageMeta(**json.loads(path.read_text()))
-
-
-def verify_spooled_page(directory: Path, meta: PageMeta) -> None:
-    load_verified_spooled_page(directory, meta)
-
-
-def load_verified_spooled_page(
-    directory: Path,
-    meta: PageMeta,
-) -> dict[str, Any]:
-    """Read, authenticate, and decode a committed page exactly once.
-
-    Archive consumers previously called ``verify_spooled_page`` and then read
-    the payload a second time for decoding.  Returning the already-decoded
-    payload keeps the same validation contract without doubling external-drive
-    I/O.
-    """
-    _compressed, payload = read_verified_spooled_page(directory, meta)
-    return payload
-
-
-def read_verified_spooled_page(
-    directory: Path,
-    meta: PageMeta,
-) -> tuple[bytes, dict[str, Any]]:
-    """Return authenticated compressed bytes and their decoded payload."""
-    data_path = directory / meta.data_file
-    compressed = data_path.read_bytes()
-    if len(compressed) != meta.compressed_bytes:
-        raise RuntimeError(f"spool size mismatch: {data_path}")
-    if hashlib.sha256(compressed).hexdigest() != meta.sha256:
-        raise RuntimeError(f"spool checksum mismatch: {data_path}")
-    payload = decode_page_bytes(compressed, meta.compression_codec)
-    if payload.get("version") != SPOOL_VERSION:
-        raise RuntimeError(f"unsupported spool version: {data_path}")
-    if len(payload.get("transactions") or []) != meta.transactions_received:
-        raise RuntimeError(f"spool transaction count mismatch: {data_path}")
-    return compressed, payload
 
 
 def existing_spool_prefix(

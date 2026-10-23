@@ -12,7 +12,7 @@ from alpha.gru.archive import CoinSource,helpers
 from alpha.gru.quiet import prepare
 from alpha.lightgbm.fixed_trial import extras,sha,ROOT
 OUT=ROOT/'alpha/generated/multiday_lightgbm_20261001_v1'
-from core.window_features import NAMES, context
+from core.ml.window_features import NAMES, context
 
 def write(n,d):
  p=OUT/n;p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(d,indent=2,allow_nan=False)+'\n');tmp.replace(p)

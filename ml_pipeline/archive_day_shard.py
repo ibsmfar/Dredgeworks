@@ -8,6 +8,19 @@ external shard and checkpoint match their source SHA-256 digests.
 
 from __future__ import annotations
 
+# Keep direct scripts and PYTHONPATH=ml_pipeline imports working.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _root = str(_Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+
+from core.readers.manifests import (
+    ARCHIVE_MANIFEST_VERSION, COPY_CHUNK_BYTES, sha256_file, archive_directory,
+    manifest_path, validate_existing,
+)
+
 import argparse
 import fcntl
 import hashlib
@@ -24,9 +37,6 @@ from spool_checkpoint_v2 import canonical_json, durable_atomic_write
 from spool_enrichment_pages import DEFAULT_DB, load_windows
 from spool_enrichment_sharded import existing_shard_prefix, safe_policy
 from legacy_completion_snapshot import load_snapshot
-
-ARCHIVE_MANIFEST_VERSION = "helius-day-archive-v1"
-COPY_CHUNK_BYTES = 8 * 1024 * 1024
 
 
 def parse_args() -> argparse.Namespace:
@@ -51,50 +61,6 @@ def parse_args() -> argparse.Namespace:
         help="Committed legacy completion snapshot whose windows remain in raw_spool.",
     )
     return parser.parse_args()
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        while chunk := handle.read(COPY_CHUNK_BYTES):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def archive_directory(root: Path, policy: str, value: date) -> Path:
-    return root / "raw_day_shards" / safe_policy(policy) / value.isoformat()
-
-
-def manifest_path(root: Path, policy: str, value: date) -> Path:
-    return archive_directory(root, policy, value) / "archive.manifest.json"
-
-
-def validate_existing(root: Path, policy: str, value: date, *, deep: bool) -> dict:
-    path = manifest_path(root, policy, value)
-    if not path.exists():
-        raise FileNotFoundError(path)
-    manifest = json.loads(path.read_text())
-    if manifest.get("version") != ARCHIVE_MANIFEST_VERSION:
-        raise RuntimeError("unsupported external archive manifest")
-    if manifest.get("status") != "complete":
-        raise RuntimeError("external archive manifest is not complete")
-    if (
-        manifest.get("policy_version") != policy
-        or manifest.get("date") != value.isoformat()
-    ):
-        raise RuntimeError("external archive manifest identity mismatch")
-    directory = path.parent
-    fields = ["shard", "checkpoint"]
-    if manifest.get("legacy_completion") is not None:
-        fields.append("legacy_completion")
-    for field in fields:
-        record = manifest[field]
-        target = directory / record["file"]
-        if not target.is_file() or target.stat().st_size != int(record["bytes"]):
-            raise RuntimeError(f"external {field} missing or wrong size")
-        if deep and sha256_file(target) != record["sha256"]:
-            raise RuntimeError(f"external {field} checksum mismatch")
-    return manifest
 
 
 def copy_verified(source: Path, destination: Path, expected_sha256: str) -> None:

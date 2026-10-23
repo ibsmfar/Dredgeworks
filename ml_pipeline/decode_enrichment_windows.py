@@ -11,6 +11,16 @@ Safety defaults:
 
 from __future__ import annotations
 
+# Keep direct scripts and PYTHONPATH=ml_pipeline imports working.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _root = str(_Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+
+from core.readers.retained import transaction_signature
+
 import argparse
 import json
 import sqlite3
@@ -276,11 +286,6 @@ def choose_quote_leg(
     non_signer = [row for row in opposite if row["owner"] not in signers]
     candidates = same_owner or non_signer or opposite
     return max(candidates, key=lambda row: abs(float(row["delta"])), default=None)
-
-
-def transaction_signature(transaction: dict[str, Any]) -> str | None:
-    signatures = transaction.get("transaction", {}).get("signatures") or []
-    return str(signatures[0]) if signatures else transaction.get("signature")
 
 
 def trader_from_deltas(

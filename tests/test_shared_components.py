@@ -7,7 +7,8 @@ import subprocess
 import sys
 import unittest
 
-from core import base58, pumpswap
+from core.decoding import pumpswap
+from core.util import base58
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,14 +70,14 @@ assert b58encode(bytes(2)) == '11'
 class SharedResearchTests(unittest.TestCase):
     def test_equal_coin_and_active_quiet_mass(self):
         import numpy as np
-        from core.barrier_metrics import weights
+        from core.ml.barrier_metrics import weights
         d = {'ids': np.array([0, 0, 0, 1, 1]), 'k': np.array([0, 0, 1, 0, 0])}
         np.testing.assert_allclose(weights(d), [.4, .4, .2, .5, .5])
         np.testing.assert_allclose(weights(d, 0), [.5, .5, 0., .5, .5])
 
     def test_first_touch_matches_ordered_future_scan(self):
         import numpy as np
-        from core.barrier_labels import first_touch
+        from core.ml.barrier_labels import first_touch
         rng = np.random.default_rng(91)
         age = np.cumsum(rng.integers(0, 15, 150))
         price = np.cumsum(rng.normal(0, .08, len(age)))

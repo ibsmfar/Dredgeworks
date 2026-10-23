@@ -30,8 +30,8 @@ ML_PIPELINE = REPO / "ml_pipeline"
 if str(ML_PIPELINE) not in sys.path:
     sys.path.insert(0, str(ML_PIPELINE))
 
-from archive_day_shard import validate_existing  # noqa: E402
-from day_archive_reader import iter_archived_pages  # noqa: E402
+from core.readers.manifests import validate_existing  # noqa: E402
+from core.readers.day_reader import iter_archived_pages  # noqa: E402
 from decode_enrichment_windows import (  # noqa: E402
     WSOL_MINT,
     account_keys,

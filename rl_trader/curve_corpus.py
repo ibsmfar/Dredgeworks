@@ -9,8 +9,8 @@ import json
 from pathlib import Path
 import sqlite3
 
-from archive_training_source import iter_day_pages
-from archive_day_shard import manifest_path
+from core.readers.source import iter_day_pages
+from core.readers.manifests import manifest_path
 from backfill_daily import day_window
 from decode_enrichment_windows import normalize_quote_mint, transaction_signature, WSOL_MINT
 from materialize_trajectory_v2 import USD_STABLECOIN_MINTS
@@ -30,8 +30,9 @@ _FILES = ["rl_trader/" + name for name in ("curve_corpus.py", "curve_materialize
     "pumpswap_events.py", "historical_materialize.py", "features.py", "execution.py", "contracts.py", "trajectory.py", "config.py")]
 _FILES += ["ml_pipeline/decode_enrichment_windows.py", "ml_pipeline/archive_training_source.py"]
 _FILES += ["rl_trader/observed_materialize.py"]
-_FILES += ["core/pumpswap.py", "core/base58.py",
-           "core/reference_market.py"]
+_FILES += ["core/decoding/pumpswap.py", "core/util/base58.py",
+           "core/prices/reference_market.py"]
+_FILES += ['core/readers/__init__.py', 'core/readers/day_reader.py', 'core/readers/hsp3.py', 'core/readers/manifests.py', 'core/readers/retained.py', 'core/readers/source.py', 'core/readers/spool_pages.py', 'core/readers/transactions.py']
 SOURCE_HASHES = {name: hashlib.sha256((_ROOT / name).read_bytes()).hexdigest() for name in _FILES}
 
 

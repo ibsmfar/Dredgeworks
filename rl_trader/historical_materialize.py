@@ -6,15 +6,15 @@ import hashlib
 import json
 import math
 import sqlite3
-import zlib
-from collections import OrderedDict, defaultdict, deque
+from collections import defaultdict, deque
 from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from archive_day_shard import manifest_path
-from archive_training_source import iter_day_pages
+from core.readers.manifests import manifest_path
+from core.readers.retained import RawTransactionReader
+from core.readers.source import iter_day_pages
 from backfill_daily import day_window
 from bundle_state import (
     BUNDLE_STATE_VERSION,
@@ -27,7 +27,7 @@ from decode_enrichment_windows import (
 )
 from materialize_trajectory_v2 import USD_STABLECOIN_MINTS
 from reference_market import CausalReferenceSeries, CompletedCandle
-from spool_enrichment_pages import DEFAULT_SPOOL, decode_page_bytes, load_meta, window_dir
+from core.readers.spool_pages import DEFAULT_SPOOL
 
 from .config import FeatureConfig
 from .contracts import BundleEstimate, FunnelSnapshot, SwapEvent, Trajectory
@@ -53,55 +53,17 @@ MATERIALIZER_SOURCE_SHA256 = {
         "rl_trader/trajectory.py", "rl_trader/config.py",
         "ml_pipeline/decode_enrichment_windows.py",
         "ml_pipeline/archive_training_source.py",
-        "core/base58.py", "core/reference_market.py",
+        "core/util/base58.py", "core/prices/reference_market.py",
+        'core/readers/__init__.py',
+        'core/readers/day_reader.py',
+        'core/readers/hsp3.py',
+        'core/readers/manifests.py',
+        'core/readers/retained.py',
+        'core/readers/source.py',
+        'core/readers/spool_pages.py',
+        'core/readers/transactions.py',
     )
 }
-
-
-class RawTransactionReader:
-    """Resolve retained SQLite payloads with a bounded, checksum-verified page cache."""
-
-    def __init__(self, spool_roots: Sequence[Path] = (DEFAULT_SPOOL,)) -> None:
-        self.spool_roots = tuple(spool_roots)
-        self.pages: OrderedDict[tuple[str, str], list[dict]] = OrderedDict()
-
-    def read(self, codec: str, blob: bytes, signature: str) -> dict:
-        if codec == "zlib-json-v1":
-            transaction = json.loads(zlib.decompress(blob))
-        elif codec == "spool-page-ref-v1":
-            reference = json.loads(blob)
-            filename = str(reference["data_file"])
-            if Path(filename).name != filename:
-                raise ValueError("invalid spool reference filename")
-            paths = [window_dir(root, str(reference["policy"]),
-                                int(reference["window_id"])) / filename
-                     for root in self.spool_roots]
-            path = next((value for value in paths if value.is_file()), None)
-            if path is None:
-                raise FileNotFoundError(f"missing retained spool page: {paths}")
-            key = (str(path), str(reference["sha256"]))
-            transactions = self.pages.get(key)
-            if transactions is None:
-                compressed = path.read_bytes()
-                if hashlib.sha256(compressed).hexdigest() != reference["sha256"]:
-                    raise ValueError("spool reference checksum mismatch")
-                meta = load_meta(path.parent / f"{int(reference['page_ordinal']):08d}.meta.json")
-                if meta.data_file != filename or meta.sha256 != reference["sha256"]:
-                    raise ValueError("spool reference metadata mismatch")
-                transactions = decode_page_bytes(compressed, meta.compression_codec)["transactions"]
-                self.pages[key] = transactions
-                if len(self.pages) > 8:
-                    self.pages.popitem(last=False)
-            self.pages.move_to_end(key)
-            offset = int(reference["transaction_offset"])
-            if not 0 <= offset < len(transactions):
-                raise ValueError("spool transaction offset outside page")
-            transaction = transactions[offset]
-        else:
-            raise ValueError(f"unsupported exact transaction codec: {codec}")
-        if transaction_signature(transaction) != signature:
-            raise ValueError("retained transaction signature mismatch")
-        return transaction
 
 
 @dataclass(frozen=True)

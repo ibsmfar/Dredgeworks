@@ -39,7 +39,7 @@ if __package__ in (None, ""):
     if _root not in _sys.path:
         _sys.path.insert(0, _root)
 
-from core.base58 import BASE58_ALPHABET, b58decode, b58encode
+from core.util.base58 import BASE58_ALPHABET, b58decode, b58encode
 
 
 @dataclass

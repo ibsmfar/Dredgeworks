@@ -7,6 +7,6 @@ if __package__ in (None, ""):
     if _root not in _sys.path:
         _sys.path.insert(0, _root)
 
-from core.reference_market import (
+from core.prices.reference_market import (
     CausalReferenceSeries, CompletedCandle, load_reference_series,
 )
