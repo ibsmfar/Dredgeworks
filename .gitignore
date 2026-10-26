@@ -4,6 +4,7 @@
 /target/
 /watcher/target/
 /.venv/
+/.venv-ml/
 /.venv-rl/
 /secrets/
 /analysis/artifacts/
