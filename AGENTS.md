@@ -37,3 +37,9 @@ callers. Keep package initializers light so decoding never imports ML or readers
 Project reports and handoffs now live under docs/, mirroring their former
 repository paths. docs/relocations.json records moves and verified hashes.
 Keep the zeta/handoff compatibility link; packaged handoffs are unchanged.
+
+Shared historical preparation now lives in core/ml/{tracked_features,quiet_features}.
+Keep core/readers and core/prices importable without Torch or experiment packages;
+Torch belongs only to explicit tensor-preparation consumers. GRU fitting and
+experiment-specific cohort selection remain outside core. Preserve the locked
+zeta/research/downside_v3/run.py source and its compatibility imports.

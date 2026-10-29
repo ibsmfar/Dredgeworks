@@ -4,7 +4,7 @@ for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ
 import json,time,math
 from pathlib import Path
 import numpy as np
-from alpha.zeta.timeout_returns import SRC,OUT,read
+from .timeout_returns import SRC,OUT,read
 
 def summary(r,w):
  order=np.argsort(r);cdf=np.cumsum(w[order]);q={str(v):float(r[order[np.searchsorted(cdf,v*cdf[-1])]]) for v in (.01,.1,.5,.9,.99)}

@@ -27,6 +27,17 @@ from core.readers.hsp3 import PREFIX, MAGIC, DIGEST_BYTES, decode_record
 from core.readers.manifests import validate_existing
 from decode_enrichment_windows import WSOL_MINT, normalize_quote_mint, transaction_signature
 from core.decoding.pumpswap import transaction_events
+from core.decoding.swaps import events as _events
+from core.readers import corpus as _corpus
+
+
+def events(tx, coin, audit):
+    return _events(tx, coin, audit, decoder=transaction_events)
+
+
+def locate(day, windows):
+    return _corpus.locate(day, windows, archive=ARCHIVE)
+
 
 OUT = HERE / 'generated/first10'
 ARCHIVE = Path('/Volumes/Seagate Backup Plus Drive/ML')
@@ -69,93 +80,6 @@ def select(offset=0, count=10):
     windows = [dict(row) for row in rows if row['mint'] in seen]
     db.close()
     return first_day, selected, windows
-
-
-def locate(day, windows):
-    selected_ids = {w['id'] for w in windows}
-    locations = defaultdict(list)
-    for policy in sorted({w['policy_version'] for w in windows}):
-        manifest = validate_existing(ARCHIVE, policy, datetime.fromisoformat(day).date(), deep=False)
-        path = ARCHIVE / 'raw_day_shards' / policy / day / manifest['shard']['file']
-        with path.open('rb') as f:
-            offset = 0
-            while offset < path.stat().st_size:
-                f.seek(offset)
-                magic, hs, ps = PREFIX.unpack(f.read(PREFIX.size))
-                if magic != MAGIC or hs > 1_000_000 or ps > 512 * 1024**2:
-                    raise ValueError('invalid HSP3 header')
-                h = json.loads(f.read(hs))
-                if h['window_id'] in selected_ids:
-                    locations[h['window_id']].append((h['page_ordinal'], path, offset))
-                offset += PREFIX.size + hs + ps + DIGEST_BYTES
-            if offset != path.stat().st_size:
-                raise ValueError('shard size mismatch')
-    return locations
-
-
-def events(tx, coin, audit):
-    if tx['meta'].get('err') is not None:
-        audit['failed_transactions'] += 1
-        return []
-    if normalize_quote_mint(coin['quote_mint']) != WSOL_MINT:
-        audit['non_sol_quote_transactions_unavailable'] += 1
-        return []
-    balances = tx['meta'].get('preTokenBalances', []) + tx['meta'].get('postTokenBalances', [])
-    scales = {}
-    for mint in (coin['mint'], WSOL_MINT):
-        ds = {b['uiTokenAmount']['decimals'] for b in balances if b['mint'] == mint}
-        if len(ds) != 1:
-            audit['transactions_missing_decimals'] += 1
-            return []
-        scales[mint] = 10 ** next(iter(ds))
-    if scales[WSOL_MINT] != 10**9:
-        raise ValueError('WSOL decimal mismatch')
-    for b in balances:
-        if b['mint'] in scales:
-            t = b['uiTokenAmount']
-            if Decimal(t['uiAmountString']) != Decimal(t['amount']) / scales[b['mint']]:
-                raise ValueError('raw/UI token decimal mismatch')
-    all_events = [e for e in transaction_events(tx) if e.get('pool') == coin['pool']]
-    swaps = []
-    for ei, e in enumerate(all_events):
-        if e['event'] not in ('BuyEvent', 'SellEvent'):
-            continue
-        buy = e['event'] == 'BuyEvent'
-        # Actual quote exchanged with AMM excluding fees. Exact-quote buys have
-        # a requested amount in quote_amount_in; use the realized LP-inclusive
-        # transfer less the separately reported LP fee for both buy variants.
-        quote = (e['quote_amount_in_with_lp_fee'] - e['lp_fee']) if buy else e['quote_amount_out']
-        base = e['base_amount_out'] if buy else e['base_amount_in']
-        post_quote = (e['pool_quote_token_reserves'] + e['quote_amount_in_with_lp_fee']) if buy else (
-            e['pool_quote_token_reserves'] - e['quote_amount_out'] + e['lp_fee'])
-        if quote < 0 or base < 0 or post_quote < 0:
-            raise ValueError('negative swap amounts/reserves')
-        # Verify the reconstructed post-event physical reserve against the next
-        # event's pre-reserve, or final transaction balance when it is last.
-        next_e = all_events[ei+1] if ei+1 < len(all_events) else None
-        check = next_e.get('pool_quote_token_reserves') if next_e else None
-        # Boost wraps its already-emitted buy in a buy-and-burn event. This
-        # event reports AFTER reserves under a different field name. Match the
-        # mint and amounts to this buy before using it as corroboration.
-        if (buy and next_e and next_e.get('event') == 'BoostBuyAndBurnEvent'
-                and next_e.get('mint') == coin['mint']
-                and next_e.get('base_amount_burned') == base
-                and next_e.get('quote_amount_in_used') == quote
-                and e['lp_fee'] == 0):
-            check = next_e.get('real_quote_reserves_after')
-        if next_e is None:
-            final = [int(b['uiTokenAmount']['amount']) for b in tx['meta'].get('postTokenBalances', [])
-                     if b['mint'] == WSOL_MINT and b.get('owner') == coin['pool']]
-            check = final[0] if len(final) == 1 else None
-        reserve = post_quote / 1e9 if check == post_quote else None
-        audit['reserve_verified' if reserve is not None else 'reserve_unverified'] += 1
-        q = quote / 1e9
-        price = q / (base / scales[coin['mint']]) if quote > 0 and base > 0 else None
-        audit['valid_price' if price is not None else 'invalid_zero_amount_price'] += 1
-        swaps.append((ei, int(buy), q, price, reserve))
-    audit['multi_swap_transactions'] += int(len(swaps) > 1)
-    audit['transactions_without_swap_events'] += int(not swaps)
-    return swaps
 
 
 def run_coin(coin, windows, locations, used_bytes):

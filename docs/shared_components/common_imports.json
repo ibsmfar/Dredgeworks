@@ -1,6 +1,6 @@
 {
   "scope": "Static imports and identical AST functions in maintained tracked Python source plus new core/test/verification modules. Excludes dependencies, generated/frozen/evidence/handoff/snapshot trees. Dynamic compatibility aliases, host bindings and Rust require separate review.",
-  "files_scanned": 551,
+  "files_scanned": 567,
   "parse_errors": [],
   "shared_targets": [
     {
@@ -334,31 +334,6 @@
       ]
     },
     {
-      "target": "alpha/gru/quiet.py",
-      "consumers": [
-        "alpha/barrier_lightgbm/history_trial.py",
-        "alpha/gru/class_weight_trial.py",
-        "alpha/gru/probability_audit.py",
-        "alpha/gru/run_quiet.py",
-        "alpha/gru/scaling_trial.py",
-        "alpha/gru/search.py",
-        "alpha/gru/search_data.py",
-        "alpha/gru/test_class_weight_trial.py",
-        "alpha/gru/test_quiet.py",
-        "alpha/gru/test_scaling_trial.py",
-        "alpha/gru/test_search.py",
-        "alpha/gru/test_triage.py",
-        "alpha/gru/train_replay_diagnostic.py",
-        "alpha/gru/triage.py",
-        "alpha/lightgbm/fixed_trial.py",
-        "alpha/lightgbm/multiday_data.py",
-        "zeta/execution/tests/reference_generator.py",
-        "zeta/research/downside_v3/run.py",
-        "zeta/research/execution_aware_v2/pipeline.py",
-        "zeta/research/scale.py"
-      ]
-    },
-    {
       "target": "alpha/barrier_lightgbm/small_trial.py",
       "consumers": [
         "alpha/barrier_lightgbm/feature_audit.py",
@@ -380,30 +355,6 @@
         "alpha/gamma_1k20/pilot.py",
         "alpha/gamma_1k20/report.py",
         "alpha/gamma_1k20/verify.py"
-      ]
-    },
-    {
-      "target": "alpha/gru/features.py",
-      "consumers": [
-        "alpha/barrier_lightgbm/history_trial.py",
-        "alpha/gru/archive.py",
-        "alpha/gru/continue_ten_minutes.py",
-        "alpha/gru/model.py",
-        "alpha/gru/multicoin.py",
-        "alpha/gru/overfit_section.py",
-        "alpha/gru/quiet.py",
-        "alpha/gru/run_trial.py",
-        "alpha/gru/runtime.py",
-        "alpha/gru/test_overfit_section.py",
-        "alpha/gru/test_quiet.py",
-        "alpha/gru/test_setup.py",
-        "alpha/gru/test_triage.py",
-        "alpha/gru/test_trial.py",
-        "alpha/gru/test_zero_output.py",
-        "alpha/gru/trial.py",
-        "zeta/execution/tests/reference_generator.py",
-        "zeta/research/execution_aware_v2/genesis_replay.py",
-        "zeta/research/execution_aware_v2/pipeline.py"
       ]
     },
     {
@@ -452,6 +403,50 @@
         "zeta/research/downside_v3/reduced_fit.py",
         "zeta/research/downside_v3/unresolved_audit.py",
         "zeta/research/downside_v3/zeta1_zeta3_risk_compare.py"
+      ]
+    },
+    {
+      "target": "alpha/gru/features.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/history_trial.py",
+        "alpha/gru/archive.py",
+        "alpha/gru/continue_ten_minutes.py",
+        "alpha/gru/model.py",
+        "alpha/gru/multicoin.py",
+        "alpha/gru/overfit_section.py",
+        "alpha/gru/quiet.py",
+        "alpha/gru/run_trial.py",
+        "alpha/gru/runtime.py",
+        "alpha/gru/test_overfit_section.py",
+        "alpha/gru/test_quiet.py",
+        "alpha/gru/test_setup.py",
+        "alpha/gru/test_triage.py",
+        "alpha/gru/test_trial.py",
+        "alpha/gru/test_zero_output.py",
+        "alpha/gru/trial.py",
+        "tests/test_research_infrastructure.py"
+      ]
+    },
+    {
+      "target": "alpha/gru/quiet.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/history_trial.py",
+        "alpha/gru/class_weight_trial.py",
+        "alpha/gru/probability_audit.py",
+        "alpha/gru/run_quiet.py",
+        "alpha/gru/scaling_trial.py",
+        "alpha/gru/search.py",
+        "alpha/gru/search_data.py",
+        "alpha/gru/test_class_weight_trial.py",
+        "alpha/gru/test_quiet.py",
+        "alpha/gru/test_scaling_trial.py",
+        "alpha/gru/test_search.py",
+        "alpha/gru/test_triage.py",
+        "alpha/gru/train_replay_diagnostic.py",
+        "alpha/gru/triage.py",
+        "alpha/lightgbm/fixed_trial.py",
+        "alpha/lightgbm/multiday_data.py",
+        "zeta/research/downside_v3/run.py"
       ]
     },
     {
@@ -517,26 +512,6 @@
         "rl_trader/training_curve_audit.py",
         "rl_trader/training_signal_audit.py",
         "rl_trader/value_estimate_audit.py"
-      ]
-    },
-    {
-      "target": "alpha/gru/archive.py",
-      "consumers": [
-        "alpha/barrier_lightgbm/history_trial.py",
-        "alpha/gru/cohort_preflight.py",
-        "alpha/gru/continue_ten_minutes.py",
-        "alpha/gru/local_cohort.py",
-        "alpha/gru/multicoin.py",
-        "alpha/gru/overfit_section.py",
-        "alpha/gru/repeat_trial.py",
-        "alpha/gru/run_multicoin.py",
-        "alpha/gru/run_trial.py",
-        "alpha/gru/test_trial.py",
-        "alpha/lightgbm/multiday_data.py",
-        "zeta/research/downside_v3/run.py",
-        "zeta/research/execution_aware_v2/genesis_replay.py",
-        "zeta/research/execution_aware_v2/pipeline.py",
-        "zeta/research/scale.py"
       ]
     },
     {
@@ -690,6 +665,39 @@
       ]
     },
     {
+      "target": "alpha/gru/archive.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/history_trial.py",
+        "alpha/gru/cohort_preflight.py",
+        "alpha/gru/continue_ten_minutes.py",
+        "alpha/gru/local_cohort.py",
+        "alpha/gru/multicoin.py",
+        "alpha/gru/overfit_section.py",
+        "alpha/gru/repeat_trial.py",
+        "alpha/gru/run_multicoin.py",
+        "alpha/gru/run_trial.py",
+        "alpha/gru/test_trial.py",
+        "alpha/lightgbm/multiday_data.py",
+        "zeta/research/downside_v3/run.py"
+      ]
+    },
+    {
+      "target": "core/readers/__init__.py",
+      "consumers": [
+        "alpha/summarize_first10.py",
+        "core/archive/day_reader.py",
+        "core/archive/hsp3.py",
+        "core/archive/manifests.py",
+        "core/archive/retained.py",
+        "core/archive/source.py",
+        "core/archive/spool_pages.py",
+        "core/archive/transactions.py",
+        "ml_pipeline/archive_training_source.py",
+        "ml_pipeline/day_archive_reader.py",
+        "tests/test_archive_components.py"
+      ]
+    },
+    {
       "target": "ml_pipeline/sharded_spool_v3.py",
       "consumers": [
         "ml_pipeline/archive_day_shard.py",
@@ -735,21 +743,6 @@
         "zeta/execution/tests/test_order_lifecycle.py",
         "zeta/execution/tests/test_runtime.py",
         "zeta/execution/tests/test_sign_submit.py"
-      ]
-    },
-    {
-      "target": "core/readers/__init__.py",
-      "consumers": [
-        "core/archive/day_reader.py",
-        "core/archive/hsp3.py",
-        "core/archive/manifests.py",
-        "core/archive/retained.py",
-        "core/archive/source.py",
-        "core/archive/spool_pages.py",
-        "core/archive/transactions.py",
-        "ml_pipeline/archive_training_source.py",
-        "ml_pipeline/day_archive_reader.py",
-        "tests/test_archive_components.py"
       ]
     },
     {
@@ -822,6 +815,20 @@
         "zeta/research/tune_diagnostics.py",
         "zeta/research/tune_report.py",
         "zeta/research/unseen.py"
+      ]
+    },
+    {
+      "target": "core/readers/manifests.py",
+      "consumers": [
+        "alpha/feature_eda.py",
+        "alpha/summarize_first10.py",
+        "core/readers/corpus.py",
+        "core/readers/day_reader.py",
+        "core/readers/source.py",
+        "ml_pipeline/archive_day_shard.py",
+        "ml_pipeline/legacy_completion_snapshot.py",
+        "rl_trader/curve_corpus.py",
+        "rl_trader/historical_materialize.py"
       ]
     },
     {
@@ -948,19 +955,6 @@
       ]
     },
     {
-      "target": "core/readers/manifests.py",
-      "consumers": [
-        "alpha/feature_eda.py",
-        "alpha/summarize_first10.py",
-        "core/readers/day_reader.py",
-        "core/readers/source.py",
-        "ml_pipeline/archive_day_shard.py",
-        "ml_pipeline/legacy_completion_snapshot.py",
-        "rl_trader/curve_corpus.py",
-        "rl_trader/historical_materialize.py"
-      ]
-    },
-    {
       "target": "ml_pipeline/archive_day_shard.py",
       "consumers": [
         "ml_pipeline/archive_legacy_cache.py",
@@ -1036,18 +1030,6 @@
         "zeta/execution/tests/test_direct_pumpswap.py",
         "zeta/execution/tests/test_prepared_pumpswap.py",
         "zeta/execution/tests/test_shadow.py"
-      ]
-    },
-    {
-      "target": "alpha/lightgbm/fixed_trial.py",
-      "consumers": [
-        "alpha/barrier_lightgbm/history_checks.py",
-        "alpha/barrier_lightgbm/history_trial.py",
-        "alpha/lightgbm/multiday_data.py",
-        "alpha/lightgbm/multiday_experiments.py",
-        "alpha/lightgbm/test_fixed_trial.py",
-        "zeta/execution/tests/reference_generator.py",
-        "zeta/research/downside_v3/run.py"
       ]
     },
     {
@@ -1130,6 +1112,50 @@
         "alpha/gru/triage.py",
         "alpha/gru/triage_path_audit.py",
         "alpha/lightgbm/fixed_trial.py"
+      ]
+    },
+    {
+      "target": "alpha/lightgbm/fixed_trial.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/history_checks.py",
+        "alpha/barrier_lightgbm/history_trial.py",
+        "alpha/lightgbm/multiday_data.py",
+        "alpha/lightgbm/multiday_experiments.py",
+        "alpha/lightgbm/test_fixed_trial.py",
+        "zeta/research/downside_v3/run.py"
+      ]
+    },
+    {
+      "target": "core/decoding/records.py",
+      "consumers": [
+        "core/ml/tracked_features.py",
+        "core/readers/coins.py",
+        "tests/test_research_infrastructure.py",
+        "zeta/execution/tests/reference_generator.py",
+        "zeta/research/execution_aware_v2/genesis_replay.py",
+        "zeta/research/execution_aware_v2/pipeline.py"
+      ]
+    },
+    {
+      "target": "core/ml/window_features.py",
+      "consumers": [
+        "alpha/lightgbm/fixed_trial.py",
+        "alpha/lightgbm/multiday_data.py",
+        "tests/test_research_infrastructure.py",
+        "zeta/execution/tests/reference_generator.py",
+        "zeta/research/execution_aware_v2/pipeline.py",
+        "zeta/research/scale.py"
+      ]
+    },
+    {
+      "target": "core/readers/hsp3.py",
+      "consumers": [
+        "alpha/summarize_first10.py",
+        "core/readers/corpus.py",
+        "core/readers/day_reader.py",
+        "core/readers/source.py",
+        "core/readers/transactions.py",
+        "ml_pipeline/sharded_spool_v3.py"
       ]
     },
     {
@@ -1218,13 +1244,33 @@
       ]
     },
     {
-      "target": "core/readers/hsp3.py",
+      "target": "core/decoding/pumpswap.py",
       "consumers": [
         "alpha/summarize_first10.py",
-        "core/readers/day_reader.py",
-        "core/readers/source.py",
-        "core/readers/transactions.py",
-        "ml_pipeline/sharded_spool_v3.py"
+        "core/decoding/swaps.py",
+        "core/readers/corpus.py",
+        "rl_trader/pumpswap_events.py",
+        "zeta/execution/pump_events.py"
+      ]
+    },
+    {
+      "target": "core/ml/quiet_features.py",
+      "consumers": [
+        "alpha/gru/quiet.py",
+        "tests/test_research_infrastructure.py",
+        "zeta/execution/tests/reference_generator.py",
+        "zeta/research/execution_aware_v2/pipeline.py",
+        "zeta/research/scale.py"
+      ]
+    },
+    {
+      "target": "core/readers/coins.py",
+      "consumers": [
+        "alpha/gru/archive.py",
+        "tests/test_research_infrastructure.py",
+        "zeta/research/execution_aware_v2/genesis_replay.py",
+        "zeta/research/execution_aware_v2/pipeline.py",
+        "zeta/research/scale.py"
       ]
     },
     {
@@ -1235,6 +1281,16 @@
         "core/readers/source.py",
         "ml_pipeline/spool_enrichment_pages.py",
         "rl_trader/historical_materialize.py"
+      ]
+    },
+    {
+      "target": "core/util/research_io.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/small_trial.py",
+        "core/prices/daily.py",
+        "core/research_io.py",
+        "tests/test_research_infrastructure.py",
+        "zeta/research/audit.py"
       ]
     },
     {
@@ -1344,24 +1400,6 @@
       ]
     },
     {
-      "target": "alpha/gru/contract.py",
-      "consumers": [
-        "alpha/gru/features.py",
-        "alpha/gru/model.py",
-        "alpha/gru/quiet.py",
-        "alpha/gru/run_trial.py"
-      ]
-    },
-    {
-      "target": "alpha/lightgbm/multiday_data.py",
-      "consumers": [
-        "alpha/barrier_lightgbm/history_checks.py",
-        "alpha/barrier_lightgbm/history_trial.py",
-        "zeta/execution/tests/reference_generator.py",
-        "zeta/research/downside_v3/run.py"
-      ]
-    },
-    {
       "target": "core/decoding/__init__.py",
       "consumers": [
         "docs/shared_components/verify_migration.py",
@@ -1371,12 +1409,39 @@
       ]
     },
     {
-      "target": "core/ml/window_features.py",
+      "target": "core/decoding/quotes.py",
       "consumers": [
-        "alpha/lightgbm/fixed_trial.py",
-        "alpha/lightgbm/multiday_data.py",
+        "core/decoding/swaps.py",
+        "core/readers/corpus.py",
+        "ml_pipeline/decode_enrichment_windows.py",
+        "tests/test_research_infrastructure.py"
+      ]
+    },
+    {
+      "target": "core/prices/daily.py",
+      "consumers": [
+        "alpha/gru/cohort_preflight.py",
+        "alpha/gru/run_trial.py",
+        "tests/test_research_infrastructure.py",
+        "zeta/research/unseen.py"
+      ]
+    },
+    {
+      "target": "core/readers/corpus.py",
+      "consumers": [
+        "core/readers/coins.py",
+        "zeta/research/execution_aware_v2/genesis_replay.py",
         "zeta/research/execution_aware_v2/pipeline.py",
         "zeta/research/scale.py"
+      ]
+    },
+    {
+      "target": "core/readers/transactions.py",
+      "consumers": [
+        "alpha/gru/archive.py",
+        "core/readers/coins.py",
+        "tests/test_research_infrastructure.py",
+        "zeta/research/execution_aware_v2/pipeline.py"
       ]
     },
     {
@@ -1547,11 +1612,11 @@
       ]
     },
     {
-      "target": "alpha/gru/cohort_preflight.py",
+      "target": "alpha/gru/contract.py",
       "consumers": [
-        "alpha/gru/run_multicoin.py",
-        "alpha/lightgbm/multiday_data.py",
-        "zeta/research/unseen.py"
+        "alpha/gru/model.py",
+        "alpha/gru/quiet.py",
+        "alpha/gru/run_trial.py"
       ]
     },
     {
@@ -1579,6 +1644,14 @@
       ]
     },
     {
+      "target": "alpha/lightgbm/multiday_data.py",
+      "consumers": [
+        "alpha/barrier_lightgbm/history_checks.py",
+        "alpha/barrier_lightgbm/history_trial.py",
+        "zeta/research/downside_v3/run.py"
+      ]
+    },
+    {
       "target": "analysis/killtrenches_analysis/cluster.py",
       "consumers": [
         "analysis/killtrenches_analysis/cli.py",
@@ -1595,11 +1668,27 @@
       ]
     },
     {
-      "target": "core/decoding/pumpswap.py",
+      "target": "core/decoding/swaps.py",
       "consumers": [
         "alpha/summarize_first10.py",
-        "rl_trader/pumpswap_events.py",
-        "zeta/execution/pump_events.py"
+        "core/readers/corpus.py",
+        "tests/test_research_infrastructure.py"
+      ]
+    },
+    {
+      "target": "core/decoding/transfers.py",
+      "consumers": [
+        "alpha/gru/archive.py",
+        "core/readers/coins.py",
+        "tests/test_research_infrastructure.py"
+      ]
+    },
+    {
+      "target": "core/ml/__init__.py",
+      "consumers": [
+        "alpha/gru/features.py",
+        "docs/shared_components/verify_migration.py",
+        "tests/test_research_infrastructure.py"
       ]
     },
     {
@@ -1611,11 +1700,27 @@
       ]
     },
     {
-      "target": "core/util/research_io.py",
+      "target": "core/ml/input_contract.py",
       "consumers": [
-        "alpha/barrier_lightgbm/small_trial.py",
-        "core/research_io.py",
-        "zeta/research/audit.py"
+        "alpha/gru/contract.py",
+        "core/ml/quiet_features.py",
+        "core/ml/tracked_features.py"
+      ]
+    },
+    {
+      "target": "core/readers/retained.py",
+      "consumers": [
+        "core/readers/corpus.py",
+        "ml_pipeline/decode_enrichment_windows.py",
+        "rl_trader/historical_materialize.py"
+      ]
+    },
+    {
+      "target": "core/util/paths.py",
+      "consumers": [
+        "core/prices/daily.py",
+        "core/readers/cohorts.py",
+        "core/readers/corpus.py"
       ]
     },
     {
@@ -1747,6 +1852,28 @@
       ]
     },
     {
+      "target": "zeta/research/timeout_returns.py",
+      "consumers": [
+        "zeta/research/capped_replay.py",
+        "zeta/research/crossing_returns.py",
+        "zeta/research/position_replay.py"
+      ]
+    },
+    {
+      "target": "alpha/gru/__init__.py",
+      "consumers": [
+        "alpha/gru/test_search.py",
+        "tests/test_research_infrastructure.py"
+      ]
+    },
+    {
+      "target": "alpha/gru/cohort_preflight.py",
+      "consumers": [
+        "alpha/gru/run_multicoin.py",
+        "alpha/lightgbm/multiday_data.py"
+      ]
+    },
+    {
       "target": "alpha/gru/multicoin.py",
       "consumers": [
         "alpha/gru/run_multicoin.py",
@@ -1810,6 +1937,20 @@
       ]
     },
     {
+      "target": "core/ml/return_labels.py",
+      "consumers": [
+        "alpha/gru/model.py",
+        "core/ml/quiet_features.py"
+      ]
+    },
+    {
+      "target": "core/readers/cohorts.py",
+      "consumers": [
+        "alpha/gru/cohort_preflight.py",
+        "tests/test_research_infrastructure.py"
+      ]
+    },
+    {
       "target": "core/readers/day_reader.py",
       "consumers": [
         "alpha/feature_eda.py",
@@ -1817,24 +1958,10 @@
       ]
     },
     {
-      "target": "core/readers/retained.py",
-      "consumers": [
-        "ml_pipeline/decode_enrichment_windows.py",
-        "rl_trader/historical_materialize.py"
-      ]
-    },
-    {
       "target": "core/readers/source.py",
       "consumers": [
         "rl_trader/curve_corpus.py",
         "rl_trader/historical_materialize.py"
-      ]
-    },
-    {
-      "target": "core/readers/transactions.py",
-      "consumers": [
-        "alpha/gru/archive.py",
-        "zeta/research/execution_aware_v2/pipeline.py"
       ]
     },
     {
@@ -2683,6 +2810,18 @@
     {
       "consumer": "alpha/gru/archive.py",
       "line": 7,
+      "target": "core/decoding/transfers.py",
+      "spelling": "core.decoding.transfers"
+    },
+    {
+      "consumer": "alpha/gru/archive.py",
+      "line": 8,
+      "target": "core/readers/coins.py",
+      "spelling": "core.readers.coins"
+    },
+    {
+      "consumer": "alpha/gru/archive.py",
+      "line": 9,
       "target": "core/readers/transactions.py",
       "spelling": "core.readers.transactions"
     },
@@ -2735,6 +2874,18 @@
       "spelling": "run_trial"
     },
     {
+      "consumer": "alpha/gru/cohort_preflight.py",
+      "line": 16,
+      "target": "core/prices/daily.py",
+      "spelling": "core.prices.daily"
+    },
+    {
+      "consumer": "alpha/gru/cohort_preflight.py",
+      "line": 17,
+      "target": "core/readers/cohorts.py",
+      "spelling": "core.readers.cohorts"
+    },
+    {
       "consumer": "alpha/gru/continue_ten_minutes.py",
       "line": 9,
       "target": "alpha/gru/archive.py",
@@ -2771,10 +2922,16 @@
       "spelling": "run_trial"
     },
     {
+      "consumer": "alpha/gru/contract.py",
+      "line": 2,
+      "target": "core/ml/input_contract.py",
+      "spelling": "core.ml.input_contract"
+    },
+    {
       "consumer": "alpha/gru/features.py",
-      "line": 6,
-      "target": "alpha/gru/contract.py",
-      "spelling": "contract"
+      "line": 3,
+      "target": "core/ml/__init__.py",
+      "spelling": "core.ml"
     },
     {
       "consumer": "alpha/gru/local_cohort.py",
@@ -2796,7 +2953,13 @@
     },
     {
       "consumer": "alpha/gru/model.py",
-      "line": 65,
+      "line": 8,
+      "target": "core/ml/return_labels.py",
+      "spelling": "core.ml.return_labels"
+    },
+    {
+      "consumer": "alpha/gru/model.py",
+      "line": 57,
       "target": "alpha/gru/features.py",
       "spelling": "features"
     },
@@ -2895,6 +3058,12 @@
       "line": 11,
       "target": "alpha/gru/model.py",
       "spelling": "model"
+    },
+    {
+      "consumer": "alpha/gru/quiet.py",
+      "line": 12,
+      "target": "core/ml/quiet_features.py",
+      "spelling": "core.ml.quiet_features"
     },
     {
       "consumer": "alpha/gru/repeat_trial.py",
@@ -3012,7 +3181,13 @@
     },
     {
       "consumer": "alpha/gru/run_trial.py",
-      "line": 50,
+      "line": 15,
+      "target": "core/prices/daily.py",
+      "spelling": "core.prices.daily"
+    },
+    {
+      "consumer": "alpha/gru/run_trial.py",
+      "line": 38,
       "target": "alpha/gru/archive.py",
       "spelling": "archive"
     },
@@ -3593,6 +3768,18 @@
       "spelling": "core.decoding.pumpswap"
     },
     {
+      "consumer": "alpha/summarize_first10.py",
+      "line": 30,
+      "target": "core/decoding/swaps.py",
+      "spelling": "core.decoding.swaps"
+    },
+    {
+      "consumer": "alpha/summarize_first10.py",
+      "line": 31,
+      "target": "core/readers/__init__.py",
+      "spelling": "core.readers"
+    },
+    {
       "consumer": "alpha/test_feature_eda.py",
       "line": 8,
       "target": "alpha/feature_eda.py",
@@ -3915,6 +4102,132 @@
       "line": 13,
       "target": "core/util/base58.py",
       "spelling": "util.base58"
+    },
+    {
+      "consumer": "core/decoding/swaps.py",
+      "line": 7,
+      "target": "core/decoding/pumpswap.py",
+      "spelling": "pumpswap"
+    },
+    {
+      "consumer": "core/decoding/swaps.py",
+      "line": 8,
+      "target": "core/decoding/quotes.py",
+      "spelling": "quotes"
+    },
+    {
+      "consumer": "core/ml/quiet_features.py",
+      "line": 11,
+      "target": "core/ml/input_contract.py",
+      "spelling": "input_contract"
+    },
+    {
+      "consumer": "core/ml/quiet_features.py",
+      "line": 12,
+      "target": "core/ml/tracked_features.py",
+      "spelling": "tracked_features"
+    },
+    {
+      "consumer": "core/ml/quiet_features.py",
+      "line": 13,
+      "target": "core/ml/return_labels.py",
+      "spelling": "return_labels"
+    },
+    {
+      "consumer": "core/ml/tracked_features.py",
+      "line": 4,
+      "target": "core/decoding/records.py",
+      "spelling": "core.decoding.records"
+    },
+    {
+      "consumer": "core/ml/tracked_features.py",
+      "line": 6,
+      "target": "core/ml/input_contract.py",
+      "spelling": "input_contract"
+    },
+    {
+      "consumer": "core/prices/daily.py",
+      "line": 10,
+      "target": "core/util/paths.py",
+      "spelling": "core.util.paths"
+    },
+    {
+      "consumer": "core/prices/daily.py",
+      "line": 11,
+      "target": "core/util/research_io.py",
+      "spelling": "core.util.research_io"
+    },
+    {
+      "consumer": "core/readers/cohorts.py",
+      "line": 4,
+      "target": "core/util/paths.py",
+      "spelling": "core.util.paths"
+    },
+    {
+      "consumer": "core/readers/coins.py",
+      "line": 5,
+      "target": "core/decoding/records.py",
+      "spelling": "core.decoding.records"
+    },
+    {
+      "consumer": "core/readers/coins.py",
+      "line": 6,
+      "target": "core/decoding/transfers.py",
+      "spelling": "core.decoding.transfers"
+    },
+    {
+      "consumer": "core/readers/coins.py",
+      "line": 7,
+      "target": "core/readers/transactions.py",
+      "spelling": "transactions"
+    },
+    {
+      "consumer": "core/readers/coins.py",
+      "line": 8,
+      "target": "core/readers/corpus.py",
+      "spelling": "corpus"
+    },
+    {
+      "consumer": "core/readers/corpus.py",
+      "line": 12,
+      "target": "core/util/paths.py",
+      "spelling": "core.util.paths"
+    },
+    {
+      "consumer": "core/readers/corpus.py",
+      "line": 13,
+      "target": "core/decoding/quotes.py",
+      "spelling": "core.decoding.quotes"
+    },
+    {
+      "consumer": "core/readers/corpus.py",
+      "line": 14,
+      "target": "core/decoding/pumpswap.py",
+      "spelling": "core.decoding.pumpswap"
+    },
+    {
+      "consumer": "core/readers/corpus.py",
+      "line": 15,
+      "target": "core/decoding/swaps.py",
+      "spelling": "core.decoding.swaps"
+    },
+    {
+      "consumer": "core/readers/corpus.py",
+      "line": 16,
+      "target": "core/readers/retained.py",
+      "spelling": "retained"
+    },
+    {
+      "consumer": "core/readers/corpus.py",
+      "line": 17,
+      "target": "core/readers/hsp3.py",
+      "spelling": "hsp3"
+    },
+    {
+      "consumer": "core/readers/corpus.py",
+      "line": 18,
+      "target": "core/readers/manifests.py",
+      "spelling": "manifests"
     },
     {
       "consumer": "core/readers/day_reader.py",
@@ -4452,19 +4765,25 @@
     },
     {
       "consumer": "ml_pipeline/decode_enrichment_windows.py",
-      "line": 35,
+      "line": 23,
+      "target": "core/decoding/quotes.py",
+      "spelling": "core.decoding.quotes"
+    },
+    {
+      "consumer": "ml_pipeline/decode_enrichment_windows.py",
+      "line": 36,
       "target": "ml_pipeline/backfill_daily.py",
       "spelling": "backfill_daily"
     },
     {
       "consumer": "ml_pipeline/decode_enrichment_windows.py",
-      "line": 36,
+      "line": 37,
       "target": "ml_pipeline/ml_db.py",
       "spelling": "ml_db"
     },
     {
       "consumer": "ml_pipeline/decode_enrichment_windows.py",
-      "line": 37,
+      "line": 38,
       "target": "ml_pipeline/probe_pump_migrations_helius.py",
       "spelling": "probe_pump_migrations_helius"
     },
@@ -7937,6 +8256,102 @@
       "spelling": "sharded_spool_v3"
     },
     {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 21,
+      "target": "core/decoding/records.py",
+      "spelling": "core.decoding.records"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 22,
+      "target": "core/decoding/quotes.py",
+      "spelling": "core.decoding.quotes"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 23,
+      "target": "core/decoding/swaps.py",
+      "spelling": "core.decoding.swaps"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 24,
+      "target": "core/prices/daily.py",
+      "spelling": "core.prices.daily"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 25,
+      "target": "core/readers/coins.py",
+      "spelling": "core.readers.coins"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 26,
+      "target": "core/readers/cohorts.py",
+      "spelling": "core.readers.cohorts"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 86,
+      "target": "core/readers/transactions.py",
+      "spelling": "core.readers.transactions"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 87,
+      "target": "core/decoding/transfers.py",
+      "spelling": "core.decoding.transfers"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 159,
+      "target": "core/decoding/quotes.py",
+      "spelling": "core.decoding.quotes"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 175,
+      "target": "core/ml/__init__.py",
+      "spelling": "core.ml"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 204,
+      "target": "core/ml/quiet_features.py",
+      "spelling": "core.ml.quiet_features"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 205,
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 234,
+      "target": "core/ml/__init__.py",
+      "spelling": "core.ml"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 235,
+      "target": "alpha/gru/features.py",
+      "spelling": "alpha.gru.features"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 236,
+      "target": "alpha/gru/__init__.py",
+      "spelling": "alpha.gru"
+    },
+    {
+      "consumer": "tests/test_research_infrastructure.py",
+      "line": 111,
+      "target": "core/util/research_io.py",
+      "spelling": "core.util.research_io"
+    },
+    {
       "consumer": "tests/test_shared_components.py",
       "line": 10,
       "target": "core/decoding/__init__.py",
@@ -8467,26 +8882,26 @@
     {
       "consumer": "zeta/execution/tests/reference_generator.py",
       "line": 3,
-      "target": "alpha/gru/features.py",
-      "spelling": "alpha.gru.features"
+      "target": "core/decoding/records.py",
+      "spelling": "core.decoding.records"
     },
     {
       "consumer": "zeta/execution/tests/reference_generator.py",
       "line": 4,
-      "target": "alpha/gru/quiet.py",
-      "spelling": "alpha.gru.quiet"
+      "target": "core/ml/quiet_features.py",
+      "spelling": "core.ml.quiet_features"
     },
     {
       "consumer": "zeta/execution/tests/reference_generator.py",
       "line": 5,
-      "target": "alpha/lightgbm/fixed_trial.py",
-      "spelling": "alpha.lightgbm.fixed_trial"
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
     },
     {
       "consumer": "zeta/execution/tests/reference_generator.py",
       "line": 6,
-      "target": "alpha/lightgbm/multiday_data.py",
-      "spelling": "alpha.lightgbm.multiday_data"
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
     },
     {
       "consumer": "zeta/execution/tests/test_activation.py",
@@ -9107,6 +9522,12 @@
       "spelling": "core.util.research_io"
     },
     {
+      "consumer": "zeta/research/capped_replay.py",
+      "line": 7,
+      "target": "zeta/research/timeout_returns.py",
+      "spelling": "timeout_returns"
+    },
+    {
       "consumer": "zeta/research/causal_replay/engine.py",
       "line": 12,
       "target": "zeta/execution/causal_policy.py",
@@ -9201,6 +9622,12 @@
       "line": 11,
       "target": "zeta/execution/causal_policy.py",
       "spelling": "zeta.execution.causal_policy"
+    },
+    {
+      "consumer": "zeta/research/crossing_returns.py",
+      "line": 7,
+      "target": "zeta/research/timeout_returns.py",
+      "spelling": "timeout_returns"
     },
     {
       "consumer": "zeta/research/downside_v3/development_rate_sensitivity.py",
@@ -9655,14 +10082,20 @@
     {
       "consumer": "zeta/research/execution_aware_v2/genesis_replay.py",
       "line": 33,
-      "target": "alpha/gru/archive.py",
-      "spelling": "alpha.gru.archive"
+      "target": "core/readers/coins.py",
+      "spelling": "core.readers.coins"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/genesis_replay.py",
       "line": 34,
-      "target": "alpha/gru/features.py",
-      "spelling": "alpha.gru.features"
+      "target": "core/readers/corpus.py",
+      "spelling": "core.readers.corpus"
+    },
+    {
+      "consumer": "zeta/research/execution_aware_v2/genesis_replay.py",
+      "line": 35,
+      "target": "core/decoding/records.py",
+      "spelling": "core.decoding.records"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/monitor.py",
@@ -9703,8 +10136,8 @@
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
       "line": 109,
-      "target": "alpha/gru/archive.py",
-      "spelling": "alpha.gru.archive"
+      "target": "core/readers/corpus.py",
+      "spelling": "core.readers.corpus"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
@@ -9715,14 +10148,14 @@
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
       "line": 111,
-      "target": "alpha/gru/features.py",
-      "spelling": "alpha.gru.features"
+      "target": "core/decoding/records.py",
+      "spelling": "core.decoding.records"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
       "line": 151,
-      "target": "alpha/gru/quiet.py",
-      "spelling": "alpha.gru.quiet"
+      "target": "core/ml/quiet_features.py",
+      "spelling": "core.ml.quiet_features"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
@@ -9739,8 +10172,14 @@
     {
       "consumer": "zeta/research/execution_aware_v2/pipeline.py",
       "line": 205,
-      "target": "alpha/gru/archive.py",
-      "spelling": "alpha.gru.archive"
+      "target": "core/readers/coins.py",
+      "spelling": "core.readers.coins"
+    },
+    {
+      "consumer": "zeta/research/execution_aware_v2/pipeline.py",
+      "line": 206,
+      "target": "core/readers/corpus.py",
+      "spelling": "core.readers.corpus"
     },
     {
       "consumer": "zeta/research/execution_aware_v2/tests/test_cash.py",
@@ -9803,22 +10242,28 @@
       "spelling": "net_train"
     },
     {
+      "consumer": "zeta/research/position_replay.py",
+      "line": 7,
+      "target": "zeta/research/timeout_returns.py",
+      "spelling": "timeout_returns"
+    },
+    {
       "consumer": "zeta/research/scale.py",
       "line": 61,
-      "target": "alpha/gru/archive.py",
-      "spelling": "alpha.gru.archive"
+      "target": "core/readers/coins.py",
+      "spelling": "core.readers.coins"
     },
     {
       "consumer": "zeta/research/scale.py",
       "line": 62,
-      "target": "alpha/gru/quiet.py",
-      "spelling": "alpha.gru.quiet"
+      "target": "core/readers/corpus.py",
+      "spelling": "core.readers.corpus"
     },
     {
       "consumer": "zeta/research/scale.py",
       "line": 63,
-      "target": "core/ml/window_features.py",
-      "spelling": "core.ml.window_features"
+      "target": "core/ml/quiet_features.py",
+      "spelling": "core.ml.quiet_features"
     },
     {
       "consumer": "zeta/research/scale.py",
@@ -9829,12 +10274,18 @@
     {
       "consumer": "zeta/research/scale.py",
       "line": 65,
+      "target": "core/ml/window_features.py",
+      "spelling": "core.ml.window_features"
+    },
+    {
+      "consumer": "zeta/research/scale.py",
+      "line": 66,
       "target": "core/ml/barrier_labels.py",
       "spelling": "core.ml.barrier_labels"
     },
     {
       "consumer": "zeta/research/scale.py",
-      "line": 179,
+      "line": 180,
       "target": "core/ml/barrier_metrics.py",
       "spelling": "core.ml.barrier_metrics"
     },
@@ -9919,8 +10370,8 @@
     {
       "consumer": "zeta/research/unseen.py",
       "line": 17,
-      "target": "alpha/gru/cohort_preflight.py",
-      "spelling": "alpha.gru.cohort_preflight"
+      "target": "core/prices/daily.py",
+      "spelling": "core.prices.daily"
     },
     {
       "consumer": "zeta/research/unseen.py",

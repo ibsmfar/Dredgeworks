@@ -5,15 +5,7 @@ from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 from .contract import INPUT_SIZE, SCHEMA_VERSION, FEATURES
 
-HORIZON_SECONDS = 300
-BUCKET_BOUNDARIES = (-0.20, -0.05, 0.05, 0.20)
-
-
-def return_bucket(value: float) -> int:
-    import math
-    if not math.isfinite(value) or value < -1:
-        raise ValueError('Invalid simple return')
-    return sum(value >= boundary for boundary in BUCKET_BOUNDARIES)
+from core.ml.return_labels import HORIZON_SECONDS, BUCKET_BOUNDARIES, return_bucket
 
 
 @dataclass(frozen=True)

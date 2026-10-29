@@ -4,7 +4,7 @@ for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ
 import heapq,json,time
 from pathlib import Path
 import numpy as np
-from alpha.zeta.timeout_returns import SRC,read
+from .timeout_returns import SRC,read
 OUT=SRC.parent/'zeta_capped_replay_20261004_v1'
 
 def candidates(source=None,predictions=None,cutoff=None):

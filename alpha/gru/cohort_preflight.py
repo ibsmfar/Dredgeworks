@@ -13,24 +13,19 @@ from zoneinfo import ZoneInfo
 from .archive import helpers,CoinSource
 from .trial import TrialConfig,inspect
 from .run_trial import write,daily_rate
+from core.prices.daily import reference as _reference
+from core.readers.cohorts import candidates as _candidates
 
-SPLITS=(('train','2026-08-04',100),('validation','2026-08-08',50),('test','2026-08-09',50))
+
+def reference(day, out):
+    return _reference(day, out, root=helpers().ROOT)
 
 
 def candidates(day):
-    s=helpers()
-    parts=json.loads((s.ROOT/'acquisition_sprint_20260907/continuous_first12h/parts.json').read_text())['parts']
-    policies=[p['policy_version'] for p in parts if p['cohort_local_date']==day]
-    if not policies: raise ValueError(f'No cohort for {day}')
-    with sqlite3.connect(f'file:{s.ROOT}/data/ml_universe/universe.sqlite?mode=ro',uri=True) as db:
-        db.row_factory=sqlite3.Row
-        rows=[dict(r) for r in db.execute('''SELECT g.mint,g.pool,g.quote_mint,g.migrated_epoch,g.migrated_slot,
-            w.id,w.policy_version,w.start_epoch,w.end_epoch_exclusive FROM graduated_mints g
-            JOIN enrichment_windows w ON w.mint=g.mint WHERE w.policy_version IN (%s)
-            ORDER BY g.migrated_epoch,g.migrated_slot,g.mint,w.start_epoch''' % ','.join('?' for _ in policies),policies)]
-    grouped={}
-    for r in rows: grouped.setdefault(r['mint'],[]).append(r)
-    return list(grouped.values())
+    return _candidates(day, root=helpers().ROOT)
+
+
+SPLITS=(('train','2026-08-04',100),('validation','2026-08-08',50),('test','2026-08-09',50))
 
 
 def index_policy(day,policy,out):
@@ -68,22 +63,6 @@ def index_policy(day,policy,out):
     write(out/f'{policy}_offsets.json',dict(shard=str(p),size=size,mtime_ns=p.stat().st_mtime_ns,
           archive_manifest=m,locations={str(k):[(n,o) for n,_,o in v] for k,v in result.items()}))
     return result
-
-
-def reference(day,out):
-    s=helpers(); folder=s.ROOT/'data/ml_model/daily/reference'
-    p=folder/f'sol_usd_{day}.json'
-    if not p.exists(): p=folder/f'sol_usd_{day}_context6h.json'
-    data=json.loads(p.read_text())
-    if data['source']!='coinbase_exchange_public_candles' or data['granularity_seconds']!=60:
-        raise ValueError('Unexpected FX source')
-    start=int(datetime.fromisoformat(day).replace(tzinfo=ZoneInfo('America/Toronto')).timestamp())
-    c=max((c for c in data['candles'] if c['start_epoch']+60<=start and not c.get('forward_filled',False)),key=lambda c:c['start_epoch'])
-    info=dict(day=day,quote_asset='SOL',usd_per_quote=c['close_usd'],available_at_epoch=c['start_epoch']+60,
-              source=str(p),source_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),candle=c)
-    target=out/f'fx_{day}.json'; write(target,info)
-    rate,_=daily_rate(target,day)
-    return rate,info
 
 
 def main():

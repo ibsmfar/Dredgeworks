@@ -282,7 +282,7 @@
       {
         "path": "alpha/gru/archive.py",
         "before_sha256": "38fe168b4e1a7e7dc63be7ae4e7f858089265d9a2237707a6ace69cc59773a11",
-        "after_sha256": "017fa5f956b2cba76bca471cb9ef64a8cb9d63ce3528f3dff59824e5dae6ec4b"
+        "after_sha256": "9d19f5c9b56a153a72b7fffb8f898123e6530ccf8617a79353a137a998762a90"
       },
       {
         "path": "alpha/lightgbm/fixed_trial.py",
@@ -297,7 +297,7 @@
       {
         "path": "alpha/summarize_first10.py",
         "before_sha256": "29135c71ee76c96bbc00865e640cd2a31c34e612e85f044bbd0e36bad02d3490",
-        "after_sha256": "fc0b25127aee8d53596adddf1d3940ceee20c115c0dee2ff0b20dda1557e6747"
+        "after_sha256": "501ea0314a3369bcfc41cd230022769369bd54491122ea7bddda1eeaed166698"
       },
       {
         "path": "core/barrier_labels.py",
@@ -357,7 +357,7 @@
       {
         "path": "ml_pipeline/decode_enrichment_windows.py",
         "before_sha256": "3f277d43adf11565751ac6179d53ee615da8e252dc1b386899e6457d77730c06",
-        "after_sha256": "b9097099de8bf6ef815673b64149c2be2e2f3ece20cbca587fba2dd18a35b9b1"
+        "after_sha256": "b5f0b36f534e9faa1663915c9225658cbffa9513f27325cdfa11b23be36997c1"
       },
       {
         "path": "ml_pipeline/legacy_completion_snapshot.py",
@@ -422,12 +422,12 @@
       {
         "path": "zeta/research/execution_aware_v2/pipeline.py",
         "before_sha256": "a1584412e8755ff2ee515c7bb1e5552e355feb655a9cd7b33c6ac3df474a9edc",
-        "after_sha256": "f919f90f39c2ca4157c5640f890204c635d44ec39f5a36faacc0886456c740b9"
+        "after_sha256": "d15bbd5d80681c4494ce73207a4b1e0f0e187b1745e6d73b8164c5e1bff040fd"
       },
       {
         "path": "zeta/research/scale.py",
         "before_sha256": "822c674c953b15a9c8c50508c45edd339790ff5bd6b5044cf08d040fefe43936",
-        "after_sha256": "60e33ccc6870ba2d4c66ef2d26e0fd92ce2ea7a1b08fc7f5bad0e8d57a8704dc"
+        "after_sha256": "9e0cad7e087746d3da79800ab3d240391cbcfb751e812f0cc70b591c1da4b3b5"
       },
       {
         "path": "zeta/research/scale_report.py",
@@ -452,7 +452,7 @@
       {
         "path": "zeta/research/unseen.py",
         "before_sha256": "c7469a21229434e267bd91f9767ae0081845801606b903c8bc0463d12a09c5f2",
-        "after_sha256": "978feeeef9230201de6884675a5e7360dde38ad557e3f8c02c6ea73133865444"
+        "after_sha256": "a4c1619610a931e0b577b0015732b6eec7ca648eca9f38b975a758339a93972e"
       }
     ],
     "canonical_sources": {
@@ -470,14 +470,26 @@
       "core/base58.py": "5610c7f0759f82bf81a3ef5e8a0566cd341bf52dc6f9dc56d6c88af57631d432",
       "core/decoding/__init__.py": "dd26738703fba7db98ae181ce50876fc6ac807ef2f2543dff99f35933172ea17",
       "core/decoding/pumpswap.py": "ac9500d6d4454119b8c54ea00931feee38687512ac546ff5e9e4b56e7f0da4b0",
+      "core/decoding/quotes.py": "0a1372e99e3cf05710a1126f6a4b59c5ed2c3ba9e487be6c962b3cb15872f893",
+      "core/decoding/records.py": "23c7006f2db57e744c8af8daecad37746970cbebfd55fe86397d0708aefb0703",
+      "core/decoding/swaps.py": "e33370cee40813e28c96cae22525e4724dae6075896de49654ca3cac87076bfc",
+      "core/decoding/transfers.py": "fb8fab2c7b7be2a4cdda3877321431398f6aa3d3b1e9c88f35035777b11d5607",
       "core/ml/__init__.py": "299583398a648d0bc1d44de1868362be7d4a4a4aa9618ba064c8db94ba7cc556",
       "core/ml/barrier_labels.py": "543ecfe3d120872c6267acd3928f565adf07c16d361b708ed02f3f3d4f4fe145",
       "core/ml/barrier_metrics.py": "d9583b16e9f025b464629aff20a62d251e96434a69d727d7ce23cbf6c4a0f902",
+      "core/ml/input_contract.py": "5f0a5fa2d9368d197745b0c01c7ada10a72267e924f606796c8211a00dcb73a0",
+      "core/ml/quiet_features.py": "381c5117332b6815859efe4d414775043235ea796d5434263de2269e38dac916",
+      "core/ml/return_labels.py": "d1f4c46c0c4bf8a177e8b3406c7eeca743bf71cb788a3fc54e57bbae8441935f",
+      "core/ml/tracked_features.py": "3ed6f5c02b5c82cd4f6ff4e4aa719df30ef43fd827917603294f70b101767be4",
       "core/ml/window_features.py": "a789c823914c9a78a09c51b4056e4821d3eeb9ffe160f9fa9447d4ba21086560",
       "core/prices/__init__.py": "77fa009abcf96ef4d4a6927f6579d18c0f3655fd992395e313537566a8ab3cd0",
+      "core/prices/daily.py": "76dab2ccfe7ed6db3d200ff89bb32e6d8f7a457872a7702af975d2a76771c113",
       "core/prices/reference_market.py": "8bd5b8c6b9f8b63417bf38b12e7389b23284ff5f8e2528836784626298e0f94b",
       "core/pumpswap.py": "bd3c63a16d69db6222bbd7e9c362515ea598aaf05d8c5ac92942300fe2b1dfa0",
       "core/readers/__init__.py": "4b66a3c989065bd9455261914257dac802994a4eee79f69ae84e341fdaec6118",
+      "core/readers/cohorts.py": "68dbfa49bfbd5c0cdc726620f2f7182623e22a9e7d5d41422d82a3a6579f1297",
+      "core/readers/coins.py": "f8d118f899b9718a37215602ca7cf10ef8ea693122f613cc345ede9324156572",
+      "core/readers/corpus.py": "baee70278be8844a2b2c6c5113a439c7a644cdf4f77433d568bed69eb529c959",
       "core/readers/day_reader.py": "ba92f9f8761497dc83d49c70994755514f2af81a58e787c49dcd49b45f9a4904",
       "core/readers/hsp3.py": "f4523bb5c2839500814dd96ffb93adb2f675d468686d525300df479276c86998",
       "core/readers/manifests.py": "f750bb4df53df801c44569f7580bcdff86d80b0c3f7db2f88b7fcaafbfd5ee20",
@@ -489,7 +501,8 @@
       "core/research_io.py": "2efd169206d83a30f9fca439b6aec381920e21e5ab12817751c6891b204e472c",
       "core/util/__init__.py": "fc67727a402907ee7684a63b3cc6f8f8708cdd20bd2395e6cf773446d098e76c",
       "core/util/base58.py": "3498105ea0c7b0f0ff025f48e0a63008245e1e0be32478db020308675a781823",
-      "core/util/research_io.py": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
+      "core/util/paths.py": "f2ff080b5554a5f7d524f4687fd847c2134b2d49d5ee666e519ab8fb25a3d100",
+      "core/util/research_io.py": "e033c21915f81d133af33503c6ac1545ca26ce320039e15981bebb1b6a2df18c",
       "core/window_features.py": "661815ed0e17bbf7129ed127d0ccad26bb06099311e71f0011bc046f0de3be29"
     },
     "added_sources": {
@@ -523,6 +536,119 @@
       "docs/shared_components/verify_archive_migration.py": "d93b59c41ac722fcb113de9c9f092a80d0e6af064a20891142dfc4c5f3926f14",
       "tests/test_archive_components.py": "4bbedcf13d5c361a537a06c31a6b42d1e10fe7d01a2ff78f5588158be572691d",
       "tests/test_core_layout.py": "2abdb00250aba73326f2b7913df198dcead668ce150f0594ea129bfb79959c9b"
+    }
+  },
+  "research_infrastructure": {
+    "baseline_commit": "652fdddeef35459ebc0a48acc1bf8e2a816ad33e",
+    "scope": "Extract shared tracked/quiet preparation, decoded records/conversion, coin/cohort readers and causal daily FX into core. GRU models, fitting, selection rules and checksum-locked experiments remain in place.",
+    "modified_sources": [
+      {
+        "path": "alpha/gru/archive.py",
+        "before_sha256": "017fa5f956b2cba76bca471cb9ef64a8cb9d63ce3528f3dff59824e5dae6ec4b",
+        "after_sha256": "9d19f5c9b56a153a72b7fffb8f898123e6530ccf8617a79353a137a998762a90"
+      },
+      {
+        "path": "alpha/gru/cohort_preflight.py",
+        "before_sha256": "88b5da520317a412c5020c8ab57ba871a5bfdff5b12b295bca63e28939dbb692",
+        "after_sha256": "1f2b575f74c18e6817fa041cef0cb0e4fdc38a608cdf4e0ab85a710253568774"
+      },
+      {
+        "path": "alpha/gru/contract.py",
+        "before_sha256": "5f0a5fa2d9368d197745b0c01c7ada10a72267e924f606796c8211a00dcb73a0",
+        "after_sha256": "fa9b91f7a594675ea55534d7665b68c89a654529edb06216862a7b8d15cd4e7f"
+      },
+      {
+        "path": "alpha/gru/features.py",
+        "before_sha256": "39d5683ddd620f9a56a7d063dc874684a1b02214a521b09ab370fee23a41fc7c",
+        "after_sha256": "d7550faeadd7e82d47aaeae649b9cc1551d1dd40cc1497f284e75219f6ab7dfc"
+      },
+      {
+        "path": "alpha/gru/model.py",
+        "before_sha256": "a43bc4e84376255dbc6c442ceb2aa1da17434648320f0013aa8cec7d22de33f7",
+        "after_sha256": "9917df93ff1f2ab7e082c948e13b31e9dbd35bd63c6ee919317e1a9f36b45f97"
+      },
+      {
+        "path": "alpha/gru/quiet.py",
+        "before_sha256": "e35827ef914f72c0474744b4c8607deb3cf6f2131bf412ddf131b8c82756448f",
+        "after_sha256": "8c6f270e95dd49df166894450073ea1ec8b80ef124f11c8a6e13b28d44b7e349"
+      },
+      {
+        "path": "alpha/gru/run_trial.py",
+        "before_sha256": "24901cc4a0500f3f68c1a933cca553616a8f5de2edfb780acd586d8b266024fb",
+        "after_sha256": "63a2dc28a2203bfcea1ef87d657cead0da25e39f37648315752c4fa1a304e8b9"
+      },
+      {
+        "path": "alpha/summarize_first10.py",
+        "before_sha256": "fc0b25127aee8d53596adddf1d3940ceee20c115c0dee2ff0b20dda1557e6747",
+        "after_sha256": "501ea0314a3369bcfc41cd230022769369bd54491122ea7bddda1eeaed166698"
+      },
+      {
+        "path": "core/util/research_io.py",
+        "before_sha256": "56c7ac06656e8b35376135941617efe8dc968c97eb2a4eb068177c8e9dda6267",
+        "after_sha256": "e033c21915f81d133af33503c6ac1545ca26ce320039e15981bebb1b6a2df18c"
+      },
+      {
+        "path": "ml_pipeline/decode_enrichment_windows.py",
+        "before_sha256": "b9097099de8bf6ef815673b64149c2be2e2f3ece20cbca587fba2dd18a35b9b1",
+        "after_sha256": "b5f0b36f534e9faa1663915c9225658cbffa9513f27325cdfa11b23be36997c1"
+      },
+      {
+        "path": "zeta/execution/tests/reference_generator.py",
+        "before_sha256": "a193c0dbe9cb7e0cb5fd320cc4faec6333b4119830b50f4a4dc00eedfdadd1f9",
+        "after_sha256": "2765f2923dfe033529e37968a8a5c6e1d2f0e5363203077618da1ec8b5706fd0"
+      },
+      {
+        "path": "zeta/research/capped_replay.py",
+        "before_sha256": "e4d0d924cb594a11c562699a65de00a38772080cde5deda9ccf28d941319b4ef",
+        "after_sha256": "d4140bef9f00b4f2a6a2d58968b0ab73f15415c13a87dba66788fc9d14fee60c"
+      },
+      {
+        "path": "zeta/research/crossing_returns.py",
+        "before_sha256": "ae00a7d190a2499542ee07cc9dc7ae1a42cc3b555537d1a92d7933a591396eeb",
+        "after_sha256": "af5437d12d44e57e3fcb451134e4f699025f3ab52dcd2a9d8cf388d42859c43a"
+      },
+      {
+        "path": "zeta/research/execution_aware_v2/genesis_replay.py",
+        "before_sha256": "fc928e0a40109bd5ebab4ddd0b1b8f91237f03446108d5f1d1bb922392354426",
+        "after_sha256": "b30e33888480006200eeaa13dc8ddd55339ed3368cf9dfa4444754e8827afa21"
+      },
+      {
+        "path": "zeta/research/execution_aware_v2/pipeline.py",
+        "before_sha256": "f919f90f39c2ca4157c5640f890204c635d44ec39f5a36faacc0886456c740b9",
+        "after_sha256": "d15bbd5d80681c4494ce73207a4b1e0f0e187b1745e6d73b8164c5e1bff040fd"
+      },
+      {
+        "path": "zeta/research/position_replay.py",
+        "before_sha256": "481fce8396f0c24577d6eeff51e8e34ce440261dc5e0377ea2247390f24dc8a2",
+        "after_sha256": "b97becc16c8251ec366ddb17d7207150e0bdceb79652576907d7cc032fb08765"
+      },
+      {
+        "path": "zeta/research/scale.py",
+        "before_sha256": "60e33ccc6870ba2d4c66ef2d26e0fd92ce2ea7a1b08fc7f5bad0e8d57a8704dc",
+        "after_sha256": "9e0cad7e087746d3da79800ab3d240391cbcfb751e812f0cc70b591c1da4b3b5"
+      },
+      {
+        "path": "zeta/research/unseen.py",
+        "before_sha256": "978feeeef9230201de6884675a5e7360dde38ad557e3f8c02c6ea73133865444",
+        "after_sha256": "a4c1619610a931e0b577b0015732b6eec7ca648eca9f38b975a758339a93972e"
+      }
+    ],
+    "added_sources": {
+      "core/decoding/quotes.py": "0a1372e99e3cf05710a1126f6a4b59c5ed2c3ba9e487be6c962b3cb15872f893",
+      "core/decoding/records.py": "23c7006f2db57e744c8af8daecad37746970cbebfd55fe86397d0708aefb0703",
+      "core/decoding/swaps.py": "e33370cee40813e28c96cae22525e4724dae6075896de49654ca3cac87076bfc",
+      "core/decoding/transfers.py": "fb8fab2c7b7be2a4cdda3877321431398f6aa3d3b1e9c88f35035777b11d5607",
+      "core/ml/input_contract.py": "5f0a5fa2d9368d197745b0c01c7ada10a72267e924f606796c8211a00dcb73a0",
+      "core/ml/quiet_features.py": "381c5117332b6815859efe4d414775043235ea796d5434263de2269e38dac916",
+      "core/ml/return_labels.py": "d1f4c46c0c4bf8a177e8b3406c7eeca743bf71cb788a3fc54e57bbae8441935f",
+      "core/ml/tracked_features.py": "3ed6f5c02b5c82cd4f6ff4e4aa719df30ef43fd827917603294f70b101767be4",
+      "core/prices/daily.py": "76dab2ccfe7ed6db3d200ff89bb32e6d8f7a457872a7702af975d2a76771c113",
+      "core/readers/cohorts.py": "68dbfa49bfbd5c0cdc726620f2f7182623e22a9e7d5d41422d82a3a6579f1297",
+      "core/readers/coins.py": "f8d118f899b9718a37215602ca7cf10ef8ea693122f613cc345ede9324156572",
+      "core/readers/corpus.py": "baee70278be8844a2b2c6c5113a439c7a644cdf4f77433d568bed69eb529c959",
+      "core/util/paths.py": "f2ff080b5554a5f7d524f4687fd847c2134b2d49d5ee666e519ab8fb25a3d100",
+      "docs/shared_components/verify_research_migration.py": "f7e2e6d556b2fce8b3064fe345b5104932c44deec646e5a49507a3ad63c6db60",
+      "tests/test_research_infrastructure.py": "12e7a0a64ed1bd7808d67dde83eda765f1769e2180a3f5e634f19b8dd907f08e"
     }
   }
 }

@@ -17,7 +17,7 @@ The authoritative identity is [research/FROZEN_CURRENT.json](research/FROZEN_CUR
 
 [Pilot decisions](../docs/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md): $0.50 entries, $5 simultaneous committed acquisition capital, a fixed maximum of half the wallet's SOL at first verified balance snapshot, split two-thirds trading and one-third fees/setup. The initial balance and fixed allowance are pinned in local `execution/runtime/funding.json`. Record real fees, slippage, latency, failed orders and bankroll; bulk transaction archiving is deferred.
 
-[Reconstruction guide](frozen/zeta_20261004_v1/RECONSTRUCTION.md) preserves the full research history. Research dependencies still exist under Alpha and older decoder modules; the relocation does not claim those dependencies have been removed.
+[Reconstruction guide](frozen/zeta_20261004_v1/RECONSTRUCTION.md) preserves the full research history. Shared transaction readers, swap conversion, feature preparation and daily reference-price helpers now live under [../core/](../core/). Checksum-locked historical runs retain compatibility imports; historical artifact paths remain unchanged.
 
 ## Compatibility
 

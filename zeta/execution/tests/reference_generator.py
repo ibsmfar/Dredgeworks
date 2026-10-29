@@ -1,9 +1,9 @@
 # Offline-only reference generator in the old preparation interpreter.
 import json,math,numpy as np
-from alpha.gru.features import Swap
-from alpha.gru.quiet import events
-from alpha.lightgbm.fixed_trial import extras
-from alpha.lightgbm.multiday_data import context
+from core.decoding.records import Swap
+from core.ml.quiet_features import events
+from core.ml.window_features import extras
+from core.ml.window_features import context
 # Reproduce transaction-stage transformation independently without importing LightGBM.
 rng=np.random.default_rng(73);txs=[];t=1000
 for i in range(300):

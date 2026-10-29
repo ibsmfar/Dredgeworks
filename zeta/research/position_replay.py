@@ -4,7 +4,7 @@ for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.envir
 import json,time
 from pathlib import Path
 import numpy as np
-from alpha.zeta.timeout_returns import SRC,read
+from .timeout_returns import SRC,read
 OUT=SRC.parent/'zeta_position_replay_20261004_v1'
 
 def replay(age,price,prob,cut):

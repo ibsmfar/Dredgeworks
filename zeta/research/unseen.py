@@ -14,7 +14,7 @@ def freeze():
  s.write(OUT/'protocol.json',p);s.write(OUT/'cohort.json',{'evaluation':[]});s.write(OUT/'exclusions.json',[]);s.write(OUT/'frozen_selection.json',p['models'])
 
 def prepare():
- from alpha.gru.cohort_preflight import reference
+ from core.prices.daily import reference
  for day in s.read(OUT/'protocol.json')['evaluation']:reference(day,OUT)
  s.OUT=OUT;s.OLD=OUT;s.prepare('evaluation',1000)
 

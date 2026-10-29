@@ -15,3 +15,7 @@ def write(path, value):
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
     tmp.replace(path)
+
+
+def write_plain(path,data):
+    path.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')

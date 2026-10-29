@@ -106,9 +106,9 @@ def archive_indices(day, policy, helper, cache):
 
 
 def decode(source):
-    from alpha.gru.archive import helpers
+    from core.readers.corpus import helpers
     from core.readers.transactions import ordered_transactions
-    from alpha.gru.features import Swap
+    from core.decoding.records import Swap
     helper=helpers();coin=source.coin
     txs=[];market_state=[];states=[];times=[];prices=[];audit=Counter();p=None;virtual=None
     for tx in ordered_transactions(source.pages()):
@@ -148,7 +148,7 @@ def decode(source):
 
 def features(txs, source, fx, cache):
     """Rebuild original causal 24 channels and locate preserved cache origins."""
-    from alpha.gru.quiet import prepare
+    from core.ml.quiet_features import prepare
     from core.ml.window_features import extras
     from core.ml.window_features import context
     c=prepare(lambda:iter(txs),source.coin['mint'],source.graduation,source.coverage_end,fx)
@@ -202,7 +202,8 @@ def labels(age, origin_market, market_states, states, times, market_prices, budg
 
 
 def prepare(limit=None):
-    from alpha.gru.archive import CoinSource,helpers
+    from core.readers.coins import CoinSource
+    from core.readers.corpus import helpers
     spec=freeze();proto=read(SOURCE/'protocol.json');helper=helpers();indices={};done=0
     summaries=[]
     for split,rows in spec['cohorts'].items():

@@ -76,8 +76,8 @@ SHARED FAMILIES STILL TO MIGRATE
 
 ADDITIONAL DUPLICATE CANDIDATES
 
-common_imports.json records 551 scanned local Python files, 1,292 resolved static
-import edges, 166 targets with multiple importers, and 9 identical-function
+common_imports.json records 567 scanned local Python files, 1,346 resolved static
+import edges, 181 targets with multiple importers, and 9 identical-function
 AST groups. These counts describe source relationships, not 158 distinct required
 packages. Exact clones include Gamma pilot orchestration, provider curl helpers,
 atomic_json variants and snapshot diagnostic helpers. Some depend on different
@@ -142,3 +142,46 @@ Layout verification: tests/test_core_layout.py checks every maintained absolute
 core import and literal source-fingerprint path, legacy module identity in both
 import orders, and historical pickle class references. Current paths and hashes
 are in migration.json/current_layout; earlier sections retain prior-stage records.
+
+RESEARCH INFRASTRUCTURE EXTRACTION -- 2026-10-26
+
+Shared helpers used by Zeta no longer require importing Alpha experiments:
+
+- core/decoding/records.py: the preserved Swap record and zero-output-sell test.
+  quotes.py: SOL quote identities. swaps.py: historical research swap conversion.
+  transfers.py: strict direct-donation recognition. These modules import no Torch,
+  training code, database clients or retired experiments.
+- core/readers/coins.py: verified per-coin pages/swaps and completeness checks.
+  corpus.py: the shared reader/decoder facade and offset lookup. cohorts.py loads
+  existing per-day window records without selecting splits, exclusions or targets.
+  The historical Alpha cache path and archive default remain path references;
+  constructing/importing these helpers does not open or probe those locations.
+- core/ml/input_contract.py, tracked_features.py, quiet_features.py and
+  return_labels.py: preserved nine-/eleven-input contracts, state transforms,
+  quiet-time rows, numerical preparation and return buckets. Torch is used for
+  the original tensor representation; no GRU model, fitting or optimization loop
+  was moved here. Original schema strings are intentionally unchanged.
+- core/prices/daily.py: the documented rate available at the Toronto day boundary,
+  including forward-fill exclusion and the previous-day availability checks.
+- core/util/paths.py provides the repository root; research_io.write_plain keeps
+  the original FX JSON serialization contract separate from atomic write().
+
+Alpha's feature names/classes/functions remain compatibility interfaces. Its
+CoinSource subclass preserves the historical helper hook and pickle class name.
+Experiment-specific candidate selection, date/split definitions, GRU models and
+training/preflight orchestration remain in Alpha. Current Zeta preparation and
+reference-generator code use core directly; downside_v3/run.py is checksum-locked
+and remains byte-for-byte unchanged, using the compatibility interfaces.
+No experiment folder, dataset, model, frozen snapshot or completed output moved.
+
+Verification:
+  python3 docs/shared_components/verify_research_migration.py
+  PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-rl/bin/python -m unittest discover -s tests
+
+The source audit matches 30 preserved definitions/contracts against the pinned
+pre-extraction commit, allowing only explicit dependency-injection hooks. Fixture
+checks compare original/new features, labels, weights, cuts, history digests,
+swap amounts, day/cohort loading and daily FX records. Prepared execution features
+also match the saved reference array exactly, without rewriting the fixture.
+Use the RL interpreter for Torch parity; the minimal ML environment skips the
+three tensor tests while running the pure reader/price/import checks.

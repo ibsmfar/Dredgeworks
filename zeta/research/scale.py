@@ -58,8 +58,9 @@ def freeze():
 
 def prepare(split,target):
  # This process imports torch/decoder helpers, never LightGBM or sklearn.
- from alpha.gru.archive import CoinSource,helpers
- from alpha.gru.quiet import prepare as replay
+ from core.readers.coins import CoinSource
+ from core.readers.corpus import helpers
+ from core.ml.quiet_features import prepare as replay
  from core.ml.window_features import extras
  from core.ml.window_features import context
  from core.ml.barrier_labels import first_touch

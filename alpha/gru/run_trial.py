@@ -12,23 +12,11 @@ from .trial import TrialConfig,inspect,train_and_replay
 from .model import AlphaGRU,ModelConfig,save_checkpoint
 from .features import Standardizer
 from .contract import SCHEMA_VERSION,FEATURES
+from core.prices.daily import daily_rate
 
 
 def write(path,data):
     path.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
-
-
-def daily_rate(path,day):
-    data=json.loads(path.read_text())
-    start=int(datetime.fromisoformat(day).replace(tzinfo=ZoneInfo('America/Toronto')).timestamp())
-    if data['day']!=day or data['quote_asset']!='SOL' or not data['source']:
-        raise ValueError('FX day/asset/source mismatch')
-    if not start-86400 <= data['available_at_epoch'] <= start:
-        raise ValueError('Use a documented rate available by graduation-day start, within preceding 24h')
-    rate=float(data['usd_per_quote'])
-    if not 0<rate<float('inf'):
-        raise ValueError('Invalid daily rate')
-    return rate,data
 
 
 def main(argv=None):

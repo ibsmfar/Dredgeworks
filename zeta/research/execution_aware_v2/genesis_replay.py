@@ -30,8 +30,9 @@ def status(stage, **kwargs):
 
 
 def prepare(limit=None):
-    from alpha.gru.archive import CoinSource, helpers
-    from alpha.gru.features import is_zero_output_sell
+    from core.readers.coins import CoinSource
+    from core.readers.corpus import helpers
+    from core.decoding.records import is_zero_output_sell
     rows=read(OUT/'cohort.json');proto=read(SOURCE/'protocol.json')
     pipeline.SOURCE=SOURCE;pipeline.OUT=OUT
     helper=helpers();indices={};counts=Counter()

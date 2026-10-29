@@ -20,6 +20,7 @@ if __package__ in (None, ""):
         _sys.path.insert(0, _root)
 
 from core.readers.retained import transaction_signature
+from core.decoding.quotes import WSOL_MINT, NATIVE_SOL_SENTINEL, normalize_quote_mint
 
 import argparse
 import json
@@ -40,8 +41,6 @@ from probe_pump_migrations_helius import get_api_key
 DEFAULT_DB = Path("data/ml_universe/universe.sqlite")
 DECODER_VERSION = "pool_balance_delta_v2_native_sol_normalized"
 SWAP_DECODER_PROJECTION_VERSION = "swap-decoder-input-v1"
-WSOL_MINT = "So11111111111111111111111111111111111111112"
-NATIVE_SOL_SENTINEL = "11111111111111111111111111111111"
 # Business-plan historical backfills are network-bound. Keep a generous CLI
 # ceiling so separate coin/window streams can overlap while each window still
 # paginates causally in order.
@@ -162,11 +161,6 @@ class CreditBudget:
 
 class RpcCreditBudgetExceeded(RuntimeError):
     pass
-
-
-def normalize_quote_mint(quote_mint: str) -> str:
-    """Map the discovery-layer native-SOL sentinel to its token-balance mint."""
-    return WSOL_MINT if quote_mint == NATIVE_SOL_SENTINEL else quote_mint
 
 
 def parse_args() -> argparse.Namespace:
