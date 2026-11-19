@@ -318,11 +318,54 @@ def documentation_relocations(root):
     return files, directories, aliases
 
 
+
+def experiment_relocations(root):
+    """Validate the explicitly authorized experiment layout, retaining the baseline."""
+    path = root / 'docs/experiments/relocations.json'
+    if not path.is_file():
+        return {}, [], [], None
+    value = json.loads(path.read_text())
+    if value.get('schema') != 'experiment-relocations-v1':
+        raise ValueError('unsupported experiment relocation record')
+    names = {'alpha', 'ml_lab', 'rl_trader', 'analysis'}
+    directories = value['directories']
+    if len({e['source'] for e in directories}) != len(directories):
+        raise ValueError('duplicate experiment directory')
+    for e in directories:
+        if e['source'] not in names or e['destination'] != 'past_experiments/' + e['source']:
+            raise ValueError('unsafe experiment directory')
+    sources = {e['source'] for e in directories}
+    files = {}
+    for e in value['files']:
+        source, target = e['source'], e['destination']
+        if (posixpath.normpath(source) != source or source.split('/')[0] not in sources
+                or target != 'past_experiments/' + source or source in files):
+            raise ValueError('unsafe or duplicate experiment file: ' + source)
+        files[source] = e
+    aliases = value['symlinks']
+    for e in aliases:
+        source, target = e['source'], e['destination']
+        if (posixpath.normpath(source) != source or source.split('/')[0] not in sources
+                or target != 'past_experiments/' + source):
+            raise ValueError('unsafe experiment alias: ' + source)
+        for key in ('before_target', 'after_target'):
+            if e[key].startswith('/'):
+                raise ValueError('external experiment alias')
+            parent = posixpath.dirname(source if key == 'before_target' else target)
+            resolved = posixpath.normpath(posixpath.join(parent, e[key]))
+            if resolved == '..' or resolved.startswith('../'):
+                raise ValueError('experiment alias escapes checkout')
+        if posixpath.normpath(posixpath.join(posixpath.dirname(target), e['after_target'])) != e['resolved_destination']:
+            raise ValueError('inconsistent experiment alias')
+    return files, directories, aliases, value.get('repository_relocation')
+
+
 def check(root, output, strict=False):
     m = json.loads((output / 'manifest.json').read_text())
     errors, changed = [], []
     try:
         relocations, moved_directories, compatibility_links = documentation_relocations(root)
+        experiments, experiment_directories, experiment_links, repository_move = experiment_relocations(root)
     except (ValueError, KeyError, TypeError) as exc:
         print(json.dumps({'status': 'FAIL', 'errors': ['invalid_document_relocations: ' + str(exc)]}))
         return True
@@ -330,7 +373,7 @@ def check(root, output, strict=False):
     def current_location(path):
         if path in relocations:
             return relocations[path]['destination']
-        for entry in moved_directories:
+        for entry in moved_directories + experiment_directories:
             if path == entry['source'] or path.startswith(entry['source'] + '/'):
                 return entry['destination'] + path[len(entry['source']):]
         return path
@@ -348,8 +391,28 @@ def check(root, output, strict=False):
         if (not p.is_symlink() or os.readlink(p) != entry['target']
                 or lexical(root, entry['source']) != entry['destination']):
             errors.append('documentation_compatibility_link_changed: ' + entry['source'])
+    for entry in experiment_directories:
+        p = root / entry['source']
+        if (not p.is_symlink() or os.readlink(p) != entry['destination']
+                or lexical(root, entry['source']) != entry['destination']):
+            errors.append('experiment_compatibility_link_changed: ' + entry['source'])
+    for entry in experiments.values():
+        target = entry['destination']
+        if lexical(root, target) != target:
+            errors.append('experiment_alias_or_external_path: ' + target)
+        elif not (root / target).is_file():
+            errors.append('experiment_file_missing: ' + target)
+        elif sha(root / target) != entry['after_sha256']:
+            errors.append('experiment_content_changed: ' + target)
+    for entry in experiment_links:
+        p = root / entry['destination']
+        if (not p.is_symlink() or os.readlink(p) != entry['after_target']
+                or lexical(root, entry['destination']) != entry['resolved_destination']):
+            errors.append('experiment_nested_link_changed: ' + entry['source'])
     if str(root) != m['repository_root']:
-        errors.append('repository_root_changed')
+        if (not repository_move or repository_move['source'] != m['repository_root']
+                or repository_move['destination'] != str(root)):
+            errors.append('repository_root_changed')
     for e in m['files']:
         path = e['path']
         current = current_location(path)
@@ -369,13 +432,19 @@ def check(root, output, strict=False):
             changed.append(path)
             if e['immutable'] or strict:
                 errors.append('content_changed: ' + path)
+    moved_aliases = {e['source']: e for e in experiment_links}
     for e in m['symlinks']:
-        parent = lexical(root, str(Path(e['path']).parent))
-        if parent != str(Path(e['path']).parent):
+        current = current_location(e['path'])
+        parent = lexical(root, str(Path(current).parent))
+        if parent != str(Path(current).parent):
             errors.append('symlink_parent_changed: ' + e['path'])
             continue
-        p = root / e['path']
-        if not p.is_symlink() or os.readlink(p) != e['target']:
+        p = root / current
+        move = moved_aliases.get(e['path'])
+        target = move['after_target'] if move else e['target']
+        if move and move['before_target'] != e['target']:
+            errors.append('experiment_original_link_changed: ' + e['path'])
+        if not p.is_symlink() or os.readlink(p) != target:
             errors.append('symlink_changed: ' + e['path'])
     for e in m['directory_holds']:
         current = current_location(e['path'])

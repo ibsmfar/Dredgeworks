@@ -1,0 +1,1948 @@
+{
+  "added_files": {
+    "docs/experiments/README.md": "b3c4215f7ffc43f53d5420e4d5b0840e2df933bd9af74bbae0211031f7a10b5e",
+    "docs/experiments/verify_relocations.py": "f354bbc20f814b0ab089ea59b814f9517c44d908431d0a21141f2f492709f77d",
+    "past_experiments/README.md": "e6f0d81af825fef58ea11e75ff1180ca170149c08eb4e6a3c42532ef4e1cb33c",
+    "tests/test_experiment_relocation.py": "b22decb668cb437806ed47afb4437485315eabb49ebf59664ca06241180270d4"
+  },
+  "baseline_commit": "499c2ece11e0402bf0bac687d03474e376a86d95",
+  "directories": [
+    {
+      "destination": "past_experiments/alpha",
+      "source": "alpha"
+    },
+    {
+      "destination": "past_experiments/ml_lab",
+      "source": "ml_lab"
+    },
+    {
+      "destination": "past_experiments/rl_trader",
+      "source": "rl_trader"
+    },
+    {
+      "destination": "past_experiments/analysis",
+      "source": "analysis"
+    }
+  ],
+  "files": [
+    {
+      "after_sha256": "38d14bb559683558dc38316ca9e3153209477b5230425a8983b0b6de826729c3",
+      "before_sha256": "38d14bb559683558dc38316ca9e3153209477b5230425a8983b0b6de826729c3",
+      "destination": "past_experiments/alpha/.gitignore",
+      "source": "alpha/.gitignore"
+    },
+    {
+      "after_sha256": "269c3b1f9b388eea3ccb889315e44129e414fdaf58dbdb11e0e6c0007d76579e",
+      "before_sha256": "8835466d05c58ee39a7fd3f9bd8d6a74b023f2b9c36e6d8e6ab87d321e9f4247",
+      "destination": "past_experiments/alpha/AGENTS.md",
+      "source": "alpha/AGENTS.md"
+    },
+    {
+      "after_sha256": "58d1d1ac6cf024284b8d7972c49a3b89b19d57c2dc029a954bf42d057c4c4c08",
+      "before_sha256": "25adcfb03a6a82f52807f7031383d31a03d5d837c44f6f5efe16fb20e345e8db",
+      "destination": "past_experiments/alpha/README.md",
+      "source": "alpha/README.md"
+    },
+    {
+      "after_sha256": "95f144b66003f5dcbfe43fa47965e0231be5781ec0b72819cd53b54ae4232f7c",
+      "before_sha256": "95f144b66003f5dcbfe43fa47965e0231be5781ec0b72819cd53b54ae4232f7c",
+      "destination": "past_experiments/alpha/audit_summary_anomalies.py",
+      "source": "alpha/audit_summary_anomalies.py"
+    },
+    {
+      "after_sha256": "b3fa13a5c5db880ec45a925e686b3e3fa24d7284c04c5a0e3875dc2552bd2adb",
+      "before_sha256": "b3fa13a5c5db880ec45a925e686b3e3fa24d7284c04c5a0e3875dc2552bd2adb",
+      "destination": "past_experiments/alpha/barrier_lightgbm/README.md",
+      "source": "alpha/barrier_lightgbm/README.md"
+    },
+    {
+      "after_sha256": "f842d735faba24aff9e64ee0bc7b11cfbff5593b85c67283f5743d4c1c68847f",
+      "before_sha256": "f842d735faba24aff9e64ee0bc7b11cfbff5593b85c67283f5743d4c1c68847f",
+      "destination": "past_experiments/alpha/barrier_lightgbm/__init__.py",
+      "source": "alpha/barrier_lightgbm/__init__.py"
+    },
+    {
+      "after_sha256": "32c4af8e7fb7791ae53f3b082f47094680cdaef7dff7240fc92975471e50f8c2",
+      "before_sha256": "832fe3097e4a538c2a4014e2bb27e9108318d4c05e0f3498e7e0a1f1676f2296",
+      "destination": "past_experiments/alpha/barrier_lightgbm/audit.py",
+      "source": "alpha/barrier_lightgbm/audit.py"
+    },
+    {
+      "after_sha256": "c262b414edd0c1587e1a735ec877e1fe7f1cdf26f46bda021fea72ba3ae3e909",
+      "before_sha256": "c262b414edd0c1587e1a735ec877e1fe7f1cdf26f46bda021fea72ba3ae3e909",
+      "destination": "past_experiments/alpha/barrier_lightgbm/feature_audit.py",
+      "source": "alpha/barrier_lightgbm/feature_audit.py"
+    },
+    {
+      "after_sha256": "5c5340d2d8970cdbcbdf67e1dd60b670e7e0d44adca8d145baa1c4b8f9e0c499",
+      "before_sha256": "5c5340d2d8970cdbcbdf67e1dd60b670e7e0d44adca8d145baa1c4b8f9e0c499",
+      "destination": "past_experiments/alpha/barrier_lightgbm/feature_audit_report.py",
+      "source": "alpha/barrier_lightgbm/feature_audit_report.py"
+    },
+    {
+      "after_sha256": "5ff2f5a7f8de363d7d480eb2d0e60f61fb0046baf047f443ed15519d3f3dabfe",
+      "before_sha256": "5ff2f5a7f8de363d7d480eb2d0e60f61fb0046baf047f443ed15519d3f3dabfe",
+      "destination": "past_experiments/alpha/barrier_lightgbm/history_checks.py",
+      "source": "alpha/barrier_lightgbm/history_checks.py"
+    },
+    {
+      "after_sha256": "918603ec2859b595e4dc4a2948c79070824d8d8ef3abfb578244b0b15b19a3ad",
+      "before_sha256": "918603ec2859b595e4dc4a2948c79070824d8d8ef3abfb578244b0b15b19a3ad",
+      "destination": "past_experiments/alpha/barrier_lightgbm/history_report.py",
+      "source": "alpha/barrier_lightgbm/history_report.py"
+    },
+    {
+      "after_sha256": "193c2f9d8170e7d18729d7a60116257ef58f79cab7001673226feb6c237e1cc5",
+      "before_sha256": "ef0ff1e7b62dd47082e7a082b72110451a13b5b7f02017d2a6f173febde8dec6",
+      "destination": "past_experiments/alpha/barrier_lightgbm/history_trial.py",
+      "source": "alpha/barrier_lightgbm/history_trial.py"
+    },
+    {
+      "after_sha256": "565525781d860b064105a1a97b6862503fb3501454ce3c0131f757e4a2ec3543",
+      "before_sha256": "565525781d860b064105a1a97b6862503fb3501454ce3c0131f757e4a2ec3543",
+      "destination": "past_experiments/alpha/barrier_lightgbm/history_uncertainty.py",
+      "source": "alpha/barrier_lightgbm/history_uncertainty.py"
+    },
+    {
+      "after_sha256": "f63bc73a7134446071279cb4d3c5b266e83adf77239ac5010937752c14d14015",
+      "before_sha256": "f63bc73a7134446071279cb4d3c5b266e83adf77239ac5010937752c14d14015",
+      "destination": "past_experiments/alpha/barrier_lightgbm/labels.py",
+      "source": "alpha/barrier_lightgbm/labels.py"
+    },
+    {
+      "after_sha256": "a4482f80ec69511d8629ec43037bf7df1c201be97c5fe50f754b7b4035c2be15",
+      "before_sha256": "a4482f80ec69511d8629ec43037bf7df1c201be97c5fe50f754b7b4035c2be15",
+      "destination": "past_experiments/alpha/barrier_lightgbm/small_report.py",
+      "source": "alpha/barrier_lightgbm/small_report.py"
+    },
+    {
+      "after_sha256": "44654991ab4a76e34221dc8b16c33802cce7577e229a9069cb849ed80836527b",
+      "before_sha256": "3c12277a24962a765ba31d83624aafab92895ee3149c6ddfa266693b256cadc2",
+      "destination": "past_experiments/alpha/barrier_lightgbm/small_trial.py",
+      "source": "alpha/barrier_lightgbm/small_trial.py"
+    },
+    {
+      "after_sha256": "e182b679cbbddfc18fdf05a96d11aa8a84d4a672e0716b477c826e73c9dd61b1",
+      "before_sha256": "0be6d8e97384b8ae2d11f72c4626b9f4991e86e47a93abaa818f76807be87924",
+      "destination": "past_experiments/alpha/feature_eda.py",
+      "source": "alpha/feature_eda.py"
+    },
+    {
+      "after_sha256": "6174679701d8fb341ffe63051b8c9afe87028d7cd7603c4bbae90896c858a3db",
+      "before_sha256": "6174679701d8fb341ffe63051b8c9afe87028d7cd7603c4bbae90896c858a3db",
+      "destination": "past_experiments/alpha/gamma/README.md",
+      "source": "alpha/gamma/README.md"
+    },
+    {
+      "after_sha256": "162e29c6ebe698cc2c4a50b186489fa4a17f7967b2672f5027fd4182987a7d63",
+      "before_sha256": "162e29c6ebe698cc2c4a50b186489fa4a17f7967b2672f5027fd4182987a7d63",
+      "destination": "past_experiments/alpha/gamma/checks.py",
+      "source": "alpha/gamma/checks.py"
+    },
+    {
+      "after_sha256": "fd74bdf629cd13345c6c9e401190af264c59138534d5dd791346c71a349e2189",
+      "before_sha256": "fd74bdf629cd13345c6c9e401190af264c59138534d5dd791346c71a349e2189",
+      "destination": "past_experiments/alpha/gamma/diagnose.py",
+      "source": "alpha/gamma/diagnose.py"
+    },
+    {
+      "after_sha256": "7ec990db76b57f6a16ce2c1b079be8d18470e10166758c62be44117f6ca384e7",
+      "before_sha256": "7ec990db76b57f6a16ce2c1b079be8d18470e10166758c62be44117f6ca384e7",
+      "destination": "past_experiments/alpha/gamma/features.py",
+      "source": "alpha/gamma/features.py"
+    },
+    {
+      "after_sha256": "1bdda504f4b4bbce458a2094df42142cc19df1f9e1d32e6b4ab4ce5b61c25f45",
+      "before_sha256": "447a1795b8d3a2154479a72d9674dd27a19a4028f59965c21e4c55c8bba45d64",
+      "destination": "past_experiments/alpha/gamma/pilot.py",
+      "source": "alpha/gamma/pilot.py"
+    },
+    {
+      "after_sha256": "29d55877f5b8e32d0351ebf8b2d24bdc3e0bfaba826b1a439b27994001f23c11",
+      "before_sha256": "29d55877f5b8e32d0351ebf8b2d24bdc3e0bfaba826b1a439b27994001f23c11",
+      "destination": "past_experiments/alpha/gamma/report.py",
+      "source": "alpha/gamma/report.py"
+    },
+    {
+      "after_sha256": "2cdbd0f8653f929c4a7428ace2842436db532b7db4a0abf39483c251b78384f3",
+      "before_sha256": "2cdbd0f8653f929c4a7428ace2842436db532b7db4a0abf39483c251b78384f3",
+      "destination": "past_experiments/alpha/gamma/verify.py",
+      "source": "alpha/gamma/verify.py"
+    },
+    {
+      "after_sha256": "9587a442e36b9e8fd1ba641bdfcfd7a54d66dc2e973577b98340ba90494f564f",
+      "before_sha256": "9587a442e36b9e8fd1ba641bdfcfd7a54d66dc2e973577b98340ba90494f564f",
+      "destination": "past_experiments/alpha/gamma_10k/README.md",
+      "source": "alpha/gamma_10k/README.md"
+    },
+    {
+      "after_sha256": "603fa34b32a08fef51f2a00a61f9e2e468761fc7c2e375013040964b22b53adf",
+      "before_sha256": "603fa34b32a08fef51f2a00a61f9e2e468761fc7c2e375013040964b22b53adf",
+      "destination": "past_experiments/alpha/gamma_10k/checks.py",
+      "source": "alpha/gamma_10k/checks.py"
+    },
+    {
+      "after_sha256": "24bf187a57c5c9daa945b9a9d6c965ff28a1221b68f88f0a4404a6ceda327ef1",
+      "before_sha256": "24bf187a57c5c9daa945b9a9d6c965ff28a1221b68f88f0a4404a6ceda327ef1",
+      "destination": "past_experiments/alpha/gamma_10k/diagnose.py",
+      "source": "alpha/gamma_10k/diagnose.py"
+    },
+    {
+      "after_sha256": "c3333b3208447a01dc129ea950ffaf4f63384421ebd8a81bdc68cb218a37648b",
+      "before_sha256": "c3333b3208447a01dc129ea950ffaf4f63384421ebd8a81bdc68cb218a37648b",
+      "destination": "past_experiments/alpha/gamma_10k/features.py",
+      "source": "alpha/gamma_10k/features.py"
+    },
+    {
+      "after_sha256": "eb6ef7d6bec6782d8dfb9db46f1ee24f5af2a57526616b4e0d469c937f5ef698",
+      "before_sha256": "a63be67887a045c83b94ac500f05b9bb2456f62734bae2ff1eacd614063a38f9",
+      "destination": "past_experiments/alpha/gamma_10k/pilot.py",
+      "source": "alpha/gamma_10k/pilot.py"
+    },
+    {
+      "after_sha256": "5ef240b8c2c29522cdf2b6d7fb293e6439bc4672037287b090e196029cc694e3",
+      "before_sha256": "5ef240b8c2c29522cdf2b6d7fb293e6439bc4672037287b090e196029cc694e3",
+      "destination": "past_experiments/alpha/gamma_10k/report.py",
+      "source": "alpha/gamma_10k/report.py"
+    },
+    {
+      "after_sha256": "7c459ee6329a5cdea73b3d4adca07f1cb204d7dcaa0ba79e1e7b4ae3c5f1ddf7",
+      "before_sha256": "d79208bcd8cdbfccfbc77dbe7ab58e96d6ef6d5ab831dc21586868ff2af589fb",
+      "destination": "past_experiments/alpha/gamma_10k/time_control.py",
+      "source": "alpha/gamma_10k/time_control.py"
+    },
+    {
+      "after_sha256": "2cdbd0f8653f929c4a7428ace2842436db532b7db4a0abf39483c251b78384f3",
+      "before_sha256": "2cdbd0f8653f929c4a7428ace2842436db532b7db4a0abf39483c251b78384f3",
+      "destination": "past_experiments/alpha/gamma_10k/verify.py",
+      "source": "alpha/gamma_10k/verify.py"
+    },
+    {
+      "after_sha256": "1367217c4d1f8d5a33930573a8a3eb47bb115bfe6ab73059e6b6d12a8633068d",
+      "before_sha256": "1367217c4d1f8d5a33930573a8a3eb47bb115bfe6ab73059e6b6d12a8633068d",
+      "destination": "past_experiments/alpha/gamma_1k20/README.md",
+      "source": "alpha/gamma_1k20/README.md"
+    },
+    {
+      "after_sha256": "7e62fb9b360533a6b62172be12df7aeea53c43f8aa7633be47f25cf62f222d71",
+      "before_sha256": "7e62fb9b360533a6b62172be12df7aeea53c43f8aa7633be47f25cf62f222d71",
+      "destination": "past_experiments/alpha/gamma_1k20/checks.py",
+      "source": "alpha/gamma_1k20/checks.py"
+    },
+    {
+      "after_sha256": "e29b0eaef0a303a1eda65b8846e2d162513afbc35b68bba9a6d40892e7f1bda2",
+      "before_sha256": "e29b0eaef0a303a1eda65b8846e2d162513afbc35b68bba9a6d40892e7f1bda2",
+      "destination": "past_experiments/alpha/gamma_1k20/compare.py",
+      "source": "alpha/gamma_1k20/compare.py"
+    },
+    {
+      "after_sha256": "a494a8fec1422d5cfb73267c91de2d367f8e552235859aebecce9875f346d773",
+      "before_sha256": "a494a8fec1422d5cfb73267c91de2d367f8e552235859aebecce9875f346d773",
+      "destination": "past_experiments/alpha/gamma_1k20/diagnose.py",
+      "source": "alpha/gamma_1k20/diagnose.py"
+    },
+    {
+      "after_sha256": "566172e680793a4c57dc7dfbc8722190b28d82cd47e679f64e0a566dcf1ce8d6",
+      "before_sha256": "15cc064172c24149a7cadae5942de46ada138dfbc27087c7f04a30578e1cddb5",
+      "destination": "past_experiments/alpha/gamma_1k20/early_stop.py",
+      "source": "alpha/gamma_1k20/early_stop.py"
+    },
+    {
+      "after_sha256": "2e21a09ff50b01fe45ad4bf44d1e7d5bdbf97604a5e13e1ed68f429206953106",
+      "before_sha256": "2e21a09ff50b01fe45ad4bf44d1e7d5bdbf97604a5e13e1ed68f429206953106",
+      "destination": "past_experiments/alpha/gamma_1k20/features.py",
+      "source": "alpha/gamma_1k20/features.py"
+    },
+    {
+      "after_sha256": "2725990d1a6259c9a145b7fd8d1e55504d9c06cccb354e5973a709a4088c1551",
+      "before_sha256": "731725eae5c97f3241bba52e3d07029d99182e5ff16f9f56a9a8eb509396dfa5",
+      "destination": "past_experiments/alpha/gamma_1k20/pilot.py",
+      "source": "alpha/gamma_1k20/pilot.py"
+    },
+    {
+      "after_sha256": "dc746a31aefe8eaaf69b0e9a207309967ae0657ca83a65f269b9ab73af308d32",
+      "before_sha256": "dc746a31aefe8eaaf69b0e9a207309967ae0657ca83a65f269b9ab73af308d32",
+      "destination": "past_experiments/alpha/gamma_1k20/report.py",
+      "source": "alpha/gamma_1k20/report.py"
+    },
+    {
+      "after_sha256": "2cdbd0f8653f929c4a7428ace2842436db532b7db4a0abf39483c251b78384f3",
+      "before_sha256": "2cdbd0f8653f929c4a7428ace2842436db532b7db4a0abf39483c251b78384f3",
+      "destination": "past_experiments/alpha/gamma_1k20/verify.py",
+      "source": "alpha/gamma_1k20/verify.py"
+    },
+    {
+      "after_sha256": "6e44d44a8cf14798bbeb2e161ed47c9c396bb16d7bb1276d56d64f224467fc31",
+      "before_sha256": "12a8562314c76e84f99c85b87700416bd42cd89673f284bedd0ed72281b6fc39",
+      "destination": "past_experiments/alpha/gru/README.md",
+      "source": "alpha/gru/README.md"
+    },
+    {
+      "after_sha256": "d9a327472fc7f8e74f8bcd9356df86ae16bdb9c8004108627b2fbc3d401911a4",
+      "before_sha256": "d9a327472fc7f8e74f8bcd9356df86ae16bdb9c8004108627b2fbc3d401911a4",
+      "destination": "past_experiments/alpha/gru/__init__.py",
+      "source": "alpha/gru/__init__.py"
+    },
+    {
+      "after_sha256": "9d19f5c9b56a153a72b7fffb8f898123e6530ccf8617a79353a137a998762a90",
+      "before_sha256": "9d19f5c9b56a153a72b7fffb8f898123e6530ccf8617a79353a137a998762a90",
+      "destination": "past_experiments/alpha/gru/archive.py",
+      "source": "alpha/gru/archive.py"
+    },
+    {
+      "after_sha256": "b4353b7c6eac54ad6cfa79807c1135a665462c0dfdcc0b504e5fa23fdb75996b",
+      "before_sha256": "d3987e54a3d35008b049a03ec3c08b6c027fdf312737f50e68f834904730c5d1",
+      "destination": "past_experiments/alpha/gru/class_weight_trial.py",
+      "source": "alpha/gru/class_weight_trial.py"
+    },
+    {
+      "after_sha256": "325ce557918a1568262d8cef98d0e86f1f5e4d491e8a88759fbb6710802cc4f0",
+      "before_sha256": "88acde9ec2dc95c8f41ef66b2f2819ce3156c0eaf944a20c97f9e8b929b5d42f",
+      "destination": "past_experiments/alpha/gru/cohort_class_profile.py",
+      "source": "alpha/gru/cohort_class_profile.py"
+    },
+    {
+      "after_sha256": "1f2b575f74c18e6817fa041cef0cb0e4fdc38a608cdf4e0ab85a710253568774",
+      "before_sha256": "1f2b575f74c18e6817fa041cef0cb0e4fdc38a608cdf4e0ab85a710253568774",
+      "destination": "past_experiments/alpha/gru/cohort_preflight.py",
+      "source": "alpha/gru/cohort_preflight.py"
+    },
+    {
+      "after_sha256": "7fce0a621efa2c4c863da6eea77304b9be90f5906fe845444d6b48adf65f1e7e",
+      "before_sha256": "53449556bb186366992816cd2c38ccc7c75828fe5886654cd5d4b6401511c143",
+      "destination": "past_experiments/alpha/gru/continue_run.py",
+      "source": "alpha/gru/continue_run.py"
+    },
+    {
+      "after_sha256": "c83ccff228de932b5bfecb79f877ab2a0d52b9c938a543b56d0b0fc61e0505b9",
+      "before_sha256": "c83ccff228de932b5bfecb79f877ab2a0d52b9c938a543b56d0b0fc61e0505b9",
+      "destination": "past_experiments/alpha/gru/continue_ten_minutes.py",
+      "source": "alpha/gru/continue_ten_minutes.py"
+    },
+    {
+      "after_sha256": "fa9b91f7a594675ea55534d7665b68c89a654529edb06216862a7b8d15cd4e7f",
+      "before_sha256": "fa9b91f7a594675ea55534d7665b68c89a654529edb06216862a7b8d15cd4e7f",
+      "destination": "past_experiments/alpha/gru/contract.py",
+      "source": "alpha/gru/contract.py"
+    },
+    {
+      "after_sha256": "d7550faeadd7e82d47aaeae649b9cc1551d1dd40cc1497f284e75219f6ab7dfc",
+      "before_sha256": "d7550faeadd7e82d47aaeae649b9cc1551d1dd40cc1497f284e75219f6ab7dfc",
+      "destination": "past_experiments/alpha/gru/features.py",
+      "source": "alpha/gru/features.py"
+    },
+    {
+      "after_sha256": "a071165add122ce0b34710b5c30d100eb208e1a76885457d442d0f015d65735c",
+      "before_sha256": "a071165add122ce0b34710b5c30d100eb208e1a76885457d442d0f015d65735c",
+      "destination": "past_experiments/alpha/gru/local_cohort.py",
+      "source": "alpha/gru/local_cohort.py"
+    },
+    {
+      "after_sha256": "9917df93ff1f2ab7e082c948e13b31e9dbd35bd63c6ee919317e1a9f36b45f97",
+      "before_sha256": "9917df93ff1f2ab7e082c948e13b31e9dbd35bd63c6ee919317e1a9f36b45f97",
+      "destination": "past_experiments/alpha/gru/model.py",
+      "source": "alpha/gru/model.py"
+    },
+    {
+      "after_sha256": "fae30bd27588561ac63d1023c78bc02658ab3afe610c0779e0709d2cd5ce61c6",
+      "before_sha256": "fae30bd27588561ac63d1023c78bc02658ab3afe610c0779e0709d2cd5ce61c6",
+      "destination": "past_experiments/alpha/gru/multicoin.py",
+      "source": "alpha/gru/multicoin.py"
+    },
+    {
+      "after_sha256": "adbe2007f0f8f227bbdd0153f8efc7b6a39d04b208e7ba80f30c0bad7535104a",
+      "before_sha256": "adbe2007f0f8f227bbdd0153f8efc7b6a39d04b208e7ba80f30c0bad7535104a",
+      "destination": "past_experiments/alpha/gru/one_coin_trial_2026-09-18.json",
+      "source": "alpha/gru/one_coin_trial_2026-09-18.json"
+    },
+    {
+      "after_sha256": "b2334c67c623188701692f2af761a52d98f0cc778afdbb4ccddb1cb9ba3428ae",
+      "before_sha256": "b2334c67c623188701692f2af761a52d98f0cc778afdbb4ccddb1cb9ba3428ae",
+      "destination": "past_experiments/alpha/gru/overfit_section.py",
+      "source": "alpha/gru/overfit_section.py"
+    },
+    {
+      "after_sha256": "f005299c3604cdf13f561a1436c7001ee685def97b2002839a8aaddc3fe1eebc",
+      "before_sha256": "9a7f87742c8189993b60efe5c8be8b1fd118717b5c345606142f28de5edc4732",
+      "destination": "past_experiments/alpha/gru/plot_class_weight_trial.py",
+      "source": "alpha/gru/plot_class_weight_trial.py"
+    },
+    {
+      "after_sha256": "9f80497fbf7d39f42bda97302921e049282f8513e6641df5c56ff54dcdb12b5c",
+      "before_sha256": "519df739266626ab0fb960a879502852bc60a5642577d867ee311494d3afff61",
+      "destination": "past_experiments/alpha/gru/plot_experiments.py",
+      "source": "alpha/gru/plot_experiments.py"
+    },
+    {
+      "after_sha256": "3c0fd892413f092f8cd362fce6f546044426b1a4c77c042ef339f39baf9098c5",
+      "before_sha256": "6a0c695d1725621f22af340de73bb04563b90e218fa34214695fff0f1f319d92",
+      "destination": "past_experiments/alpha/gru/plot_scaling_trial.py",
+      "source": "alpha/gru/plot_scaling_trial.py"
+    },
+    {
+      "after_sha256": "c64e94ae7af80120e6ecfa4c1dc785aedb4220cb24d64e40793c320748f9805a",
+      "before_sha256": "08256586621fb885da244cd95d6ce7fbc9a8c72bbac13340a14ba4dd1c3bcca0",
+      "destination": "past_experiments/alpha/gru/probability_audit.py",
+      "source": "alpha/gru/probability_audit.py"
+    },
+    {
+      "after_sha256": "8c6f270e95dd49df166894450073ea1ec8b80ef124f11c8a6e13b28d44b7e349",
+      "before_sha256": "8c6f270e95dd49df166894450073ea1ec8b80ef124f11c8a6e13b28d44b7e349",
+      "destination": "past_experiments/alpha/gru/quiet.py",
+      "source": "alpha/gru/quiet.py"
+    },
+    {
+      "after_sha256": "048933a9071e2ab938b806c28e3f55f78a04714825627f4e79c7c51438494da4",
+      "before_sha256": "048933a9071e2ab938b806c28e3f55f78a04714825627f4e79c7c51438494da4",
+      "destination": "past_experiments/alpha/gru/repeat_trial.py",
+      "source": "alpha/gru/repeat_trial.py"
+    },
+    {
+      "after_sha256": "b8ff37fc309b4991da74b6c2eeeaf610d920f9f067d6c968daf213170c7fb831",
+      "before_sha256": "b8ff37fc309b4991da74b6c2eeeaf610d920f9f067d6c968daf213170c7fb831",
+      "destination": "past_experiments/alpha/gru/requirements.txt",
+      "source": "alpha/gru/requirements.txt"
+    },
+    {
+      "after_sha256": "1e9612d9d1842d08c0858f7c2e032b8af5972c3aae1dbc7c990518b63e93b3cf",
+      "before_sha256": "1e9612d9d1842d08c0858f7c2e032b8af5972c3aae1dbc7c990518b63e93b3cf",
+      "destination": "past_experiments/alpha/gru/run_multicoin.py",
+      "source": "alpha/gru/run_multicoin.py"
+    },
+    {
+      "after_sha256": "c6def8ba166122d81f7204cedc2d15f54c3bb1c419884c7b09b39d7954c77cdf",
+      "before_sha256": "6aba23977ffc5a0e189635cce983739e8c3ed37121fd391c770329437c1ab275",
+      "destination": "past_experiments/alpha/gru/run_quiet.py",
+      "source": "alpha/gru/run_quiet.py"
+    },
+    {
+      "after_sha256": "63a2dc28a2203bfcea1ef87d657cead0da25e39f37648315752c4fa1a304e8b9",
+      "before_sha256": "63a2dc28a2203bfcea1ef87d657cead0da25e39f37648315752c4fa1a304e8b9",
+      "destination": "past_experiments/alpha/gru/run_trial.py",
+      "source": "alpha/gru/run_trial.py"
+    },
+    {
+      "after_sha256": "a56f0dd901948196cef0166e87287bcb492d495ae91a448da23d4f9e07dfcd5f",
+      "before_sha256": "a56f0dd901948196cef0166e87287bcb492d495ae91a448da23d4f9e07dfcd5f",
+      "destination": "past_experiments/alpha/gru/runtime.py",
+      "source": "alpha/gru/runtime.py"
+    },
+    {
+      "after_sha256": "62f368a9e6a0b78b6222f79365df7c189aae33085c28c7a403811a13a4e670f6",
+      "before_sha256": "019b8af53af2facbe9f833d04d74a4404066bd14c636e14ea99c86ea5dd1004d",
+      "destination": "past_experiments/alpha/gru/scaling_trial.py",
+      "source": "alpha/gru/scaling_trial.py"
+    },
+    {
+      "after_sha256": "c286fa90f2ef13a8a19ac908004cb6fc31335353ee32042a59ca93a7110fc7ef",
+      "before_sha256": "aab9c94a64e25403880a4075658ba6dbef02354a6fe188d3293d934448dcf988",
+      "destination": "past_experiments/alpha/gru/search.py",
+      "source": "alpha/gru/search.py"
+    },
+    {
+      "after_sha256": "06586ec771c5112b0453eb981701c1574f8e795a2ab34c52237f985f459b606e",
+      "before_sha256": "06586ec771c5112b0453eb981701c1574f8e795a2ab34c52237f985f459b606e",
+      "destination": "past_experiments/alpha/gru/search_data.py",
+      "source": "alpha/gru/search_data.py"
+    },
+    {
+      "after_sha256": "037d60f80e7f09c787794218777de4cc7067aed51ed7d6ed365f137b975281a9",
+      "before_sha256": "037d60f80e7f09c787794218777de4cc7067aed51ed7d6ed365f137b975281a9",
+      "destination": "past_experiments/alpha/gru/sol_usd_2026-08-04_trial.json",
+      "source": "alpha/gru/sol_usd_2026-08-04_trial.json"
+    },
+    {
+      "after_sha256": "2220a52c0006dfbc667901afc801d9d063bd2a94db4829c519d81679ce358d02",
+      "before_sha256": "2220a52c0006dfbc667901afc801d9d063bd2a94db4829c519d81679ce358d02",
+      "destination": "past_experiments/alpha/gru/test_class_weight_trial.py",
+      "source": "alpha/gru/test_class_weight_trial.py"
+    },
+    {
+      "after_sha256": "0dbb8ad10296be091e89be525c12a300d96d52abbe7c268c054c7818db7ae816",
+      "before_sha256": "0dbb8ad10296be091e89be525c12a300d96d52abbe7c268c054c7818db7ae816",
+      "destination": "past_experiments/alpha/gru/test_multicoin.py",
+      "source": "alpha/gru/test_multicoin.py"
+    },
+    {
+      "after_sha256": "dfa657370796efaa3e405445754b54703ed15c112822792e1c3ceb58becc1bb6",
+      "before_sha256": "dfa657370796efaa3e405445754b54703ed15c112822792e1c3ceb58becc1bb6",
+      "destination": "past_experiments/alpha/gru/test_overfit_section.py",
+      "source": "alpha/gru/test_overfit_section.py"
+    },
+    {
+      "after_sha256": "12c0bac9cb6d978903b08ad1ae82c921402721dce9ddfff949c1b1a56f529827",
+      "before_sha256": "12c0bac9cb6d978903b08ad1ae82c921402721dce9ddfff949c1b1a56f529827",
+      "destination": "past_experiments/alpha/gru/test_probability_audit.py",
+      "source": "alpha/gru/test_probability_audit.py"
+    },
+    {
+      "after_sha256": "a130911a453fd31ff06c60c3c1dfcd9defc94aac0fcd3443344f49b9ed20db91",
+      "before_sha256": "a130911a453fd31ff06c60c3c1dfcd9defc94aac0fcd3443344f49b9ed20db91",
+      "destination": "past_experiments/alpha/gru/test_quiet.py",
+      "source": "alpha/gru/test_quiet.py"
+    },
+    {
+      "after_sha256": "7037ad8dcb4b5c4bfe9cce9bebb719c61a974416939c8dfc10282252ee984a28",
+      "before_sha256": "7037ad8dcb4b5c4bfe9cce9bebb719c61a974416939c8dfc10282252ee984a28",
+      "destination": "past_experiments/alpha/gru/test_run_multicoin.py",
+      "source": "alpha/gru/test_run_multicoin.py"
+    },
+    {
+      "after_sha256": "bfad13a968f0214b28f66cbd4a28f22c729865b409c60f92fc613c7f4825349f",
+      "before_sha256": "bfad13a968f0214b28f66cbd4a28f22c729865b409c60f92fc613c7f4825349f",
+      "destination": "past_experiments/alpha/gru/test_scaling_trial.py",
+      "source": "alpha/gru/test_scaling_trial.py"
+    },
+    {
+      "after_sha256": "92bf64a6c87f079d4357f95d3aa372ddf29cbd09a59b85fca386e10a7fde4dc1",
+      "before_sha256": "92bf64a6c87f079d4357f95d3aa372ddf29cbd09a59b85fca386e10a7fde4dc1",
+      "destination": "past_experiments/alpha/gru/test_search.py",
+      "source": "alpha/gru/test_search.py"
+    },
+    {
+      "after_sha256": "35a880d6734435ed19a672d49e6a6685e51cd3ca6957c3fb6c66c3620cb08e6a",
+      "before_sha256": "35a880d6734435ed19a672d49e6a6685e51cd3ca6957c3fb6c66c3620cb08e6a",
+      "destination": "past_experiments/alpha/gru/test_setup.py",
+      "source": "alpha/gru/test_setup.py"
+    },
+    {
+      "after_sha256": "26411b982b5352a67e175d3a6d472ed3a0ca7940dd86fddd9ab814ce2636fdc5",
+      "before_sha256": "26411b982b5352a67e175d3a6d472ed3a0ca7940dd86fddd9ab814ce2636fdc5",
+      "destination": "past_experiments/alpha/gru/test_triage.py",
+      "source": "alpha/gru/test_triage.py"
+    },
+    {
+      "after_sha256": "7ca323b34fa13ba8f9e9bd4950b86500ba255472fe4f0a85e6f4ad70be54caff",
+      "before_sha256": "7ca323b34fa13ba8f9e9bd4950b86500ba255472fe4f0a85e6f4ad70be54caff",
+      "destination": "past_experiments/alpha/gru/test_trial.py",
+      "source": "alpha/gru/test_trial.py"
+    },
+    {
+      "after_sha256": "c211e084ab317c19b5c865a64a63b7f0437b6f0237477663d7e23a7cad96411c",
+      "before_sha256": "c211e084ab317c19b5c865a64a63b7f0437b6f0237477663d7e23a7cad96411c",
+      "destination": "past_experiments/alpha/gru/test_zero_output.py",
+      "source": "alpha/gru/test_zero_output.py"
+    },
+    {
+      "after_sha256": "bcca839dd10ffd3330fb0da394da777b79b8088617bc981316a00015663e3dd4",
+      "before_sha256": "da02f9f460f5fc2920dca94878f35657c0044997267cee95f0b730efc2c24a05",
+      "destination": "past_experiments/alpha/gru/train_replay_diagnostic.py",
+      "source": "alpha/gru/train_replay_diagnostic.py"
+    },
+    {
+      "after_sha256": "dda2124ca1c2b0d67719f5bf3db9cc6f092a3557621bb3c3ec3449552ed4bccc",
+      "before_sha256": "821177fd635cfec71259547e15f4b7232cc7a3f6b6ae500ddfdd377a1627f307",
+      "destination": "past_experiments/alpha/gru/triage.py",
+      "source": "alpha/gru/triage.py"
+    },
+    {
+      "after_sha256": "c71b331ff844d46d621430c27389087a0589420943b7a48d90aca5364ac17b4d",
+      "before_sha256": "c71b331ff844d46d621430c27389087a0589420943b7a48d90aca5364ac17b4d",
+      "destination": "past_experiments/alpha/gru/triage_path_audit.py",
+      "source": "alpha/gru/triage_path_audit.py"
+    },
+    {
+      "after_sha256": "7e84245bbd01a8d662a065dacfec852a38fadc3b614173277333ec1171c84838",
+      "before_sha256": "7e84245bbd01a8d662a065dacfec852a38fadc3b614173277333ec1171c84838",
+      "destination": "past_experiments/alpha/gru/triage_report.py",
+      "source": "alpha/gru/triage_report.py"
+    },
+    {
+      "after_sha256": "5a0c7e9fce52cde67d41570fea5ce8f1894f00898137e8c6757e2ceea3bddd41",
+      "before_sha256": "5a0c7e9fce52cde67d41570fea5ce8f1894f00898137e8c6757e2ceea3bddd41",
+      "destination": "past_experiments/alpha/gru/trial.py",
+      "source": "alpha/gru/trial.py"
+    },
+    {
+      "after_sha256": "3ea7cc3d5cd8bcb22193bcbf8ee4bf6fd3ccd0ad05766a8d22fa9a9db3184a22",
+      "before_sha256": "3ea7cc3d5cd8bcb22193bcbf8ee4bf6fd3ccd0ad05766a8d22fa9a9db3184a22",
+      "destination": "past_experiments/alpha/gru/trial_config.template.json",
+      "source": "alpha/gru/trial_config.template.json"
+    },
+    {
+      "after_sha256": "47e22e1ba64452dac00055f2dee80957695ab44fc23ade6e39a41c863d14723d",
+      "before_sha256": "47e22e1ba64452dac00055f2dee80957695ab44fc23ade6e39a41c863d14723d",
+      "destination": "past_experiments/alpha/lightgbm/diagnose.py",
+      "source": "alpha/lightgbm/diagnose.py"
+    },
+    {
+      "after_sha256": "7768401c9373b26fe510bf388402acfcbbc0d68a7aef77c85d3c4fff6df0ad86",
+      "before_sha256": "f4b9e4f2099d7ddad51177cafd90478a83675322bbe8c4875d05f1bab3c30d9a",
+      "destination": "past_experiments/alpha/lightgbm/fixed_trial.py",
+      "source": "alpha/lightgbm/fixed_trial.py"
+    },
+    {
+      "after_sha256": "f6a566f42da9878295f868dfe4c0bb8b51f87dc692578cc243151276a0339c42",
+      "before_sha256": "f6a566f42da9878295f868dfe4c0bb8b51f87dc692578cc243151276a0339c42",
+      "destination": "past_experiments/alpha/lightgbm/multiday_data.py",
+      "source": "alpha/lightgbm/multiday_data.py"
+    },
+    {
+      "after_sha256": "60d254caa32076668b3f657a35bfe2b6f3de80fed2201d7df2eace68cf48d337",
+      "before_sha256": "60d254caa32076668b3f657a35bfe2b6f3de80fed2201d7df2eace68cf48d337",
+      "destination": "past_experiments/alpha/lightgbm/multiday_experiments.py",
+      "source": "alpha/lightgbm/multiday_experiments.py"
+    },
+    {
+      "after_sha256": "f418273b0888caf66e63b975f610e1ea2a396d1c9a56aa8202211186d212ab8e",
+      "before_sha256": "55764a66b1f56679eb2ac39d585c88c7615bd39eaa36b9e6647a6f8a2d438cec",
+      "destination": "past_experiments/alpha/lightgbm/multiday_health.py",
+      "source": "alpha/lightgbm/multiday_health.py"
+    },
+    {
+      "after_sha256": "6facc9e1b3bafcb0ae19fca4cd7decdb0792fb894bc887f24051f86023dfc047",
+      "before_sha256": "6facc9e1b3bafcb0ae19fca4cd7decdb0792fb894bc887f24051f86023dfc047",
+      "destination": "past_experiments/alpha/lightgbm/multiday_report.py",
+      "source": "alpha/lightgbm/multiday_report.py"
+    },
+    {
+      "after_sha256": "b705960a0ec504920149e9229f2a9b74e1e06e8cfd35713d88c23856ccd4dfd8",
+      "before_sha256": "7444b475fa06733ac8c4ad8678d2be96fbc9732545067fbd832e2523c3467d39",
+      "destination": "past_experiments/alpha/lightgbm/multiday_supervisor.py",
+      "source": "alpha/lightgbm/multiday_supervisor.py"
+    },
+    {
+      "after_sha256": "43681fe73505d0381d0cbe23f26aa2835c323de6b2d07bbe3b68df29c642e5e3",
+      "before_sha256": "43681fe73505d0381d0cbe23f26aa2835c323de6b2d07bbe3b68df29c642e5e3",
+      "destination": "past_experiments/alpha/lightgbm/test_fixed_trial.py",
+      "source": "alpha/lightgbm/test_fixed_trial.py"
+    },
+    {
+      "after_sha256": "e7fe3dc231932a7adc3fcf08fe3e8e0a7f8c87cdccb3a96bd6a5f24a4a03a70c",
+      "before_sha256": "e7fe3dc231932a7adc3fcf08fe3e8e0a7f8c87cdccb3a96bd6a5f24a4a03a70c",
+      "destination": "past_experiments/alpha/lightgbm/tune.py",
+      "source": "alpha/lightgbm/tune.py"
+    },
+    {
+      "after_sha256": "2a3108ddfb89553f026743d2eb51896a979d1f46bda65fde1cfdd6ded6c2776a",
+      "before_sha256": "2a3108ddfb89553f026743d2eb51896a979d1f46bda65fde1cfdd6ded6c2776a",
+      "destination": "past_experiments/alpha/lightgbm/units_check.py",
+      "source": "alpha/lightgbm/units_check.py"
+    },
+    {
+      "after_sha256": "ae2d13d5b6809251b8494299917d2f60b5bef69e4bad864ebbf70140e208f261",
+      "before_sha256": "ae2d13d5b6809251b8494299917d2f60b5bef69e4bad864ebbf70140e208f261",
+      "destination": "past_experiments/alpha/lightgbm/validation_report.py",
+      "source": "alpha/lightgbm/validation_report.py"
+    },
+    {
+      "after_sha256": "5994200a784957a9fd9b4027029333c1529406e251fc6c587a2e842f8856c455",
+      "before_sha256": "5994200a784957a9fd9b4027029333c1529406e251fc6c587a2e842f8856c455",
+      "destination": "past_experiments/alpha/opening_buy_audit.py",
+      "source": "alpha/opening_buy_audit.py"
+    },
+    {
+      "after_sha256": "3fe284054f96fe9cccbdba135b041268cf9388515a738ce2cb438e4ff3c77caf",
+      "before_sha256": "3fe284054f96fe9cccbdba135b041268cf9388515a738ce2cb438e4ff3c77caf",
+      "destination": "past_experiments/alpha/opening_buy_bands.py",
+      "source": "alpha/opening_buy_bands.py"
+    },
+    {
+      "after_sha256": "35d47831aa4452babc0d5d0f643bee60c6c36d71aea9ef296f306092c0e0abe1",
+      "before_sha256": "501ea0314a3369bcfc41cd230022769369bd54491122ea7bddda1eeaed166698",
+      "destination": "past_experiments/alpha/summarize_first10.py",
+      "source": "alpha/summarize_first10.py"
+    },
+    {
+      "after_sha256": "3c12cd95f8947798f0fae7b1066076e992296e18d0efa05c6a1384cd5800ff16",
+      "before_sha256": "3c12cd95f8947798f0fae7b1066076e992296e18d0efa05c6a1384cd5800ff16",
+      "destination": "past_experiments/alpha/test_feature_eda.py",
+      "source": "alpha/test_feature_eda.py"
+    },
+    {
+      "after_sha256": "38be0a7454371fd48ad4458bd1e0ceb608879f594e2770dc4c5f2eee5bd86059",
+      "before_sha256": "38be0a7454371fd48ad4458bd1e0ceb608879f594e2770dc4c5f2eee5bd86059",
+      "destination": "past_experiments/analysis/README.md",
+      "source": "analysis/README.md"
+    },
+    {
+      "after_sha256": "4e4c7ed0ccebe5fe264942f189ad0d9a3b219eb05beadf027372d34abb0971f9",
+      "before_sha256": "4e4c7ed0ccebe5fe264942f189ad0d9a3b219eb05beadf027372d34abb0971f9",
+      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/PKG-INFO",
+      "source": "analysis/killtrenches_analysis.egg-info/PKG-INFO"
+    },
+    {
+      "after_sha256": "c1a72142a017955453c4f06bfd9fbc293b8f3f8c9bfc346a327d15dbfe80649f",
+      "before_sha256": "c1a72142a017955453c4f06bfd9fbc293b8f3f8c9bfc346a327d15dbfe80649f",
+      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/SOURCES.txt",
+      "source": "analysis/killtrenches_analysis.egg-info/SOURCES.txt"
+    },
+    {
+      "after_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "before_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/dependency_links.txt",
+      "source": "analysis/killtrenches_analysis.egg-info/dependency_links.txt"
+    },
+    {
+      "after_sha256": "0b21c593a046fe7dfb6164e909ddb30269784af763fd816169c34f0956f51c5e",
+      "before_sha256": "0b21c593a046fe7dfb6164e909ddb30269784af763fd816169c34f0956f51c5e",
+      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/entry_points.txt",
+      "source": "analysis/killtrenches_analysis.egg-info/entry_points.txt"
+    },
+    {
+      "after_sha256": "1793131edb7d1ecf280c00fdcddf7f08f28078c6c72cbd89e6c45da00812d2e6",
+      "before_sha256": "1793131edb7d1ecf280c00fdcddf7f08f28078c6c72cbd89e6c45da00812d2e6",
+      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/requires.txt",
+      "source": "analysis/killtrenches_analysis.egg-info/requires.txt"
+    },
+    {
+      "after_sha256": "1bdc352640955d24df17f6736bc0606fc5cbc3d926da65103d7ed2ede9d619d6",
+      "before_sha256": "1bdc352640955d24df17f6736bc0606fc5cbc3d926da65103d7ed2ede9d619d6",
+      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/top_level.txt",
+      "source": "analysis/killtrenches_analysis.egg-info/top_level.txt"
+    },
+    {
+      "after_sha256": "39aee41f5f2d70afc5af0a348379a14376e1d1776ab8421816b9649cc56b2894",
+      "before_sha256": "39aee41f5f2d70afc5af0a348379a14376e1d1776ab8421816b9649cc56b2894",
+      "destination": "past_experiments/analysis/killtrenches_analysis/__init__.py",
+      "source": "analysis/killtrenches_analysis/__init__.py"
+    },
+    {
+      "after_sha256": "55b2d83413f0be41208f7cf08943b1f24c84a832bb444b9418198fea2b7264e9",
+      "before_sha256": "55b2d83413f0be41208f7cf08943b1f24c84a832bb444b9418198fea2b7264e9",
+      "destination": "past_experiments/analysis/killtrenches_analysis/cli.py",
+      "source": "analysis/killtrenches_analysis/cli.py"
+    },
+    {
+      "after_sha256": "11edfa8561e30395a08356275f09f979413cd55e4a707f9837e9dc747b88c080",
+      "before_sha256": "11edfa8561e30395a08356275f09f979413cd55e4a707f9837e9dc747b88c080",
+      "destination": "past_experiments/analysis/killtrenches_analysis/cluster.py",
+      "source": "analysis/killtrenches_analysis/cluster.py"
+    },
+    {
+      "after_sha256": "db83cc007b74e362f801da2dac1f959fc62b21257b1744a3a7bcf94fed4b341f",
+      "before_sha256": "db83cc007b74e362f801da2dac1f959fc62b21257b1744a3a7bcf94fed4b341f",
+      "destination": "past_experiments/analysis/killtrenches_analysis/copytrade_analysis.py",
+      "source": "analysis/killtrenches_analysis/copytrade_analysis.py"
+    },
+    {
+      "after_sha256": "d5661f4ffd9e816374e63850e3d62271acb79fbe547cea3d5c48c51456b7d915",
+      "before_sha256": "d5661f4ffd9e816374e63850e3d62271acb79fbe547cea3d5c48c51456b7d915",
+      "destination": "past_experiments/analysis/killtrenches_analysis/copytrade_replay.py",
+      "source": "analysis/killtrenches_analysis/copytrade_replay.py"
+    },
+    {
+      "after_sha256": "52fa7d72e1b2189213e9bbdac2efb48546187ae57ebed29077094ee02f147185",
+      "before_sha256": "52fa7d72e1b2189213e9bbdac2efb48546187ae57ebed29077094ee02f147185",
+      "destination": "past_experiments/analysis/killtrenches_analysis/db.py",
+      "source": "analysis/killtrenches_analysis/db.py"
+    },
+    {
+      "after_sha256": "769c0a940e0a7868ebfd1279979553f9254eefa9f9a4f89c19262f8ad74457b9",
+      "before_sha256": "769c0a940e0a7868ebfd1279979553f9254eefa9f9a4f89c19262f8ad74457b9",
+      "destination": "past_experiments/analysis/killtrenches_analysis/features.py",
+      "source": "analysis/killtrenches_analysis/features.py"
+    },
+    {
+      "after_sha256": "d811e0a95f84f43affbe7f9c10919876ff00b5d37bf59a3958ad93b4f0d7bead",
+      "before_sha256": "d811e0a95f84f43affbe7f9c10919876ff00b5d37bf59a3958ad93b4f0d7bead",
+      "destination": "past_experiments/analysis/killtrenches_analysis/harvest_matrix.py",
+      "source": "analysis/killtrenches_analysis/harvest_matrix.py"
+    },
+    {
+      "after_sha256": "c812a140d85bc9ac8f0337c006df1e040cf746191ffafc5698661e49d8c39a6a",
+      "before_sha256": "c812a140d85bc9ac8f0337c006df1e040cf746191ffafc5698661e49d8c39a6a",
+      "destination": "past_experiments/analysis/killtrenches_analysis/live_strategy1.py",
+      "source": "analysis/killtrenches_analysis/live_strategy1.py"
+    },
+    {
+      "after_sha256": "aa531e71f3a26b70c029288d3b14a9ed425e84fb72d39e4aa99ff85b0cf03d39",
+      "before_sha256": "aa531e71f3a26b70c029288d3b14a9ed425e84fb72d39e4aa99ff85b0cf03d39",
+      "destination": "past_experiments/analysis/killtrenches_analysis/paper.py",
+      "source": "analysis/killtrenches_analysis/paper.py"
+    },
+    {
+      "after_sha256": "1b06c2bdadf888ec6aa155f69862bc5259d7f86052942837aebdabe3ff69d414",
+      "before_sha256": "f5cb6117bc2ac79c6cfeb18d74a8b834ac6b5497912bbc675f422b326cdbd9e0",
+      "destination": "past_experiments/analysis/killtrenches_analysis/pool_replay_collect.py",
+      "source": "analysis/killtrenches_analysis/pool_replay_collect.py"
+    },
+    {
+      "after_sha256": "42bc8a7a024202717470186dd11a9c05970d9b7b71bdb726f0ace84793e94bd6",
+      "before_sha256": "42bc8a7a024202717470186dd11a9c05970d9b7b71bdb726f0ace84793e94bd6",
+      "destination": "past_experiments/analysis/killtrenches_analysis/report.py",
+      "source": "analysis/killtrenches_analysis/report.py"
+    },
+    {
+      "after_sha256": "553ca065bbc74acf920f597e293fd0a968d5cef14a99d71729bc88bd3c5db4e9",
+      "before_sha256": "553ca065bbc74acf920f597e293fd0a968d5cef14a99d71729bc88bd3c5db4e9",
+      "destination": "past_experiments/analysis/killtrenches_analysis/runitbackghost_experiments.py",
+      "source": "analysis/killtrenches_analysis/runitbackghost_experiments.py"
+    },
+    {
+      "after_sha256": "5cc318eb9313cf90f2344a3ef12a9b5965e7a265bbd7b10d950099c36fd2dca4",
+      "before_sha256": "5cc318eb9313cf90f2344a3ef12a9b5965e7a265bbd7b10d950099c36fd2dca4",
+      "destination": "past_experiments/analysis/killtrenches_analysis/runitbackghost_first_buy_experiments.py",
+      "source": "analysis/killtrenches_analysis/runitbackghost_first_buy_experiments.py"
+    },
+    {
+      "after_sha256": "68470fdefb597192b0f5af4e7b9b664fa3fe024eb131a6bec05985d40c45c5dd",
+      "before_sha256": "68470fdefb597192b0f5af4e7b9b664fa3fe024eb131a6bec05985d40c45c5dd",
+      "destination": "past_experiments/analysis/killtrenches_analysis/runner_variants.py",
+      "source": "analysis/killtrenches_analysis/runner_variants.py"
+    },
+    {
+      "after_sha256": "6d4964ac8bcb7a79e7b8bbe4b497550351b22c0f2da99f6761bd88d6a403ef0e",
+      "before_sha256": "fb9ddd34e78ccc83ad41205deeb7ac7161147b33efcaa04f108b6519323e7a40",
+      "destination": "past_experiments/analysis/killtrenches_analysis/signal_replay_collect.py",
+      "source": "analysis/killtrenches_analysis/signal_replay_collect.py"
+    },
+    {
+      "after_sha256": "12d88c9536b05d32d6935e0653a027db475c64c340d1e8be902d9c2db348b1d5",
+      "before_sha256": "12d88c9536b05d32d6935e0653a027db475c64c340d1e8be902d9c2db348b1d5",
+      "destination": "past_experiments/analysis/killtrenches_analysis/size_sweep.py",
+      "source": "analysis/killtrenches_analysis/size_sweep.py"
+    },
+    {
+      "after_sha256": "340fb83ca3b464e6382731a6277d4469c649220609365520c9f621beec09969b",
+      "before_sha256": "340fb83ca3b464e6382731a6277d4469c649220609365520c9f621beec09969b",
+      "destination": "past_experiments/analysis/killtrenches_analysis/strategy1.py",
+      "source": "analysis/killtrenches_analysis/strategy1.py"
+    },
+    {
+      "after_sha256": "13e21c470e3dbabca963e0d42236e756a0dd23d2eee2fea1b62978cea8e75c6d",
+      "before_sha256": "13e21c470e3dbabca963e0d42236e756a0dd23d2eee2fea1b62978cea8e75c6d",
+      "destination": "past_experiments/analysis/killtrenches_analysis/strategy3_50d_backtest.py",
+      "source": "analysis/killtrenches_analysis/strategy3_50d_backtest.py"
+    },
+    {
+      "after_sha256": "69238cea2d0c87837af4dcc05f44acf51f7322818075520c18b3e87bc92bd713",
+      "before_sha256": "69238cea2d0c87837af4dcc05f44acf51f7322818075520c18b3e87bc92bd713",
+      "destination": "past_experiments/analysis/killtrenches_analysis/transactions.py",
+      "source": "analysis/killtrenches_analysis/transactions.py"
+    },
+    {
+      "after_sha256": "adbeddd0e01a92d5412da023eec86ec5333646c82e1cd53f2a95fef0a2daa061",
+      "before_sha256": "adbeddd0e01a92d5412da023eec86ec5333646c82e1cd53f2a95fef0a2daa061",
+      "destination": "past_experiments/analysis/killtrenches_analysis/walkforward.py",
+      "source": "analysis/killtrenches_analysis/walkforward.py"
+    },
+    {
+      "after_sha256": "650059751e3ca3ed72aad9295ac4697d5ba22fb2f83a29e5d182f1918dfcda50",
+      "before_sha256": "c186464d680b52af9ad4f387e92c0fd45a0183c82b17f21c4b0fd579bed4e7af",
+      "destination": "past_experiments/analysis/killtrenches_analysis/wallet_history.py",
+      "source": "analysis/killtrenches_analysis/wallet_history.py"
+    },
+    {
+      "after_sha256": "e1da5f0b2d016946253088fc7fb4beadfb7f5471f6db008c0591422d276ecdee",
+      "before_sha256": "e1da5f0b2d016946253088fc7fb4beadfb7f5471f6db008c0591422d276ecdee",
+      "destination": "past_experiments/analysis/killtrenches_analysis/wallet_history_report.py",
+      "source": "analysis/killtrenches_analysis/wallet_history_report.py"
+    },
+    {
+      "after_sha256": "503bdd68ae4f32d58d476fa4fbc317e69a120356ae3fbb5b256518ce6282d9af",
+      "before_sha256": "503bdd68ae4f32d58d476fa4fbc317e69a120356ae3fbb5b256518ce6282d9af",
+      "destination": "past_experiments/analysis/pyproject.toml",
+      "source": "analysis/pyproject.toml"
+    },
+    {
+      "after_sha256": "6c450243a5a44285acfee1e663f70c447e1f5f5e672dcfd80c4e5d7575a6cfb7",
+      "before_sha256": "2c75d139798b2e5db8fe435ceda6f14188cddc8daa70dd65acb9e3ddf7738c92",
+      "destination": "past_experiments/analysis/strategy4_case_study.py",
+      "source": "analysis/strategy4_case_study.py"
+    },
+    {
+      "after_sha256": "b8d507559ee3f3dea30ac5fd9936ec06d29a7f1f29fbc4aeee900a76b363044b",
+      "before_sha256": "d15d348e6d9d2063156fbaf6cbd4016a04d3b4c299a18c46a0b41a6a6a487bc1",
+      "destination": "past_experiments/analysis/strategy4_matched_controls.py",
+      "source": "analysis/strategy4_matched_controls.py"
+    },
+    {
+      "after_sha256": "e9404d510dc58979669f5d2538338aa4a45232c711fcfaec67892345d4a69b14",
+      "before_sha256": "8e3d041d526c156494d047af2b6f273c5504d4ed353e4d7799db06c708a51463",
+      "destination": "past_experiments/analysis/strategy4_trigger_flow.py",
+      "source": "analysis/strategy4_trigger_flow.py"
+    },
+    {
+      "after_sha256": "b20db42054037efa6a48a4bbfcae0bf0202bb0c2784c85e46d399a85ca89c3b9",
+      "before_sha256": "b20db42054037efa6a48a4bbfcae0bf0202bb0c2784c85e46d399a85ca89c3b9",
+      "destination": "past_experiments/analysis/tests/test_cluster.py",
+      "source": "analysis/tests/test_cluster.py"
+    },
+    {
+      "after_sha256": "7d731b1d2212d8f29487c65195928e535fa224caddf00f886cc71ec4f6ad1ee8",
+      "before_sha256": "7d731b1d2212d8f29487c65195928e535fa224caddf00f886cc71ec4f6ad1ee8",
+      "destination": "past_experiments/analysis/tests/test_features.py",
+      "source": "analysis/tests/test_features.py"
+    },
+    {
+      "after_sha256": "dfcdd782849eec854dfbbabc3a7580878465786a879beff3596ef491d87592f7",
+      "before_sha256": "dfcdd782849eec854dfbbabc3a7580878465786a879beff3596ef491d87592f7",
+      "destination": "past_experiments/analysis/tests/test_harvest_matrix.py",
+      "source": "analysis/tests/test_harvest_matrix.py"
+    },
+    {
+      "after_sha256": "d01fb6b266563b93231e7d68172c3f80beae4d05d637d821c8c1039f9b7045ba",
+      "before_sha256": "d01fb6b266563b93231e7d68172c3f80beae4d05d637d821c8c1039f9b7045ba",
+      "destination": "past_experiments/analysis/tests/test_live_strategy1.py",
+      "source": "analysis/tests/test_live_strategy1.py"
+    },
+    {
+      "after_sha256": "55faf8e69b70ba89933271e871f58127fb1e53f7322b1dde60e0997727005d6b",
+      "before_sha256": "55faf8e69b70ba89933271e871f58127fb1e53f7322b1dde60e0997727005d6b",
+      "destination": "past_experiments/analysis/tests/test_paper.py",
+      "source": "analysis/tests/test_paper.py"
+    },
+    {
+      "after_sha256": "08db5023b62636b0e791263b15a464638813c07b9637471a33b3aa39bb5c6f66",
+      "before_sha256": "08db5023b62636b0e791263b15a464638813c07b9637471a33b3aa39bb5c6f66",
+      "destination": "past_experiments/analysis/tests/test_runner_variants.py",
+      "source": "analysis/tests/test_runner_variants.py"
+    },
+    {
+      "after_sha256": "e959a2db12dd1bf8865c4cfaa4c7eaf48294cf13349e75055194b4e9e022adbd",
+      "before_sha256": "e959a2db12dd1bf8865c4cfaa4c7eaf48294cf13349e75055194b4e9e022adbd",
+      "destination": "past_experiments/analysis/tests/test_size_sweep.py",
+      "source": "analysis/tests/test_size_sweep.py"
+    },
+    {
+      "after_sha256": "432705fbdf43432035a3e64e02af826e5b1698ff5c95eac974f4d7f784f5879d",
+      "before_sha256": "432705fbdf43432035a3e64e02af826e5b1698ff5c95eac974f4d7f784f5879d",
+      "destination": "past_experiments/analysis/tests/test_strategy1.py",
+      "source": "analysis/tests/test_strategy1.py"
+    },
+    {
+      "after_sha256": "f9f90e600e12eff855a6ee3fe5922a71d1059e08978e0fc8ed0349993bef65df",
+      "before_sha256": "32a29cf3408067af952e50989bcc4a7a018fd195a0fbc1d894864a62f91f0dcc",
+      "destination": "past_experiments/ml_lab/README.md",
+      "source": "ml_lab/README.md"
+    },
+    {
+      "after_sha256": "958bea6a4eb285b88c080ca931ab932a3418d257d0e8f9b428653057092189f9",
+      "before_sha256": "958bea6a4eb285b88c080ca931ab932a3418d257d0e8f9b428653057092189f9",
+      "destination": "past_experiments/ml_lab/audit_entry_evaluation_dataset_v2.py",
+      "source": "ml_lab/audit_entry_evaluation_dataset_v2.py"
+    },
+    {
+      "after_sha256": "3e0c194eab81b8e2ad173ec520894a9553a93219e641f865a9532d8ab97192a6",
+      "before_sha256": "3e0c194eab81b8e2ad173ec520894a9553a93219e641f865a9532d8ab97192a6",
+      "destination": "past_experiments/ml_lab/backfill_strategy4_candidate_outcomes.py",
+      "source": "ml_lab/backfill_strategy4_candidate_outcomes.py"
+    },
+    {
+      "after_sha256": "99b2cc5c8901abfa468f7348bec7651f6913b1098495a00fcf0d1cd27ec2d378",
+      "before_sha256": "99b2cc5c8901abfa468f7348bec7651f6913b1098495a00fcf0d1cd27ec2d378",
+      "destination": "past_experiments/ml_lab/build_all_first_pool_map.py",
+      "source": "ml_lab/build_all_first_pool_map.py"
+    },
+    {
+      "after_sha256": "1c362a22f18db5d7f48d39503594646f787d4ff59106ec42a98d6e0055afe8f8",
+      "before_sha256": "1c362a22f18db5d7f48d39503594646f787d4ff59106ec42a98d6e0055afe8f8",
+      "destination": "past_experiments/ml_lab/build_candidate_dataset.py",
+      "source": "ml_lab/build_candidate_dataset.py"
+    },
+    {
+      "after_sha256": "1e2c84e0ed48301853d98598eda48e39172f3045942fe4d1155dc7f2c9ac971a",
+      "before_sha256": "1e2c84e0ed48301853d98598eda48e39172f3045942fe4d1155dc7f2c9ac971a",
+      "destination": "past_experiments/ml_lab/build_entry_evaluation_dataset_v2.py",
+      "source": "ml_lab/build_entry_evaluation_dataset_v2.py"
+    },
+    {
+      "after_sha256": "cb245054b5e1203d5a277294f090588a1375e8f8962a43caef274ad5f186a1e3",
+      "before_sha256": "cb245054b5e1203d5a277294f090588a1375e8f8962a43caef274ad5f186a1e3",
+      "destination": "past_experiments/ml_lab/build_entry_evaluation_training_dataset.py",
+      "source": "ml_lab/build_entry_evaluation_training_dataset.py"
+    },
+    {
+      "after_sha256": "717ba32628482622bc83d3715c1b7323435d7723680bca8255b5ba6fd1fb98b0",
+      "before_sha256": "717ba32628482622bc83d3715c1b7323435d7723680bca8255b5ba6fd1fb98b0",
+      "destination": "past_experiments/ml_lab/build_strategy4_probe_observations.py",
+      "source": "ml_lab/build_strategy4_probe_observations.py"
+    },
+    {
+      "after_sha256": "aaf59be52bc8e908ef979170a23435cc8bba89199146c6d0d7b9d4fbdc2b555f",
+      "before_sha256": "aaf59be52bc8e908ef979170a23435cc8bba89199146c6d0d7b9d4fbdc2b555f",
+      "destination": "past_experiments/ml_lab/compact_strategy4_historical_outcomes.py",
+      "source": "ml_lab/compact_strategy4_historical_outcomes.py"
+    },
+    {
+      "after_sha256": "4d02592679b18f8c24bdcca63441d10c0ae65d8e7ede129b674adcd412173591",
+      "before_sha256": "4d02592679b18f8c24bdcca63441d10c0ae65d8e7ede129b674adcd412173591",
+      "destination": "past_experiments/ml_lab/deduplicate_entry_collection_campaigns.py",
+      "source": "ml_lab/deduplicate_entry_collection_campaigns.py"
+    },
+    {
+      "after_sha256": "7f43f1c2b8aeb20a059113e763fb0bf504f421aee29326a3e8240c9bbde3985d",
+      "before_sha256": "7f43f1c2b8aeb20a059113e763fb0bf504f421aee29326a3e8240c9bbde3985d",
+      "destination": "past_experiments/ml_lab/fetch_compact_strategy4_outcomes.py",
+      "source": "ml_lab/fetch_compact_strategy4_outcomes.py"
+    },
+    {
+      "after_sha256": "18f135874ba4b9d6180d60762b4b314829d76205f79106e48db093cd61a3dd95",
+      "before_sha256": "18f135874ba4b9d6180d60762b4b314829d76205f79106e48db093cd61a3dd95",
+      "destination": "past_experiments/ml_lab/recover_first_observation_flow.py",
+      "source": "ml_lab/recover_first_observation_flow.py"
+    },
+    {
+      "after_sha256": "19a4e6dbcf37ad515115cd5672ddc9770541c16955f2005cbf5f0fc3fd8cb663",
+      "before_sha256": "19a4e6dbcf37ad515115cd5672ddc9770541c16955f2005cbf5f0fc3fd8cb663",
+      "destination": "past_experiments/ml_lab/recover_first_observation_outcomes.py",
+      "source": "ml_lab/recover_first_observation_outcomes.py"
+    },
+    {
+      "after_sha256": "4bb79c1285aa539a0675f7a13ba42b0100cc4a9fadb4cc5c6334e3f17785d335",
+      "before_sha256": "4bb79c1285aa539a0675f7a13ba42b0100cc4a9fadb4cc5c6334e3f17785d335",
+      "destination": "past_experiments/ml_lab/recover_live_candidate_outcomes.py",
+      "source": "ml_lab/recover_live_candidate_outcomes.py"
+    },
+    {
+      "after_sha256": "0e99a70b78dc482becd8f57bc9e4d14511bc1b38a641250dc58d0ebc3c86eac5",
+      "before_sha256": "0e99a70b78dc482becd8f57bc9e4d14511bc1b38a641250dc58d0ebc3c86eac5",
+      "destination": "past_experiments/ml_lab/recover_rejected_outcomes_via_dex_pools.py",
+      "source": "ml_lab/recover_rejected_outcomes_via_dex_pools.py"
+    },
+    {
+      "after_sha256": "3d975da0cb9a23f9524c2cc2d04a6e8e1d727bd33317dff0e9e47366ee98b2ef",
+      "before_sha256": "3d975da0cb9a23f9524c2cc2d04a6e8e1d727bd33317dff0e9e47366ee98b2ef",
+      "destination": "past_experiments/ml_lab/recover_robust_first_outcomes.py",
+      "source": "ml_lab/recover_robust_first_outcomes.py"
+    },
+    {
+      "after_sha256": "ae3ea8b5df480d4bc363dbecb6cab00aecf2a72051adddc5d710acd51d764843",
+      "before_sha256": "ae3ea8b5df480d4bc363dbecb6cab00aecf2a72051adddc5d710acd51d764843",
+      "destination": "past_experiments/ml_lab/recover_zero_flow_via_dex_pools.py",
+      "source": "ml_lab/recover_zero_flow_via_dex_pools.py"
+    },
+    {
+      "after_sha256": "f9fa78c90c7bc75b6402a31376a7e29aff0f3dadce8feef0dc873c73562f550d",
+      "before_sha256": "f9fa78c90c7bc75b6402a31376a7e29aff0f3dadce8feef0dc873c73562f550d",
+      "destination": "past_experiments/ml_lab/report_candidate_dataset.py",
+      "source": "ml_lab/report_candidate_dataset.py"
+    },
+    {
+      "after_sha256": "0da2a4a6fe801ce07e256010c0d1a530f9785edcaf60f3ebc8a7cc36ea318989",
+      "before_sha256": "0da2a4a6fe801ce07e256010c0d1a530f9785edcaf60f3ebc8a7cc36ea318989",
+      "destination": "past_experiments/ml_lab/run_entry_model_pipeline_v2.py",
+      "source": "ml_lab/run_entry_model_pipeline_v2.py"
+    },
+    {
+      "after_sha256": "c2c348195c257f929419866821e85d00587ba8fff1a9b89c7a42f43f84d95acb",
+      "before_sha256": "c2c348195c257f929419866821e85d00587ba8fff1a9b89c7a42f43f84d95acb",
+      "destination": "past_experiments/ml_lab/score_candidate.py",
+      "source": "ml_lab/score_candidate.py"
+    },
+    {
+      "after_sha256": "6982b9d7df72d2f1ae4d4631fe43ccfdbd5824cf8fa3aef458d6002c80ef550f",
+      "before_sha256": "6982b9d7df72d2f1ae4d4631fe43ccfdbd5824cf8fa3aef458d6002c80ef550f",
+      "destination": "past_experiments/ml_lab/test_build_entry_evaluation_training_dataset.py",
+      "source": "ml_lab/test_build_entry_evaluation_training_dataset.py"
+    },
+    {
+      "after_sha256": "6ad13452fba99e2abafd979ff177aea4f0b8fd26800e5742c1d5822c0d236678",
+      "before_sha256": "6ad13452fba99e2abafd979ff177aea4f0b8fd26800e5742c1d5822c0d236678",
+      "destination": "past_experiments/ml_lab/test_build_strategy4_probe_observations.py",
+      "source": "ml_lab/test_build_strategy4_probe_observations.py"
+    },
+    {
+      "after_sha256": "37f1183f9ba4d7e566023616095703449ec1e6b4bd6d758abd1a7d811e0391b4",
+      "before_sha256": "37f1183f9ba4d7e566023616095703449ec1e6b4bd6d758abd1a7d811e0391b4",
+      "destination": "past_experiments/ml_lab/test_compact_strategy4_historical_outcomes.py",
+      "source": "ml_lab/test_compact_strategy4_historical_outcomes.py"
+    },
+    {
+      "after_sha256": "52c8d826b3052a801f944baac6841cb5d6faef6949d19f1f1443913cf51b97ad",
+      "before_sha256": "52c8d826b3052a801f944baac6841cb5d6faef6949d19f1f1443913cf51b97ad",
+      "destination": "past_experiments/ml_lab/test_train_entry_evaluation_model.py",
+      "source": "ml_lab/test_train_entry_evaluation_model.py"
+    },
+    {
+      "after_sha256": "dab7091b233bcda0e4c3e277c002f529e0e7290f41b7702389c9b642c465a4bc",
+      "before_sha256": "dab7091b233bcda0e4c3e277c002f529e0e7290f41b7702389c9b642c465a4bc",
+      "destination": "past_experiments/ml_lab/train_candidate_models.py",
+      "source": "ml_lab/train_candidate_models.py"
+    },
+    {
+      "after_sha256": "774e3288b0a606c03bc826371b68a92d72916901efa0c2057c9906128e6e6888",
+      "before_sha256": "774e3288b0a606c03bc826371b68a92d72916901efa0c2057c9906128e6e6888",
+      "destination": "past_experiments/ml_lab/train_entry_evaluation_model.py",
+      "source": "ml_lab/train_entry_evaluation_model.py"
+    },
+    {
+      "after_sha256": "b3bd1c8975252111de1d4eebbbdf5bc4239a553a4545770aad59de6251fc66c3",
+      "before_sha256": "b3bd1c8975252111de1d4eebbbdf5bc4239a553a4545770aad59de6251fc66c3",
+      "destination": "past_experiments/ml_lab/train_entry_evaluation_model_v2.py",
+      "source": "ml_lab/train_entry_evaluation_model_v2.py"
+    },
+    {
+      "after_sha256": "8eddc6c9cce4120b6d892a650179667a4d4f663e5ab9247a62bbbb6254183ddf",
+      "before_sha256": "a8f1a5b136a3770fcb1ca48ad23991b98817890cfcc2352920a1c0d7a68c0361",
+      "destination": "past_experiments/rl_trader/README.md",
+      "source": "rl_trader/README.md"
+    },
+    {
+      "after_sha256": "c027d769d9ae3a33c5e7a2c45ee1b57c72762ddf0f3dd3a07b1cca5cc6455393",
+      "before_sha256": "c027d769d9ae3a33c5e7a2c45ee1b57c72762ddf0f3dd3a07b1cca5cc6455393",
+      "destination": "past_experiments/rl_trader/__init__.py",
+      "source": "rl_trader/__init__.py"
+    },
+    {
+      "after_sha256": "11cf323249f4ba4e79c9fb7660c0979fc91a3822bc5362286376b69808b41195",
+      "before_sha256": "11cf323249f4ba4e79c9fb7660c0979fc91a3822bc5362286376b69808b41195",
+      "destination": "past_experiments/rl_trader/__main__.py",
+      "source": "rl_trader/__main__.py"
+    },
+    {
+      "after_sha256": "44d06555b941feaf322dafb2a1d8dac050973fd4062f61ae558e1a51a9de329b",
+      "before_sha256": "b444b74b3e81f602b6e5dcd7c006db0b11c334fa0516a8b6937e902675e43d16",
+      "destination": "past_experiments/rl_trader/chunk_coverage_audit.py",
+      "source": "rl_trader/chunk_coverage_audit.py"
+    },
+    {
+      "after_sha256": "2095b99ca2ea61cda9f79fc99aa2d88382464f0a49f4f756e5d585e0e12c2cf4",
+      "before_sha256": "2095b99ca2ea61cda9f79fc99aa2d88382464f0a49f4f756e5d585e0e12c2cf4",
+      "destination": "past_experiments/rl_trader/cli.py",
+      "source": "rl_trader/cli.py"
+    },
+    {
+      "after_sha256": "ff9c3352ac94a17c502f72babdc56a4f159371c19c3f6336ebdd5b518e0a9c62",
+      "before_sha256": "ff9c3352ac94a17c502f72babdc56a4f159371c19c3f6336ebdd5b518e0a9c62",
+      "destination": "past_experiments/rl_trader/collector_db.py",
+      "source": "rl_trader/collector_db.py"
+    },
+    {
+      "after_sha256": "9c5195875f76d01abb23d4fec9f76a9805a2947e6899ce03b2300325af04ebca",
+      "before_sha256": "9c5195875f76d01abb23d4fec9f76a9805a2947e6899ce03b2300325af04ebca",
+      "destination": "past_experiments/rl_trader/config.py",
+      "source": "rl_trader/config.py"
+    },
+    {
+      "after_sha256": "25159f6d73c46b8c641684fa3c60568536e5f7bed71cc661dcfd0e7eef609229",
+      "before_sha256": "25159f6d73c46b8c641684fa3c60568536e5f7bed71cc661dcfd0e7eef609229",
+      "destination": "past_experiments/rl_trader/contracts.py",
+      "source": "rl_trader/contracts.py"
+    },
+    {
+      "after_sha256": "aebc8a656001601ace38717ae54e3d1029f293ee5699d120957d90425f079c97",
+      "before_sha256": "b37ea0eace4bf9a3c649e49f187fe966db94f8783d494cab878898911d38d2fc",
+      "destination": "past_experiments/rl_trader/controlled_learning.py",
+      "source": "rl_trader/controlled_learning.py"
+    },
+    {
+      "after_sha256": "f52561d3834ec7fc06da1accbf5428b58494ec781498f78b8bf0ed29e9fa391a",
+      "before_sha256": "f52561d3834ec7fc06da1accbf5428b58494ec781498f78b8bf0ed29e9fa391a",
+      "destination": "past_experiments/rl_trader/corpus_audit.py",
+      "source": "rl_trader/corpus_audit.py"
+    },
+    {
+      "after_sha256": "9304596b29407a3739af6f4a7b1b5cdd5b42de48f43442af2ec48e1a64c36af5",
+      "before_sha256": "9304596b29407a3739af6f4a7b1b5cdd5b42de48f43442af2ec48e1a64c36af5",
+      "destination": "past_experiments/rl_trader/corpus_compare.py",
+      "source": "rl_trader/corpus_compare.py"
+    },
+    {
+      "after_sha256": "15b35b06e3da84ae7de6b58219e09b20ba98b013a524727a768565cde6d0323b",
+      "before_sha256": "15b35b06e3da84ae7de6b58219e09b20ba98b013a524727a768565cde6d0323b",
+      "destination": "past_experiments/rl_trader/corpus_queue.py",
+      "source": "rl_trader/corpus_queue.py"
+    },
+    {
+      "after_sha256": "0c8a31710ac7783f20232a89d9e7d3bc49d08a89fccf7929f0d207c0a65e0684",
+      "before_sha256": "0c8a31710ac7783f20232a89d9e7d3bc49d08a89fccf7929f0d207c0a65e0684",
+      "destination": "past_experiments/rl_trader/counterfactual.py",
+      "source": "rl_trader/counterfactual.py"
+    },
+    {
+      "after_sha256": "3d5537294d5c4e2e7ddf07cae8d7b7fed4c2500af6e67f65ec193b6e8a6602c1",
+      "before_sha256": "3c09c62c0e30b9be28e3d830b4ad6963bdcb05c58d5e6fc6cf29154f5b0009de",
+      "destination": "past_experiments/rl_trader/curve_corpus.py",
+      "source": "rl_trader/curve_corpus.py"
+    },
+    {
+      "after_sha256": "92499aa00abc2fdbcaf0eca71cd601ceb40c69a4d6d0fd2dcd7d650e9485691e",
+      "before_sha256": "92499aa00abc2fdbcaf0eca71cd601ceb40c69a4d6d0fd2dcd7d650e9485691e",
+      "destination": "past_experiments/rl_trader/curve_decode.py",
+      "source": "rl_trader/curve_decode.py"
+    },
+    {
+      "after_sha256": "23adb6d337d45d30214e8bfdd26d411efeae5d7011a2f26c838773b36e75b07d",
+      "before_sha256": "23adb6d337d45d30214e8bfdd26d411efeae5d7011a2f26c838773b36e75b07d",
+      "destination": "past_experiments/rl_trader/curve_event_audit.py",
+      "source": "rl_trader/curve_event_audit.py"
+    },
+    {
+      "after_sha256": "a7b3fee2ea9560b5a40982697fde9f4b24d64ac9ea9d679d343b8fed565cf46b",
+      "before_sha256": "a7b3fee2ea9560b5a40982697fde9f4b24d64ac9ea9d679d343b8fed565cf46b",
+      "destination": "past_experiments/rl_trader/curve_materialize.py",
+      "source": "rl_trader/curve_materialize.py"
+    },
+    {
+      "after_sha256": "07c7ef4c9174c2a4d5edc28437b47cbb8f89c290664d05f33d063a1857566121",
+      "before_sha256": "07c7ef4c9174c2a4d5edc28437b47cbb8f89c290664d05f33d063a1857566121",
+      "destination": "past_experiments/rl_trader/development_trade_trace.py",
+      "source": "rl_trader/development_trade_trace.py"
+    },
+    {
+      "after_sha256": "e542cdee12df49f87ca3d0dcb6374e505be3363d1bb29ad199932386b2089b72",
+      "before_sha256": "9c4a3977dda3f78228632526702a051e3a014242ac06d448331a48d2b3fcb4df",
+      "destination": "past_experiments/rl_trader/entry_sampling_compare.py",
+      "source": "rl_trader/entry_sampling_compare.py"
+    },
+    {
+      "after_sha256": "b40ceb5bd402488a12f5797dcd1cb3b9cd2f6fad53c901d0f70945f1ce54289b",
+      "before_sha256": "caaa88231f2edac0d7649f0d19098d1a7d2589005fc3f0d31dd550545f532fef",
+      "destination": "past_experiments/rl_trader/entry_sampling_experiment.py",
+      "source": "rl_trader/entry_sampling_experiment.py"
+    },
+    {
+      "after_sha256": "bbb4fb69b968e71c58b4382844356ea6c5cc73e6b8cac9dbf9b4fb45d8784549",
+      "before_sha256": "da355766bc5eaefceabbba5979e11c3a2262aac485b6b3538a97d18109b68281",
+      "destination": "past_experiments/rl_trader/entry_sampling_log_audit.py",
+      "source": "rl_trader/entry_sampling_log_audit.py"
+    },
+    {
+      "after_sha256": "d00d3df391e16a6f2ba5beedc992229b62ec916ea779a42bf7925903423ac782",
+      "before_sha256": "118c93ceb6ef6b2dec928232cea32c2c88142200169247971521a127132b4eca",
+      "destination": "past_experiments/rl_trader/entry_sampling_trade_audit.py",
+      "source": "rl_trader/entry_sampling_trade_audit.py"
+    },
+    {
+      "after_sha256": "ff52eebf38392e51d9c8a591ce3e0106979dc94f07df4a732b2567b957b6d7e7",
+      "before_sha256": "ff52eebf38392e51d9c8a591ce3e0106979dc94f07df4a732b2567b957b6d7e7",
+      "destination": "past_experiments/rl_trader/environment.py",
+      "source": "rl_trader/environment.py"
+    },
+    {
+      "after_sha256": "d17d7b6881ed27af95cd4fb6c5996343d964dfe9f394de348c3fbf847f0ae31e",
+      "before_sha256": "d17d7b6881ed27af95cd4fb6c5996343d964dfe9f394de348c3fbf847f0ae31e",
+      "destination": "past_experiments/rl_trader/execution.py",
+      "source": "rl_trader/execution.py"
+    },
+    {
+      "after_sha256": "5891cfbedc7ccf610f25f2ec59837fd774110f7fa9f81fa3f3cf400c00a2ac9d",
+      "before_sha256": "5891cfbedc7ccf610f25f2ec59837fd774110f7fa9f81fa3f3cf400c00a2ac9d",
+      "destination": "past_experiments/rl_trader/experimental_tail_scaler.py",
+      "source": "rl_trader/experimental_tail_scaler.py"
+    },
+    {
+      "after_sha256": "630625c9959d6b94722fb941b3986f3bb0a0131e57db5fe8c1804de389754983",
+      "before_sha256": "630625c9959d6b94722fb941b3986f3bb0a0131e57db5fe8c1804de389754983",
+      "destination": "past_experiments/rl_trader/extension_queue.py",
+      "source": "rl_trader/extension_queue.py"
+    },
+    {
+      "after_sha256": "a041954b47580453a34142ed6c8d7d248038fe6cb6df3b3b6c50e5e6427a05d5",
+      "before_sha256": "a041954b47580453a34142ed6c8d7d248038fe6cb6df3b3b6c50e5e6427a05d5",
+      "destination": "past_experiments/rl_trader/features.py",
+      "source": "rl_trader/features.py"
+    },
+    {
+      "after_sha256": "cea7fe0a9a88e8315f664ac218f3f6390b567aded59c42142a48fa0fb23f5513",
+      "before_sha256": "2578f026036ea16c16f3a9b147c799916e83cca93cc2aacb5b8536988e34fbc6",
+      "destination": "past_experiments/rl_trader/final_diagnostic_audit.py",
+      "source": "rl_trader/final_diagnostic_audit.py"
+    },
+    {
+      "after_sha256": "910f5e80a6449b68d8b6047032bb2505812be2b6f075158d0487ea5fd02fade9",
+      "before_sha256": "910f5e80a6449b68d8b6047032bb2505812be2b6f075158d0487ea5fd02fade9",
+      "destination": "past_experiments/rl_trader/freeze_observed_corpus.py",
+      "source": "rl_trader/freeze_observed_corpus.py"
+    },
+    {
+      "after_sha256": "dffdc4c3360c8532d73c7c850897316210b3e3fcb7b02f5ed496e67fba9b972c",
+      "before_sha256": "dffdc4c3360c8532d73c7c850897316210b3e3fcb7b02f5ed496e67fba9b972c",
+      "destination": "past_experiments/rl_trader/fresh_failure_trace.py",
+      "source": "rl_trader/fresh_failure_trace.py"
+    },
+    {
+      "after_sha256": "f9466ed421c28b11b756818051066877893011af406cf6e399153e25a1575f73",
+      "before_sha256": "f9466ed421c28b11b756818051066877893011af406cf6e399153e25a1575f73",
+      "destination": "past_experiments/rl_trader/fresh_validation_audit.py",
+      "source": "rl_trader/fresh_validation_audit.py"
+    },
+    {
+      "after_sha256": "2d4b00caf9635759c32eb29f545554972fbd58e79d62e089f28b6eb121d25501",
+      "before_sha256": "2d4b00caf9635759c32eb29f545554972fbd58e79d62e089f28b6eb121d25501",
+      "destination": "past_experiments/rl_trader/fresh_validation_last_decode.py",
+      "source": "rl_trader/fresh_validation_last_decode.py"
+    },
+    {
+      "after_sha256": "72938154c82b1f32af347f91eacc61a670e878b131e94c3c43cc4e10b9ba917a",
+      "before_sha256": "30b1c05c00ddc9dbaa02e79e280edc6791819ae66428ab9fea185560545843a8",
+      "destination": "past_experiments/rl_trader/fresh_validation_prepare.py",
+      "source": "rl_trader/fresh_validation_prepare.py"
+    },
+    {
+      "after_sha256": "b3a8925a3d441e42ff106185db388b17eca8448a279cc05e339730571250bf73",
+      "before_sha256": "b3a8925a3d441e42ff106185db388b17eca8448a279cc05e339730571250bf73",
+      "destination": "past_experiments/rl_trader/fresh_validation_repair.py",
+      "source": "rl_trader/fresh_validation_repair.py"
+    },
+    {
+      "after_sha256": "d07cfd8490a0a8ae9ca85104ce01a1d9541aa646dff237197a0d1c1f6efd4db2",
+      "before_sha256": "d07cfd8490a0a8ae9ca85104ce01a1d9541aa646dff237197a0d1c1f6efd4db2",
+      "destination": "past_experiments/rl_trader/fresh_validation_score.py",
+      "source": "rl_trader/fresh_validation_score.py"
+    },
+    {
+      "after_sha256": "159daf78b57d4493706ff8645bb7a39db82f0bac0aebad108a945cc2fb1ce015",
+      "before_sha256": "159daf78b57d4493706ff8645bb7a39db82f0bac0aebad108a945cc2fb1ce015",
+      "destination": "past_experiments/rl_trader/frozen_action_trace.py",
+      "source": "rl_trader/frozen_action_trace.py"
+    },
+    {
+      "after_sha256": "ea11f66492ae6cff8f81a432ea1f210cd50985a6403d8b06e52e3debd5b3eb28",
+      "before_sha256": "76ad2290338f6fc3a0fa869d42cb59da1a41a5904c581a6200918fe28030a486",
+      "destination": "past_experiments/rl_trader/gradient_coverage_audit.py",
+      "source": "rl_trader/gradient_coverage_audit.py"
+    },
+    {
+      "after_sha256": "04dc73f51f3f2d799db1bcea4010c36038a0bfb6047c651bfc2928c216fa7d8c",
+      "before_sha256": "04dc73f51f3f2d799db1bcea4010c36038a0bfb6047c651bfc2928c216fa7d8c",
+      "destination": "past_experiments/rl_trader/historical_discover.py",
+      "source": "rl_trader/historical_discover.py"
+    },
+    {
+      "after_sha256": "d1e7296c0c3dbae8e245c3a103f5d9418b0f54a551ebbd6962aa7d715645fe3d",
+      "before_sha256": "8d6f1ea2c8c59a05b75dd849d7770392c9b202667ebabeebc6bbe88755446138",
+      "destination": "past_experiments/rl_trader/historical_materialize.py",
+      "source": "rl_trader/historical_materialize.py"
+    },
+    {
+      "after_sha256": "ae2437bd5c21bf48de2707f7ad36e0bc0472716f7d6bf957fe1a91261ae818a7",
+      "before_sha256": "ae2437bd5c21bf48de2707f7ad36e0bc0472716f7d6bf957fe1a91261ae818a7",
+      "destination": "past_experiments/rl_trader/historical_plan.py",
+      "source": "rl_trader/historical_plan.py"
+    },
+    {
+      "after_sha256": "7ef9bafe16f2738db050b47b64c9413301fe7127c6a3f5b41858c27386d42d84",
+      "before_sha256": "7ef9bafe16f2738db050b47b64c9413301fe7127c6a3f5b41858c27386d42d84",
+      "destination": "past_experiments/rl_trader/inspect_observed_price_flags.py",
+      "source": "rl_trader/inspect_observed_price_flags.py"
+    },
+    {
+      "after_sha256": "8ae1319302dce1ae41d52a12ef1ae857285c5aec1218fe751f1ffe2bac98553f",
+      "before_sha256": "8ae1319302dce1ae41d52a12ef1ae857285c5aec1218fe751f1ffe2bac98553f",
+      "destination": "past_experiments/rl_trader/inspect_observed_rejections.py",
+      "source": "rl_trader/inspect_observed_rejections.py"
+    },
+    {
+      "after_sha256": "043f02d6bb00086b6abf1ab4817bc994b5620bfcd075992d35610fc9a494b0a7",
+      "before_sha256": "043f02d6bb00086b6abf1ab4817bc994b5620bfcd075992d35610fc9a494b0a7",
+      "destination": "past_experiments/rl_trader/learning_audit.py",
+      "source": "rl_trader/learning_audit.py"
+    },
+    {
+      "after_sha256": "24627a37216a76e4081e5b3314684fbf4866ee0fa9d1d3db0bf38544e84a40e8",
+      "before_sha256": "24627a37216a76e4081e5b3314684fbf4866ee0fa9d1d3db0bf38544e84a40e8",
+      "destination": "past_experiments/rl_trader/live.py",
+      "source": "rl_trader/live.py"
+    },
+    {
+      "after_sha256": "eb12d04035a5eacc3942e29785e66ed1d51c71e4ffc707481c0ecae0789f0da6",
+      "before_sha256": "eb12d04035a5eacc3942e29785e66ed1d51c71e4ffc707481c0ecae0789f0da6",
+      "destination": "past_experiments/rl_trader/live_service.py",
+      "source": "rl_trader/live_service.py"
+    },
+    {
+      "after_sha256": "386d2fd0252ab54d1802ffe3d412018d070286b5db2a2d70dfe522ac3ed14abc",
+      "before_sha256": "d237e9b5843fdf73ac7e88e5591c4c323a81dd5f0db48daa5fc3c3d7c1fb1caa",
+      "destination": "past_experiments/rl_trader/long_coverage_audit.py",
+      "source": "rl_trader/long_coverage_audit.py"
+    },
+    {
+      "after_sha256": "1c875ad903ce76cf7935841cd25cf959f31d2d3f9d068ee71f33902bdb6709c8",
+      "before_sha256": "3f314ba002269b6c195861bb620203db8612780142ee898de264f516548bbec6",
+      "destination": "past_experiments/rl_trader/loss_smoothing_compare.py",
+      "source": "rl_trader/loss_smoothing_compare.py"
+    },
+    {
+      "after_sha256": "ee87e494e5bcb301b3ee91e11ba1a17d5a6f7793837d68a26879463f34ea02f7",
+      "before_sha256": "ee87e494e5bcb301b3ee91e11ba1a17d5a6f7793837d68a26879463f34ea02f7",
+      "destination": "past_experiments/rl_trader/loss_smoothing_screen.py",
+      "source": "rl_trader/loss_smoothing_screen.py"
+    },
+    {
+      "after_sha256": "e3ded00a006ead60e1d24eee4888074544e03e798c41a359ac6c244f4e3496ab",
+      "before_sha256": "0c41972c92288fa5de3fb3a427fa722e3033bd24e7052676b7503f4e228f24ef",
+      "destination": "past_experiments/rl_trader/memory_cue_assay.py",
+      "source": "rl_trader/memory_cue_assay.py"
+    },
+    {
+      "after_sha256": "8e7e657fe7e92ac18702c5054d7ba28e28b4f568a8a71f28f5722881607ee8a5",
+      "before_sha256": "e7db40e8f7d296aa970d334ca2940595ad1eb49e8ab822dbc7338c9947f9aab5",
+      "destination": "past_experiments/rl_trader/memory_pooled_assay.py",
+      "source": "rl_trader/memory_pooled_assay.py"
+    },
+    {
+      "after_sha256": "7fb59418230a495dfd1b7e73834be049239aa8ce1f01092353712435e4b42ccc",
+      "before_sha256": "7fb59418230a495dfd1b7e73834be049239aa8ce1f01092353712435e4b42ccc",
+      "destination": "past_experiments/rl_trader/model.py",
+      "source": "rl_trader/model.py"
+    },
+    {
+      "after_sha256": "23476ee8eecb33af89a7f896ae5c5ba117ffacfdbb2d0a7afc42dbf006d16925",
+      "before_sha256": "23476ee8eecb33af89a7f896ae5c5ba117ffacfdbb2d0a7afc42dbf006d16925",
+      "destination": "past_experiments/rl_trader/observed_environment.py",
+      "source": "rl_trader/observed_environment.py"
+    },
+    {
+      "after_sha256": "8395eb5c2ccb7804b15aa00c7bd7c78e2b2e50b4a018653df85bb2dedbdc0d8e",
+      "before_sha256": "8395eb5c2ccb7804b15aa00c7bd7c78e2b2e50b4a018653df85bb2dedbdc0d8e",
+      "destination": "past_experiments/rl_trader/observed_materialize.py",
+      "source": "rl_trader/observed_materialize.py"
+    },
+    {
+      "after_sha256": "0f91e0c06cd064aa1a1f41a2592d6772d6693b6e5399f1cb37980647efa1da33",
+      "before_sha256": "0f91e0c06cd064aa1a1f41a2592d6772d6693b6e5399f1cb37980647efa1da33",
+      "destination": "past_experiments/rl_trader/observed_price_screen.py",
+      "source": "rl_trader/observed_price_screen.py"
+    },
+    {
+      "after_sha256": "451ea66660d0ca22e1c89b1e0524704f1ea3fda06299477942af994b67f37598",
+      "before_sha256": "451ea66660d0ca22e1c89b1e0524704f1ea3fda06299477942af994b67f37598",
+      "destination": "past_experiments/rl_trader/observed_repair.py",
+      "source": "rl_trader/observed_repair.py"
+    },
+    {
+      "after_sha256": "584c5df61506cab5cb0cfd3262188d5b4023a51ab844da6406acba20736c9892",
+      "before_sha256": "8ed368786610732a7f58b4c8643688b2e457e90a0748e63798b46cd9234fa145",
+      "destination": "past_experiments/rl_trader/one_step_learning.py",
+      "source": "rl_trader/one_step_learning.py"
+    },
+    {
+      "after_sha256": "bb382d7f65f88fb582bf36165b4acd352ceb36565c434de1794224c18c2b9611",
+      "before_sha256": "bb382d7f65f88fb582bf36165b4acd352ceb36565c434de1794224c18c2b9611",
+      "destination": "past_experiments/rl_trader/pumpswap_events.py",
+      "source": "rl_trader/pumpswap_events.py"
+    },
+    {
+      "after_sha256": "1b3581de8774ebfbd153e6127c312aaa0e600c12e59b20976c4b92db7b3989ad",
+      "before_sha256": "1784d0447051800ff2fa286b5ce1435ccb9557881290628934550f0f79d2f306",
+      "destination": "past_experiments/rl_trader/real_one_step_experiment.py",
+      "source": "rl_trader/real_one_step_experiment.py"
+    },
+    {
+      "after_sha256": "86ae7dfb530e3481f3ca699b64a0f651442eefd5f61d087af5833738662008e2",
+      "before_sha256": "86ae7dfb530e3481f3ca699b64a0f651442eefd5f61d087af5833738662008e2",
+      "destination": "past_experiments/rl_trader/recent_runner_audit.py",
+      "source": "rl_trader/recent_runner_audit.py"
+    },
+    {
+      "after_sha256": "3cddd5a7ec60f881f11a3745d168a53f9fc9818a9b56715b257515b6aacf2bba",
+      "before_sha256": "3cddd5a7ec60f881f11a3745d168a53f9fc9818a9b56715b257515b6aacf2bba",
+      "destination": "past_experiments/rl_trader/reentry_replay_coverage.py",
+      "source": "rl_trader/reentry_replay_coverage.py"
+    },
+    {
+      "after_sha256": "e657841fd63268b88809522c755e4575be8aece749077770ef3c1f7680db6f04",
+      "before_sha256": "e657841fd63268b88809522c755e4575be8aece749077770ef3c1f7680db6f04",
+      "destination": "past_experiments/rl_trader/replay.py",
+      "source": "rl_trader/replay.py"
+    },
+    {
+      "after_sha256": "acd4f0e629fa6de8ec99ccadc21e03408c909268a18feca2da759cd1199f0675",
+      "before_sha256": "c266cd0ab39f68b958de67450ccda9b24747698345cbb6d75f4b700396a6359a",
+      "destination": "past_experiments/rl_trader/replay_opportunity_audit.py",
+      "source": "rl_trader/replay_opportunity_audit.py"
+    },
+    {
+      "after_sha256": "eb757a9ce4a883531c47edda9d2f5d1d7ab64df2e3077972dc9f08f469dc2fd5",
+      "before_sha256": "e74f6eb5f552c393ae7b0f914e55988d671048da208c75986386ef25a57a1d35",
+      "destination": "past_experiments/rl_trader/representation_audit.py",
+      "source": "rl_trader/representation_audit.py"
+    },
+    {
+      "after_sha256": "afd36dda2a4fca46ae73839ac366724cb0a8b2c7e77e261d0b62bbd68d96cff8",
+      "before_sha256": "afd36dda2a4fca46ae73839ac366724cb0a8b2c7e77e261d0b62bbd68d96cff8",
+      "destination": "past_experiments/rl_trader/requirements.lock.txt",
+      "source": "rl_trader/requirements.lock.txt"
+    },
+    {
+      "after_sha256": "93f1968e7980c50081b8b7133b57c3cdee1832002ffc8880816f2471176b5a92",
+      "before_sha256": "4d073b77c47f4ad9b009cce1c41899bbce0fecfced4ec73b66510c0712ffe5fa",
+      "destination": "past_experiments/rl_trader/return_tail_compare.py",
+      "source": "rl_trader/return_tail_compare.py"
+    },
+    {
+      "after_sha256": "d825d68d119e964925f9eebbd27d252285c68a74089309db07bf40ace0e32f45",
+      "before_sha256": "bd5d3af17a583b73bb8a17995584c6aad744eed4609919e020497f81161b7210",
+      "destination": "past_experiments/rl_trader/return_tail_diagnostic.py",
+      "source": "rl_trader/return_tail_diagnostic.py"
+    },
+    {
+      "after_sha256": "1a29f2609c5389b1215baa3ce0defcd8908eeeef48b3293360b16061232da9e2",
+      "before_sha256": "f036b6e6ee497fe20884fca0f35252fa1803d2650b82b04cf959607678fc1529",
+      "destination": "past_experiments/rl_trader/return_tail_screen.py",
+      "source": "rl_trader/return_tail_screen.py"
+    },
+    {
+      "after_sha256": "6f5c501650291e0522de7d2b680311027e431557023867b22ebbaa8cc49824c4",
+      "before_sha256": "c412fdf06d3fc22fc404fecb1e9fe677d551e81993fcd2daeaecb61e26937c2e",
+      "destination": "past_experiments/rl_trader/reversal_learning.py",
+      "source": "rl_trader/reversal_learning.py"
+    },
+    {
+      "after_sha256": "2071301a4dd5a7beb714ccdd84bda2fd6423401c8562197037893c90242ed481",
+      "before_sha256": "2071301a4dd5a7beb714ccdd84bda2fd6423401c8562197037893c90242ed481",
+      "destination": "past_experiments/rl_trader/scaler.py",
+      "source": "rl_trader/scaler.py"
+    },
+    {
+      "after_sha256": "04077ec9428ea57ea355fa90fb7522cd91cbc9a1270a46a2745ceffffa1bc550",
+      "before_sha256": "04077ec9428ea57ea355fa90fb7522cd91cbc9a1270a46a2745ceffffa1bc550",
+      "destination": "past_experiments/rl_trader/status.py",
+      "source": "rl_trader/status.py"
+    },
+    {
+      "after_sha256": "cafd23bc4280c7f83a159adbb8519537ef9baa4e9906f27cd39e45dd17b075d8",
+      "before_sha256": "cafd23bc4280c7f83a159adbb8519537ef9baa4e9906f27cd39e45dd17b075d8",
+      "destination": "past_experiments/rl_trader/synthetic.py",
+      "source": "rl_trader/synthetic.py"
+    },
+    {
+      "after_sha256": "af0667f2a36bc0d9a6f0aa01d0faba5a516cf638dffaf804fe8eeee4d5fb5472",
+      "before_sha256": "fe038c8657485323ce47cc53933d2fdcda9ef8d0895c5f75534d90afcf57189a",
+      "destination": "past_experiments/rl_trader/target_refresh_compare.py",
+      "source": "rl_trader/target_refresh_compare.py"
+    },
+    {
+      "after_sha256": "2f3cf8510b181b88c1dfee8181b2d2b27b89a8a93e432709a64aab3af9631ed2",
+      "before_sha256": "2f3cf8510b181b88c1dfee8181b2d2b27b89a8a93e432709a64aab3af9631ed2",
+      "destination": "past_experiments/rl_trader/target_refresh_screen.py",
+      "source": "rl_trader/target_refresh_screen.py"
+    },
+    {
+      "after_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "before_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "destination": "past_experiments/rl_trader/tests/__init__.py",
+      "source": "rl_trader/tests/__init__.py"
+    },
+    {
+      "after_sha256": "242fe703a8d95ce7f7cd5cbf20572dea4d5cf26d62f60c5f0911834905374cea",
+      "before_sha256": "242fe703a8d95ce7f7cd5cbf20572dea4d5cf26d62f60c5f0911834905374cea",
+      "destination": "past_experiments/rl_trader/tests/test_chunk_coverage_audit.py",
+      "source": "rl_trader/tests/test_chunk_coverage_audit.py"
+    },
+    {
+      "after_sha256": "5bb6a11815c4a1e114fde4e46eca0fb3eb944da6d7094e69d460e6f386909c59",
+      "before_sha256": "5bb6a11815c4a1e114fde4e46eca0fb3eb944da6d7094e69d460e6f386909c59",
+      "destination": "past_experiments/rl_trader/tests/test_controlled_learning.py",
+      "source": "rl_trader/tests/test_controlled_learning.py"
+    },
+    {
+      "after_sha256": "b6548d2bc951290070845b28d708d3134d937ae179f69915ca975718ce1ad1e5",
+      "before_sha256": "b6548d2bc951290070845b28d708d3134d937ae179f69915ca975718ce1ad1e5",
+      "destination": "past_experiments/rl_trader/tests/test_core.py",
+      "source": "rl_trader/tests/test_core.py"
+    },
+    {
+      "after_sha256": "dc24c6d1c95814582cf482b71528af240bacae5db395c0961814c89e12d89605",
+      "before_sha256": "dc24c6d1c95814582cf482b71528af240bacae5db395c0961814c89e12d89605",
+      "destination": "past_experiments/rl_trader/tests/test_corpus_audit.py",
+      "source": "rl_trader/tests/test_corpus_audit.py"
+    },
+    {
+      "after_sha256": "e08141e2da4b5c13aab8ffa7951d94a12b4fdba13c0b7d94233e959d1a7ca23d",
+      "before_sha256": "e08141e2da4b5c13aab8ffa7951d94a12b4fdba13c0b7d94233e959d1a7ca23d",
+      "destination": "past_experiments/rl_trader/tests/test_corpus_compare.py",
+      "source": "rl_trader/tests/test_corpus_compare.py"
+    },
+    {
+      "after_sha256": "9c9108f0c35f96b193fde1c452f47f3e0bcce0e2baa426dd1b3622f4fc751b78",
+      "before_sha256": "9c9108f0c35f96b193fde1c452f47f3e0bcce0e2baa426dd1b3622f4fc751b78",
+      "destination": "past_experiments/rl_trader/tests/test_corpus_queue.py",
+      "source": "rl_trader/tests/test_corpus_queue.py"
+    },
+    {
+      "after_sha256": "f29aac8e2f8bb7bebe124613e87e943131aeb3066024fea46ceade2d2035d9e4",
+      "before_sha256": "f29aac8e2f8bb7bebe124613e87e943131aeb3066024fea46ceade2d2035d9e4",
+      "destination": "past_experiments/rl_trader/tests/test_credit_assignment.py",
+      "source": "rl_trader/tests/test_credit_assignment.py"
+    },
+    {
+      "after_sha256": "b99952a5a7a6800d59836f3a924cbf948903e3943d9ae3809ddf957723f37a78",
+      "before_sha256": "b99952a5a7a6800d59836f3a924cbf948903e3943d9ae3809ddf957723f37a78",
+      "destination": "past_experiments/rl_trader/tests/test_curve_decode.py",
+      "source": "rl_trader/tests/test_curve_decode.py"
+    },
+    {
+      "after_sha256": "4679ba7aec14f0c20d05e618c4a77a33db3dbd7fa6c13c7096e768b0b3571686",
+      "before_sha256": "4679ba7aec14f0c20d05e618c4a77a33db3dbd7fa6c13c7096e768b0b3571686",
+      "destination": "past_experiments/rl_trader/tests/test_curve_materialize.py",
+      "source": "rl_trader/tests/test_curve_materialize.py"
+    },
+    {
+      "after_sha256": "f0dbc6056b065df742963abd27406af821f6747f5e6cd1f963ae1ab1e7b289f6",
+      "before_sha256": "f0dbc6056b065df742963abd27406af821f6747f5e6cd1f963ae1ab1e7b289f6",
+      "destination": "past_experiments/rl_trader/tests/test_entry_sampling.py",
+      "source": "rl_trader/tests/test_entry_sampling.py"
+    },
+    {
+      "after_sha256": "f650e3428d6d4450688d77dffc243b9904054824ec8b6183aea44d173fea0a3f",
+      "before_sha256": "f650e3428d6d4450688d77dffc243b9904054824ec8b6183aea44d173fea0a3f",
+      "destination": "past_experiments/rl_trader/tests/test_entry_sampling_report.py",
+      "source": "rl_trader/tests/test_entry_sampling_report.py"
+    },
+    {
+      "after_sha256": "e3a8785e0123fd213f0324b07bc32c47ff4927221cd264968a980761141b259a",
+      "before_sha256": "e3a8785e0123fd213f0324b07bc32c47ff4927221cd264968a980761141b259a",
+      "destination": "past_experiments/rl_trader/tests/test_evaluation_diagnostics.py",
+      "source": "rl_trader/tests/test_evaluation_diagnostics.py"
+    },
+    {
+      "after_sha256": "a0d76a90780147d3ee861c2f8ab4de0fd8db684a9c7caf74a5e4a6b85ead638c",
+      "before_sha256": "a0d76a90780147d3ee861c2f8ab4de0fd8db684a9c7caf74a5e4a6b85ead638c",
+      "destination": "past_experiments/rl_trader/tests/test_execution_fees.py",
+      "source": "rl_trader/tests/test_execution_fees.py"
+    },
+    {
+      "after_sha256": "ace5cf1378fe871469af551a9d5d8d99da25bf9d36a25548d7d0b4b09de4ff53",
+      "before_sha256": "ace5cf1378fe871469af551a9d5d8d99da25bf9d36a25548d7d0b4b09de4ff53",
+      "destination": "past_experiments/rl_trader/tests/test_experimental_tail_scaler.py",
+      "source": "rl_trader/tests/test_experimental_tail_scaler.py"
+    },
+    {
+      "after_sha256": "99493368baa233e22135328b19618c00ccc1f3d00f51b4688ef9969f428f1ffe",
+      "before_sha256": "99493368baa233e22135328b19618c00ccc1f3d00f51b4688ef9969f428f1ffe",
+      "destination": "past_experiments/rl_trader/tests/test_freeze_observed_corpus.py",
+      "source": "rl_trader/tests/test_freeze_observed_corpus.py"
+    },
+    {
+      "after_sha256": "ea83da973d9d75cf45c26cb6a6ebb53c1079d00d99cce27e2297b1d7fd722340",
+      "before_sha256": "ea83da973d9d75cf45c26cb6a6ebb53c1079d00d99cce27e2297b1d7fd722340",
+      "destination": "past_experiments/rl_trader/tests/test_fresh_validation_prepare.py",
+      "source": "rl_trader/tests/test_fresh_validation_prepare.py"
+    },
+    {
+      "after_sha256": "8678e3917c85a62f709bc181afa6970ecd14c882aa8f46dbcb623c5541499b65",
+      "before_sha256": "8678e3917c85a62f709bc181afa6970ecd14c882aa8f46dbcb623c5541499b65",
+      "destination": "past_experiments/rl_trader/tests/test_fresh_validation_score.py",
+      "source": "rl_trader/tests/test_fresh_validation_score.py"
+    },
+    {
+      "after_sha256": "2fc84e9fa1ca064e34054b537a4705ed991a6c36158bea7eef2ca4823aa9764f",
+      "before_sha256": "2fc84e9fa1ca064e34054b537a4705ed991a6c36158bea7eef2ca4823aa9764f",
+      "destination": "past_experiments/rl_trader/tests/test_frozen_action_trace.py",
+      "source": "rl_trader/tests/test_frozen_action_trace.py"
+    },
+    {
+      "after_sha256": "21534121c8876e92676c799347d9e7e78005a31731ca256bea896c0f825b34fe",
+      "before_sha256": "21534121c8876e92676c799347d9e7e78005a31731ca256bea896c0f825b34fe",
+      "destination": "past_experiments/rl_trader/tests/test_historical_discover.py",
+      "source": "rl_trader/tests/test_historical_discover.py"
+    },
+    {
+      "after_sha256": "7b7ea1235b9c0ad415ab1054d3b98bed64ca6c05ce92d91ba2c90067a45cf7ad",
+      "before_sha256": "7b7ea1235b9c0ad415ab1054d3b98bed64ca6c05ce92d91ba2c90067a45cf7ad",
+      "destination": "past_experiments/rl_trader/tests/test_historical_materialize.py",
+      "source": "rl_trader/tests/test_historical_materialize.py"
+    },
+    {
+      "after_sha256": "620996385263a50865508d83e32a30573151acb58cf5805d655ea57a56387f62",
+      "before_sha256": "620996385263a50865508d83e32a30573151acb58cf5805d655ea57a56387f62",
+      "destination": "past_experiments/rl_trader/tests/test_historical_plan.py",
+      "source": "rl_trader/tests/test_historical_plan.py"
+    },
+    {
+      "after_sha256": "12f5b08231111f312e92a92bc8874484962e143246c6de37cf7d71c09382101f",
+      "before_sha256": "12f5b08231111f312e92a92bc8874484962e143246c6de37cf7d71c09382101f",
+      "destination": "past_experiments/rl_trader/tests/test_learning_audit.py",
+      "source": "rl_trader/tests/test_learning_audit.py"
+    },
+    {
+      "after_sha256": "4220364d901e2cd16e981f8880bd1ad5164627c440673db1bec5af20e39a8ae9",
+      "before_sha256": "4220364d901e2cd16e981f8880bd1ad5164627c440673db1bec5af20e39a8ae9",
+      "destination": "past_experiments/rl_trader/tests/test_live_parity.py",
+      "source": "rl_trader/tests/test_live_parity.py"
+    },
+    {
+      "after_sha256": "7b99e37472f602b3c142627b81741e8388eb75d32ee1735f152a54bfcf6b56bb",
+      "before_sha256": "7b99e37472f602b3c142627b81741e8388eb75d32ee1735f152a54bfcf6b56bb",
+      "destination": "past_experiments/rl_trader/tests/test_model.py",
+      "source": "rl_trader/tests/test_model.py"
+    },
+    {
+      "after_sha256": "8771dc77e129c32e9ab0d103254b1b47ce6dba857bf59a15d905c7a549ca32fe",
+      "before_sha256": "8771dc77e129c32e9ab0d103254b1b47ce6dba857bf59a15d905c7a549ca32fe",
+      "destination": "past_experiments/rl_trader/tests/test_observed_baseline.py",
+      "source": "rl_trader/tests/test_observed_baseline.py"
+    },
+    {
+      "after_sha256": "ca009ce31d8cd20fe57274817b5d079c700c2f6a1e3c3aade9418b88f278b819",
+      "before_sha256": "ca009ce31d8cd20fe57274817b5d079c700c2f6a1e3c3aade9418b88f278b819",
+      "destination": "past_experiments/rl_trader/tests/test_observed_price_screen.py",
+      "source": "rl_trader/tests/test_observed_price_screen.py"
+    },
+    {
+      "after_sha256": "968e21f35f512fd21e34ec5f4684f4dc33f776358d877eb304ba44bf4cb940f1",
+      "before_sha256": "968e21f35f512fd21e34ec5f4684f4dc33f776358d877eb304ba44bf4cb940f1",
+      "destination": "past_experiments/rl_trader/tests/test_observed_repair.py",
+      "source": "rl_trader/tests/test_observed_repair.py"
+    },
+    {
+      "after_sha256": "e3bbdf05add7f83a1e1615cf5332c1ee6e429ce6308504d4aeb8aee84d9dda06",
+      "before_sha256": "e3bbdf05add7f83a1e1615cf5332c1ee6e429ce6308504d4aeb8aee84d9dda06",
+      "destination": "past_experiments/rl_trader/tests/test_pumpswap_events.py",
+      "source": "rl_trader/tests/test_pumpswap_events.py"
+    },
+    {
+      "after_sha256": "fc2660404002f4999747aa679a212180c77c7320eedce73f5193608f28978ddf",
+      "before_sha256": "fc2660404002f4999747aa679a212180c77c7320eedce73f5193608f28978ddf",
+      "destination": "past_experiments/rl_trader/tests/test_return_tail_screen.py",
+      "source": "rl_trader/tests/test_return_tail_screen.py"
+    },
+    {
+      "after_sha256": "3acfbe6a588611f1e456ae0df132ab6a4f181e37cbf90c3489aafd60d44b836a",
+      "before_sha256": "3acfbe6a588611f1e456ae0df132ab6a4f181e37cbf90c3489aafd60d44b836a",
+      "destination": "past_experiments/rl_trader/tests/test_reversal_learning.py",
+      "source": "rl_trader/tests/test_reversal_learning.py"
+    },
+    {
+      "after_sha256": "4ddb2efe08f593ec98510f1049f7c1fb5196371a0bd89e0efa4300510ab378e8",
+      "before_sha256": "4ddb2efe08f593ec98510f1049f7c1fb5196371a0bd89e0efa4300510ab378e8",
+      "destination": "past_experiments/rl_trader/tests/test_v2.py",
+      "source": "rl_trader/tests/test_v2.py"
+    },
+    {
+      "after_sha256": "4e036a6e29eae1ff2cf54672f20279c325b36ae55bbed4cb2b6c658b6bc97f7d",
+      "before_sha256": "4e036a6e29eae1ff2cf54672f20279c325b36ae55bbed4cb2b6c658b6bc97f7d",
+      "destination": "past_experiments/rl_trader/tests/test_virtual_curve.py",
+      "source": "rl_trader/tests/test_virtual_curve.py"
+    },
+    {
+      "after_sha256": "c4775b0b681db7ea51c9599f9a1caf02e00a2ba37aa97b84073daea4ea3b261a",
+      "before_sha256": "969eb3124ac66c20f3f6824c652d6861c1427ca50f915c0196e887346537bfba",
+      "destination": "past_experiments/rl_trader/train_reentry_audit.py",
+      "source": "rl_trader/train_reentry_audit.py"
+    },
+    {
+      "after_sha256": "2ec9b8b5ced5e3293ed450d1079cb1d2909050b03b70d1f55856c3e6329b1aad",
+      "before_sha256": "2ec9b8b5ced5e3293ed450d1079cb1d2909050b03b70d1f55856c3e6329b1aad",
+      "destination": "past_experiments/rl_trader/trainer.py",
+      "source": "rl_trader/trainer.py"
+    },
+    {
+      "after_sha256": "3c9cc44e063d54637d4c7c8ff6ee0994f757e16c1fd9b1a0504eb2f028dbfb10",
+      "before_sha256": "e3360e05b8a69670d114a85dafb5be7847b21864dc25bacac73b3345679f80bf",
+      "destination": "past_experiments/rl_trader/training_curve_audit.py",
+      "source": "rl_trader/training_curve_audit.py"
+    },
+    {
+      "after_sha256": "508b6a677dd22f1644deba4c4be32efa1eec647ae92b3cc450e41481a725ff5a",
+      "before_sha256": "4edb8e2f137e7c127f16d80bb5661b463f88e511b790073f47015867fc5fe37f",
+      "destination": "past_experiments/rl_trader/training_signal_audit.py",
+      "source": "rl_trader/training_signal_audit.py"
+    },
+    {
+      "after_sha256": "2572207ce33c4391cf9c7ea404e328d7d34f9f93d177af14836bc015cb5a8cfd",
+      "before_sha256": "2572207ce33c4391cf9c7ea404e328d7d34f9f93d177af14836bc015cb5a8cfd",
+      "destination": "past_experiments/rl_trader/trajectory.py",
+      "source": "rl_trader/trajectory.py"
+    },
+    {
+      "after_sha256": "3356c689a0d84fb33e52d80839bed1154b836a0f1a081c7d1ee77712f1d9a6f0",
+      "before_sha256": "3356c689a0d84fb33e52d80839bed1154b836a0f1a081c7d1ee77712f1d9a6f0",
+      "destination": "past_experiments/rl_trader/v2/__init__.py",
+      "source": "rl_trader/v2/__init__.py"
+    },
+    {
+      "after_sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "before_sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "destination": "past_experiments/rl_trader/v2/__main__.py",
+      "source": "rl_trader/v2/__main__.py"
+    },
+    {
+      "after_sha256": "2d9d03aaada6a5abd5c15c245a2410f1d594a9f9a61f73ff0f1d4b7839636074",
+      "before_sha256": "2d9d03aaada6a5abd5c15c245a2410f1d594a9f9a61f73ff0f1d4b7839636074",
+      "destination": "past_experiments/rl_trader/v2/cli.py",
+      "source": "rl_trader/v2/cli.py"
+    },
+    {
+      "after_sha256": "3fa688df928cde50db3c673b5a32c91cc8eaa76110d424e8689bb1796f4506fe",
+      "before_sha256": "3fa688df928cde50db3c673b5a32c91cc8eaa76110d424e8689bb1796f4506fe",
+      "destination": "past_experiments/rl_trader/v2/config.py",
+      "source": "rl_trader/v2/config.py"
+    },
+    {
+      "after_sha256": "273bf08b2600ceb844d88340791509c5147b1731cec2e9a2983de77a295af01b",
+      "before_sha256": "273bf08b2600ceb844d88340791509c5147b1731cec2e9a2983de77a295af01b",
+      "destination": "past_experiments/rl_trader/v2/data.py",
+      "source": "rl_trader/v2/data.py"
+    },
+    {
+      "after_sha256": "637a8a9934d6d8381c51485e9d96598320ee272edfe28252d59fa10f66e8245d",
+      "before_sha256": "637a8a9934d6d8381c51485e9d96598320ee272edfe28252d59fa10f66e8245d",
+      "destination": "past_experiments/rl_trader/v2/model.py",
+      "source": "rl_trader/v2/model.py"
+    },
+    {
+      "after_sha256": "7cc146c0685e186259b6f2ae6c6e055cf24324ebdab0c621785cc3d878229c62",
+      "before_sha256": "7cc146c0685e186259b6f2ae6c6e055cf24324ebdab0c621785cc3d878229c62",
+      "destination": "past_experiments/rl_trader/v2/ppo.py",
+      "source": "rl_trader/v2/ppo.py"
+    },
+    {
+      "after_sha256": "b6b94ab168cf98fef93c3bcd90dc3e713ef87cda693e37c06c91ae8249007359",
+      "before_sha256": "b6b94ab168cf98fef93c3bcd90dc3e713ef87cda693e37c06c91ae8249007359",
+      "destination": "past_experiments/rl_trader/v2/training.py",
+      "source": "rl_trader/v2/training.py"
+    },
+    {
+      "after_sha256": "41cc176f02f950f8abe07b211ab84a1d9ba25d073ee3ee4c2ca2a893e7cda56e",
+      "before_sha256": "a6a566b535b4bfd37523169f6d5a4684300cf8ee9164c99ab38c6856d15d14f6",
+      "destination": "past_experiments/rl_trader/value_estimate_audit.py",
+      "source": "rl_trader/value_estimate_audit.py"
+    },
+    {
+      "after_sha256": "956e6b0d68ea8836db4e1cf0e5b6b73806cbd19b32357b62acb9be80a7814dac",
+      "before_sha256": "e4ce7623968fc6d64728c14cf814d86ec9b605bccbff12892eb58b36a9cb8fda",
+      "destination": "past_experiments/rl_trader/value_loss_assay.py",
+      "source": "rl_trader/value_loss_assay.py"
+    }
+  ],
+  "local_artifact_preservation": {
+    "bytes_in_moved_regular_files": 4974279349,
+    "files_checked": 7313,
+    "method": "same inode, byte length and nanosecond modification time across rename for all untracked local files, including generated artifacts; tracked file bytes checked separately against Git and recorded hashes"
+  },
+  "repository_relocation": {
+    "destination": "/Users/ibrahim/code/kill_trenches",
+    "reason": "Pre-existing checkout move observed before the experiment migration; no repository-root move performed by this migration.",
+    "source": "/Users/ibrahim/anon_code/kill_trenches"
+  },
+  "schema": "experiment-relocations-v1",
+  "support_files": [
+    {
+      "after_sha256": "7bfb5b0767730d7a187a0f43ec6e67341220c57e48ff772a4085d8c5b74f3234",
+      "before_sha256": "b0bdd978ea43f2bd0fda47250cbfea1b64474b5d25525ecd41a6d379a5a721ca",
+      "destination": ".gitignore",
+      "source": ".gitignore"
+    },
+    {
+      "after_sha256": "93fa47b683e353a92d5689a9c967d3d61316f04b9188b089bbc503689af42475",
+      "before_sha256": "7f83b34bd4b5822f52386f33f0b11ed2e685455a60c94c6ffe3a58b60ec65098",
+      "destination": "README.md",
+      "source": "README.md"
+    },
+    {
+      "after_sha256": "8df6b77831feaa806421d5c4f81917368552bb603b5e6a6bc4a45bad0e2a976f",
+      "before_sha256": "f38ec42b4dfcd5abcb575d5dad77be2b2d8cf938560f4f4afabb7ed6952a0518",
+      "destination": "AGENTS.md",
+      "source": "AGENTS.md"
+    },
+    {
+      "after_sha256": "2dd039b0d42c1909c68c9483e4531ec27e50c15ae7eff57eff4f50c8696989c1",
+      "before_sha256": "93be5a5d0aef8fbdbf7f464f09d89a30bcffc1535687fdadc1a179f92daa0619",
+      "destination": "docs/cleanup_freeze/audit.py",
+      "source": "docs/cleanup_freeze/audit.py"
+    },
+    {
+      "after_sha256": "78158e33bedc5aa27c98182e0c2a18a0008080a5a9eb266a5de06c8d70b43601",
+      "before_sha256": "d93b59c41ac722fcb113de9c9f092a80d0e6af064a20891142dfc4c5f3926f14",
+      "destination": "docs/shared_components/verify_archive_migration.py",
+      "source": "docs/shared_components/verify_archive_migration.py"
+    },
+    {
+      "after_sha256": "46e57d935f0a28bb371c315852cb30f07dbaffe0f1d2591071933dff5510fd56",
+      "before_sha256": "f7e2e6d556b2fce8b3064fe345b5104932c44deec646e5a49507a3ad63c6db60",
+      "destination": "docs/shared_components/verify_research_migration.py",
+      "source": "docs/shared_components/verify_research_migration.py"
+    }
+  ],
+  "symlinks": [
+    {
+      "after_target": "../../zeta/research",
+      "before_target": "../zeta/research",
+      "destination": "past_experiments/alpha/zeta",
+      "resolved_destination": "zeta/research",
+      "source": "alpha/zeta",
+      "tracked": true
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_position_replay_20261004_v1",
+      "before_target": "../../zeta/generated/zeta_position_replay_20261004_v1",
+      "destination": "past_experiments/alpha/generated/zeta_position_replay_20261004_v1",
+      "resolved_destination": "zeta/generated/zeta_position_replay_20261004_v1",
+      "source": "alpha/generated/zeta_position_replay_20261004_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_research_20261003",
+      "before_target": "../../zeta/generated/zeta_research_20261003",
+      "destination": "past_experiments/alpha/generated/zeta_research_20261003",
+      "resolved_destination": "zeta/generated/zeta_research_20261003",
+      "source": "alpha/generated/zeta_research_20261003",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_tune_20261004_v1",
+      "before_target": "../../zeta/generated/zeta_tune_20261004_v1",
+      "destination": "past_experiments/alpha/generated/zeta_tune_20261004_v1",
+      "resolved_destination": "zeta/generated/zeta_tune_20261004_v1",
+      "source": "alpha/generated/zeta_tune_20261004_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_random_baseline_20261003_v1",
+      "before_target": "../../zeta/generated/zeta_random_baseline_20261003_v1",
+      "destination": "past_experiments/alpha/generated/zeta_random_baseline_20261003_v1",
+      "resolved_destination": "zeta/generated/zeta_random_baseline_20261003_v1",
+      "source": "alpha/generated/zeta_random_baseline_20261003_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_unseen_replay_20261004_v1",
+      "before_target": "../../zeta/generated/zeta_unseen_replay_20261004_v1",
+      "destination": "past_experiments/alpha/generated/zeta_unseen_replay_20261004_v1",
+      "resolved_destination": "zeta/generated/zeta_unseen_replay_20261004_v1",
+      "source": "alpha/generated/zeta_unseen_replay_20261004_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_capped_replay_20261004_v1",
+      "before_target": "../../zeta/generated/zeta_capped_replay_20261004_v1",
+      "destination": "past_experiments/alpha/generated/zeta_capped_replay_20261004_v1",
+      "resolved_destination": "zeta/generated/zeta_capped_replay_20261004_v1",
+      "source": "alpha/generated/zeta_capped_replay_20261004_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_unseen_20261004_v1",
+      "before_target": "../../zeta/generated/zeta_unseen_20261004_v1",
+      "destination": "past_experiments/alpha/generated/zeta_unseen_20261004_v1",
+      "resolved_destination": "zeta/generated/zeta_unseen_20261004_v1",
+      "source": "alpha/generated/zeta_unseen_20261004_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_scale_20261003_v1",
+      "before_target": "../../zeta/generated/zeta_scale_20261003_v1",
+      "destination": "past_experiments/alpha/generated/zeta_scale_20261003_v1",
+      "resolved_destination": "zeta/generated/zeta_scale_20261003_v1",
+      "source": "alpha/generated/zeta_scale_20261003_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_call_profile_20261004_v1",
+      "before_target": "../../zeta/generated/zeta_call_profile_20261004_v1",
+      "destination": "past_experiments/alpha/generated/zeta_call_profile_20261004_v1",
+      "resolved_destination": "zeta/generated/zeta_call_profile_20261004_v1",
+      "source": "alpha/generated/zeta_call_profile_20261004_v1",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_bankroll.log",
+      "before_target": "../../zeta/generated/zeta_bankroll.log",
+      "destination": "past_experiments/alpha/generated/zeta_bankroll.log",
+      "resolved_destination": "zeta/generated/zeta_bankroll.log",
+      "source": "alpha/generated/zeta_bankroll.log",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/generated/zeta_unseen_replay.log",
+      "before_target": "../../zeta/generated/zeta_unseen_replay.log",
+      "destination": "past_experiments/alpha/generated/zeta_unseen_replay.log",
+      "resolved_destination": "zeta/generated/zeta_unseen_replay.log",
+      "source": "alpha/generated/zeta_unseen_replay.log",
+      "tracked": false
+    },
+    {
+      "after_target": "../../../zeta/frozen/zeta_20261004_v1",
+      "before_target": "../../zeta/frozen/zeta_20261004_v1",
+      "destination": "past_experiments/alpha/frozen/zeta_20261004_v1",
+      "resolved_destination": "zeta/frozen/zeta_20261004_v1",
+      "source": "alpha/frozen/zeta_20261004_v1",
+      "tracked": true
+    }
+  ]
+}

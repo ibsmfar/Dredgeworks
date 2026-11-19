@@ -43,3 +43,12 @@ Keep core/readers and core/prices importable without Torch or experiment package
 Torch belongs only to explicit tensor-preparation consumers. GRU fitting and
 experiment-specific cohort selection remain outside core. Preserve the locked
 zeta/research/downside_v3/run.py source and its compatibility imports.
+
+Historical Alpha, candidate ML, RL and analysis now live in past_experiments/.
+The root alpha/, ml_lab/, rl_trader/ and analysis/ paths are compatibility links;
+keep their Python package names and old command paths working. Root discovery
+must account for the extra directory level after resolving a link. Do not move
+shared infrastructure or rewrite saved experiment records. The reviewed relocation
+record and verifier are docs/experiments/{relocations.json,verify_relocations.py}.
+The checkout was already moved to /Users/ibrahim/code/kill_trenches before this
+migration; the original cleanup-freeze manifest is retained unchanged.

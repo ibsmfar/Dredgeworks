@@ -53,13 +53,17 @@ For a short path through the implementation:
 | `core/` | Shared Python code: `util`, `decoding`, `readers`, `prices` and `ml` |
 | `src/` | Rust collection, storage, paper-trading and replay implementations |
 | `zeta/` | Later supervised-ML research, execution code and preserved experiment outputs |
-| `alpha/` | Earlier GRU, LightGBM and feature experiments |
+| [`past_experiments/`](past_experiments/) | Earlier Alpha, candidate-ML, recurrent-RL and rule-based/wallet research |
 | `acquisition_sprint_20260907/` | Corpus acquisition plans, supervisors and integrity tooling |
-| `ml_pipeline/`, `ml_lab/`, `rl_trader/` | Earlier data pipelines, supervised-ML and RL approaches |
-| `analysis/`, `watcher/` | Early strategy analysis and wallet-observation tooling |
+| `ml_pipeline/` | Acquisition, materialization and earlier trajectory-model tooling |
+| `watcher/` | Read-only wallet-observation collector |
 | `scripts/` | Operational launchers and research helpers |
 | `tests/` | Shared-component, compatibility and repository-layout checks |
 | `docs/`, `reports/` | Research documentation, dossiers and saved reports |
+
+The old `alpha/`, `ml_lab/`, `rl_trader/` and `analysis/` paths remain compatibility
+links. Their code lives in `past_experiments/`; existing commands and saved artifact
+paths continue to resolve.
 
 ## Run the component checks
 

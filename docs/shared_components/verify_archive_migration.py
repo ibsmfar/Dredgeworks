@@ -12,6 +12,11 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
+import importlib.util
+_spec = importlib.util.spec_from_file_location('_experiment_relocations', ROOT/'docs/experiments/verify_relocations.py')
+_layout = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_layout)
+
 migration = json.loads(Path(__file__).with_name('migration.json').read_text())
 record = migration['archive_readers']
 current = migration.get('current_layout', record)
@@ -80,7 +85,7 @@ checks += 1
 for item in current['modified_sources']:
     before = subprocess.check_output(['git', 'show', f"{BASE}:{item['path']}"], cwd=ROOT)
     assert hashlib.sha256(before).hexdigest() == item['before_sha256'], item['path']
-    assert hashlib.sha256((ROOT / item['path']).read_bytes()).hexdigest() == item['after_sha256'], item['path']
+    _layout.verify_source_hash(ROOT, item['path'], item['after_sha256'])
 for path, digest in current['canonical_sources'].items():
     assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
 print(json.dumps({'status': 'passed', 'definitions_matched': checks, 'baseline_commit': BASE}))

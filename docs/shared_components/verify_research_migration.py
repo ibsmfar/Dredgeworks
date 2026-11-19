@@ -12,6 +12,11 @@ from pathlib import Path
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[2]
+import importlib.util
+_spec = importlib.util.spec_from_file_location('_experiment_relocations', ROOT/'docs/experiments/verify_relocations.py')
+_layout = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_layout)
+
 record=json.loads(Path(__file__).with_name('migration.json').read_text())['research_infrastructure']
 BASE=record['baseline_commit']
 checks=0
@@ -87,9 +92,9 @@ same(a,definitions('core/util/research_io.py')['write_plain'],'plain FX writer')
 for item in record['modified_sources']:
     before=subprocess.check_output(['git','show',f"{BASE}:{item['path']}"],cwd=ROOT)
     assert hashlib.sha256(before).hexdigest()==item['before_sha256'],item['path']
-    assert hashlib.sha256((ROOT/item['path']).read_bytes()).hexdigest()==item['after_sha256'],item['path']
+    _layout.verify_source_hash(ROOT, item['path'], item['after_sha256'])
 for path,digest in record['added_sources'].items():
-    assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
+    _layout.verify_source_hash(ROOT, path, digest)
 locked='zeta/research/downside_v3/run.py'
 assert (ROOT/locked).read_bytes()==subprocess.check_output(['git','show',f'{BASE}:{locked}'],cwd=ROOT)
 print(json.dumps(dict(status='passed',definitions_matched=checks,locked_run_unchanged=True,baseline_commit=BASE)))
