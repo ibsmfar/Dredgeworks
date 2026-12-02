@@ -186,12 +186,12 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
 
     let mut buys = Vec::new();
     let mut expected_index = creation_index;
-    let mut processed_transactions = 0;
     let mut bundle_sequence_complete = false;
-    for transaction in transactions.iter().skip(creation_position) {
-        if processed_transactions == MAX_BUNDLE_TRANSACTIONS {
-            break;
-        }
+    for transaction in transactions
+        .iter()
+        .skip(creation_position)
+        .take(MAX_BUNDLE_TRANSACTIONS)
+    {
         if u64_field(transaction, "slot")? != creation_slot {
             bundle_sequence_complete = true;
             break;
@@ -220,7 +220,6 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
                 is_creation_transaction: is_creation,
             });
         }
-        processed_transactions += 1;
         expected_index += 1;
     }
 

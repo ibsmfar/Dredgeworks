@@ -12,7 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Run Clippy on core library and watcher
+        run: |
+          cargo clippy --lib -- -D warnings
+          cargo clippy --manifest-path watcher/Cargo.toml -- -D warnings
       - name: Run root crate tests
         run: cargo test
       - name: Run watcher crate tests

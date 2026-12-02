@@ -179,3 +179,45 @@ class EngineTests(unittest.TestCase):
         self.assertFalse(self.e.reserve_costs(id, 1000, "buy"))
         self.assertTrue(self.e.reserve_costs(id, 999, "buy"))
         self.e.check()
+
+    def test_journal_failure_rolls_back_state_and_disables_entries(self):
+        from unittest.mock import patch
+        from zeta.execution.engine import JournalFailure
+
+        cash_before = self.e.state["cash"]
+        fees_before = self.e.state["fees_available"]
+        with patch.object(self.ledger, "commit", side_effect=OSError("disk full")):
+            with self.assertRaises(JournalFailure):
+                self.buy("will-fail")
+        self.assertFalse(self.e.entries_enabled)
+        self.assertEqual(self.e.state["cash"], cash_before)
+        self.assertEqual(self.e.state["fees_available"], fees_before)
+        self.assertEqual(self.e.state["positions"], {})
+        self.assertEqual(self.e.state["seen_signals"], {})
+        self.e.check()
+
+    def test_financial_invariants_enforced_under_python_optimized_mode(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parents[3]
+        script = (
+            "import tempfile; from pathlib import Path; "
+            "from zeta.execution.engine import Engine; "
+            "from zeta.execution.ledger import Ledger; "
+            "d = tempfile.TemporaryDirectory(); "
+            "l = Ledger(Path(d.name) / 'l.sqlite'); "
+            "e = Engine(l); e.initialize(300_000_000, 'w', 'paper'); "
+            "e.state['cash'] += 1; "
+            "raised = False\n"
+            "try:\n    e.check()\nexcept AssertionError:\n    raised = True\n"
+            "l.close(); d.cleanup(); "
+            "raise SystemExit(0 if raised else 1)"
+        )
+        result = subprocess.run(
+            [sys.executable, "-O", "-c", script],
+            cwd=str(root),
+            env={"PYTHONPATH": str(root)},
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0)

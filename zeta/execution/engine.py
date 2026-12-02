@@ -4,6 +4,8 @@ Network workers return facts through these methods. A timeout in transport is
 UNKNOWN, never FAILED. Unknown buys retain capital; unknown sells retain tokens.
 """
 
+import copy
+from enum import Enum
 import math
 import time
 import uuid
@@ -15,15 +17,28 @@ class JournalFailure(RuntimeError):
     pass
 
 
+class OrderState(str, Enum):
+    BUY_RESERVED = "BUY_RESERVED"
+    BUY_SUBMITTED = "BUY_SUBMITTED"
+    BUY_UNKNOWN = "BUY_UNKNOWN"
+    BUY_FAILED = "BUY_FAILED"
+    OPEN = "OPEN"
+    EXIT_REQUIRED = "EXIT_REQUIRED"
+    SELL_RESERVED = "SELL_RESERVED"
+    SELL_SUBMITTED = "SELL_SUBMITTED"
+    SELL_UNKNOWN = "SELL_UNKNOWN"
+    CLOSED = "CLOSED"
+
+
 OPEN = (
-    "BUY_RESERVED",
-    "BUY_SUBMITTED",
-    "BUY_UNKNOWN",
-    "OPEN",
-    "EXIT_REQUIRED",
-    "SELL_RESERVED",
-    "SELL_SUBMITTED",
-    "SELL_UNKNOWN",
+    OrderState.BUY_RESERVED.value,
+    OrderState.BUY_SUBMITTED.value,
+    OrderState.BUY_UNKNOWN.value,
+    OrderState.OPEN.value,
+    OrderState.EXIT_REQUIRED.value,
+    OrderState.SELL_RESERVED.value,
+    OrderState.SELL_SUBMITTED.value,
+    OrderState.SELL_UNKNOWN.value,
 )
 
 
@@ -32,6 +47,7 @@ class Engine:
         self.ledger = ledger
         self.settings = settings or Settings()
         self.state = ledger.load()
+        self._last_committed = copy.deepcopy(self.state)
         # Reconcile chain state before enabling after restart.
         self.entries_enabled = False
 
@@ -145,8 +161,14 @@ class Engine:
         try:
             self.ledger.commit(self.state, kind, details)
         except Exception:
+            if self._last_committed is not None and self.state is not None:
+                self.state.clear()
+                self.state.update(copy.deepcopy(self._last_committed))
+            else:
+                self.state = copy.deepcopy(self._last_committed)
             self.entries_enabled = False
             raise JournalFailure("Durable order journal unavailable") from None
+        self._last_committed = copy.deepcopy(self.state)
 
     def check(self):
         state = self.state
@@ -161,17 +183,21 @@ class Engine:
                 raise AssertionError("Negative " + key)
 
         live = [pos for pos in state["positions"].values() if pos["state"] in OPEN]
-        assert len(live) <= self.settings.max_positions
-        assert sum(pos["commit_usd"] for pos in live) <= self.settings.cap_usd + 1e-9
-        assert state["fees_available"] + state["fees_reserved"] + state[
+        if len(live) > self.settings.max_positions:
+            raise AssertionError("Open position count exceeds max_positions")
+        if sum(pos["commit_usd"] for pos in live) > self.settings.cap_usd + 1e-9:
+            raise AssertionError("Committed USD exceeds cap_usd")
+        if state["fees_available"] + state["fees_reserved"] + state[
             "fees_spent"
-        ] + state["setup_locked"] == state["fee_initial"] + state.get(
+        ] + state["setup_locked"] != state["fee_initial"] + state.get(
             "fee_deficit_lamports", 0
-        )
-        assert (
+        ):
+            raise AssertionError("Fee budget conservation invariant violated")
+        if (
             state["cash"] + sum(pos["cost_lamports"] for pos in live)
-            == state["trading_initial"] + state["gross_pnl_lamports"]
-        )
+            != state["trading_initial"] + state["gross_pnl_lamports"]
+        ):
+            raise AssertionError("Trading cash conservation invariant violated")
 
     def skip(self, reason):
         skips = self.state["skips"]

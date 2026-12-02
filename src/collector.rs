@@ -90,6 +90,7 @@ pub async fn run(
             &mut discovered_mints,
             &mut active_watches,
             &mut shutdown,
+            &mut retry_delay,
         )
         .await
         {
@@ -128,6 +129,7 @@ async fn collect_connection(
     discovered_mints: &mut mpsc::UnboundedReceiver<MintWatchRequest>,
     active_watches: &mut HashMap<String, MintWatch>,
     shutdown: &mut watch::Receiver<bool>,
+    retry_delay: &mut Duration,
 ) -> Result<ConnectionEnd> {
     let (socket, _) = connect_async(&config.websocket_url)
         .await
@@ -173,6 +175,7 @@ async fn collect_connection(
         .await?;
     }
 
+    *retry_delay = Duration::from_secs(1);
     info!(
         mode = %config.stream_mode,
         restored_mint_watches = active_watches.len(),
@@ -186,6 +189,7 @@ async fn collect_connection(
     traffic_report.set_missed_tick_behavior(time::MissedTickBehavior::Delay);
     traffic_report.tick().await;
     let mut traffic = TrafficStats::default();
+    let mut discovered_mints_open = true;
 
     loop {
         tokio::select! {
@@ -210,8 +214,11 @@ async fn collect_connection(
                     config.stream_mode,
                 ).await?;
             }
-            request = discovered_mints.recv(), if config.capture_scope.tracks_new_mints() => {
-                let Some(request) = request else { continue; };
+            request = discovered_mints.recv(), if config.capture_scope.tracks_new_mints() && discovered_mints_open => {
+                let Some(request) = request else {
+                    discovered_mints_open = false;
+                    continue;
+                };
                 add_watch(
                     &mut writer,
                     &mut next_request_id,
@@ -230,20 +237,28 @@ async fn collect_connection(
                     Message::Text(text) => {
                         traffic.inbound_messages += 1;
                         traffic.inbound_bytes += text.len() as u64;
-                        handle_payload(
+                        if !handle_payload(
                             text.as_bytes(), event_tx, &mut writer, &mut next_request_id,
                             &mut pending_targets, &mut live_targets, active_watches, config,
-                            &mut traffic,
-                        ).await?;
+                            &mut traffic, shutdown,
+                        ).await? {
+                            traffic.log(active_watches.len());
+                            let _ = writer.close().await;
+                            return Ok(ConnectionEnd::Shutdown);
+                        }
                     }
                     Message::Binary(bytes) => {
                         traffic.inbound_messages += 1;
                         traffic.inbound_bytes += bytes.len() as u64;
-                        handle_payload(
+                        if !handle_payload(
                             &bytes, event_tx, &mut writer, &mut next_request_id,
                             &mut pending_targets, &mut live_targets, active_watches, config,
-                            &mut traffic,
-                        ).await?;
+                            &mut traffic, shutdown,
+                        ).await? {
+                            traffic.log(active_watches.len());
+                            let _ = writer.close().await;
+                            return Ok(ConnectionEnd::Shutdown);
+                        }
                     }
                     Message::Close(frame) => {
                         debug!(?frame, "server closed WebSocket");
@@ -463,6 +478,31 @@ where
     Ok(())
 }
 
+async fn send_record(
+    event_tx: &mpsc::Sender<CollectedRecord>,
+    record: CollectedRecord,
+    shutdown: &mut watch::Receiver<bool>,
+) -> Result<bool> {
+    let mut record = Some(record);
+    loop {
+        if *shutdown.borrow() {
+            return Ok(false);
+        }
+        tokio::select! {
+            permit = event_tx.reserve() => {
+                let permit = permit.context("database writer stopped unexpectedly")?;
+                permit.send(record.take().expect("record available"));
+                return Ok(true);
+            }
+            changed = shutdown.changed() => {
+                if changed.is_err() || *shutdown.borrow() {
+                    return Ok(false);
+                }
+            }
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 async fn handle_payload<S>(
     payload: &[u8],
@@ -474,7 +514,8 @@ async fn handle_payload<S>(
     active_watches: &mut HashMap<String, MintWatch>,
     config: &Config,
     traffic: &mut TrafficStats,
-) -> Result<()>
+    shutdown: &mut watch::Receiver<bool>,
+) -> Result<bool>
 where
     S: Sink<Message> + Unpin,
     S::Error: std::error::Error + Send + Sync + 'static,
@@ -484,10 +525,9 @@ where
             traffic.transactions += 1;
             transaction.subscription_target =
                 live_targets.get(&transaction.subscription_id).cloned();
-            event_tx
-                .send(CollectedRecord::Transaction(transaction))
-                .await
-                .context("database writer stopped unexpectedly")?;
+            if !send_record(event_tx, CollectedRecord::Transaction(transaction), shutdown).await? {
+                return Ok(false);
+            }
         }
         IncomingMessage::AccountUpdate(update) => {
             traffic.curve_updates += 1;
@@ -495,7 +535,7 @@ where
                 live_targets.get(&update.subscription_id).cloned()
             else {
                 traffic.unknown_messages += 1;
-                return Ok(());
+                return Ok(true);
             };
             if let Some(state) = active_watches.get_mut(&mint)
                 && should_promote(state, &update.account_data, config.promotion_multiple_bps)
@@ -512,8 +552,9 @@ where
                     "promoted mint to a transaction-detail burst"
                 );
             }
-            event_tx
-                .send(CollectedRecord::CurveAccount(RawCurveAccountUpdate {
+            if !send_record(
+                event_tx,
+                CollectedRecord::CurveAccount(RawCurveAccountUpdate {
                     mint,
                     bonding_curve: account,
                     slot: update.slot,
@@ -521,9 +562,13 @@ where
                     lamports: update.lamports,
                     owner: update.owner,
                     account_data: update.account_data,
-                }))
-                .await
-                .context("database writer stopped unexpectedly")?;
+                }),
+                shutdown,
+            )
+            .await?
+            {
+                return Ok(false);
+            }
         }
         IncomingMessage::Subscribed {
             request_id,
@@ -594,7 +639,7 @@ where
             traffic.unknown_messages += 1;
         }
     }
-    Ok(())
+    Ok(true)
 }
 
 fn should_promote(state: &MintWatch, data: &[u8], promotion_multiple_bps: u64) -> bool {
@@ -772,5 +817,35 @@ mod tests {
         );
         assert!(is_control_sample("anything", 100));
         assert!(!is_control_sample("anything", 0));
+    }
+
+    #[tokio::test]
+    async fn send_record_respects_shutdown_under_full_backpressure() {
+        use super::send_record;
+        use crate::model::{CollectedRecord, RawCurveAccountUpdate};
+        use tokio::sync::{mpsc, watch};
+
+        let (event_tx, _event_rx) = mpsc::channel(1);
+        let dummy = || {
+            CollectedRecord::CurveAccount(RawCurveAccountUpdate {
+                mint: "mint".into(),
+                bonding_curve: "curve".into(),
+                slot: 1,
+                observed_at_ms: 1,
+                lamports: 1,
+                owner: "owner".into(),
+                account_data: Vec::new(),
+            })
+        };
+        event_tx.send(dummy()).await.unwrap();
+
+        let (shutdown_tx, mut shutdown_rx) = watch::channel(false);
+        let send_task =
+            tokio::spawn(async move { send_record(&event_tx, dummy(), &mut shutdown_rx).await });
+        tokio::task::yield_now().await;
+        shutdown_tx.send(true).unwrap();
+
+        let continued = send_task.await.unwrap().unwrap();
+        assert!(!continued);
     }
 }
