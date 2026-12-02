@@ -1,82 +1,58 @@
 # Dredgeworks
 
-A Solana market research system for studying short-lived tokens—from collecting
-and decoding transactions to building ML datasets and testing trading policies
-against execution constraints.
+[![CI](https://github.com/ibsmfar/Dredgeworks/actions/workflows/ci.yml/badge.svg)](https://github.com/ibrahim/Dredgeworks/actions/workflows/ci.yml)
 
-The project grew from rule-based trading experiments into supervised learning,
-with separate GRU, LightGBM and reinforcement-learning investigations. The most
-recent work, Zeta, examined whether predictions of short-term price moves could
-survive fees, liquidity limits, latency and failed execution.
+A Solana market-data, protocol-decoding, and execution-testing system built in **Rust** and **Python**.
 
-## What was built
+Originally built to study short-lived Pump.fun / PumpSwap tokens, the repository spans low-latency WebSocket and LaserStream ingestion, transactional SQLite storage, fail-closed binary IDL decoding, an isolated execution state machine with strict accounting invariants, and causal historical replay.
 
-- **Collection and storage:** Rust WebSocket collectors with bounded queues,
-  reconnect handling and transactional SQLite writes; Python acquisition tools
-  with resumable pagination, compressed shards, checksums and recovery checks.
-  The [Emerald acquisition plan](acquisition_sprint_20260907/continuous_first12h/README.md)
-  defines a population of 39,226 tokens and continuous primary-pool request windows.
-- **Research infrastructure:** verified transaction readers, ordered event
-  decoding, causal price lookups, rolling features, chronological evaluation,
-  equal-coin scoring and checksummed experiment records.
-- **ML and execution testing:** feature and target audits, GRU and LightGBM
-  experiments, paper-trading engines and execution-aware replay. Corrections
-  distinguished historical trade-average prices, post-transaction pool prices
-  and the prices obtainable for an actual order.
+## Systems highlights
+
+- **Async Rust ingestion & persistence** ([src/collector.rs](src/collector.rs), [src/storage.rs](src/storage.rs), [watcher/](watcher/)): `tokio` WebSocket and Helius LaserStream collectors with bounded channels/backpressure, exponential reconnect backoff, `zstd`-compressed raw payloads, and transactional SQLite WAL writes (exact decimal text for on-chain `u64` amounts).
+- **Fail-closed protocol decoding & verified archive readers** ([core/decoding/pumpswap.py](core/decoding/pumpswap.py), [core/readers/](core/readers/)): explicit versioned binary IDL layouts (`September` vs. `October` PumpSwap fee suffixes) that reject unknown trailing bytes rather than silently misparsing, paired with checksummed compressed shards, slot ordering, and bounded loading.
+- **Money-safe execution engine & causal replay** ([zeta/execution/engine.py](zeta/execution/engine.py), [zeta/execution/causal_policy.py](zeta/execution/causal_policy.py), [zeta/research/causal_replay/](zeta/research/causal_replay/)): globally serialized reservations, idempotent fill handling, explicit `UNKNOWN` vs. `FAILED` transport semantics (timeouts never release reserved capital or inventory), exact integer AMM/fee math separating physical vs. locked fee reserves, and strict ledger invariants enforced on every commit.
+- **Data acquisition & integrity tooling** ([acquisition_sprint_20260907/continuous_first12h/README.md](acquisition_sprint_20260907/continuous_first12h/README.md), [tools/acquisition/](tools/acquisition/)): resumable RPC backfill queues with atomic policy claims, disk/memory admission reserves, checksum manifests, and recovery checks (39,226-mint first-12-hour corpus plan).
 
 ## Research outcome
 
-Correcting price-barrier labels improved prediction in a matched comparison,
-without making the tested execution policies profitable. No durable,
-independently validated executable edge was established. Selected positive
-simulation results remained fragile and were influenced by repeated evaluation.
+The project evolved from rule-based strategies into supervised learning (GRUs, LightGBM) and reinforcement learning. The final phase, **Zeta**, tested whether short-horizon price-move predictions could survive real fees, liquidity limits, latency, and failed fills.
 
-The [final Zeta dossier](docs/zeta/handoff/20261020_final_dossier/DOSSIER.txt)
-records the findings, corrections and limitations. Its
-[experiment index](docs/zeta/handoff/20261020_final_dossier/EXPERIMENT_INDEX.json)
-links the underlying artifacts. Older reports describe earlier stages and may
-contain conclusions superseded by this record.
+Correcting price-barrier labels (post-swap marginal pool price vs. historical swap-average price) improved ranking in matched comparisons, **without making the tested execution policies profitable**. Adverse fill selection (~48% failed buys on positive-label signals vs. ~27% on negatives), round-trip fees, and stop overshoots overwhelmed gross predictive lift. No durable executable edge was established, and the strategy was not deployed to live trading.
 
-## Explore the code
+The [final Zeta dossier](docs/zeta/handoff/20261020_final_dossier/DOSSIER.txt) records the full findings, corrections, and limitations; its [experiment index](docs/zeta/handoff/20261020_final_dossier/EXPERIMENT_INDEX.json) maps the underlying artifacts.
 
-Start with the [Zeta overview](zeta/README.md) for the latest version and its execution engine. The implementation spans three main pieces:
-
-1. [Rust collector](src/collector.rs) and [storage](src/storage.rs): ingestion,
-   backpressure and persistence.
-2. [Shared readers](core/readers/) and [transaction decoder](core/decoding/pumpswap.py):
-   integrity checks, bounded loading, transaction ordering and versioned schemas.
-3. [Zeta execution](zeta/execution/) and [causal replay](zeta/research/causal_replay/):
-   execution state, order handling and historical policy evaluation.
+## Repository map
 
 | Folder | Responsibility |
 |---|---|
-| `core/` | Shared ingestion, transaction decoding, archive readers, price features, ML helpers and utilities |
-| `src/` | Rust collection, storage, paper-trading and replay implementations |
-| `zeta/` | Later supervised-ML research, execution code and preserved experiment outputs |
-| [`past_experiments/`](past_experiments/) | Earlier Alpha, short-term price forecasting, candidate ML, recurrent RL and rule-based research |
-| `acquisition_sprint_20260907/` | Corpus acquisition plans, supervisors and integrity tooling |
-| [`tools/acquisition/`](tools/acquisition/) | Historical backfills, live research capture and corpus maintenance |
-| `watcher/` | Read-only wallet-observation collector |
-| `scripts/` | Operational launchers and research helpers |
-| `tests/` | Shared-component, compatibility and repository-layout checks |
-| `docs/`, `reports/` | Research documentation, dossiers and saved reports |
+| `src/` | Rust WebSocket/LaserStream collectors, WAL storage, paper-trading, and replay binaries |
+| `watcher/` | Independent read-only Rust wallet-observation collector |
+| `core/` | Shared Python ingestion, fail-closed binary decoding, archive readers, price features, ML helpers, and utilities |
+| `zeta/` | Isolated execution engine (`execution/`), causal replay (`research/causal_replay/`), and latest supervised-ML research |
+| [`past_experiments/`](past_experiments/) | Earlier Alpha (GRU/LightGBM), forecasting, candidate ML, recurrent RL, and analysis packages |
+| [`tools/acquisition/`](tools/acquisition/) | Historical RPC backfills, live LaserStream capture, and corpus maintenance |
+| `acquisition_sprint_20260907/` | Corpus acquisition plans, admission checks, and queue supervisors |
+| `tests/` | Shared-component, decoder parity, and repository-layout verification suites |
+| `docs/`, `reports/` | Architecture notes, research dossiers, and saved reports |
 
-Experiments can reuse [historical RPC and day windows](core/ingestion/backfill.py)
-to backfill transactions. For training on live observations, the
-[LaserStream collector](tools/acquisition/live_stream_collector/) records transactions and
-the [capture normalizer](core/ingestion/capture.py) decodes them into the
-[same SQLite tables](core/ingestion/schema.py) used by historical enrichment.
-For live paper execution, [Zeta](zeta/execution/transport.py) supplies pool
-discovery rules to the [shared WebSocket feed](core/ingestion/live.py).
-Scoring, entry and exit decisions live with each experiment.
+## Architecture notes
 
-The old `alpha/`, `ml_lab/`, `rl_trader/` and `analysis/` paths remain compatibility
-links. Their code lives in `past_experiments/`; existing commands and saved artifact
-paths continue to resolve.
+- Experiments share [historical RPC backfill](core/ingestion/backfill.py) and [live capture normalization](core/ingestion/capture.py) into the [same SQLite schema](core/ingestion/schema.py).
+- Live execution ([zeta/execution/transport.py](zeta/execution/transport.py)) uses sanitized RPC/WebSocket transport ([core/ingestion/live.py](core/ingestion/live.py)) that never leaks credentials in errors and keeps research/PyTorch modules completely out of the execution process.
+- Legacy root paths (`alpha/`, `ml_lab/`, `rl_trader/`, `analysis/`, and `ml_pipeline/` scripts) are preserved as compatibility symlinks so historical imports and CLI entry points continue to resolve.
 
-## Run Zeta offline
+## Run tests offline
 
-From the repository root, with Python 3.10:
+All test suites below run completely offline against local/synthetic fixtures (no RPC calls, collection, or trading) and are verified in [GitHub Actions CI](.github/workflows/ci.yml).
+
+### Rust (root crate + watcher — 168 tests)
+
+```sh
+cargo test
+cargo test --manifest-path watcher/Cargo.toml
+```
+
+### Zeta execution engine (Python 3.10 — 181 tests)
 
 ```sh
 python3.10 -m venv zeta/.venv
@@ -84,28 +60,15 @@ zeta/.venv/bin/python -m pip install -r zeta/execution/requirements.lock
 PYTHONPATH="$PWD" zeta/.venv/bin/python -m unittest discover -s zeta/execution/tests
 ```
 
-This exercises the execution engine against local fixtures. For shared readers,
-decoders and compatibility checks, use the component suite below.
-
-## Run the component checks
-
-For a fresh Git checkout, using Python 3.10:
+### Shared core, decoding & causal replay (Python 3.10 — 58 tests)
 
 ```sh
 python3.10 -m venv .venv-ml
 .venv-ml/bin/python -m pip install -r past_experiments/forecasting/requirements-model.lock.txt
 PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-ml/bin/python -m unittest discover -s tests
+PYTHONDONTWRITEBYTECODE=1 .venv-ml/bin/python -m unittest discover -s zeta/research/causal_replay/tests
 ```
 
-These checks use synthetic/local fixtures and do not start collection or trading.
-They cover shared decoding, archive integrity, causal price/label behavior,
-compatibility imports and source-path resolution. Zeta's execution tests have
-[separate dependencies](zeta/execution/requirements.lock).
+Full historical research reruns also require local datasets, caches, and frozen model artifacts kept outside Git. Virtual environments, credentials, and raw SQLite databases stay local.
 
-Full historical experiments also require their recorded datasets, caches and
-model artifacts; this checkout is not a self-contained reproduction of every
-run. Virtual environments, credentials and raw database files stay local.
-
-The [original collector and early paper-trading guide](docs/collector.txt) retains
-the operational details previously in this README. To continue development,
-start with [AGENTS.md](AGENTS.md) and the relevant research record.
+The [original collector guide](docs/collector.txt) retains operational details from the initial collector. For repository conventions and migration records, see [AGENTS.md](AGENTS.md) and [zeta/README.md](zeta/README.md).
