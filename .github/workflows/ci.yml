@@ -23,12 +23,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
           cache: pip
+          cache-dependency-path: past_experiments/forecasting/requirements-model.lock.txt
       - name: Install core test dependencies
-        run: python -m pip install -r past_experiments/forecasting/requirements-model.lock.txt
+        run: python -m pip install --prefer-binary -r past_experiments/forecasting/requirements-model.lock.txt
       - name: Run shared component & layout tests
         env:
           PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/ml_pipeline
@@ -47,8 +50,9 @@ jobs:
         with:
           python-version: "3.10"
           cache: pip
+          cache-dependency-path: zeta/execution/requirements.lock
       - name: Install Zeta execution dependencies
-        run: python -m pip install -r zeta/execution/requirements.lock
+        run: python -m pip install --prefer-binary -r zeta/execution/requirements.lock
       - name: Run Zeta execution test suite
         env:
           PYTHONPATH: ${{ github.workspace }}

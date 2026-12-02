@@ -62,6 +62,8 @@ class ShadowTests(unittest.TestCase):
   noimpact=Book(5,100,10,self.delays)
   self.assertLess(self.b.estimate(p,'buy',snap),noimpact.estimate(p,'buy',snap))
  def test_calibration_captures_measured_builds(self):
+  db=Path(__file__).resolve().parents[1]/'runtime/live/ledger.sqlite'
+  if not db.exists():self.skipTest('local live ledger not checked into git')
   d=calibration();self.assertGreaterEqual(len(d['buy']),1);self.assertGreaterEqual(len(d['sell']),1)
   self.assertGreaterEqual(len(d['build_by_side']['buy']),len(d['buy']))
   self.assertTrue(all(v>0 for side in ('buy','sell') for v in d['build_by_side'][side]))
@@ -83,8 +85,14 @@ class ShadowIntegrationTests(unittest.IsolatedAsyncioTestCase):
 
  async def test_spawned_process_finishes_without_wallet_or_network(self):
   from zeta.execution.shadow import ShadowProcess
+  db=Path(__file__).resolve().parents[1]/'runtime/live/ledger.sqlite'
+  fallback=lambda:{'build_seconds':.1,'buy':[.2],'sell':[.2]}
   with tempfile.TemporaryDirectory() as temp:
-   process=ShadowProcess(temp,time.time()+.1,100,'unused-test-key')
+   if db.exists():
+    process=ShadowProcess(temp,time.time()+.1,100,'unused-test-key')
+   else:
+    with patch('zeta.execution.shadow.calibration',fallback):
+     process=ShadowProcess(temp,time.time()+.1,100,'unused-test-key')
    try:
     for _ in range(40):
      if process.complete():break
