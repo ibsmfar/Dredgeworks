@@ -360,20 +360,61 @@ def experiment_relocations(root):
     return files, directories, aliases, value.get('repository_relocation')
 
 
+
+def trajectory_relocations(root):
+    """Read the reviewed file moves from the mixed pipeline."""
+    record = root / 'docs/experiments/trajectory_relocation.json'
+    if not record.is_file():
+        return {}
+    moves = {}
+    for name, entry in json.loads(record.read_text())['files'].items():
+        if Path(name).name != name or Path(name).suffix not in {'.py', '.sh'}:
+            raise ValueError('unsafe trajectory relocation: ' + name)
+        moves['ml_pipeline/' + name] = {
+            'destination': 'past_experiments/forecasting/' + name,
+            'after_sha256': entry['after_sha256'],
+        }
+    return moves
+
+
+def acquisition_relocations(root):
+    record = root / 'docs/experiments/acquisition_relocation.json'
+    if not record.is_file():
+        return {}, []
+    moves = {}
+    owners = {'tools/acquisition', 'past_experiments/forecasting',
+              'past_experiments/ml_lab', 'past_experiments/rl_trader'}
+    for name, entry in json.loads(record.read_text()).items():
+        target = Path(entry['destination'])
+        if (name in {'.', '..'} or Path(name).name != name or target.name != name
+                or str(target.parent) not in owners):
+            raise ValueError('unsafe acquisition relocation: ' + name)
+        moves['ml_pipeline/' + name] = entry
+    collector = 'live_stream_collector'
+    directories = [{'source': 'ml_pipeline/' + collector,
+                    'destination': 'tools/acquisition/' + collector}]
+    return moves, directories
+
+
 def check(root, output, strict=False):
     m = json.loads((output / 'manifest.json').read_text())
     errors, changed = [], []
     try:
         relocations, moved_directories, compatibility_links = documentation_relocations(root)
         experiments, experiment_directories, experiment_links, repository_move = experiment_relocations(root)
+        trajectory = trajectory_relocations(root)
+        acquisition, collector = acquisition_relocations(root)
+        trajectory.update(acquisition)
     except (ValueError, KeyError, TypeError) as exc:
         print(json.dumps({'status': 'FAIL', 'errors': ['invalid_document_relocations: ' + str(exc)]}))
         return True
 
     def current_location(path):
+        if path in trajectory:
+            return trajectory[path]['destination']
         if path in relocations:
             return relocations[path]['destination']
-        for entry in moved_directories + experiment_directories:
+        for entry in moved_directories + experiment_directories + collector:
             if path == entry['source'] or path.startswith(entry['source'] + '/'):
                 return entry['destination'] + path[len(entry['source']):]
         return path
@@ -391,12 +432,26 @@ def check(root, output, strict=False):
         if (not p.is_symlink() or os.readlink(p) != entry['target']
                 or lexical(root, entry['source']) != entry['destination']):
             errors.append('documentation_compatibility_link_changed: ' + entry['source'])
+    for entry in collector:
+        source = root / entry['source']
+        expected = posixpath.relpath(entry['destination'], str(Path(entry['source']).parent))
+        if (not source.is_symlink() or os.readlink(source) != expected
+                or lexical(root, entry['source']) != entry['destination']):
+            errors.append('collector_compatibility_link_changed')
     for entry in experiment_directories:
         p = root / entry['source']
         if (not p.is_symlink() or os.readlink(p) != entry['destination']
                 or lexical(root, entry['source']) != entry['destination']):
             errors.append('experiment_compatibility_link_changed: ' + entry['source'])
-    for entry in experiments.values():
+    for source, entry in trajectory.items():
+        parent = str(Path(source).parent)
+        path = root / source
+        expected = posixpath.relpath(entry['destination'], parent)
+        if (lexical(root, parent) != parent or not path.is_symlink()
+                or os.readlink(path) != expected
+                or lexical(root, source) != entry['destination']):
+            errors.append('trajectory_compatibility_link_changed: ' + source)
+    for entry in list(experiments.values()) + list(trajectory.values()):
         target = entry['destination']
         if lexical(root, target) != target:
             errors.append('experiment_alias_or_external_path: ' + target)

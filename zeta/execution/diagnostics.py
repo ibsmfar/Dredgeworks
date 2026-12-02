@@ -2,11 +2,7 @@
 import traceback
 from pathlib import Path
 
-class FeedError(RuntimeError):
-    def __init__(self,reason,**details):
-        super().__init__(reason)
-        self.reason=reason
-        self.details={k:v for k,v in details.items() if k in ('close_code','provider_code','http_status') and type(v) is int}
+from core.ingestion.live import FeedError
 
 def diagnostic(error):
     chain=[];seen=set()

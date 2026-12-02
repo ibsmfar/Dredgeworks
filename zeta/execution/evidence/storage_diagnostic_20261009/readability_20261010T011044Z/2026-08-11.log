@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/pathlib.py", line 1126, in read_bytes
-    with self.open(mode='rb') as f:
-  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/pathlib.py", line 1119, in open
-    return self._accessor.open(self, mode, buffering, encoding, errors,
-FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260811_p007/2026-08-11/archive.manifest.json'

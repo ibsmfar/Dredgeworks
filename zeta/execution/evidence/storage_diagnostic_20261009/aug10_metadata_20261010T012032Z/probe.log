@@ -1,8 +1,0 @@
-local_cache_stat_start
-local_cache_stat_ok 72278
-manifest_stat_start /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260810_p006/2026-08-10/archive.manifest.json
-manifest_stat_ok 685
-manifest_read_start
-manifest_read_ok
-shard_stat_start /Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260810_p006/2026-08-10/2026-08-10.hsp3
-shard_stat_ok 1299725845 1788922343000000000

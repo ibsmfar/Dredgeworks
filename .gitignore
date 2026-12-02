@@ -19,3 +19,17 @@ __pycache__/
 # Local outputs moved with the historical experiments.
 /past_experiments/analysis/artifacts/
 /past_experiments/ml_lab/out/
+/vanity_wallet.txt
+
+# Local acquisition sprint run logs, queues, and status dumps (keep scripts & docs)
+/acquisition_sprint_20260907/**
+!/acquisition_sprint_20260907/**/
+!/acquisition_sprint_20260907/**/*.py
+!/acquisition_sprint_20260907/**/*.sh
+!/acquisition_sprint_20260907/**/*.md
+
+# Historical Zeta execution session dumps (keep offline test fixtures)
+/zeta/execution/evidence/*
+!/zeta/execution/evidence/paper_20261005T194909Z/
+!/zeta/execution/evidence/orders_20261005/
+/zeta/generated_*.log

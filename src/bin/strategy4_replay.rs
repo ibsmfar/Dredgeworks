@@ -4,6 +4,8 @@
 mod config;
 #[path = "strategy4_live_paper/engine.rs"]
 mod engine;
+#[path = "strategy4_live_paper/graduations.rs"]
+mod graduations;
 #[path = "strategy4_live_paper/helius.rs"]
 mod helius;
 #[path = "strategy4_live_paper/model.rs"]
@@ -236,6 +238,9 @@ async fn main() -> Result<()> {
         organic_score: None,
         audit: None,
         stats5m: None,
+        stats1h: None,
+        stats24h: None,
+        discovery_source: "jupiter".into(),
     };
 
     println!("Strategy 4 candidate replay");

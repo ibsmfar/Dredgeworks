@@ -8,6 +8,7 @@ Shared Python infrastructure lives in [core](../core/).
 | [alpha](alpha/) | GRU forecasts, LightGBM return/barrier models and dollar-bar experiments |
 | [ml_lab](ml_lab/) | Candidate ranking and entry-quality models for Strategies 4 and 5 |
 | [rl_trader](rl_trader/) | Recurrent RL agents, environments, corpus preparation and diagnostics |
+| [forecasting](forecasting/) | Short-term price forecasts using logistic regression and LightGBM, plus validation and replay |
 | [analysis](analysis/) | Launch clustering, wallet/copy-trading research, rule-based policies and paper trading |
 
 These are historical approaches, not a list of profitable or deployed strategies.

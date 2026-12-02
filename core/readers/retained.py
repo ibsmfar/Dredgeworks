@@ -8,9 +8,7 @@ from pathlib import Path
 from typing import Any, Sequence
 from .spool_pages import DEFAULT_SPOOL, window_dir, load_meta, decode_page_bytes
 
-def transaction_signature(transaction: dict[str, Any]) -> str | None:
-    signatures = transaction.get("transaction", {}).get("signatures") or []
-    return str(signatures[0]) if signatures else transaction.get("signature")
+from ..decoding.transactions import transaction_signature
 
 class RawTransactionReader:
     """Resolve retained SQLite payloads with a bounded, checksum-verified page cache."""

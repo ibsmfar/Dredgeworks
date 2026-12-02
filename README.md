@@ -39,7 +39,7 @@ contain conclusions superseded by this record.
 
 ## Explore the code
 
-For a short path through the implementation:
+Start with the [Zeta overview](zeta/README.md) for the latest version and its execution engine. The implementation spans three main pieces:
 
 1. [Rust collector](src/collector.rs) and [storage](src/storage.rs): ingestion,
    backpressure and persistence.
@@ -50,20 +50,42 @@ For a short path through the implementation:
 
 | Folder | Responsibility |
 |---|---|
-| `core/` | Shared Python code: `util`, `decoding`, `readers`, `prices` and `ml` |
+| `core/` | Shared ingestion, transaction decoding, archive readers, price features, ML helpers and utilities |
 | `src/` | Rust collection, storage, paper-trading and replay implementations |
 | `zeta/` | Later supervised-ML research, execution code and preserved experiment outputs |
-| [`past_experiments/`](past_experiments/) | Earlier Alpha, candidate-ML, recurrent-RL and rule-based/wallet research |
+| [`past_experiments/`](past_experiments/) | Earlier Alpha, short-term price forecasting, candidate ML, recurrent RL and rule-based research |
 | `acquisition_sprint_20260907/` | Corpus acquisition plans, supervisors and integrity tooling |
-| `ml_pipeline/` | Acquisition, materialization and earlier trajectory-model tooling |
+| [`tools/acquisition/`](tools/acquisition/) | Historical backfills, live research capture and corpus maintenance |
 | `watcher/` | Read-only wallet-observation collector |
 | `scripts/` | Operational launchers and research helpers |
 | `tests/` | Shared-component, compatibility and repository-layout checks |
 | `docs/`, `reports/` | Research documentation, dossiers and saved reports |
 
+Experiments can reuse [historical RPC and day windows](core/ingestion/backfill.py)
+to backfill transactions. For training on live observations, the
+[LaserStream collector](tools/acquisition/live_stream_collector/) records transactions and
+the [capture normalizer](core/ingestion/capture.py) decodes them into the
+[same SQLite tables](core/ingestion/schema.py) used by historical enrichment.
+For live paper execution, [Zeta](zeta/execution/transport.py) supplies pool
+discovery rules to the [shared WebSocket feed](core/ingestion/live.py).
+Scoring, entry and exit decisions live with each experiment.
+
 The old `alpha/`, `ml_lab/`, `rl_trader/` and `analysis/` paths remain compatibility
 links. Their code lives in `past_experiments/`; existing commands and saved artifact
 paths continue to resolve.
+
+## Run Zeta offline
+
+From the repository root, with Python 3.10:
+
+```sh
+python3.10 -m venv zeta/.venv
+zeta/.venv/bin/python -m pip install -r zeta/execution/requirements.lock
+PYTHONPATH="$PWD" zeta/.venv/bin/python -m unittest discover -s zeta/execution/tests
+```
+
+This exercises the execution engine against local fixtures. For shared readers,
+decoders and compatibility checks, use the component suite below.
 
 ## Run the component checks
 
@@ -71,7 +93,7 @@ For a fresh Git checkout, using Python 3.10:
 
 ```sh
 python3.10 -m venv .venv-ml
-.venv-ml/bin/python -m pip install -r ml_pipeline/requirements-model.lock.txt
+.venv-ml/bin/python -m pip install -r past_experiments/forecasting/requirements-model.lock.txt
 PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-ml/bin/python -m unittest discover -s tests
 ```
 

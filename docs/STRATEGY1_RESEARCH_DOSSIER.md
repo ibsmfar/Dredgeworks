@@ -339,7 +339,7 @@ The original supplied set contained:
 - `6szYcVRMxwBWM9z4FLjufqw2Ce66d1C328bgSXkgncxv`
 - `FcvvJvHU1jk5Y5JqjsuoSwzqgiqTAdxmzbggYmVQWJMD`
 - `9ryBR3SnxgGPhWsKvsfxuNHUCTt6tSpLe8wrKCShXLaq`
-- `[redacted-vanity-address]`
+- *(one additional public vanity address omitted)*
 
 One address was supplied twice. The watcher stores these only as addresses; no real-world identity is asserted.
 

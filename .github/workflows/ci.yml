@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  rust:
+    name: Rust tests (root + watcher)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run root crate tests
+        run: cargo test
+      - name: Run watcher crate tests
+        run: cargo test --manifest-path watcher/Cargo.toml
+
+  python-core:
+    name: Python core & causal replay tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install core test dependencies
+        run: python -m pip install -r past_experiments/forecasting/requirements-model.lock.txt
+      - name: Run shared component & layout tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/ml_pipeline
+        run: python -m unittest discover -s tests -v
+      - name: Run causal replay tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s zeta/research/causal_replay/tests -v
+
+  python-zeta-execution:
+    name: Zeta execution engine tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install Zeta execution dependencies
+        run: python -m pip install -r zeta/execution/requirements.lock
+      - name: Run Zeta execution test suite
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m unittest discover -s zeta/execution/tests -v

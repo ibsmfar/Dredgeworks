@@ -1,9 +1,0 @@
-{
-  "scope": "Isolated mocked RPC, 50ms per call. No network, wallet signing or submission. Not measured production savings.",
-  "cold_build_seconds": 0.20510508297593333,
-  "warm_build_seconds": 0.15577258300618269,
-  "cold_rpc_calls": 6,
-  "warm_rpc_calls": 5,
-  "prior_sequential_rpc_wait_seconds": 0.30000000000000004,
-  "explicit_simulation_retained": true
-}

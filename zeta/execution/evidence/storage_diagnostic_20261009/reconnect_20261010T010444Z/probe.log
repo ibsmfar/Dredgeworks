@@ -1,8 +1,0 @@
-manifest_read_start
-Traceback (most recent call last):
-  File "<string>", line 2, in <module>
-  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/pathlib.py", line 1126, in read_bytes
-    with self.open(mode='rb') as f:
-  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/pathlib.py", line 1119, in open
-    return self._accessor.open(self, mode, buffering, encoding, errors,
-OSError: [Errno 5] Input/output error: '/Volumes/Seagate Backup Plus Drive/ML/raw_day_shards/rl_continuous_primary_first12h_20260908T155907Z_20260812_p010/2026-08-12/archive.manifest.json'

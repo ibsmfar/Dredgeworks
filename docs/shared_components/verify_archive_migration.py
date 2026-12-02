@@ -61,7 +61,7 @@ compare('ml_pipeline/day_archive_reader.py', 'core/readers/day_reader.py', 'Arch
 compare('ml_pipeline/archive_training_source.py', 'core/readers/source.py',
         'LEGACY_READ_WORKERS LEGACY_PREFETCH_PAGES CACHE_VERSION SourcePage LegacyPageRequest _legacy_requests _load_legacy_page _ordered_bounded_load _legacy_pages _small_file_sha256 _cached_legacy_pages iter_day_pages main')
 compare('rl_trader/historical_materialize.py', 'core/readers/retained.py', 'RawTransactionReader')
-compare('ml_pipeline/decode_enrichment_windows.py', 'core/readers/retained.py', 'transaction_signature')
+compare('ml_pipeline/decode_enrichment_windows.py', 'core/decoding/transactions.py', 'transaction_signature')
 compare('alpha/gru/archive.py', 'core/readers/transactions.py', 'ordered_transactions flush')
 
 # The coin-page method became a dependency-injected standalone iterator. Normalize
@@ -87,5 +87,5 @@ for item in current['modified_sources']:
     assert hashlib.sha256(before).hexdigest() == item['before_sha256'], item['path']
     _layout.verify_source_hash(ROOT, item['path'], item['after_sha256'])
 for path, digest in current['canonical_sources'].items():
-    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    _layout.verify_source_hash(ROOT, path, digest)
 print(json.dumps({'status': 'passed', 'definitions_matched': checks, 'baseline_commit': BASE}))
