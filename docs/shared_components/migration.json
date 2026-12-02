@@ -1,5 +1,5 @@
 {
-  "baseline_commit": "ff64c69a6df8809e0adc8f2c0024fa69f5c8d290",
+  "baseline_commit": "b71bad752dd866023a14e853c016a43d5bfbf996",
   "scope": "Shared pure helper extraction; old interfaces remain; completed outputs unchanged.",
   "modified_sources": [
     {
@@ -114,7 +114,7 @@
     "core/window_features.py": "a789c823914c9a78a09c51b4056e4821d3eeb9ffe160f9fa9447d4ba21086560"
   },
   "archive_readers": {
-    "baseline_commit": "ab3cb9c8e70be0a3fa689906b34d3c0c5a4142f7",
+    "baseline_commit": "12dc39aea94715a640f8d285d111ffd9a35a29ac",
     "scope": "Verified read contracts extracted to core/archive; writer and collection orchestration retained; old imports and CLIs preserved.",
     "modified_sources": [
       {
@@ -195,7 +195,7 @@
     }
   },
   "utilities": {
-    "baseline_commit": "ab3cb9c8e70be0a3fa689906b34d3c0c5a4142f7",
+    "baseline_commit": "12dc39aea94715a640f8d285d111ffd9a35a29ac",
     "scope": "Utility implementations moved to core/util; old core module names retained as import shims. Current consumer imports and future source-fingerprint paths updated.",
     "modified_sources": [
       {
@@ -261,7 +261,7 @@
     }
   },
   "current_layout": {
-    "baseline_commit": "ab3cb9c8e70be0a3fa689906b34d3c0c5a4142f7",
+    "baseline_commit": "12dc39aea94715a640f8d285d111ffd9a35a29ac",
     "scope": "Final maintained layout: core/util, decoding, readers, prices, ml. Prior sections retain earlier extraction records; this section is authoritative for current paths and content. Legacy module and class aliases remain available.",
     "modified_sources": [
       {
@@ -539,7 +539,7 @@
     }
   },
   "research_infrastructure": {
-    "baseline_commit": "652fdddeef35459ebc0a48acc1bf8e2a816ad33e",
+    "baseline_commit": "f54a0860fe3ae047e7ab067529e2fc59855cced1",
     "scope": "Extract shared tracked/quiet preparation, decoded records/conversion, coin/cohort readers and causal daily FX into core. GRU models, fitting, selection rules and checksum-locked experiments remain in place.",
     "modified_sources": [
       {
