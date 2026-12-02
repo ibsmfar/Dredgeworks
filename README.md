@@ -35,23 +35,36 @@ The [final Zeta dossier](docs/zeta/handoff/20261020_final_dossier/DOSSIER.txt) r
 | `tests/` | Shared-component, decoder parity, and repository-layout verification suites |
 | `docs/`, `reports/` | Architecture notes, research dossiers, and saved reports |
 
-## Architecture notes
+## Architecture
 
-- Experiments share [historical RPC backfill](core/ingestion/backfill.py) and [live capture normalization](core/ingestion/capture.py) into the [same SQLite schema](core/ingestion/schema.py).
-- Live execution ([zeta/execution/transport.py](zeta/execution/transport.py)) uses sanitized RPC/WebSocket transport ([core/ingestion/live.py](core/ingestion/live.py)) that never leaks credentials in errors and keeps research/PyTorch modules completely out of the execution process.
+```mermaid
+flowchart LR
+    A["Solana RPC / LaserStream"] --> B["Rust Collectors & Backfill (src/, tools/acquisition/)"]
+    B --> C["SQLite WAL + zstd / HSP3 Shards"]
+    C --> D["Decoding & Readers (core/)"]
+    D --> E["Research & Causal Replay (zeta/research/)"]
+
+    F["Solana Enhanced WS"] --> G["Execution Engine (zeta/execution/)"]
+    G --> H["SQLite Order Ledger"]
+```
+
+The system intentionally separates **offline data/research** from **live execution**:
+
+- **Offline ingestion & replay path:** Rust collectors ([src/collector.rs](src/collector.rs), [src/storage.rs](src/storage.rs)) and resumable Python backfill workers ([core/ingestion/backfill.py](core/ingestion/backfill.py), [tools/acquisition/](tools/acquisition/)) persist raw Solana payloads into WAL SQLite (`zstd`-compressed) and checksummed HSP3 day shards. Shared readers ([core/readers/](core/readers/)) verify checksums and slot ordering, [core/decoding/pumpswap.py](core/decoding/pumpswap.py) decodes binary Anchor CPI events (failing closed on unknown schema suffixes), and [zeta/research/causal_replay/](zeta/research/causal_replay/) replays policies with modeled latency, fees, and slippage.
+- **Isolated execution path:** [zeta/execution/](zeta/execution/) runs without importing research, replay, or PyTorch modules. Live pool events arrive over sanitized Enhanced WebSockets ([core/ingestion/live.py](core/ingestion/live.py), [zeta/execution/transport.py](zeta/execution/transport.py)), update rolling features ([zeta/execution/features.py](zeta/execution/features.py)), pass integer AMM impact/liquidity checks ([zeta/execution/causal_policy.py](zeta/execution/causal_policy.py)), and commit every reservation, submission, and fill through the single-writer order ledger ([zeta/execution/engine.py](zeta/execution/engine.py), [zeta/execution/ledger.py](zeta/execution/ledger.py)) with rollback on journal failure.
 
 ## Run tests offline
 
 All test suites below run completely offline against local/synthetic fixtures (no RPC calls, collection, or trading) and are verified in [GitHub Actions CI](.github/workflows/ci.yml).
 
-### Rust (root crate + watcher — 168 tests)
+### Rust (root crate + watcher — 169 tests)
 
 ```sh
 cargo test
 cargo test --manifest-path watcher/Cargo.toml
 ```
 
-### Zeta execution engine (Python 3.10 — 181 tests)
+### Zeta execution engine (Python 3.10 — 183 tests)
 
 ```sh
 python3.10 -m venv zeta/.venv

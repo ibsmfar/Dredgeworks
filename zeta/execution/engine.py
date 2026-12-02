@@ -41,6 +41,13 @@ OPEN = (
     OrderState.SELL_UNKNOWN.value,
 )
 
+EXITING = (
+    OrderState.EXIT_REQUIRED.value,
+    OrderState.SELL_RESERVED.value,
+    OrderState.SELL_SUBMITTED.value,
+    OrderState.SELL_UNKNOWN.value,
+)
+
 
 class Engine:
     def __init__(self, ledger, settings=None):
@@ -237,12 +244,7 @@ class Engine:
         # Mark all considered signals, including capacity misses, to prevent delayed replay entries.
         state["seen_signals"][signal] = now
         live = [pos for pos in state["positions"].values() if pos["state"] in OPEN]
-        if any(
-            pos["mint"] == mint
-            and pos["state"]
-            in ("EXIT_REQUIRED", "SELL_RESERVED", "SELL_SUBMITTED", "SELL_UNKNOWN")
-            for pos in live
-        ):
+        if any(pos["mint"] == mint and pos["state"] in EXITING for pos in live):
             return self.skip("exit_priority")
         if (
             len(live) >= self.settings.max_positions
@@ -268,7 +270,7 @@ class Engine:
             "id": position_id,
             "signal": signal,
             "mint": mint,
-            "state": "BUY_RESERVED",
+            "state": OrderState.BUY_RESERVED.value,
             "cost_lamports": amount,
             "commit_usd": self.settings.position_usd,
             "tokens": 0,
@@ -317,7 +319,11 @@ class Engine:
 
     def prepared(self, id, side, signature, raw_transaction, last_valid_height, quote):
         position = self.state["positions"][id]
-        allowed = ("BUY_RESERVED",) if side == "buy" else ("EXIT_REQUIRED",)
+        allowed = (
+            (OrderState.BUY_RESERVED.value,)
+            if side == "buy"
+            else (OrderState.EXIT_REQUIRED.value,)
+        )
         if position["state"] not in allowed:
             raise ValueError("Invalid submission state")
         if signature in self.state["attempts"]:
@@ -336,7 +342,11 @@ class Engine:
         }
         self.state["attempts"][signature] = attempt
         position["attempt"] = signature
-        position["state"] = "BUY_SUBMITTED" if side == "buy" else "SELL_SUBMITTED"
+        position["state"] = (
+            OrderState.BUY_SUBMITTED.value
+            if side == "buy"
+            else OrderState.SELL_SUBMITTED.value
+        )
         self._save(
             "prepared",
             {"position": id, "side": side, "signature": signature, "quote": quote},
@@ -353,7 +363,9 @@ class Engine:
             return
         position = self.state["positions"][attempt["position"]]
         position["state"] = (
-            "BUY_UNKNOWN" if attempt["side"] == "buy" else "SELL_UNKNOWN"
+            OrderState.BUY_UNKNOWN.value
+            if attempt["side"] == "buy"
+            else OrderState.SELL_UNKNOWN.value
         )
         self._save("outcome_unknown", {"signature": signature})
 
@@ -383,18 +395,18 @@ class Engine:
         position["attempt"] = None
         if attempt["side"] == "buy":
             self.state["cash"] += position["cost_lamports"]
-            position["state"] = "BUY_FAILED"
+            position["state"] = OrderState.BUY_FAILED.value
             self._release_fees(position)
         else:
-            position["state"] = "EXIT_REQUIRED"
+            position["state"] = OrderState.EXIT_REQUIRED.value
         self._save("failed", {"signature": signature, "fee_lamports": fee})
 
     def cancel_unsent(self, id, reason="unspecified"):
         position = self.state["positions"][id]
-        if position["state"] != "BUY_RESERVED" or position["attempt"]:
+        if position["state"] != OrderState.BUY_RESERVED.value or position["attempt"]:
             raise ValueError("Cannot cancel a possibly submitted order")
         self.state["cash"] += position["cost_lamports"]
-        position["state"] = "BUY_FAILED"
+        position["state"] = OrderState.BUY_FAILED.value
         self._release_fees(position)
         self._save("unsent_cancelled", {"position": id, "reason": reason})
 
@@ -457,7 +469,7 @@ class Engine:
         if attempt["side"] == "buy":
             self.state["cash"] += position["cost_lamports"] - quote_lamports
             position.update(
-                state="OPEN",
+                state=OrderState.OPEN.value,
                 tokens=tokens,
                 cost_lamports=quote_lamports,
                 entry_at=at,
@@ -470,7 +482,7 @@ class Engine:
             self.state["cash"] += quote_lamports
             self.state["gross_pnl_lamports"] += pnl
             position.update(
-                state="CLOSED",
+                state=OrderState.CLOSED.value,
                 tokens=0,
                 exit_at=at,
                 exit_lamports=quote_lamports,
@@ -503,7 +515,7 @@ class Engine:
     def exits(self, now, marks):
         due = []
         for position in self.state["positions"].values():
-            if position["state"] == "OPEN":
+            if position["state"] == OrderState.OPEN.value:
                 reason = None
                 if now - position["entry_at"] >= self.settings.timeout_seconds:
                     reason = "timeout"
@@ -514,14 +526,14 @@ class Engine:
                     elif ret <= self.settings.stop_loss:
                         reason = "stop_loss"
                 if reason:
-                    position["state"] = "EXIT_REQUIRED"
+                    position["state"] = OrderState.EXIT_REQUIRED.value
                     position["exit_reason"] = reason
                     position["exit_triggered_at"] = now
                     self._save(
                         "exit_triggered",
                         {"position": position["id"], "reason": reason, "at": now},
                     )
-            if position["state"] == "EXIT_REQUIRED":
+            if position["state"] == OrderState.EXIT_REQUIRED.value:
                 due.append(position["id"])
         return due
 
@@ -539,7 +551,8 @@ class Engine:
             "committed_usd": sum(pos["commit_usd"] for pos in live),
             "positions": len(live),
             "closed": sum(
-                pos["state"] == "CLOSED" for pos in state["positions"].values()
+                pos["state"] == OrderState.CLOSED.value
+                for pos in state["positions"].values()
             ),
             "gross_pnl_lamports": state["gross_pnl_lamports"],
             "fees_spent_lamports": state["fees_spent"],
