@@ -277,9 +277,7 @@ def iter_day_pages(
         legacy = manifest.get("legacy_completion")
         if legacy is not None:
             embedded = day_manifest.parent / str(legacy["file"])
-            snapshot = load_snapshot(
-                embedded, policy=policy, process_date=process_date
-            )
+            snapshot = load_snapshot(embedded, policy=policy, process_date=process_date)
             expected_windows.update(
                 int(row["window_id"]) for row in snapshot["window_records"]
             )
@@ -305,11 +303,13 @@ def iter_day_pages(
                 transactions_received=int(header["transactions"]),
                 first_block_time=(
                     int(header["first_block_time"])
-                    if header.get("first_block_time") is not None else None
+                    if header.get("first_block_time") is not None
+                    else None
                 ),
                 last_block_time=(
                     int(header["last_block_time"])
-                    if header.get("last_block_time") is not None else None
+                    if header.get("last_block_time") is not None
+                    else None
                 ),
                 rpc_credits=int(header["rpc_credits"]),
                 source_reference=f"{shard_file}#{header['key']}",
@@ -328,9 +328,7 @@ def iter_day_pages(
         snapshot = load_snapshot(
             legacy_snapshot, policy=policy, process_date=process_date
         )
-        expected_windows = {
-            int(row["window_id"]) for row in snapshot["window_records"]
-        }
+        expected_windows = {int(row["window_id"]) for row in snapshot["window_records"]}
         if len(expected_windows) != int(snapshot["expected_windows"]):
             raise RuntimeError("legacy snapshot is not a complete calendar day")
         legacy_pages = (
@@ -344,7 +342,9 @@ def iter_day_pages(
     if seen_windows != expected_windows:
         missing = sorted(expected_windows - seen_windows)[:10]
         extra = sorted(seen_windows - expected_windows)[:10]
-        raise RuntimeError(f"day page coverage mismatch missing={missing} extra={extra}")
+        raise RuntimeError(
+            f"day page coverage mismatch missing={missing} extra={extra}"
+        )
 
 
 def main() -> int:
@@ -365,13 +365,18 @@ def main() -> int:
         pages += 1
         transactions += len(page.transactions)
         windows.add(page.window_id)
-    print(json.dumps({
-        "status": "verified",
-        "date": args.date.isoformat(),
-        "windows": len(windows),
-        "pages": pages,
-        "transactions": transactions,
-    }, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": "verified",
+                "date": args.date.isoformat(),
+                "windows": len(windows),
+                "pages": pages,
+                "transactions": transactions,
+            },
+            sort_keys=True,
+        )
+    )
     return 0
 
 

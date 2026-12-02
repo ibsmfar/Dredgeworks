@@ -1,1 +1,0 @@
-../tools/acquisition/sharded_spool_v3.py

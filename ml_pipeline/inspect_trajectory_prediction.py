@@ -1,1 +1,0 @@
-../past_experiments/forecasting/inspect_trajectory_prediction.py

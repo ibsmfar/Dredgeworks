@@ -3,6 +3,7 @@
 Network workers return facts through these methods. A timeout in transport is
 UNKNOWN, never FAILED. Unknown buys retain capital; unknown sells retain tokens.
 """
+
 import math
 import time
 import uuid
@@ -162,12 +163,10 @@ class Engine:
         live = [pos for pos in state["positions"].values() if pos["state"] in OPEN]
         assert len(live) <= self.settings.max_positions
         assert sum(pos["commit_usd"] for pos in live) <= self.settings.cap_usd + 1e-9
-        assert (
-            state["fees_available"]
-            + state["fees_reserved"]
-            + state["fees_spent"]
-            + state["setup_locked"]
-            == state["fee_initial"] + state.get("fee_deficit_lamports", 0)
+        assert state["fees_available"] + state["fees_reserved"] + state[
+            "fees_spent"
+        ] + state["setup_locked"] == state["fee_initial"] + state.get(
+            "fee_deficit_lamports", 0
         )
         assert (
             state["cash"] + sum(pos["cost_lamports"] for pos in live)
@@ -187,7 +186,9 @@ class Engine:
             self.state["fees_available"] - self.state.get("fee_deficit_lamports", 0),
         )
 
-    def reserve_buy(self, signal, mint, usd_per_sol, reference_price, received_at, now=None):
+    def reserve_buy(
+        self, signal, mint, usd_per_sol, reference_price, received_at, now=None
+    ):
         now = time.time() if now is None else now
         state = self.state
         if state.get("entry_window_closed") or (
@@ -199,7 +200,10 @@ class Engine:
             return self.skip("entries_disabled")
         if not all(math.isfinite(x) and x > 0 for x in (usd_per_sol, reference_price)):
             return self.skip("invalid_price")
-        if now - received_at < 0 or now - received_at > self.settings.max_signal_age_seconds:
+        if (
+            now - received_at < 0
+            or now - received_at > self.settings.max_signal_age_seconds
+        ):
             return self.skip("stale_signal")
         if signal in state["seen_signals"]:
             return self.skip("duplicate_signal")
@@ -262,7 +266,9 @@ class Engine:
         if type(setup) is not int or setup < 0:
             raise ValueError("Invalid setup cost")
 
-        required = setup + (self.settings.max_fee_lamports or 0) * (2 if side == "buy" else 1)
+        required = setup + (self.settings.max_fee_lamports or 0) * (
+            2 if side == "buy" else 1
+        )
         short = max(0, required - position["fee_reserve"])
         if short > self.available_fee_funds():
             if side == "sell":
@@ -320,7 +326,9 @@ class Engine:
         if attempt["resolved"]:
             return
         position = self.state["positions"][attempt["position"]]
-        position["state"] = "BUY_UNKNOWN" if attempt["side"] == "buy" else "SELL_UNKNOWN"
+        position["state"] = (
+            "BUY_UNKNOWN" if attempt["side"] == "buy" else "SELL_UNKNOWN"
+        )
         self._save("outcome_unknown", {"signature": signature})
 
     def _fees(self, position, fee, setup):
@@ -364,7 +372,17 @@ class Engine:
         self._release_fees(position)
         self._save("unsent_cancelled", {"position": id, "reason": reason})
 
-    def fill(self, signature, tokens, quote_lamports, fee, setup, at, usd_per_sol, measurements=None):
+    def fill(
+        self,
+        signature,
+        tokens,
+        quote_lamports,
+        fee,
+        setup,
+        at,
+        usd_per_sol,
+        measurements=None,
+    ):
         attempt = self.state["attempts"][signature]
         if attempt["resolved"]:
             return
@@ -494,10 +512,13 @@ class Engine:
             "protected_lamports": state["protected_lamports"],
             "committed_usd": sum(pos["commit_usd"] for pos in live),
             "positions": len(live),
-            "closed": sum(pos["state"] == "CLOSED" for pos in state["positions"].values()),
+            "closed": sum(
+                pos["state"] == "CLOSED" for pos in state["positions"].values()
+            ),
             "gross_pnl_lamports": state["gross_pnl_lamports"],
             "fees_spent_lamports": state["fees_spent"],
-            "fee_budget_remaining_lamports": self.available_fee_funds() + state["fees_reserved"],
+            "fee_budget_remaining_lamports": self.available_fee_funds()
+            + state["fees_reserved"],
             "fee_budget_available_lamports": self.available_fee_funds(),
             "fee_deficit_lamports": state.get("fee_deficit_lamports", 0),
             "setup_locked_lamports": state["setup_locked"],

@@ -1,1 +1,0 @@
-../tools/acquisition/status_live_stream_collector.sh

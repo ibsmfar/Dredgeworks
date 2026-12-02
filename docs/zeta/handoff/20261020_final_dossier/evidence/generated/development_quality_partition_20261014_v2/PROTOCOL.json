@@ -1,9 +1,0 @@
-{
-  "scope": "448 development coins only",
-  "criterion": "Quarantine when >10% of eligible origins have >1% discrepancy in relative price movement before both reconstructions resolve their first-touch labels (or the 300-second timeout) between invariant and local reconstructions. Otherwise exclude individual label disagreements and >1% unstable horizons. Invalid reconstruction horizons are unstable.",
-  "rationale": "Material and widespread uncertainty in target-defining price movements warrants whole-coin quarantine; smaller localized uncertainty warrants origin exclusions. This is an explicitly chosen research quality rule, not a validated error boundary.",
-  "sensitivity": "Report 0.5%, 1%, 2% movement tolerance crossed with 5%, 10%, 20% whole-coin coverage. No selection based on model performance, profit, market cap or disagreement counts.",
-  "fee_failures": "Diagnostic context only: fee/amount failures alone do not establish gross price-label errors.",
-  "limits": "Agreement does not prove correctness. Neither reconstruction is development ground truth. Matching but unstable labels are excluded too. Retained labels are provisionally usable, not certified. No claim about training-label quality.",
-  "output": "Separate masks and manifests; do not overwrite original labels. Coin weights renormalized equally among retained origins only for future primary development scoring."
-}

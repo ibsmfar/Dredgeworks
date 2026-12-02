@@ -13,14 +13,23 @@ class PricePolicyTests(unittest.TestCase):
         lot = dict(entry_at=0, entry_pool_after=asdict(p))
         policy = PriceBarrierPolicy()
         self.assertIsNone(policy.exit_reason(p, lot, 1, 10**12))
-        self.assertEqual(policy.exit_reason(replace(p, quote=p.quote*12//10), lot, 1, 10**12), 'upper')
-        self.assertEqual(policy.exit_reason(replace(p, quote=p.quote*9//10), lot, 1, 0), 'lower')
-        self.assertEqual(policy.exit_reason(p, lot, 300, 0), 'timeout')
+        self.assertEqual(
+            policy.exit_reason(replace(p, quote=p.quote * 12 // 10), lot, 1, 10**12),
+            "upper",
+        )
+        self.assertEqual(
+            policy.exit_reason(replace(p, quote=p.quote * 9 // 10), lot, 1, 0), "lower"
+        )
+        self.assertEqual(policy.exit_reason(p, lot, 300, 0), "timeout")
 
     def test_anchor_is_after_own_buy_and_independent_cash_audit(self):
-        result = simulate(ROWS, [tape([0], [DEEP])], [(0,0)], policy=PriceBarrierPolicy())
-        r = result['records'][0]
-        self.assertEqual(r['reason'], 'timeout')
-        self.assertGreater(r['entry_pool_after']['quote'], r['entry_pool_before']['quote'])
-        self.assertLess(r['net_lamports'], 0)
-        self.assertTrue(audit_records(result, Scenario())['passed'])
+        result = simulate(
+            ROWS, [tape([0], [DEEP])], [(0, 0)], policy=PriceBarrierPolicy()
+        )
+        r = result["records"][0]
+        self.assertEqual(r["reason"], "timeout")
+        self.assertGreater(
+            r["entry_pool_after"]["quote"], r["entry_pool_before"]["quote"]
+        )
+        self.assertLess(r["net_lamports"], 0)
+        self.assertTrue(audit_records(result, Scenario())["passed"])

@@ -1,1 +1,0 @@
-../tools/acquisition/status_external_fetch_batch.sh

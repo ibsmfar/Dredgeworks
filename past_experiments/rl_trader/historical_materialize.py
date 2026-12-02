@@ -45,8 +45,24 @@ TRANSACTION_ORDER_CONTRACT = "raw-index-preferred-conflict-and-ambiguous-slot-re
 # These hashes describe source files at import; the literal contract identifies
 # the ordering semantics actually imported by this worker.
 _SOURCE_ROOT = Path(__file__).resolve().parents[2]
+_CANONICAL_PREFIX = {
+    "rl_trader/": "past_experiments/rl_trader/",
+    "ml_pipeline/": "tools/acquisition/",
+}
+
+
+def _resolve_source_path(name: str) -> Path:
+    path = _SOURCE_ROOT / name
+    if path.exists():
+        return path
+    for prefix, target in _CANONICAL_PREFIX.items():
+        if name.startswith(prefix):
+            return _SOURCE_ROOT / (target + name[len(prefix) :])
+    return path
+
+
 MATERIALIZER_SOURCE_SHA256 = {
-    name: hashlib.sha256((_SOURCE_ROOT / name).read_bytes()).hexdigest()
+    name: hashlib.sha256(_resolve_source_path(name).read_bytes()).hexdigest()
     for name in (
         "rl_trader/historical_materialize.py", "rl_trader/features.py",
         "rl_trader/contracts.py", "rl_trader/execution.py",

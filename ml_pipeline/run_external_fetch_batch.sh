@@ -1,1 +1,0 @@
-../tools/acquisition/run_external_fetch_batch.sh

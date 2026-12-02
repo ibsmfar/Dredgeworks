@@ -1,1 +1,0 @@
-../tools/acquisition/stage_archived_training_day.py

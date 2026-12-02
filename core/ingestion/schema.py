@@ -1,4 +1,5 @@
 """SQLite schema and migrations for the research corpus."""
+
 from __future__ import annotations
 
 import sqlite3

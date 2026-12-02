@@ -1,1 +1,0 @@
-../tools/acquisition/discover_gecko_new_pools.py

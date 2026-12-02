@@ -18,11 +18,10 @@ are recorded in the [final Zeta dossier](../docs/zeta/handoff/20261020_final_dos
 
 ## Running historical tools
 
-Run from the repository root and keep the original Python package names, such as
-`python -m rl_trader --help`. The root `alpha/`, `ml_lab/`, `rl_trader/` and
-`analysis/` entries are compatibility symlinks, not duplicate implementations.
-`pip install -e analysis` and `PYTHONPATH=analysis` still select the analysis
-package through its compatibility path. Use the same dependencies as before.
+Run from the repository root with `PYTHONPATH="$PWD:$PWD/past_experiments"` (for example,
+`PYTHONPATH="$PWD:$PWD/past_experiments" python -m rl_trader --help`).
+`pip install -e past_experiments/analysis` or `PYTHONPATH=past_experiments/analysis` selects the analysis
+package directly. Use the same dependencies as before.
 
 This move does not make every historical experiment self-contained. Recorded
 inputs, original source-hash guards and training/admission blocks still apply.

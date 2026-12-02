@@ -1,1 +1,0 @@
-../tools/acquisition/fetch_sol_usd_candles.py

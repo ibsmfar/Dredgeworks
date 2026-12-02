@@ -39,7 +39,6 @@ The [final Zeta dossier](docs/zeta/handoff/20261020_final_dossier/DOSSIER.txt) r
 
 - Experiments share [historical RPC backfill](core/ingestion/backfill.py) and [live capture normalization](core/ingestion/capture.py) into the [same SQLite schema](core/ingestion/schema.py).
 - Live execution ([zeta/execution/transport.py](zeta/execution/transport.py)) uses sanitized RPC/WebSocket transport ([core/ingestion/live.py](core/ingestion/live.py)) that never leaks credentials in errors and keeps research/PyTorch modules completely out of the execution process.
-- Legacy root paths (`alpha/`, `ml_lab/`, `rl_trader/`, `analysis/`, and `ml_pipeline/` scripts) are preserved as compatibility symlinks so historical imports and CLI entry points continue to resolve.
 
 ## Run tests offline
 
@@ -65,7 +64,7 @@ PYTHONPATH="$PWD" zeta/.venv/bin/python -m unittest discover -s zeta/execution/t
 ```sh
 python3.10 -m venv .venv-ml
 .venv-ml/bin/python -m pip install -r past_experiments/forecasting/requirements-model.lock.txt
-PYTHONPATH="$PWD:$PWD/ml_pipeline" .venv-ml/bin/python -m unittest discover -s tests
+PYTHONPATH="$PWD:$PWD/tools/acquisition:$PWD/past_experiments:$PWD/past_experiments/forecasting" .venv-ml/bin/python -m unittest discover -s tests
 PYTHONDONTWRITEBYTECODE=1 .venv-ml/bin/python -m unittest discover -s zeta/research/causal_replay/tests
 ```
 

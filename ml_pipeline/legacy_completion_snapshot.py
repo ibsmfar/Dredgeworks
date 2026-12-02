@@ -1,1 +1,0 @@
-../tools/acquisition/legacy_completion_snapshot.py

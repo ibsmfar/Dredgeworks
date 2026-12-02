@@ -1,1 +1,0 @@
-../tools/acquisition/watch_aug13_then_launch_jul24_aug12.py

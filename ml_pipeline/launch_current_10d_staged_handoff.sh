@@ -1,1 +1,0 @@
-../tools/acquisition/launch_current_10d_staged_handoff.sh

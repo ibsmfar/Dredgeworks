@@ -1,4 +1,5 @@
 """Original legacy-page metadata, paths, codecs and integrity checks."""
+
 from __future__ import annotations
 import hashlib
 import json
@@ -13,6 +14,7 @@ import zstandard as zstd
 DEFAULT_SPOOL = Path("data/ml_universe/raw_page_spool")
 SPOOL_VERSION = "helius-full-page-v1"
 COMPRESSION_STATE = threading.local()
+
 
 def zstd_decompressor() -> zstd.ZstdDecompressor:
     decompressor = getattr(COMPRESSION_STATE, "decompressor", None)

@@ -1,1 +1,0 @@
-../past_experiments/forecasting/run_rolling_model_archive.sh

@@ -1,1 +1,0 @@
-../past_experiments/forecasting/evaluate_campaign_transfer.py

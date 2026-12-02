@@ -3,6 +3,7 @@
 Only transaction-end predictions. Quiet rows are not entry signals. Price/volume
 windows use (t-window, t], with the same first-swap fallback as frozen preparation.
 """
+
 from collections import deque
 from dataclasses import dataclass
 import math
@@ -45,18 +46,28 @@ class Features:
         self.delta_anchor = (0.0, 0.0, 0.0)
 
     def update(self, t, order, swaps):
-        if not swaps or t < self.graduation or (self.last_t is not None and t < self.last_t):
+        if (
+            not swaps
+            or t < self.graduation
+            or (self.last_t is not None and t < self.last_t)
+        ):
             raise ValueError("Missing swaps or reversed time")
         if self.last_order is not None and order <= self.last_order:
             raise ValueError("Duplicate/reversed order")
 
-        prior_log = F(math.log(self.price / self.first)) if self.price is not None else None
+        prior_log = (
+            F(math.log(self.price / self.first)) if self.price is not None else None
+        )
         size = 0.0
         net = 0.0
         for swap in swaps:
             if any(
                 not math.isfinite(val) or val < 0
-                for val in (swap.quote_amount, swap.token_amount, swap.quote_reserve_after)
+                for val in (
+                    swap.quote_amount,
+                    swap.token_amount,
+                    swap.quote_reserve_after,
+                )
             ):
                 raise ValueError("Invalid swap amount")
             zero = not swap.buy and swap.token_amount > 0 and swap.quote_amount == 0
@@ -92,7 +103,9 @@ class Features:
         self.ds += delta
         self.ds2 += delta * delta
         self.dn += int(has_delta)
-        self.trades.append((t, logp, size, delta, has_delta, self.ds, self.ds2, self.dn))
+        self.trades.append(
+            (t, logp, size, delta, has_delta, self.ds, self.ds2, self.dn)
+        )
 
         while self.trades and self.trades[0][0] <= t - 300:
             expired = self.trades.popleft()
@@ -116,9 +129,14 @@ class Features:
             rows = [row for row in self.swaps if row[0] > t - window]
             total = sum(row[1] for row in rows)
             buy_vol = sum(row[2] for row in rows)
-            volumes.extend((F(math.log1p(total)), F(buy_vol / total if total > 1e-9 else 0.5)))
+            volumes.extend(
+                (F(math.log1p(total)), F(buy_vol / total if total > 1e-9 else 0.5))
+            )
 
-        counts = [F(math.log1p(sum(row[0] > t - window for row in self.trades))) for window in (30, 120)]
+        counts = [
+            F(math.log1p(sum(row[0] > t - window for row in self.trades)))
+            for window in (30, 120)
+        ]
 
         prior_sums = [row[5:8] for row in self.trades if row[0] <= t - 120]
         ps, ps2, pn = prior_sums[-1] if prior_sums else self.delta_anchor
@@ -147,9 +165,15 @@ class Features:
             *volumes,
             *counts,
             vol,
-            F(math.log1p(size / mean_prior_size)) if mean_prior_size > 1e-9 else float("nan"),
-            F(math.log1p(recent_vol * 4 / previous_vol)) if previous_vol > 1e-9 else float("nan"),
-            F(math.log1p(recent_count * 4 / previous_count)) if previous_count > 0 else float("nan"),
+            F(math.log1p(size / mean_prior_size))
+            if mean_prior_size > 1e-9
+            else float("nan"),
+            F(math.log1p(recent_vol * 4 / previous_vol))
+            if previous_vol > 1e-9
+            else float("nan"),
+            F(math.log1p(recent_count * 4 / previous_count))
+            if previous_count > 0
+            else float("nan"),
             float(not prior),
         ]
         self.last_t = t

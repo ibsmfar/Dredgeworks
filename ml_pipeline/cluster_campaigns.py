@@ -1,1 +1,0 @@
-../tools/acquisition/cluster_campaigns.py

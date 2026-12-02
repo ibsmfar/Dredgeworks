@@ -1,4 +1,5 @@
 """Original HSP3 record constants and authenticated binary reader."""
+
 from __future__ import annotations
 import hashlib
 import json

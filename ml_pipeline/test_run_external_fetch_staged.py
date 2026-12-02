@@ -1,1 +1,0 @@
-../tools/acquisition/test_run_external_fetch_staged.py

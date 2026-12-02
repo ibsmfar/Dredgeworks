@@ -33,3 +33,16 @@ __pycache__/
 !/zeta/execution/evidence/paper_20261005T194909Z/
 !/zeta/execution/evidence/orders_20261005/
 /zeta/generated_*.log
+
+# Bulky local doc dumps, zip archives, and superseded agent handoffs
+/docs/cleanup_freeze/dependencies.json
+/docs/cleanup_freeze/manifest.json
+/docs/shared_components/common_imports.json
+/docs/SEAGATE_DRIVE_INCIDENT_HANDOFF_2026-10-09.md
+/docs/MASTER_CODEX_HANDOFF_2026-08-28.md
+/docs/zeta/handoff/*.zip
+/docs/zeta/handoff/*.zip.sha256
+/docs/zeta/handoff/20261005_execution_checkpoint/
+/docs/zeta/handoff/20261013_full_context/
+/docs/zeta/handoff/20261020_final_dossier/evidence/
+/docs/zeta/handoff/20261020_final_dossier/historical/

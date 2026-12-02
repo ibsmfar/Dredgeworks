@@ -1,1 +1,0 @@
-../tools/acquisition/test_spool_checkpoint_v2.py

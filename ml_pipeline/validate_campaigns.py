@@ -1,1 +1,0 @@
-../tools/acquisition/validate_campaigns.py

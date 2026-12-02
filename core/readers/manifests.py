@@ -1,4 +1,5 @@
 """Read-only archive manifest and legacy completion verification."""
+
 from __future__ import annotations
 import hashlib
 import json
@@ -10,6 +11,7 @@ from .spool_pages import safe_policy
 ARCHIVE_MANIFEST_VERSION = "helius-day-archive-v1"
 COPY_CHUNK_BYTES = 8 * 1024 * 1024
 SNAPSHOT_VERSION = "legacy-page-spool-completion-v1"
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -53,6 +55,7 @@ def validate_existing(root: Path, policy: str, value: date, *, deep: bool) -> di
         if deep and sha256_file(target) != record["sha256"]:
             raise RuntimeError(f"external {field} checksum mismatch")
     return manifest
+
 
 def load_snapshot(
     path: Path, *, policy: str | None = None, process_date: date | None = None

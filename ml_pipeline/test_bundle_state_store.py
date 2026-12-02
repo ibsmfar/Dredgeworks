@@ -1,1 +1,0 @@
-../tools/acquisition/test_bundle_state_store.py

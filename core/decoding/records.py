@@ -1,5 +1,7 @@
 """Decoded swap records and zero-output sell classification; no ML imports."""
+
 from dataclasses import dataclass
+
 
 @dataclass(frozen=True)
 class Swap:

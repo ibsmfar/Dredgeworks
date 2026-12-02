@@ -1,4 +1,5 @@
 """Compatibility entry point for core.readers.day_reader."""
+
 import sys as _sys
 from core.readers import day_reader as _shared
 

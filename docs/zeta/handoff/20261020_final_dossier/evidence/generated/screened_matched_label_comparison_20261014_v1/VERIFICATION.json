@@ -1,9 +1,0 @@
-{
-  "identical_development_rows_labels_weights": true,
-  "identical_genesis_rows_labels_weights": true,
-  "model_hashes_verified": true,
-  "previous_matched_fit_verified": true,
-  "cutoffs_frozen_before_genesis_read": true,
-  "inputs_rechecked": true,
-  "live_or_frozen_changes": false
-}

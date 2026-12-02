@@ -1,1 +1,0 @@
-../tools/acquisition/launch_remaining_11d_staged.sh

@@ -1,1 +1,0 @@
-../tools/acquisition/run_decoder_pilot.sh

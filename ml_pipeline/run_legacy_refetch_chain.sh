@@ -1,1 +1,0 @@
-../tools/acquisition/run_legacy_refetch_chain.sh

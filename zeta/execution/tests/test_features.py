@@ -26,7 +26,9 @@ class FeatureTests(unittest.TestCase):
             ]
         )
         expected = np.load(fixture_dir / "expected.npy")
-        np.testing.assert_allclose(actual, expected, rtol=2e-6, atol=2e-6, equal_nan=True)
+        np.testing.assert_allclose(
+            actual, expected, rtol=2e-6, atol=2e-6, equal_nan=True
+        )
         self.assertNotIn("torch", sys.modules)
         if FROZEN_MODEL.exists():
             model = Model()

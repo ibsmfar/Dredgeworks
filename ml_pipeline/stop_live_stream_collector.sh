@@ -1,1 +1,0 @@
-../tools/acquisition/stop_live_stream_collector.sh

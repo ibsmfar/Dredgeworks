@@ -1,1 +1,0 @@
-../tools/acquisition/archive_day_shard.py

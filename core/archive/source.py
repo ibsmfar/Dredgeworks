@@ -1,4 +1,5 @@
 """Compatibility entry point for core.readers.source."""
+
 import sys as _sys
 from core.readers import source as _shared
 

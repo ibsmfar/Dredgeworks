@@ -1,8 +1,0 @@
-{
- "scope": "Original training and selection cohorts only; no Genesis or original evaluation data",
- "sources": "Existing local raw archives and saved feature/fill caches; no network, external drive or paid calls",
- "purpose": "Verify historical state and conditional execution-return reconstruction, not select a profitable strategy",
- "verification": ["HSP3 record checksums and cursor chains", "Transaction ordering and complete requested-window coverage", "Integer swap and fee arithmetic", "Post-swap vault balances", "Saved feature-origin fingerprints", "Legacy fill amount comparisons at stored times"],
- "diagnostic_policy": {"ticket_usd":1, "upper":0.2, "lower":-0.1,"timeout_seconds":300,"buy_delay_seconds":1,"sell_delay_seconds":1,"fee_lamports_per_attempt":10000,"liquidity_floor_usd":500},
- "limitations": ["Short repair windows are not full histories", "Provider completeness is limited to archived request and pagination evidence", "No subsecond arrival reconstruction", "Locked fee balances are not independently available", "Historical prices do not reveal how others would react to our trades", "No parameter or cutoff search"]
-}

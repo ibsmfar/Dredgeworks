@@ -1,1 +1,0 @@
-../tools/acquisition/day_archive_reader.py
