@@ -1,6 +1,6 @@
 # Consolidated handoff: Solana coin RL research and historical acquisition
 
-Written September 9, 2026. Repository: `/Users/ibrahim/anon_code/kill_trenches`.
+Written September 9, 2026. Repository: `/Users/ibrahim/anon_code/dredgeworks`.
 User-facing times are EDT (UTC−4). This document consolidates the conversation and existing evidence; it is not a claim that every old implementation has been re-audited today.
 
 ## 1. Read this first
@@ -172,7 +172,7 @@ Evaluation must report per-coin returns, actual exposure, entries/exits/rebalanc
 
 Local control directory:
 
-`/Users/ibrahim/anon_code/kill_trenches/acquisition_sprint_20260907/continuous_first12h`
+`/Users/ibrahim/anon_code/dredgeworks/acquisition_sprint_20260907/continuous_first12h`
 
 External archive root:
 
@@ -222,7 +222,7 @@ Key implementation files: `ml_pipeline/sharded_spool_v3.py`, `ml_pipeline/spool_
 
 ## 9. Artifact index
 
-All paths below are relative to `/Users/ibrahim/anon_code/kill_trenches` unless explicitly absolute.
+All paths below are relative to `/Users/ibrahim/anon_code/dredgeworks` unless explicitly absolute.
 
 | Purpose | Path |
 |---|---|
@@ -274,7 +274,7 @@ Before any long run, agree on its deliverable, budget/stop condition and whether
 ### Read-only startup checks
 
 ```sh
-cd /Users/ibrahim/anon_code/kill_trenches
+cd /Users/ibrahim/anon_code/dredgeworks
 git status --short
 jq 'del(.parts,.cohort_progress)' acquisition_sprint_20260907/continuous_first12h/progress.json
 jq '{state,active,updated_at_utc}' acquisition_sprint_20260907/continuous_first12h/queue_status.json
@@ -285,5 +285,5 @@ Do not rerun acquisition just to answer a status question. Do not scan 412 GB me
 
 ## 12. Minimal new-thread prompt
 
-> Read `/Users/ibrahim/anon_code/kill_trenches/CONSOLIDATED_RL_HANDOFF_2026-09-09.md`. We have completed raw first-12-hour primary-pool histories for 39,226 graduated coins. Our RL model is not validated; previous continuous diagnostics were stopped. Explain the current state and propose the next bounded step. Do not restart training, acquisition or automations yet. Preserve all existing data and experiments.
+> Read `/Users/ibrahim/anon_code/dredgeworks/CONSOLIDATED_RL_HANDOFF_2026-09-09.md`. We have completed raw first-12-hour primary-pool histories for 39,226 graduated coins. Our RL model is not validated; previous continuous diagnostics were stopped. Explain the current state and propose the next bounded step. Do not restart training, acquisition or automations yet. Preserve all existing data and experiments.
 

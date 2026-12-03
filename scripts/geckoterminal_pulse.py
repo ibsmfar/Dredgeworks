@@ -34,7 +34,7 @@ def fetch_page(page: int, duration: str) -> dict:
                     "--header",
                     "Accept: application/json",
                     "--user-agent",
-                    "kill-trenches-pulse/1.0",
+                    "dredgeworks-pulse/1.0",
                     url,
                 ],
                 check=True,

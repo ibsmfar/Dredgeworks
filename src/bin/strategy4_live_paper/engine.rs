@@ -703,7 +703,7 @@ impl Engine {
         now: DateTime<Utc>,
         episode_id: i64,
         mint: &str,
-        fingerprint: &kill_trenches::bundle_fingerprint::BundleFingerprint,
+        fingerprint: &dredgeworks::bundle_fingerprint::BundleFingerprint,
         storage: &Storage,
     ) -> Result<bool> {
         if !self.config.collection_only || fingerprint.early_cohort_remaining_supply_pct <= 20.0 {

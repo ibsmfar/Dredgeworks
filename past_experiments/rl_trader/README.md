@@ -83,10 +83,10 @@ before changing collector versions or admitting live campaigns.
 The collector launch job remains installed and running:
 
 ```text
-com.killtrenches.rl-collector
+com.dredgeworks.rl-collector
 ```
 
-The v1 live paper agent (`com.killtrenches.rl-agent`) was deliberately stopped
+The v1 live paper agent (`com.dredgeworks.rl-agent`) was deliberately stopped
 before v2 training. It is not allowed to auto-deploy a development checkpoint.
 
 Status:

@@ -1,7 +1,7 @@
 {
   "name": "Zeta",
   "version": "frozen_transaction_baseline",
-  "model": "/Users/ibrahim/anon_code/kill_trenches/alpha/generated/barrier_history_20261002_v1/transaction.txt",
+  "model": "/Users/ibrahim/anon_code/dredgeworks/alpha/generated/barrier_history_20261002_v1/transaction.txt",
   "model_sha256": "5a8c884eb5b147b5fac705a7679ea5b8f60765aee14a1638016bf4b76aafadb4",
   "cutoff": 0.3873603373740043,
   "target": "+20% before -10% within300s",

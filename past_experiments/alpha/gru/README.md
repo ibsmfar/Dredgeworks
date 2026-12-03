@@ -9,7 +9,7 @@ initial winner scored .3663 training / .3684 validation active macro-F1 in froze
 replay. See the [current context and task handoff](../../../docs/ALPHA_STRATEGY_DESIGN_2026-09-16.md#40-september-30-update-current-authority-and-task-status).
 The nine-input scaffold described below is historical, not the latest experiment.
 
-Run from `/Users/ibrahim/anon_code/kill_trenches`:
+Run from `/Users/ibrahim/anon_code/dredgeworks`:
 
 ```sh
 .venv-rl/bin/python -m unittest alpha.gru.test_setup alpha.gru.test_trial -v

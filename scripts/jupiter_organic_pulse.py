@@ -24,7 +24,7 @@ def fetch(category: str, limit: int) -> list[dict]:
                 [
                     "curl", "--fail-with-body", "--silent", "--show-error",
                     "--max-time", "20", "--header", "Accept: application/json",
-                    "--user-agent", "kill-trenches-jupiter-pulse/1.0", url,
+                    "--user-agent", "dredgeworks-jupiter-pulse/1.0", url,
                 ],
                 check=True, capture_output=True, text=True,
             )

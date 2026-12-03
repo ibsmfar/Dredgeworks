@@ -3,18 +3,18 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.killtrenches.strategy5</string>
+    <string>com.dredgeworks.strategy4</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/ibrahim/anon_code/kill_trenches/scripts/run_strategy5_live.sh</string>
+        <string>/Users/ibrahim/anon_code/dredgeworks/scripts/run_strategy4_live.sh</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
     <key>KeepAlive</key>
     <false/>
     <key>StandardOutPath</key>
-    <string>/Users/ibrahim/anon_code/kill_trenches/data/strategy5_helius_live_paper.log</string>
+    <string>/Users/ibrahim/anon_code/dredgeworks/data/strategy4_helius_live_paper.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/ibrahim/anon_code/kill_trenches/data/strategy5_helius_live_paper.log</string>
+    <string>/Users/ibrahim/anon_code/dredgeworks/data/strategy4_helius_live_paper.log</string>
 </dict>
 </plist>

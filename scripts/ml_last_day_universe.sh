@@ -4,7 +4,7 @@ set -euo pipefail
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_dir"
 
-collector_db="${KT_DB_PATH:-data/kill_trenches.sqlite}"
+collector_db="${KT_DB_PATH:-data/dredgeworks.sqlite}"
 out_dir="${ML_UNIVERSE_DIR:-data/ml_universe}"
 ml_db="${ML_UNIVERSE_DB:-$out_dir/universe.sqlite}"
 graduates="$out_dir/graduates_last_1d.csv"

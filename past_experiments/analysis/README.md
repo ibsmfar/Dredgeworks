@@ -1,4 +1,4 @@
-# Kill Trenches research pipeline
+# Dredgeworks research pipeline
 
 This layer reads the collector database in SQLite `query_only` mode. It never
 modifies source data.
@@ -22,7 +22,7 @@ modifies source data.
 python3 -m venv .venv
 ./.venv/bin/python -m pip install -e analysis
 ./.venv/bin/kt-research \
-  --database data/kill_trenches.sqlite \
+  --database data/dredgeworks.sqlite \
   --decision-window 15 \
   --outcome-window 600
 ```

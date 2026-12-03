@@ -3,9 +3,9 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "killtrenches-analysis"
+name = "dredgeworks-analysis"
 version = "0.1.0"
-description = "Leakage-safe behavioural research pipeline for Kill Trenches"
+description = "Leakage-safe behavioural research pipeline for Dredgeworks"
 requires-python = ">=3.10"
 dependencies = [
     "hdbscan>=0.8.40,<0.9",
@@ -26,12 +26,12 @@ target-version = "py310"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
-"killtrenches_analysis/report.py" = ["E501"]
+"dredgeworks_analysis/report.py" = ["E501"]
 
 [project.scripts]
-kt-research = "killtrenches_analysis.cli:main"
-kt-paper = "killtrenches_analysis.paper:main"
+kt-research = "dredgeworks_analysis.cli:main"
+kt-paper = "dredgeworks_analysis.paper:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["killtrenches_analysis*"]
+include = ["dredgeworks_analysis*"]

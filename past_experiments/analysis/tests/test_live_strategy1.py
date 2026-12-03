@@ -1,6 +1,6 @@
 import unittest
 
-from killtrenches_analysis.live_strategy1 import (
+from dredgeworks_analysis.live_strategy1 import (
     ReserveState,
     buy_quantity,
     is_first_buy_for_mint,

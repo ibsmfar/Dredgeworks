@@ -159,7 +159,7 @@ async fn main() -> Result<()> {
             .unwrap_or(chrono::Duration::zero());
     let http = Client::builder()
         .timeout(Duration::from_secs(45))
-        .user_agent("kill-trenches-strategy4-replay/0.1")
+        .user_agent("dredgeworks-strategy4-replay/0.1")
         .build()?;
 
     let metadata = fetch_token_metadata(&http, &base_config.api_base, &args.mint).await?;

@@ -1,7 +1,7 @@
 import unittest
 
-from killtrenches_analysis.harvest_matrix import evaluate_runner
-from killtrenches_analysis.paper import Candidate, PaperConfig, PricePoint
+from dredgeworks_analysis.harvest_matrix import evaluate_runner
+from dredgeworks_analysis.paper import Candidate, PaperConfig, PricePoint
 
 
 def candidate() -> Candidate:

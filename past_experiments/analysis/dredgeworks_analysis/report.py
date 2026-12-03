@@ -43,7 +43,7 @@ def write_report(
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kill Trenches cluster report</title>
+<title>Dredgeworks cluster report</title>
 <style>
   :root {{ color-scheme: dark; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }}
   body {{ margin: 0; background: #07111f; color: #dbeafe; }}

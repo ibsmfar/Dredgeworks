@@ -68,7 +68,7 @@ SHARED FAMILIES STILL TO MIGRATE
     before migrating the remaining research adapters.
 13. Execution, replay and accounting:
     Rust src/ shared modules and Strategy4/5 binaries, the separate watcher crate,
-    analysis/killtrenches_analysis paper execution, RL execution.py, and Zeta's
+    analysis/dredgeworks_analysis paper execution, RL execution.py, and Zeta's
     execution modules. These are multiple implementations with distinct state,
     reserve, timing, fee and recovery contracts. Keep engines distinct; extract
     common arithmetic only after matched-contract parity fixtures exist. Frozen

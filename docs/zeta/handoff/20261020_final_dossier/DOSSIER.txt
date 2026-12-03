@@ -1,7 +1,7 @@
 ZETA — FINAL RESEARCH DOSSIER AND HANDOFF
 Prepared for the user's next agent, October 20, 2026 (America/Toronto)
-Canonical repository: /Users/ibrahim/anon_code/kill_trenches
-Canonical project: /Users/ibrahim/anon_code/kill_trenches/zeta
+Canonical repository: /Users/ibrahim/anon_code/dredgeworks
+Canonical project: /Users/ibrahim/anon_code/dredgeworks/zeta
 
 READING GUIDE
 This document synthesizes the implementation, experiments, limitations, and final conceptual discussion. EVIDENCE_REPORTS.txt preserves full selected historical reports; EXPERIMENT_INDEX.json maps experiment directories and their files; evidence/ contains selected reports and machine-readable results with original relative paths. Historical handoff documents are under historical/20261013_full_context. MANIFEST.json and VERIFICATION.json cover this bundle. The bundle is a research handoff, not a copy of all training data, models, transaction tapes, or trade books. Those remain at the paths in the index.

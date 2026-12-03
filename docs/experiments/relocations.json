@@ -658,176 +658,176 @@
     {
       "after_sha256": "4e4c7ed0ccebe5fe264942f189ad0d9a3b219eb05beadf027372d34abb0971f9",
       "before_sha256": "4e4c7ed0ccebe5fe264942f189ad0d9a3b219eb05beadf027372d34abb0971f9",
-      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/PKG-INFO",
-      "source": "analysis/killtrenches_analysis.egg-info/PKG-INFO"
+      "destination": "past_experiments/analysis/dredgeworks_analysis.egg-info/PKG-INFO",
+      "source": "analysis/dredgeworks_analysis.egg-info/PKG-INFO"
     },
     {
       "after_sha256": "c1a72142a017955453c4f06bfd9fbc293b8f3f8c9bfc346a327d15dbfe80649f",
       "before_sha256": "c1a72142a017955453c4f06bfd9fbc293b8f3f8c9bfc346a327d15dbfe80649f",
-      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/SOURCES.txt",
-      "source": "analysis/killtrenches_analysis.egg-info/SOURCES.txt"
+      "destination": "past_experiments/analysis/dredgeworks_analysis.egg-info/SOURCES.txt",
+      "source": "analysis/dredgeworks_analysis.egg-info/SOURCES.txt"
     },
     {
       "after_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "before_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/dependency_links.txt",
-      "source": "analysis/killtrenches_analysis.egg-info/dependency_links.txt"
+      "destination": "past_experiments/analysis/dredgeworks_analysis.egg-info/dependency_links.txt",
+      "source": "analysis/dredgeworks_analysis.egg-info/dependency_links.txt"
     },
     {
       "after_sha256": "0b21c593a046fe7dfb6164e909ddb30269784af763fd816169c34f0956f51c5e",
       "before_sha256": "0b21c593a046fe7dfb6164e909ddb30269784af763fd816169c34f0956f51c5e",
-      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/entry_points.txt",
-      "source": "analysis/killtrenches_analysis.egg-info/entry_points.txt"
+      "destination": "past_experiments/analysis/dredgeworks_analysis.egg-info/entry_points.txt",
+      "source": "analysis/dredgeworks_analysis.egg-info/entry_points.txt"
     },
     {
       "after_sha256": "1793131edb7d1ecf280c00fdcddf7f08f28078c6c72cbd89e6c45da00812d2e6",
       "before_sha256": "1793131edb7d1ecf280c00fdcddf7f08f28078c6c72cbd89e6c45da00812d2e6",
-      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/requires.txt",
-      "source": "analysis/killtrenches_analysis.egg-info/requires.txt"
+      "destination": "past_experiments/analysis/dredgeworks_analysis.egg-info/requires.txt",
+      "source": "analysis/dredgeworks_analysis.egg-info/requires.txt"
     },
     {
       "after_sha256": "1bdc352640955d24df17f6736bc0606fc5cbc3d926da65103d7ed2ede9d619d6",
       "before_sha256": "1bdc352640955d24df17f6736bc0606fc5cbc3d926da65103d7ed2ede9d619d6",
-      "destination": "past_experiments/analysis/killtrenches_analysis.egg-info/top_level.txt",
-      "source": "analysis/killtrenches_analysis.egg-info/top_level.txt"
+      "destination": "past_experiments/analysis/dredgeworks_analysis.egg-info/top_level.txt",
+      "source": "analysis/dredgeworks_analysis.egg-info/top_level.txt"
     },
     {
       "after_sha256": "39aee41f5f2d70afc5af0a348379a14376e1d1776ab8421816b9649cc56b2894",
       "before_sha256": "39aee41f5f2d70afc5af0a348379a14376e1d1776ab8421816b9649cc56b2894",
-      "destination": "past_experiments/analysis/killtrenches_analysis/__init__.py",
-      "source": "analysis/killtrenches_analysis/__init__.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/__init__.py",
+      "source": "analysis/dredgeworks_analysis/__init__.py"
     },
     {
       "after_sha256": "55b2d83413f0be41208f7cf08943b1f24c84a832bb444b9418198fea2b7264e9",
       "before_sha256": "55b2d83413f0be41208f7cf08943b1f24c84a832bb444b9418198fea2b7264e9",
-      "destination": "past_experiments/analysis/killtrenches_analysis/cli.py",
-      "source": "analysis/killtrenches_analysis/cli.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/cli.py",
+      "source": "analysis/dredgeworks_analysis/cli.py"
     },
     {
       "after_sha256": "11edfa8561e30395a08356275f09f979413cd55e4a707f9837e9dc747b88c080",
       "before_sha256": "11edfa8561e30395a08356275f09f979413cd55e4a707f9837e9dc747b88c080",
-      "destination": "past_experiments/analysis/killtrenches_analysis/cluster.py",
-      "source": "analysis/killtrenches_analysis/cluster.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/cluster.py",
+      "source": "analysis/dredgeworks_analysis/cluster.py"
     },
     {
       "after_sha256": "db83cc007b74e362f801da2dac1f959fc62b21257b1744a3a7bcf94fed4b341f",
       "before_sha256": "db83cc007b74e362f801da2dac1f959fc62b21257b1744a3a7bcf94fed4b341f",
-      "destination": "past_experiments/analysis/killtrenches_analysis/copytrade_analysis.py",
-      "source": "analysis/killtrenches_analysis/copytrade_analysis.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/copytrade_analysis.py",
+      "source": "analysis/dredgeworks_analysis/copytrade_analysis.py"
     },
     {
       "after_sha256": "d5661f4ffd9e816374e63850e3d62271acb79fbe547cea3d5c48c51456b7d915",
       "before_sha256": "d5661f4ffd9e816374e63850e3d62271acb79fbe547cea3d5c48c51456b7d915",
-      "destination": "past_experiments/analysis/killtrenches_analysis/copytrade_replay.py",
-      "source": "analysis/killtrenches_analysis/copytrade_replay.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/copytrade_replay.py",
+      "source": "analysis/dredgeworks_analysis/copytrade_replay.py"
     },
     {
       "after_sha256": "52fa7d72e1b2189213e9bbdac2efb48546187ae57ebed29077094ee02f147185",
       "before_sha256": "52fa7d72e1b2189213e9bbdac2efb48546187ae57ebed29077094ee02f147185",
-      "destination": "past_experiments/analysis/killtrenches_analysis/db.py",
-      "source": "analysis/killtrenches_analysis/db.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/db.py",
+      "source": "analysis/dredgeworks_analysis/db.py"
     },
     {
       "after_sha256": "769c0a940e0a7868ebfd1279979553f9254eefa9f9a4f89c19262f8ad74457b9",
       "before_sha256": "769c0a940e0a7868ebfd1279979553f9254eefa9f9a4f89c19262f8ad74457b9",
-      "destination": "past_experiments/analysis/killtrenches_analysis/features.py",
-      "source": "analysis/killtrenches_analysis/features.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/features.py",
+      "source": "analysis/dredgeworks_analysis/features.py"
     },
     {
       "after_sha256": "d811e0a95f84f43affbe7f9c10919876ff00b5d37bf59a3958ad93b4f0d7bead",
       "before_sha256": "d811e0a95f84f43affbe7f9c10919876ff00b5d37bf59a3958ad93b4f0d7bead",
-      "destination": "past_experiments/analysis/killtrenches_analysis/harvest_matrix.py",
-      "source": "analysis/killtrenches_analysis/harvest_matrix.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/harvest_matrix.py",
+      "source": "analysis/dredgeworks_analysis/harvest_matrix.py"
     },
     {
       "after_sha256": "c812a140d85bc9ac8f0337c006df1e040cf746191ffafc5698661e49d8c39a6a",
       "before_sha256": "c812a140d85bc9ac8f0337c006df1e040cf746191ffafc5698661e49d8c39a6a",
-      "destination": "past_experiments/analysis/killtrenches_analysis/live_strategy1.py",
-      "source": "analysis/killtrenches_analysis/live_strategy1.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/live_strategy1.py",
+      "source": "analysis/dredgeworks_analysis/live_strategy1.py"
     },
     {
       "after_sha256": "aa531e71f3a26b70c029288d3b14a9ed425e84fb72d39e4aa99ff85b0cf03d39",
       "before_sha256": "aa531e71f3a26b70c029288d3b14a9ed425e84fb72d39e4aa99ff85b0cf03d39",
-      "destination": "past_experiments/analysis/killtrenches_analysis/paper.py",
-      "source": "analysis/killtrenches_analysis/paper.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/paper.py",
+      "source": "analysis/dredgeworks_analysis/paper.py"
     },
     {
       "after_sha256": "1b06c2bdadf888ec6aa155f69862bc5259d7f86052942837aebdabe3ff69d414",
       "before_sha256": "f5cb6117bc2ac79c6cfeb18d74a8b834ac6b5497912bbc675f422b326cdbd9e0",
-      "destination": "past_experiments/analysis/killtrenches_analysis/pool_replay_collect.py",
-      "source": "analysis/killtrenches_analysis/pool_replay_collect.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/pool_replay_collect.py",
+      "source": "analysis/dredgeworks_analysis/pool_replay_collect.py"
     },
     {
       "after_sha256": "42bc8a7a024202717470186dd11a9c05970d9b7b71bdb726f0ace84793e94bd6",
       "before_sha256": "42bc8a7a024202717470186dd11a9c05970d9b7b71bdb726f0ace84793e94bd6",
-      "destination": "past_experiments/analysis/killtrenches_analysis/report.py",
-      "source": "analysis/killtrenches_analysis/report.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/report.py",
+      "source": "analysis/dredgeworks_analysis/report.py"
     },
     {
       "after_sha256": "553ca065bbc74acf920f597e293fd0a968d5cef14a99d71729bc88bd3c5db4e9",
       "before_sha256": "553ca065bbc74acf920f597e293fd0a968d5cef14a99d71729bc88bd3c5db4e9",
-      "destination": "past_experiments/analysis/killtrenches_analysis/runitbackghost_experiments.py",
-      "source": "analysis/killtrenches_analysis/runitbackghost_experiments.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/runitbackghost_experiments.py",
+      "source": "analysis/dredgeworks_analysis/runitbackghost_experiments.py"
     },
     {
       "after_sha256": "5cc318eb9313cf90f2344a3ef12a9b5965e7a265bbd7b10d950099c36fd2dca4",
       "before_sha256": "5cc318eb9313cf90f2344a3ef12a9b5965e7a265bbd7b10d950099c36fd2dca4",
-      "destination": "past_experiments/analysis/killtrenches_analysis/runitbackghost_first_buy_experiments.py",
-      "source": "analysis/killtrenches_analysis/runitbackghost_first_buy_experiments.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/runitbackghost_first_buy_experiments.py",
+      "source": "analysis/dredgeworks_analysis/runitbackghost_first_buy_experiments.py"
     },
     {
       "after_sha256": "68470fdefb597192b0f5af4e7b9b664fa3fe024eb131a6bec05985d40c45c5dd",
       "before_sha256": "68470fdefb597192b0f5af4e7b9b664fa3fe024eb131a6bec05985d40c45c5dd",
-      "destination": "past_experiments/analysis/killtrenches_analysis/runner_variants.py",
-      "source": "analysis/killtrenches_analysis/runner_variants.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/runner_variants.py",
+      "source": "analysis/dredgeworks_analysis/runner_variants.py"
     },
     {
       "after_sha256": "6d4964ac8bcb7a79e7b8bbe4b497550351b22c0f2da99f6761bd88d6a403ef0e",
       "before_sha256": "fb9ddd34e78ccc83ad41205deeb7ac7161147b33efcaa04f108b6519323e7a40",
-      "destination": "past_experiments/analysis/killtrenches_analysis/signal_replay_collect.py",
-      "source": "analysis/killtrenches_analysis/signal_replay_collect.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/signal_replay_collect.py",
+      "source": "analysis/dredgeworks_analysis/signal_replay_collect.py"
     },
     {
       "after_sha256": "12d88c9536b05d32d6935e0653a027db475c64c340d1e8be902d9c2db348b1d5",
       "before_sha256": "12d88c9536b05d32d6935e0653a027db475c64c340d1e8be902d9c2db348b1d5",
-      "destination": "past_experiments/analysis/killtrenches_analysis/size_sweep.py",
-      "source": "analysis/killtrenches_analysis/size_sweep.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/size_sweep.py",
+      "source": "analysis/dredgeworks_analysis/size_sweep.py"
     },
     {
       "after_sha256": "340fb83ca3b464e6382731a6277d4469c649220609365520c9f621beec09969b",
       "before_sha256": "340fb83ca3b464e6382731a6277d4469c649220609365520c9f621beec09969b",
-      "destination": "past_experiments/analysis/killtrenches_analysis/strategy1.py",
-      "source": "analysis/killtrenches_analysis/strategy1.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/strategy1.py",
+      "source": "analysis/dredgeworks_analysis/strategy1.py"
     },
     {
       "after_sha256": "13e21c470e3dbabca963e0d42236e756a0dd23d2eee2fea1b62978cea8e75c6d",
       "before_sha256": "13e21c470e3dbabca963e0d42236e756a0dd23d2eee2fea1b62978cea8e75c6d",
-      "destination": "past_experiments/analysis/killtrenches_analysis/strategy3_50d_backtest.py",
-      "source": "analysis/killtrenches_analysis/strategy3_50d_backtest.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/strategy3_50d_backtest.py",
+      "source": "analysis/dredgeworks_analysis/strategy3_50d_backtest.py"
     },
     {
       "after_sha256": "69238cea2d0c87837af4dcc05f44acf51f7322818075520c18b3e87bc92bd713",
       "before_sha256": "69238cea2d0c87837af4dcc05f44acf51f7322818075520c18b3e87bc92bd713",
-      "destination": "past_experiments/analysis/killtrenches_analysis/transactions.py",
-      "source": "analysis/killtrenches_analysis/transactions.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/transactions.py",
+      "source": "analysis/dredgeworks_analysis/transactions.py"
     },
     {
       "after_sha256": "adbeddd0e01a92d5412da023eec86ec5333646c82e1cd53f2a95fef0a2daa061",
       "before_sha256": "adbeddd0e01a92d5412da023eec86ec5333646c82e1cd53f2a95fef0a2daa061",
-      "destination": "past_experiments/analysis/killtrenches_analysis/walkforward.py",
-      "source": "analysis/killtrenches_analysis/walkforward.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/walkforward.py",
+      "source": "analysis/dredgeworks_analysis/walkforward.py"
     },
     {
       "after_sha256": "650059751e3ca3ed72aad9295ac4697d5ba22fb2f83a29e5d182f1918dfcda50",
       "before_sha256": "c186464d680b52af9ad4f387e92c0fd45a0183c82b17f21c4b0fd579bed4e7af",
-      "destination": "past_experiments/analysis/killtrenches_analysis/wallet_history.py",
-      "source": "analysis/killtrenches_analysis/wallet_history.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/wallet_history.py",
+      "source": "analysis/dredgeworks_analysis/wallet_history.py"
     },
     {
       "after_sha256": "e1da5f0b2d016946253088fc7fb4beadfb7f5471f6db008c0591422d276ecdee",
       "before_sha256": "e1da5f0b2d016946253088fc7fb4beadfb7f5471f6db008c0591422d276ecdee",
-      "destination": "past_experiments/analysis/killtrenches_analysis/wallet_history_report.py",
-      "source": "analysis/killtrenches_analysis/wallet_history_report.py"
+      "destination": "past_experiments/analysis/dredgeworks_analysis/wallet_history_report.py",
+      "source": "analysis/dredgeworks_analysis/wallet_history_report.py"
     },
     {
       "after_sha256": "503bdd68ae4f32d58d476fa4fbc317e69a120356ae3fbb5b256518ce6282d9af",
@@ -1796,9 +1796,9 @@
     "method": "same inode, byte length and nanosecond modification time across rename for all untracked local files, including generated artifacts; tracked file bytes checked separately against Git and recorded hashes"
   },
   "repository_relocation": {
-    "destination": "/Users/ibrahim/code/kill_trenches",
+    "destination": "/Users/ibrahim/code/dredgeworks",
     "reason": "Pre-existing checkout move observed before the experiment migration; no repository-root move performed by this migration.",
-    "source": "/Users/ibrahim/anon_code/kill_trenches"
+    "source": "/Users/ibrahim/anon_code/dredgeworks"
   },
   "schema": "experiment-relocations-v1",
   "support_files": [

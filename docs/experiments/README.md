@@ -12,7 +12,7 @@ models and frozen experiment code were not rewritten. Local artifacts were check
 for unchanged inode, size and modification time across the directory rename.
 Ignored output paths remain ignored in their new locations.
 
-The checkout was already at `/Users/ibrahim/code/kill_trenches` before this move.
+The checkout was already at `/Users/ibrahim/code/dredgeworks` before this move.
 The record acknowledges that fact so the original cleanup baseline can still be
 used without rebuilding it. It does not repair absolute references to the earlier
 `anon_code` location in local virtualenv command shebangs or host configuration.

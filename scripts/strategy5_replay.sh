@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-project_dir="/Users/ibrahim/anon_code/kill_trenches"
+project_dir="/Users/ibrahim/anon_code/dredgeworks"
 binary="$project_dir/target/release/strategy5_replay"
 
 if (( $# < 3 )); then

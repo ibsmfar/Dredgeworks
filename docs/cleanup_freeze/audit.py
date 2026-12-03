@@ -26,7 +26,7 @@ TOPS = ('alpha', 'zeta', 'ml_pipeline', 'ml_lab', 'rl_trader', 'analysis',
 HOLDS = {
     'src': 'Rust module layout and Cargo automatic binary discovery',
     'watcher/src': 'Rust module layout; independent watcher crate',
-    'analysis/killtrenches_analysis': 'Installed Python package and console entry points',
+    'analysis/dredgeworks_analysis': 'Installed Python package and console entry points',
     'ml_pipeline': 'Bare sibling imports, PYTHONPATH, shell entry points, shared decoders',
     'ml_lab': 'Sibling imports, script entry points, historical dataset consumers',
     'rl_trader': 'Python package identity, CLI modules, shared decoding imports',
@@ -167,7 +167,7 @@ def build(root, output):
         if module.endswith('.__init__'):
             module = module[:-9]
         modules[module].add(path)
-        if path.startswith('analysis/killtrenches_analysis/'):
+        if path.startswith('analysis/dredgeworks_analysis/'):
             modules[module[len('analysis.'):]].add(path)
         # These directories deliberately use bare imports after sys.path/PYTHONPATH setup.
         if path.startswith(('ml_pipeline/', 'ml_lab/')):
@@ -268,7 +268,7 @@ def build(root, output):
         p = root / path
         holds.append({'path': path, 'reason': reason, 'present_at_baseline': p.exists(),
                       'scope': 'policy_hold_not_recursive_content_hash'})
-    manifest = {'schema': 'kill-trenches-cleanup-freeze-v1',
+    manifest = {'schema': 'dredgeworks-cleanup-freeze-v1',
                 'created_utc': datetime.now(timezone.utc).isoformat(),
                 'repository_root': str(root), 'policy': 'no_move_rename_delete_without_reviewed_migration',
                 'files': sorted(entries.values(), key=lambda x: x['path']),

@@ -474,7 +474,7 @@ Dry-run local extraction:
 
 ```bash
 python3 ml_pipeline/discover_graduates.py \
-  --db data/kill_trenches.sqlite \
+  --db data/dredgeworks.sqlite \
   --ml-db data/ml_universe/universe.sqlite \
   --since-hours 24 \
   --output data/ml_universe/graduates_last_1d.csv

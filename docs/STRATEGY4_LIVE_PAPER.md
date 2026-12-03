@@ -130,7 +130,7 @@ live trading.
 ## Build and run
 
 ```bash
-cd /Users/ibrahim/anon_code/kill_trenches
+cd /Users/ibrahim/anon_code/dredgeworks
 cargo build --release --bin strategy4_live_paper
 ./target/release/strategy4_live_paper
 ```
@@ -162,13 +162,13 @@ s4replay MINT "YYYY-MM-DD HH:MM:SS" "YYYY-MM-DD HH:MM:SS"
 Default database:
 
 ```text
-/Users/ibrahim/anon_code/kill_trenches/data/strategy4_helius_live_paper.sqlite
+/Users/ibrahim/anon_code/dredgeworks/data/strategy4_helius_live_paper.sqlite
 ```
 
 Default report directory:
 
 ```text
-/Users/ibrahim/anon_code/kill_trenches/data/strategy4_helius_live_report
+/Users/ibrahim/anon_code/dredgeworks/data/strategy4_helius_live_report
 ```
 
 ## Environment levers

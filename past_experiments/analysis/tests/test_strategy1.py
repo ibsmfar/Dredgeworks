@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from killtrenches_analysis.strategy1 import PricePoint, evaluate_path, normalize_quote_features
+from dredgeworks_analysis.strategy1 import PricePoint, evaluate_path, normalize_quote_features
 
 
 class StrategyOneTests(unittest.TestCase):

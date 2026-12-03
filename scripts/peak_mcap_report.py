@@ -13,7 +13,7 @@ USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--database", default="data/kill_trenches.sqlite")
+    parser.add_argument("--database", default="data/dredgeworks.sqlite")
     parser.add_argument("--output", default="reports/peak_mcap.csv")
     parser.add_argument("--sol-usd", type=float, required=True)
     parser.add_argument("--scope", default="launches_and_followup")

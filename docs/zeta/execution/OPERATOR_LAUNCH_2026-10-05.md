@@ -3,7 +3,7 @@
 Current October 6 twenty-minute prepared-dispatch test (supersedes the five-minute launch below):
 
 ```sh
-cd /Users/ibrahim/anon_code/kill_trenches && zeta/.venv/bin/python -u -m zeta.execution run --live-pilot --capital-plan wallet23 --new-session --entry-seconds 1200
+cd /Users/ibrahim/anon_code/dredgeworks && zeta/.venv/bin/python -u -m zeta.execution run --live-pilot --capital-plan wallet23 --new-session --entry-seconds 1200
 ```
 
 Prepared local dispatch is selected automatically. This requests $1 tickets/$23 simultaneous cap under the existing wallet23 funding plan; it does not replenish trading losses or fees. New entries stop after twenty minutes. Held lots retain +20%/-10%/300-second-from-fill exits, and unknown transactions remain reserved/reconciled. Normal drain may extend the total run to about twenty-five minutes; unresolved exits/receipts may take longer. No parallel paper comparison is requested. The ledger was checked read-only before preparing this command: zero open positions/unknown attempts, previous entry window closed. The command has not been executed by the assistant.
@@ -13,7 +13,7 @@ User requested a runnable command and completed automatic signing/submission. Im
 Run from a terminal:
 
 ```sh
-cd /Users/ibrahim/anon_code/kill_trenches && zeta/.venv/bin/python -u -m zeta.execution run --live-pilot --entry-seconds 300
+cd /Users/ibrahim/anon_code/dredgeworks && zeta/.venv/bin/python -u -m zeta.execution run --live-pilot --entry-seconds 300
 ```
 
 The process loads the existing private wallet file itself; no key needs to be supplied in command arguments. It signs and submits accepted orders automatically, with no per-transaction prompts. Entries cease after the persisted five-minute deadline; existing positions retain their original +20%/-10%/five-minute-from-fill exits. Process continues managing inventory and uncertain receipts until reconciled, which can exceed ten minutes if exits fail. Keep it running through the drain. Status prints every 15 seconds, plus a final account summary; no credentials or transaction wires are printed. Own-order evidence lives in `runtime/live/ledger.sqlite`. Restarting the same command preserves the original entry deadline and reconciles the existing ledger; it does not create a new pilot window.

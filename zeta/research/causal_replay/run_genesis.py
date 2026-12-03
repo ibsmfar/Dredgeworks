@@ -12,7 +12,7 @@ from .engine import Scenario, simulate
 from .price_policy import PriceBarrierPolicy as Policy
 from .audit import audit_records
 
-ROOT = Path("/Users/ibrahim/anon_code/kill_trenches")
+ROOT = Path("/Users/ibrahim/anon_code/dredgeworks")
 G = ROOT / "zeta/generated"
 
 

@@ -1,6 +1,6 @@
 import unittest
 
-from killtrenches_analysis.size_sweep import ReservePoint, constant_product_round_trip
+from dredgeworks_analysis.size_sweep import ReservePoint, constant_product_round_trip
 
 
 class SizeSweepTests(unittest.TestCase):

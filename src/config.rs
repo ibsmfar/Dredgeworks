@@ -155,7 +155,7 @@ impl Config {
             websocket_url,
             database_path: env::var("KT_DB_PATH")
                 .map(PathBuf::from)
-                .unwrap_or_else(|_| PathBuf::from("./data/kill_trenches.sqlite")),
+                .unwrap_or_else(|_| PathBuf::from("./data/dredgeworks.sqlite")),
             subscription_accounts,
             commitment,
             stream_mode,

@@ -1,5 +1,5 @@
 [package]
-name = "kill-trenches-watcher"
+name = "dredgeworks-watcher"
 version = "0.1.0"
 edition = "2024"
 description = "Independent Solana wallet watcher for Strategy 1 research"

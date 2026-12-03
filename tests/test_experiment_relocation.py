@@ -54,7 +54,7 @@ class ExperimentLayoutTests(unittest.TestCase):
 import sys, importlib
 from pathlib import Path
 sys.path[:0]=[{str(ROOT)!r},{str(ROOT / "past_experiments")!r},{str(ROOT / "past_experiments/analysis")!r}]
-for name, folder in [('alpha.gru.contract','alpha'),('ml_lab.build_candidate_dataset','ml_lab'),('rl_trader.config','rl_trader'),('killtrenches_analysis','analysis')]:
+for name, folder in [('alpha.gru.contract','alpha'),('ml_lab.build_candidate_dataset','ml_lab'),('rl_trader.config','rl_trader'),('dredgeworks_analysis','analysis')]:
     m=importlib.import_module(name)
     assert Path(m.__file__).resolve().is_relative_to(Path({str(ROOT)!r})/'past_experiments'/folder),name
 """

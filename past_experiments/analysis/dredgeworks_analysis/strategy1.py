@@ -111,7 +111,7 @@ def evaluate_path(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Latency-aware Strategy 1 analysis")
-    parser.add_argument("--database", default="data/kill_trenches.sqlite")
+    parser.add_argument("--database", default="data/dredgeworks.sqlite")
     parser.add_argument("--features", required=True)
     parser.add_argument("--artifacts", default="analysis/artifacts")
     parser.add_argument("--decision-seconds", type=float, default=15.0)

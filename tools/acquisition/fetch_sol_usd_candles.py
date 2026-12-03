@@ -39,7 +39,7 @@ def request_json(url: str, attempts: int = 5) -> object:
     tls = ssl.create_default_context(cafile=str(macos_ca) if macos_ca.exists() else None)
     for attempt in range(attempts):
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": "kill-trenches-ml/1"})
+            request = urllib.request.Request(url, headers={"User-Agent": "dredgeworks-ml/1"})
             with urllib.request.urlopen(request, timeout=30, context=tls) as response:
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}")

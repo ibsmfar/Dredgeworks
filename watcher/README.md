@@ -3,7 +3,7 @@
 This is an independent, read-only Strategy 1 research collector. It subscribes to
 successful transactions involving the configured wallets, including transactions
 that change an associated token-account balance. It does not submit trades and does
-not alter the main `kill-trenches` collector or database.
+not alter the main `dredgeworks` collector or database.
 
 ## What it records
 

@@ -1,7 +1,7 @@
 # Alpha: research rationale, forecasting design, and trading-system specification
 
 **Document date:** September 16, 2026, America/Toronto.  
-**Repository:** `/Users/ibrahim/anon_code/kill_trenches`  
+**Repository:** `/Users/ibrahim/anon_code/dredgeworks`  
 **Status:** Conversation-derived design and research plan, not an implemented or validated strategy.  
 **Historical corpus:** Emerald.  
 **Strategy name:** Alpha, explicitly chosen by the user.
@@ -83,7 +83,7 @@ These are persisted acquisition facts, not a fresh audit of every external archi
 
 Local control directory:
 
-`/Users/ibrahim/anon_code/kill_trenches/acquisition_sprint_20260907/continuous_first12h`
+`/Users/ibrahim/anon_code/dredgeworks/acquisition_sprint_20260907/continuous_first12h`
 
 The historical archive location discussed was `/Volumes/Seagate Backup Plus Drive/ML/raw_day_shards`. Mount availability is not verified by this document.
 

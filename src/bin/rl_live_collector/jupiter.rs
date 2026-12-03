@@ -69,7 +69,7 @@ impl JupiterClient {
         Ok(Self {
             http: Client::builder()
                 .timeout(Duration::from_secs(20))
-                .user_agent("kill-trenches-rl-collector/0.1")
+                .user_agent("dredgeworks-rl-collector/0.1")
                 .build()?,
             base: config.jupiter_base.trim_end_matches('/').to_owned(),
             api_key: config.jupiter_api_key.clone(),

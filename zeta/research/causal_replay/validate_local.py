@@ -11,7 +11,7 @@ import numpy as np
 from .engine import Scenario, simulate
 from zeta.execution.causal_policy import Policy
 
-ROOT = Path("/Users/ibrahim/anon_code/kill_trenches")
+ROOT = Path("/Users/ibrahim/anon_code/dredgeworks")
 G = ROOT / "zeta/generated"
 
 

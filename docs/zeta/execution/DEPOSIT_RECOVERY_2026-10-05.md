@@ -11,7 +11,7 @@ Evidence: `evidence/deposit_recovery_20261005/offline_replay.sqlite` is an isola
 No live journal edits, signing or submission were performed during diagnosis. Last process check found no existing engine. Operator recovery command, using the existing CLOSED entry window (do not add --new-session):
 
 ```
-cd /Users/ibrahim/anon_code/kill_trenches
+cd /Users/ibrahim/anon_code/dredgeworks
 zeta/.venv/bin/python -u -m zeta.execution run --live-pilot
 ```
 

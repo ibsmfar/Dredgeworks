@@ -11,7 +11,7 @@ use chrono::{DateTime, Duration as ChronoDuration, Utc};
 use config::Config;
 use graduations::{GraduatePool, GraduatePoolState, GraduateTrade, GraduateUpdate};
 use jupiter::{JupiterClient, TokenSnapshot};
-use kill_trenches::bundle_fingerprint::{BundleFingerprint, fetch_bundle_fingerprint};
+use dredgeworks::bundle_fingerprint::{BundleFingerprint, fetch_bundle_fingerprint};
 use reqwest::Client;
 use serde::Deserialize;
 use storage::Storage;
@@ -136,7 +136,7 @@ async fn run() -> Result<()> {
     let mut pending_watches = HashSet::<String>::new();
     let http = Client::builder()
         .timeout(std::time::Duration::from_secs(20))
-        .user_agent("kill-trenches-rl-collector/0.1")
+        .user_agent("dredgeworks-rl-collector/0.1")
         .build()?;
     let (bundle_sender, mut bundle_updates) = tokio::sync::mpsc::unbounded_channel::<(
         String,

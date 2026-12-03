@@ -1,4 +1,4 @@
-# Kill Trenches: Strategy 1 Research Dossier
+# Dredgeworks: Strategy 1 Research Dossier
 
 Last updated: 2026-08-11 EDT  
 Status: Strategy 1, as currently specified, failed forward validation and is not authorized for real-capital deployment. The data, infrastructure, and open research questions remain valuable.
@@ -110,7 +110,7 @@ Rejected as a direct strategy. 2CQ is often finished within about five seconds a
 
 ## 5. Software built
 
-The workspace is `/Users/ibrahim/anon_code/kill_trenches`.
+The workspace is `/Users/ibrahim/anon_code/dredgeworks`.
 
 ### 5.1 Language choice
 
@@ -199,7 +199,7 @@ It does not claim P&L when historical inventory or multi-token flow makes attrib
 
 ### 5.5 Analysis system
 
-The Python package under `analysis/killtrenches_analysis` includes:
+The Python package under `analysis/dredgeworks_analysis` includes:
 
 - leakage-safe feature extraction;
 - trajectory and outcome construction;
@@ -216,7 +216,7 @@ The analysis contract separates decision-time features from future outcomes. HDB
 
 ### 5.6 Paper engine
 
-The current multi-size paper engine is `analysis/killtrenches_analysis/live_strategy1.py`. It cannot sign or submit transactions. It reads the collector and watcher databases, evaluates Strategy 1 causally, models constant-product entry/exit impact at four sizes, and records runs, candidates, positions, and trades in a separate ledger.
+The current multi-size paper engine is `analysis/dredgeworks_analysis/live_strategy1.py`. It cannot sign or submit transactions. It reads the collector and watcher databases, evaluates Strategy 1 causally, models constant-product entry/exit impact at four sizes, and records runs, candidates, positions, and trades in a separate ledger.
 
 The supervisor is `scripts/run_strategy1_live_5h.sh`. It starts the collector, 2CQ watcher, paper engine and `caffeinate`, verifies process health and sleep assertions, and uses graceful signals so Rust drains SQLite queues.
 
@@ -277,7 +277,7 @@ As measured after the forward experiment:
 
 Largest databases:
 
-- `data/kill_trenches.sqlite`: approximately 4.50 GB;
+- `data/dredgeworks.sqlite`: approximately 4.50 GB;
 - `data/strategy1_live5h_20260811T203203Z.sqlite`: approximately 3.43 GB;
 - `data/strategy1_10h_20260811T045152Z.sqlite`: approximately 2.63 GB.
 
@@ -904,7 +904,7 @@ When attention is unusually persistent, do not force a fixed scalp exit. Test ri
 
 ### Historical data
 
-- `data/kill_trenches.sqlite`
+- `data/dredgeworks.sqlite`
 - `data/strategy1_10h_20260811T045152Z.sqlite`
 - `data/watcher_2cq_10h_20260811T045152Z.sqlite`
 - `data/watcher_secondary_20260811T045624Z.sqlite`

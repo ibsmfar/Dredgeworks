@@ -199,7 +199,7 @@ Do not tune against these results or infer that market impact is solved.
 
 ## Reproduce offline checks
 
-From `/Users/ibrahim/anon_code/kill_trenches`:
+From `/Users/ibrahim/anon_code/dredgeworks`:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 .venv-ml/bin/python -m unittest discover -s zeta/research/causal_replay/tests -v

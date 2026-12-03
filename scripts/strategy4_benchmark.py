@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 
-PROJECT_DIR = Path("/Users/ibrahim/anon_code/kill_trenches")
+PROJECT_DIR = Path("/Users/ibrahim/anon_code/dredgeworks")
 DEFAULT_LIST = PROJECT_DIR / "scripts" / "strategy4_replay_cases.csv"
 DEFAULT_OUT = PROJECT_DIR / "data" / "strategy4_benchmark_runs"
 BINARY = PROJECT_DIR / "target" / "release" / "strategy4_replay"

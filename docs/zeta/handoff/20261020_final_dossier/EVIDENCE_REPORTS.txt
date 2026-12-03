@@ -2,7 +2,7 @@ VERBATIM HISTORICAL REPORTS — dates/status inside each report are historical.
 Later supersession rules are in DOSSIER.txt.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/cap_ablation_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/cap_ablation_20261014_v1/REPORT.txt
 ================================================================================
 Training-moment cap ablation — October 14, 2026
@@ -38,7 +38,7 @@ Reproducibility
 run.py, PROTOCOL.json, COHORT.json, EXCLUSIONS.json, DATA_READY.json, POLICIES_FROZEN.json, two fitted model files, development/evaluation predictions, RESULTS.json, and VERIFICATION.json are preserved here. Verification checked identical evaluation labels and origins, equal per-coin evaluation weight, model hashes, 550 rounds, 24 features, chronological train/development separation, and independent precision/recall arithmetic. Original models, execution engine and external drive were untouched.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt
 ================================================================================
 Corrected Capped: full Genesis causal execution replay — 2026-10-14
@@ -61,7 +61,7 @@ Verification: 15 replay unit tests passed; all 1000 cache and tape digests/order
 Limits: offline simulation, not measured live execution. Existing token accounts; zero extra feed delay; fills placed after whole-second historical events. Own impact resets at next historical snapshot; no reactive market/MEV. Historical separate locked fee balances missing, zero assumed for spendable-vault gate. 786 unknown observations skipped; no unresolved execution states in this book. Genesis previously exposed. F1-selected cutoff is not profit-optimized. No external-drive access, network order, model update or live configuration change.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt
 BUNDLE: evidence/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt
 ================================================================================
 Scope: fixed recorded trades, not a zero-fee or zero-delay strategy rerun. Reconstructed every completed buy and sell using the recorded integer pools and verified token amounts, spending and proceeds exactly. Component sums match every recorded net return within 1e-12. Returns use acquisition spend as denominator.
@@ -70,7 +70,7 @@ Buy-fee component in components_pp is valued at exit marginal price. cash_buy_fe
 Entry delay is not charged as additional loss here because the stop anchors after the actual entry; doing so would double count. Its effect on which trades/outcomes exist requires counterfactual replay. No live execution attribution claimed. No failed-buy fees allocated into completed losers.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt
 ================================================================================
 Corrected Capped: early paths and stop sensitivity
@@ -92,7 +92,7 @@ Among common signal origins in baseline and -5% replay, 281/1213 baseline winner
 Tighter stops improve payoff ratio but sacrifice win rate; wider -15% improves win rate but increases average loss. None of the tested scenarios produced positive net results. No new stop selected. Genesis is exposed; these are exploratory simulation diagnostics.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_cutoff_development_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_cutoff_development_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/corrected_cutoff_development_20261014_v1/REPORT.txt
 ================================================================================
 Corrected models: development cutoff selection and Genesis evaluation
@@ -121,7 +121,7 @@ See PROFIT_INPUT_AUDIT.json for exact coverage and missing validation.
 Evidence: F1_POLICY_FROZEN.json, F1_RESULTS.json, PREPARATION.json, PROFIT_INPUT_AUDIT.json.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_label_stability_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_label_stability_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/development_label_stability_20261014_v1/REPORT.txt
 ================================================================================
 Development label stability audit — 2026-10-14
@@ -171,7 +171,7 @@ No external-drive access, network request, model/label overwrite or live change.
 Scripts, per-coin counts, examples, paired label arrays and summaries are saved.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v2/REPORT.txt
 BUNDLE: evidence/generated/development_quality_partition_20261014_v2/REPORT.txt
 ================================================================================
 Development quality partition — 2026-10-14
@@ -205,7 +205,7 @@ Exact per-origin masks, original-cache row mapping and re-normalized equal-coin 
 Verification: source hashes rechecked; regenerated original/alternate labels match stored arrays; up to 20 direct price-prefix scans per coin validate extrema calculation; mask partition is exact; retained per-coin weights sum to 1.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/development_return_reconstruction_20261014_v1/REPORT.txt
 ================================================================================
 Development execution-return reconstruction attempt — 2026-10-14
@@ -252,7 +252,7 @@ No external drive, network, live engine or frozen model was accessed/modified.
 Evidence: probe.py, LEGACY_FILL_VALIDATION.json, SUMMARY.json.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v2/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v2/REPORT.txt
 BUNDLE: evidence/generated/development_return_reconstruction_20261014_v2/REPORT.txt
 ================================================================================
 Reconstruction diagnosis and attempted fixes — 2026-10-14
@@ -314,7 +314,7 @@ Research scripts and every attempted output are preserved here. Frozen models,
 original caches and live engine were not modified; no external drive accessed.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt
 BUNDLE: evidence/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt
 ================================================================================
 Invertibility audit — completed 2026-10-13
@@ -354,7 +354,7 @@ Use the original-cohort local candidates to build a separate corrected dataset w
 Reproduction scripts and machine-readable details are in this directory. The feature-only functions are reconstruct.py; validation.py and invariant_validation.py compare against tape ground truth; additional_checks.py covers selected signals, quiet origins and sampling. REPORT.json contains counts, assumptions, limits and next steps.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/label_ablation_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/label_ablation_20261014_v1/REPORT.txt
 ================================================================================
 Zeta matched label comparison — 2026-10-14
@@ -400,7 +400,7 @@ Evidence: RESULTS.json, VERIFICATION.json, MATCHED_DATA.json,
 OLD_LABEL_CONTROL.json, REPRODUCTION.json, POLICY_FROZEN.json, PROTOCOL.json.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt
 BUNDLE: evidence/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt
 ================================================================================
 LOCAL TRAIN / DEVELOPMENT EXECUTION DATA AUDIT — 2026-10-14
@@ -444,7 +444,7 @@ STORAGE
 Current filesystem free space: 21.67 GiB (23.27 GB). Audit artifacts: 54.9 MiB.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt
 ================================================================================
 Matched execution comparison — Old-Label Capped vs Corrected Capped
@@ -468,7 +468,7 @@ Verification: 9986 model prediction fixtures per arm; input digests and ordered 
 Offline assumptions retained: previously exposed Genesis; zero extra feed delay; whole-second arrival ordering; existing token accounts; impact resets at next historical state; unknown separate locked quote treated as zero; no responding order flow or MEV. Daily FX sizes entries, fixed initial FX reports PnL. Results are not measured live profits. No live changes, external-drive reads, retraining or tuning.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_genesis_replay_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_genesis_replay_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/original5000_genesis_replay_20261014_v1/REPORT.txt
 ================================================================================
 Original 5000 versus matched capped models — 2026-10-14
@@ -489,7 +489,7 @@ Thus this is a matched evaluation/selection comparison of existing models, not a
 Offline assumptions unchanged: existing token accounts, zero extra feed latency, whole-second fill placement, impact reset at next historical snapshot, missing locked-fee balance treated as zero, no reactive order flow/MEV. These are simulation results, not live measurements. Genesis already exposed. No external-drive access or live changes.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt
 BUNDLE: evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt
 ================================================================================
 ZETA OFFLINE RESEARCH: ALL COMPLETED SCENARIOS
@@ -586,7 +586,7 @@ liquid_coin_seed27_0.5                              -0.6815     596   47.32    1
 liquid_coin_seed27_0.6                               3.3301     419   50.12    148    0.00795
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/profitability_research_hour_20261014_v1/REPORT.txt
 ================================================================================
 ZETA: WHERE WE ARE AFTER THE OFFLINE RESEARCH PASS
@@ -682,7 +682,7 @@ The highest-value next evidence is verified chronological execution data for tra
 Start with REPORT.txt and RESULTS.png. ALL_RESULTS.txt is the concise complete scenario table; ALL_RESULTS.json points to every exact protocol and trade book. No queued experiments should remain when this pass is marked complete.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt
 ================================================================================
 Matched old-versus-corrected label comparison — screened F1 selection
@@ -710,7 +710,7 @@ This is the capped matched-label experiment, not an old-label Full model. F1-opt
 Evidence: PROTOCOL.json; POLICIES_FROZEN.json; RESULTS.json; VERIFICATION.json; INPUTS.json; run.py.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/screened_precision50_comparison_20261014_v1/REPORT.txt
 ================================================================================
 Screened development precision-floor comparison
@@ -738,7 +738,7 @@ Verification: 9,986 model prediction fixtures per arm, 1,000 local tape/cache ha
 Limitations retained: development reconstruction screen is provisional; Genesis previously exposed; gross-price classification is not net trading profitability; counterfactual execution assumptions unchanged; no live validation.
 
 ================================================================================
-SOURCE: /Users/ibrahim/anon_code/kill_trenches/zeta/generated/wallet_recent_five_20261014_v1/REPORT.txt
+SOURCE: /Users/ibrahim/anon_code/dredgeworks/zeta/generated/wallet_recent_five_20261014_v1/REPORT.txt
 BUNDLE: evidence/generated/wallet_recent_five_20261014_v1/REPORT.txt
 ================================================================================
 Wallet recent-five audit

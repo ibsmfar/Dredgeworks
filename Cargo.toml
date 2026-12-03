@@ -1,5 +1,5 @@
 [package]
-name = "kill-trenches"
+name = "dredgeworks"
 version = "0.1.0"
 edition = "2024"
 description = "Tiered Solana collector for Pump.fun behavioural research"

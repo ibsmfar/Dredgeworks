@@ -4,7 +4,7 @@ Preserved from the former root README during the Dredgeworks documentation
 cleanup. Its dated strategy-status statements are historical; see the current
 root README and final Zeta dossier for the later research outcome.
 
-# Kill Trenches
+# Dredgeworks
 
 > **Current ML direction (2026-09-02):** the supervised LightGBM probability
 > heads and four-minute Entry Evaluation experiment are retired as the central
@@ -71,7 +71,7 @@ Use `launches` for creation transactions only, or `all_pump` when complete platf
 
 4. Stop with `Ctrl-C`. The collector drains its queue and reports inserted and duplicate counts.
 
-Raw records are written to `data/kill_trenches.sqlite`. API keys and collected data are excluded from git.
+Raw records are written to `data/dredgeworks.sqlite`. API keys and collected data are excluded from git.
 
 ## Data schema
 
@@ -159,7 +159,7 @@ first, then point `live` at their active databases:
 
 ```sh
 ./.venv/bin/kt-paper live \
-  --main-db data/kill_trenches.sqlite \
+  --main-db data/dredgeworks.sqlite \
   --watcher-db data/watcher.sqlite \
   --ledger-db data/paper.sqlite \
   --decision-seconds 5 --activity-lookback-seconds 1 \

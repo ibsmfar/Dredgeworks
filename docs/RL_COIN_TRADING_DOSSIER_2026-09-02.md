@@ -1,7 +1,7 @@
 # RL Coin-Trading Dossier
 
 **Prepared:** 2026-09-02  
-**Repository:** `/Users/ibrahim/anon_code/kill_trenches`  
+**Repository:** `/Users/ibrahim/anon_code/dredgeworks`  
 **Status:** authoritative specification; runnable paper-only v1 implemented 2026-09-03 under `rl_trader/` and `src/bin/rl_live_collector/`
 **Scope:** one-coin-at-a-time, long-only, paper/simulated reinforcement learning for Pump.fun post-graduation campaigns  
 
@@ -1306,7 +1306,7 @@ prevents that.
 
 Snapshot checked 2026-09-02 at approximately 23:16 EDT:
 
-- launch agent `com.killtrenches.strategy4-entry-collector` was running;
+- launch agent `com.dredgeworks.strategy4-entry-collector` was running;
 - process `strategy4_live_paper` PID was 79689;
 - current run had started 2026-09-02 05:59 EDT;
 - `data/entry_evaluation_model_v1/live/collector.sqlite` was still updating;

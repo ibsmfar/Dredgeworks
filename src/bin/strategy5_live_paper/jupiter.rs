@@ -26,7 +26,7 @@ impl JupiterClient {
     pub fn new(config: &Config) -> Result<Self> {
         let http = Client::builder()
             .timeout(Duration::from_secs(20))
-            .user_agent("kill-trenches-strategy5-paper/0.1")
+            .user_agent("dredgeworks-strategy5-paper/0.1")
             .build()
             .context("failed to construct HTTP client")?;
         Ok(Self {

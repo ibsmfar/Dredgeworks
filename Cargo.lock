@@ -1059,6 +1059,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
 
 [[package]]
+name = "dredgeworks"
+version = "0.1.0"
+dependencies = [
+ "anchor-lang",
+ "anyhow",
+ "base64 0.22.1",
+ "bs58",
+ "chrono",
+ "dotenvy",
+ "futures-util",
+ "helius-laserstream",
+ "pump-rust-client",
+ "reqwest",
+ "rusqlite",
+ "rustls",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "zstd",
+]
+
+[[package]]
 name = "ecdsa"
 version = "0.16.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1936,33 +1963,6 @@ name = "keccak-const"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57d8d8ce877200136358e0bbff3a77965875db3af755a11e1fa6b1b3e2df13ea"
-
-[[package]]
-name = "kill-trenches"
-version = "0.1.0"
-dependencies = [
- "anchor-lang",
- "anyhow",
- "base64 0.22.1",
- "bs58",
- "chrono",
- "dotenvy",
- "futures-util",
- "helius-laserstream",
- "pump-rust-client",
- "reqwest",
- "rusqlite",
- "rustls",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tokio-tungstenite",
- "tracing",
- "tracing-subscriber",
- "url",
- "zstd",
-]
 
 [[package]]
 name = "laserstream-core-client"

@@ -1,3 +1,0 @@
-[console_scripts]
-kt-paper = killtrenches_analysis.paper:main
-kt-research = killtrenches_analysis.cli:main

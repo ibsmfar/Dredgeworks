@@ -24,7 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Build leakage-safe behavioural clusters from a collector database."
     )
-    parser.add_argument("--database", default="data/kill_trenches.sqlite")
+    parser.add_argument("--database", default="data/dredgeworks.sqlite")
     parser.add_argument("--artifacts", default="analysis/artifacts")
     parser.add_argument("--decision-window", type=int, default=15)
     parser.add_argument("--outcome-window", type=int, default=600)

@@ -38,7 +38,7 @@ def ensure_migrations_table(conn: sqlite3.Connection) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--db", type=Path, default=Path("data/kill_trenches.sqlite"))
+    parser.add_argument("--db", type=Path, default=Path("data/dredgeworks.sqlite"))
     parser.add_argument("--ml-db", type=Path, default=Path("data/ml_universe/universe.sqlite"))
     parser.add_argument("--since-hours", type=float, default=24.0)
     parser.add_argument("--output", type=Path)

@@ -16,7 +16,7 @@ from zeta.research.execution_aware_v2.pool import Pool, buy, sell
 from zeta.research.execution_aware_v2.cash import CashBook
 from zeta.research.execution_aware_v2.protocol import buy_can_fill
 
-ROOT=Path('/Users/ibrahim/anon_code/kill_trenches')
+ROOT=Path('/Users/ibrahim/anon_code/dredgeworks')
 OUT=ROOT/'zeta/generated/genesis_overlap_policy_20261012_v1'
 PARENT=ROOT/'zeta/generated/genesis_snapshot_ticket10_bank1000_20261010_v1/ticket10_bank1000'
 SOURCE=ROOT/'zeta/generated/zeta_unseen_20261004_v1/coins'

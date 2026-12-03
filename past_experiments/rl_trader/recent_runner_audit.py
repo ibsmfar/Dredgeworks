@@ -41,7 +41,7 @@ def request_json(url: str, *, attempts: int = 5) -> Any:
                 url,
                 headers={
                     "Accept": "application/json;version=20230302",
-                    "User-Agent": "kill-trenches-runner-audit/1",
+                    "User-Agent": "dredgeworks-runner-audit/1",
                 },
             )
             with urllib.request.urlopen(request, timeout=30, context=tls) as response:

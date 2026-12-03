@@ -26,7 +26,7 @@ def fetch(start: datetime, end: datetime) -> list[list[float]]:
     })
     request = urllib.request.Request(
         "https://api.exchange.coinbase.com/products/SOL-USD/candles?" + query,
-        headers={"User-Agent": "kill-trenches-sparse-reference/1.0"},
+        headers={"User-Agent": "dredgeworks-sparse-reference/1.0"},
     )
     context = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
     with urllib.request.urlopen(request, timeout=30, context=context) as response:

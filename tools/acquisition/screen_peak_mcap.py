@@ -23,7 +23,7 @@ from ml_db import connect
 
 
 BASE = "https://api.geckoterminal.com/api/v2"
-USER_AGENT = "kill-trenches-ml-universe/0.1"
+USER_AGENT = "dredgeworks-ml-universe/0.1"
 
 
 def parse_dt(value: str) -> datetime:

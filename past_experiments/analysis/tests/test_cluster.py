@@ -1,7 +1,7 @@
 import unittest
 
-from killtrenches_analysis.cluster import cluster_launches
-from killtrenches_analysis.features import FEATURE_COLUMNS
+from dredgeworks_analysis.cluster import cluster_launches
+from dredgeworks_analysis.features import FEATURE_COLUMNS
 
 
 class ClusterTests(unittest.TestCase):

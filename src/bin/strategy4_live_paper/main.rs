@@ -17,7 +17,7 @@ use config::Config;
 use engine::Engine;
 use graduations::{GraduatePool, GraduateTrade, GraduateUpdate};
 use jupiter::JupiterClient;
-use kill_trenches::bundle_fingerprint::{BundleFingerprint, fetch_bundle_fingerprint};
+use dredgeworks::bundle_fingerprint::{BundleFingerprint, fetch_bundle_fingerprint};
 use model::{TokenSnapshot, WindowStats};
 use storage::Storage;
 use tokio::sync::mpsc;

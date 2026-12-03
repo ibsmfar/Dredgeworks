@@ -92,7 +92,7 @@ timings and supervisor status expose progress for a human decision.
 
 ## Launch / resume (only after approval)
 
-From `/Users/ibrahim/anon_code/kill_trenches`, preview without preparing data,
+From `/Users/ibrahim/anon_code/dredgeworks`, preview without preparing data,
 creating a run folder, or training:
 
 ```sh

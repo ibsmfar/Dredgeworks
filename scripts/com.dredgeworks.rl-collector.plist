@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.killtrenches.rl-agent</string>
+    <string>com.dredgeworks.rl-collector</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/ibrahim/anon_code/kill_trenches/scripts/run_rl_live_agent.sh</string>
+        <string>/Users/ibrahim/anon_code/dredgeworks/scripts/run_rl_live_collector.sh</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
@@ -15,8 +15,8 @@
     <key>ThrottleInterval</key>
     <integer>15</integer>
     <key>StandardOutPath</key>
-    <string>/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v1/live/agent.log</string>
+    <string>/Users/ibrahim/anon_code/dredgeworks/data/rl_coin_agent_v1/live/collector.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/ibrahim/anon_code/kill_trenches/data/rl_coin_agent_v1/live/agent.log</string>
+    <string>/Users/ibrahim/anon_code/dredgeworks/data/rl_coin_agent_v1/live/collector.log</string>
 </dict>
 </plist>

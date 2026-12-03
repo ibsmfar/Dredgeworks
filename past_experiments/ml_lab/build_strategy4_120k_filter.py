@@ -34,7 +34,7 @@ DEFAULT_OUTPUT_DB = Path("data/ml_model/strategy4_entry_v1/peak_120k_filter.sqli
 FLOOR_USD = 120_000.0
 PUMPFUN_SUPPLY = 1_000_000_000.0
 GECKO_BASE = "https://api.geckoterminal.com/api/v2"
-USER_AGENT = "kill-trenches-strategy4-120k-filter/1.0"
+USER_AGENT = "dredgeworks-strategy4-120k-filter/1.0"
 
 
 SCHEMA = """

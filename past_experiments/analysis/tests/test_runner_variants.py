@@ -1,8 +1,8 @@
 import unittest
 
-from killtrenches_analysis.harvest_matrix import EnrichedCandidate
-from killtrenches_analysis.paper import Candidate, PaperConfig, PricePoint
-from killtrenches_analysis.runner_variants import Variant, evaluate_variant
+from dredgeworks_analysis.harvest_matrix import EnrichedCandidate
+from dredgeworks_analysis.paper import Candidate, PaperConfig, PricePoint
+from dredgeworks_analysis.runner_variants import Variant, evaluate_variant
 
 
 def row(creator_sells=()):

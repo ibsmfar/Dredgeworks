@@ -2,7 +2,7 @@ use std::path::Path;
 
 use anyhow::{Context, Result};
 use chrono::{DateTime, Utc};
-use kill_trenches::bundle_fingerprint::BundleFingerprint;
+use dredgeworks::bundle_fingerprint::BundleFingerprint;
 use rusqlite::{Connection, OptionalExtension, params};
 
 use crate::{
@@ -1523,7 +1523,7 @@ fn ensure_quarantine_columns(connection: &Connection) -> Result<()> {
 #[cfg(test)]
 mod fingerprint_tests {
     use chrono::Utc;
-    use kill_trenches::bundle_fingerprint::BundleFingerprint;
+    use dredgeworks::bundle_fingerprint::BundleFingerprint;
     use tempfile::NamedTempFile;
 
     use super::Storage;

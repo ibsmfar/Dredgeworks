@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DATABASE = ROOT / "data" / "kill_trenches.sqlite"
+DATABASE = ROOT / "data" / "dredgeworks.sqlite"
 CACHE = ROOT / "data" / "strategy4_control_cache"
 ARTIFACTS = ROOT / "analysis" / "artifacts" / "strategy4_matched_controls"
 SOL = "So11111111111111111111111111111111111111112"

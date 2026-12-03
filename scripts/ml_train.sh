@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /Users/ibrahim/anon_code/kill_trenches
+cd /Users/ibrahim/anon_code/dredgeworks
 
 PYTHON_BIN="python3"
 if [[ -x ".venv/bin/python" ]]; then

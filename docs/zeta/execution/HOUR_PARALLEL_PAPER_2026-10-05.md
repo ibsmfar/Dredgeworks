@@ -3,7 +3,7 @@
 Implemented October 5, 2026. Not yet validated by an hour-long production run.
 
 ```sh
-cd /Users/ibrahim/anon_code/kill_trenches
+cd /Users/ibrahim/anon_code/dredgeworks
 zeta/.venv/bin/python -u -m zeta.execution run --live-pilot --new-session --entry-seconds 3600 --parallel-paper
 ```
 

@@ -2,15 +2,15 @@
 
 set -Eeuo pipefail
 
-REPO="/Users/ibrahim/anon_code/kill_trenches"
+REPO="/Users/ibrahim/anon_code/dredgeworks"
 DATA_DIR="$REPO/data"
 RUN_TAG="${1:-$(date -u +%Y%m%dT%H%M%SZ)}"
 DURATION_SECONDS="${KT_RUN_SECONDS:-18000}"
 CHECK_INTERVAL_SECONDS=15
 WAKE_ADDR="127.0.0.1:9472"
 
-COLLECTOR_BIN="$REPO/target/release/kill-trenches"
-WATCHER_BIN="$REPO/watcher/target/release/kill-trenches-watcher"
+COLLECTOR_BIN="$REPO/target/release/dredgeworks"
+WATCHER_BIN="$REPO/watcher/target/release/dredgeworks-watcher"
 PYTHON_BIN="$REPO/.venv/bin/python"
 WALLETS_FILE="$REPO/watcher/wallets_2cq.txt"
 HISTORY_JSON="$DATA_DIR/deployer_outcomes_seed.json"
@@ -166,7 +166,7 @@ ensure_caffeinate
     export KT_PROMOTION_MULTIPLE_BPS="14000"
     export KT_PROMOTION_DETAIL_SECONDS="15"
     export KT_PAPER_WAKE_ADDR="$WAKE_ADDR"
-    export RUST_LOG="kill_trenches=info"
+    export RUST_LOG="dredgeworks=info"
     exec "$COLLECTOR_BIN"
 ) >>"$COLLECTOR_LOG" 2>&1 &
 COLLECTOR_PID=$!
@@ -177,7 +177,7 @@ COLLECTOR_PID=$!
     export WATCHER_WALLETS_FILE="$WALLETS_FILE"
     export WATCHER_COMMITMENT="processed"
     export KT_PAPER_WAKE_ADDR="$WAKE_ADDR"
-    export RUST_LOG="kill_trenches_watcher=info"
+    export RUST_LOG="dredgeworks_watcher=info"
     exec "$WATCHER_BIN"
 ) >>"$WATCHER_LOG" 2>&1 &
 WATCHER_PID=$!
@@ -204,7 +204,7 @@ fi
 (
     cd "$REPO/analysis"
     export PYTHONUNBUFFERED="1"
-    exec "$PYTHON_BIN" -m killtrenches_analysis.live_strategy1 live \
+    exec "$PYTHON_BIN" -m dredgeworks_analysis.live_strategy1 live \
         --main-db "$MAIN_DB" \
         --watcher-db "$WATCHER_DB" \
         --ledger-db "$LEDGER_DB" \

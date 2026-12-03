@@ -141,7 +141,7 @@ async fn main() -> Result<()> {
     base_config.database_path = args.database.clone();
     let http = Client::builder()
         .timeout(Duration::from_secs(45))
-        .user_agent("kill-trenches-strategy5-replay/0.1")
+        .user_agent("dredgeworks-strategy5-replay/0.1")
         .build()?;
 
     let metadata = fetch_token_metadata(&http, &base_config.api_base, &args.mint).await?;

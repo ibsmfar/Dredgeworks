@@ -227,7 +227,7 @@ async fn run_manager(
 ) -> Result<()> {
     let http = Client::builder()
         .timeout(Duration::from_secs(15))
-        .user_agent("kill-trenches-strategy4-vault-flow/0.1")
+        .user_agent("dredgeworks-strategy4-vault-flow/0.1")
         .build()?;
     let mut desired: HashMap<String, CandidateSpec> = HashMap::new();
     let mut reconnect_delay = Duration::from_secs(1);

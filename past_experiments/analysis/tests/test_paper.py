@@ -1,6 +1,6 @@
 import unittest
 
-from killtrenches_analysis.paper import (
+from dredgeworks_analysis.paper import (
     Candidate,
     PaperConfig,
     PricePoint,

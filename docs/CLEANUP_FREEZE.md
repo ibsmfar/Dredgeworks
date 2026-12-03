@@ -18,7 +18,7 @@ changes, and refused external symlink targets and parent traversal.
 
 ## The concrete decision
 
-Keep `/Users/ibrahim/anon_code/kill_trenches` at its current location. Keep the
+Keep `/Users/ibrahim/anon_code/dredgeworks` at its current location. Keep the
 following layouts in place until their consumers have been deliberately migrated:
 
 | Hold | Why moving it can break function |
@@ -26,7 +26,7 @@ following layouts in place until their consumers have been deliberately migrated
 | `src/`, root `Cargo.toml` and `Cargo.lock` | Rust module paths, `include_str!`/`include!` where used, and Cargo's automatic `src/bin` discovery. |
 | `watcher/src/`, `watcher/Cargo.*` | Separate Rust crate; supervisors expect its executable under `watcher/target/release`. |
 | `ml_pipeline/` | Bare sibling imports such as `from archive_day_shard import ...`; launchers set `PYTHONPATH=ml_pipeline`. |
-| `analysis/killtrenches_analysis/`, `analysis/pyproject.toml` | Package identity and installed `kt-research`/`kt-paper` entry points. |
+| `analysis/dredgeworks_analysis/`, `analysis/pyproject.toml` | Package identity and installed `kt-research`/`kt-paper` entry points. |
 | `rl_trader/`, `alpha/`, `zeta/`, `ml_lab/` | Package imports, `python -m` entry points, sibling imports, and file-relative root discovery. Historical names do not make shared decoders disposable. |
 | `scripts/` | LaunchAgents and shell shortcuts use exact paths; scripts also derive the repository root from their own depth. |
 | `.venv/`, `.venv-ml/`, `.venv-rl/`, `zeta/.venv/` if present | Existing launchers and script shebangs use local interpreter locations. Untracking dependencies is possible without deleting local environments. |
@@ -79,10 +79,10 @@ The audit inspected path references in local LaunchAgent plists and shell startu
 files. It did not change or load/unload them, and their presence does not establish
 that a service is running.
 
-- `com.killtrenches.rl-agent.plist` -> `scripts/run_rl_live_agent.sh`.
-- `com.killtrenches.rl-collector.plist` -> `scripts/run_rl_live_collector.sh`.
-- `com.killtrenches.strategy4-entry-collector.plist` -> `scripts/run_strategy4_entry_collector.sh`.
-- `com.killtrenches.strategy4-shadow.plist` -> `target/release/strategy4_live_paper`
+- `com.dredgeworks.rl-agent.plist` -> `scripts/run_rl_live_agent.sh`.
+- `com.dredgeworks.rl-collector.plist` -> `scripts/run_rl_live_collector.sh`.
+- `com.dredgeworks.strategy4-entry-collector.plist` -> `scripts/run_strategy4_entry_collector.sh`.
+- `com.dredgeworks.strategy4-shadow.plist` -> `target/release/strategy4_live_paper`
   with the repository as its working directory.
 - `.zshrc` contains exact paths to RL status and Strategy 4/5 helper scripts.
 

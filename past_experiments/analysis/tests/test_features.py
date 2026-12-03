@@ -1,6 +1,6 @@
 import unittest
 
-from killtrenches_analysis.features import _trajectory_metrics, launcher_flags
+from dredgeworks_analysis.features import _trajectory_metrics, launcher_flags
 
 
 class FeatureTests(unittest.TestCase):

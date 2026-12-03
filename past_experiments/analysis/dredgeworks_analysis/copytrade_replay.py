@@ -135,7 +135,7 @@ def coinbase_prices(start: int, end: int) -> list[tuple[int, float]]:
     })
     request = urllib.request.Request(
         f"https://api.exchange.coinbase.com/products/SOL-USD/candles?{query}",
-        headers={"User-Agent": "kill-trenches-research/1.0"},
+        headers={"User-Agent": "dredgeworks-research/1.0"},
     )
     with urllib.request.urlopen(
         request, timeout=30, context=ssl.create_default_context(cafile="/etc/ssl/cert.pem")

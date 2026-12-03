@@ -1,522 +1,522 @@
 [
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/POLICIES_FROZEN.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/cap_ablation_20261014_v1/POLICIES_FROZEN.json",
     "bundle_path": "evidence/generated/cap_ablation_20261014_v1/POLICIES_FROZEN.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/cap_ablation_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/cap_ablation_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/cap_ablation_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/cap_ablation_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/cap_ablation_20261014_v1/RESULTS.json",
     "bundle_path": "evidence/generated/cap_ablation_20261014_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1/VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/cap_ablation_20261014_v1/VERIFICATION.json",
     "bundle_path": "evidence/generated/cap_ablation_20261014_v1/VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/causal_replay_checkpoint_20261013_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/causal_replay_checkpoint_20261013_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v2/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v2/PROTOCOL.json",
     "bundle_path": "evidence/generated/causal_replay_checkpoint_20261013_v2/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v2/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v2/SUMMARY.json",
     "bundle_path": "evidence/generated/causal_replay_checkpoint_20261013_v2/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v3/IMPLEMENTATION_VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v3/IMPLEMENTATION_VERIFICATION.json",
     "bundle_path": "evidence/generated/causal_replay_checkpoint_20261013_v3/IMPLEMENTATION_VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v3/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v3/PROTOCOL.json",
     "bundle_path": "evidence/generated/causal_replay_checkpoint_20261013_v3/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v3/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v3/SUMMARY.json",
     "bundle_path": "evidence/generated/causal_replay_checkpoint_20261013_v3/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_genesis_replay_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_genesis_replay_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/corrected_capped_genesis_replay_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/corrected_capped_genesis_replay_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_genesis_replay_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_genesis_replay_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/corrected_capped_genesis_replay_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
     "bundle_path": "evidence/generated/corrected_capped_genesis_replay_20261014_v1/TRADE_SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_loss_attribution_20261014_v1/HOLD_TIMES.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_loss_attribution_20261014_v1/HOLD_TIMES.json",
     "bundle_path": "evidence/generated/corrected_capped_loss_attribution_20261014_v1/HOLD_TIMES.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt",
     "bundle_path": "evidence/generated/corrected_capped_loss_attribution_20261014_v1/METHOD.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_loss_attribution_20261014_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_loss_attribution_20261014_v1/RESULTS.json",
     "bundle_path": "evidence/generated/corrected_capped_loss_attribution_20261014_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/COMPARISON.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/COMPARISON.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/COMPARISON.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PARITY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PARITY.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PARITY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_trade_breakdown_20261014_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_trade_breakdown_20261014_v1/RESULTS.json",
     "bundle_path": "evidence/generated/corrected_capped_precision50_trade_breakdown_20261014_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/COMPARISON.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/COMPARISON.json",
     "bundle_path": "evidence/generated/corrected_capped_stop_path_audit_20261014_v1/COMPARISON.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/corrected_capped_stop_path_audit_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/corrected_capped_stop_path_audit_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_cutoff_development_20261014_v1/F1_POLICY_FROZEN.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_cutoff_development_20261014_v1/F1_POLICY_FROZEN.json",
     "bundle_path": "evidence/generated/corrected_cutoff_development_20261014_v1/F1_POLICY_FROZEN.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_cutoff_development_20261014_v1/F1_RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_cutoff_development_20261014_v1/F1_RESULTS.json",
     "bundle_path": "evidence/generated/corrected_cutoff_development_20261014_v1/F1_RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_cutoff_development_20261014_v1/PROFIT_INPUT_AUDIT.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_cutoff_development_20261014_v1/PROFIT_INPUT_AUDIT.json",
     "bundle_path": "evidence/generated/corrected_cutoff_development_20261014_v1/PROFIT_INPUT_AUDIT.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_cutoff_development_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_cutoff_development_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/corrected_cutoff_development_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_label_stability_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_label_stability_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/development_label_stability_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_label_stability_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_label_stability_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/development_label_stability_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_label_stability_20261014_v1/TOP4_SAVED_MCAP_OBSERVATIONS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_label_stability_20261014_v1/TOP4_SAVED_MCAP_OBSERVATIONS.json",
     "bundle_path": "evidence/generated/development_label_stability_20261014_v1/TOP4_SAVED_MCAP_OBSERVATIONS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v1/QUARANTINE.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v1/QUARANTINE.json",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v1/QUARANTINE.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v2/PROTOCOL.json",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v2/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2/QUARANTINE.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v2/QUARANTINE.json",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v2/QUARANTINE.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v2/REPORT.txt",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v2/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v2/SUMMARY.json",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v2/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2/VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v2/VERIFICATION.json",
     "bundle_path": "evidence/generated/development_quality_partition_20261014_v2/VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/development_return_reconstruction_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/development_return_reconstruction_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v2/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v2/REPORT.txt",
     "bundle_path": "evidence/generated/development_return_reconstruction_20261014_v2/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v2/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v2/SUMMARY.json",
     "bundle_path": "evidence/generated/development_return_reconstruction_20261014_v2/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_causal_price_barriers_20261013_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_causal_price_barriers_20261013_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/genesis_causal_price_barriers_20261013_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_causal_price_barriers_20261013_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_causal_price_barriers_20261013_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/genesis_causal_price_barriers_20261013_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_causal_price_preflight_20261013_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_causal_price_preflight_20261013_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/genesis_causal_price_preflight_20261013_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_causal_price_preflight_20261013_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_causal_price_preflight_20261013_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/genesis_causal_price_preflight_20261013_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_devrate_sensitivity_20261013_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/genesis_devrate_sensitivity_20261013_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_devrate_sensitivity_20261013_v1/RESULTS.json",
     "bundle_path": "evidence/generated/genesis_devrate_sensitivity_20261013_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_label_return_gap_20261013_v1/VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_label_return_gap_20261013_v1/VERIFICATION.json",
     "bundle_path": "evidence/generated/genesis_label_return_gap_20261013_v1/VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/genesis_postswap_label_audit_20261013_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1/REPORT.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_postswap_label_audit_20261013_v1/REPORT.json",
     "bundle_path": "evidence/generated/genesis_postswap_label_audit_20261013_v1/REPORT.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt",
     "bundle_path": "evidence/generated/invertibility_audit_20261013_v1/AUDIT_REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/invertibility_audit_20261013_v1/REPORT.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/invertibility_audit_20261013_v1/REPORT.json",
     "bundle_path": "evidence/generated/invertibility_audit_20261013_v1/REPORT.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/MODEL_NAMES.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/label_ablation_20261014_v1/MODEL_NAMES.json",
     "bundle_path": "evidence/generated/label_ablation_20261014_v1/MODEL_NAMES.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/label_ablation_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/label_ablation_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/label_ablation_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/label_ablation_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/label_ablation_20261014_v1/RESULTS.json",
     "bundle_path": "evidence/generated/label_ablation_20261014_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1/VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/label_ablation_20261014_v1/VERIFICATION.json",
     "bundle_path": "evidence/generated/label_ablation_20261014_v1/VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/FEATURE_INVERSION_VS_RAW.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/FEATURE_INVERSION_VS_RAW.json",
     "bundle_path": "evidence/generated/local_train_dev_execution_audit_20261014_v3/FEATURE_INVERSION_VS_RAW.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/FEE_SCHEMA_SAMPLE.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/FEE_SCHEMA_SAMPLE.json",
     "bundle_path": "evidence/generated/local_train_dev_execution_audit_20261014_v3/FEE_SCHEMA_SAMPLE.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt",
     "bundle_path": "evidence/generated/local_train_dev_execution_audit_20261014_v3/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/SCREENED_BENCHMARK.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/SCREENED_BENCHMARK.json",
     "bundle_path": "evidence/generated/local_train_dev_execution_audit_20261014_v3/SCREENED_BENCHMARK.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/SCREENING.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/SCREENING.json",
     "bundle_path": "evidence/generated/local_train_dev_execution_audit_20261014_v3/SCREENING.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/SUMMARY.json",
     "bundle_path": "evidence/generated/local_train_dev_execution_audit_20261014_v3/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3/protocol.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3/protocol.json",
     "bundle_path": "evidence/generated/local_train_dev_execution_audit_20261014_v3/protocol.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_genesis_replay_20261014_v1/MATCHED_COMPARISON.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_genesis_replay_20261014_v1/MATCHED_COMPARISON.json",
     "bundle_path": "evidence/generated/old_label_capped_genesis_replay_20261014_v1/MATCHED_COMPARISON.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_genesis_replay_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_genesis_replay_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/old_label_capped_genesis_replay_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/old_label_capped_genesis_replay_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_genesis_replay_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_genesis_replay_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/old_label_capped_genesis_replay_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json",
     "bundle_path": "evidence/generated/old_label_capped_precision50_genesis_replay_20261014_v1/TRADE_SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_genesis_replay_20261014_v1/COMPARISON.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_genesis_replay_20261014_v1/COMPARISON.json",
     "bundle_path": "evidence/generated/original5000_genesis_replay_20261014_v1/COMPARISON.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_genesis_replay_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_genesis_replay_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/original5000_genesis_replay_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_genesis_replay_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_genesis_replay_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/original5000_genesis_replay_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_genesis_replay_20261014_v1/SUMMARY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_genesis_replay_20261014_v1/SUMMARY.json",
     "bundle_path": "evidence/generated/original5000_genesis_replay_20261014_v1/SUMMARY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_screened_f1_20261014_v1/CLASSIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_screened_f1_20261014_v1/CLASSIFICATION.json",
     "bundle_path": "evidence/generated/original5000_screened_f1_20261014_v1/CLASSIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_screened_f1_20261014_v1/POLICIES_FROZEN.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_screened_f1_20261014_v1/POLICIES_FROZEN.json",
     "bundle_path": "evidence/generated/original5000_screened_f1_20261014_v1/POLICIES_FROZEN.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_screened_f1_20261014_v1/TRAINING_DIFFERENCES.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_screened_f1_20261014_v1/TRAINING_DIFFERENCES.json",
     "bundle_path": "evidence/generated/original5000_screened_f1_20261014_v1/TRAINING_DIFFERENCES.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/ADMISSION_FINDINGS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/ADMISSION_FINDINGS.json",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/ADMISSION_FINDINGS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.json",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/ALL_RESULTS.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/FEE_ACCOUNTING.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/FEE_ACCOUNTING.json",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/FEE_ACCOUNTING.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/FINAL_VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/FINAL_VERIFICATION.json",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/FINAL_VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/MODEL_REGISTRY.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/MODEL_REGISTRY.json",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/MODEL_REGISTRY.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1/TEST_SET_REUSE_AUDIT.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1/TEST_SET_REUSE_AUDIT.json",
     "bundle_path": "evidence/generated/profitability_research_hour_20261014_v1/TEST_SET_REUSE_AUDIT.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/relabel_local_availability_20261013_v1/REPORT.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/relabel_local_availability_20261013_v1/REPORT.json",
     "bundle_path": "evidence/generated/relabel_local_availability_20261013_v1/REPORT.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_development_metrics_20261014_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_development_metrics_20261014_v1/RESULTS.json",
     "bundle_path": "evidence/generated/screened_development_metrics_20261014_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1/POLICIES_FROZEN.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_matched_label_comparison_20261014_v1/POLICIES_FROZEN.json",
     "bundle_path": "evidence/generated/screened_matched_label_comparison_20261014_v1/POLICIES_FROZEN.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_matched_label_comparison_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/screened_matched_label_comparison_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/screened_matched_label_comparison_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_matched_label_comparison_20261014_v1/RESULTS.json",
     "bundle_path": "evidence/generated/screened_matched_label_comparison_20261014_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1/VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_matched_label_comparison_20261014_v1/VERIFICATION.json",
     "bundle_path": "evidence/generated/screened_matched_label_comparison_20261014_v1/VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/COMPARISON.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1/COMPARISON.json",
     "bundle_path": "evidence/generated/screened_precision50_comparison_20261014_v1/COMPARISON.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/POLICIES_FROZEN.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1/POLICIES_FROZEN.json",
     "bundle_path": "evidence/generated/screened_precision50_comparison_20261014_v1/POLICIES_FROZEN.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/PROTOCOL.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1/PROTOCOL.json",
     "bundle_path": "evidence/generated/screened_precision50_comparison_20261014_v1/PROTOCOL.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/screened_precision50_comparison_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/RESULTS.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1/RESULTS.json",
     "bundle_path": "evidence/generated/screened_precision50_comparison_20261014_v1/RESULTS.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1/VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1/VERIFICATION.json",
     "bundle_path": "evidence/generated/screened_precision50_comparison_20261014_v1/VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/wallet_recent_five_20261014_v1/REPORT.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/wallet_recent_five_20261014_v1/REPORT.txt",
     "bundle_path": "evidence/generated/wallet_recent_five_20261014_v1/REPORT.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/wallet_recent_five_20261014_v1/summary.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/wallet_recent_five_20261014_v1/summary.json",
     "bundle_path": "evidence/generated/wallet_recent_five_20261014_v1/summary.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/motivations.txt",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/motivations.txt",
     "bundle_path": "evidence/motivations.txt"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/AGENTS.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/AGENTS.md",
     "bundle_path": "evidence/AGENTS.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/README.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/README.md",
     "bundle_path": "evidence/README.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/research/FROZEN_CURRENT.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/research/FROZEN_CURRENT.json",
     "bundle_path": "evidence/research/FROZEN_CURRENT.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/research/LIVE_PILOT_PLAN_2026-10-05.md",
     "bundle_path": "evidence/research/LIVE_PILOT_PLAN_2026-10-05.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/execution/README.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/execution/README.md",
     "bundle_path": "evidence/execution/README.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/research/causal_replay/README.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/research/causal_replay/README.md",
     "bundle_path": "evidence/research/causal_replay/README.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/zeta_scale_20261003_v1/protocol.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/zeta_scale_20261003_v1/protocol.json",
     "bundle_path": "evidence/generated/zeta_scale_20261003_v1/protocol.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/00_START_HERE.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/00_START_HERE.md",
     "bundle_path": "historical/20261013_full_context/00_START_HERE.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/01_RESEARCH_AND_MODEL_HISTORY.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/01_RESEARCH_AND_MODEL_HISTORY.md",
     "bundle_path": "historical/20261013_full_context/01_RESEARCH_AND_MODEL_HISTORY.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/02_SIMULATION_FEES_AND_EXPERIMENTS.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/02_SIMULATION_FEES_AND_EXPERIMENTS.md",
     "bundle_path": "historical/20261013_full_context/02_SIMULATION_FEES_AND_EXPERIMENTS.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/03_STORAGE_AND_MAC_INCIDENT.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/03_STORAGE_AND_MAC_INCIDENT.md",
     "bundle_path": "historical/20261013_full_context/03_STORAGE_AND_MAC_INCIDENT.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md",
     "bundle_path": "historical/20261013_full_context/04_TARGET_AUDIT_AND_RETRAINING_BLOCKER.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md",
     "bundle_path": "historical/20261013_full_context/05_ARTIFACTS_AND_EXPERIMENT_LEDGER.md"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/ARTIFACT_INDEX.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/ARTIFACT_INDEX.json",
     "bundle_path": "historical/20261013_full_context/ARTIFACT_INDEX.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/EXPERIMENT_LEDGER.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/EXPERIMENT_LEDGER.json",
     "bundle_path": "historical/20261013_full_context/EXPERIMENT_LEDGER.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/MANIFEST.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/MANIFEST.json",
     "bundle_path": "historical/20261013_full_context/MANIFEST.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/PROCESS_OBSERVATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/PROCESS_OBSERVATION.json",
     "bundle_path": "historical/20261013_full_context/PROCESS_OBSERVATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/20261013_full_context/VERIFICATION.json",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/20261013_full_context/VERIFICATION.json",
     "bundle_path": "historical/20261013_full_context/VERIFICATION.json"
   },
   {
-    "source": "/Users/ibrahim/anon_code/kill_trenches/zeta/handoff/Zeta_full_handoff_20261013.zip",
+    "source": "/Users/ibrahim/anon_code/dredgeworks/zeta/handoff/Zeta_full_handoff_20261013.zip",
     "bundle_path": "historical/Zeta_full_handoff_20261013.zip"
   }
 ]

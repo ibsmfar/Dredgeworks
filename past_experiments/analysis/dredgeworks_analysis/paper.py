@@ -1091,7 +1091,7 @@ def report(ledger_db: Path, run_id: str | None) -> dict[str, object]:
 
 
 def _add_common_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--main-db", type=Path, default=Path("data/kill_trenches.sqlite"))
+    parser.add_argument("--main-db", type=Path, default=Path("data/dredgeworks.sqlite"))
     parser.add_argument("--watcher-db", type=Path, default=Path("data/watcher.sqlite"))
     parser.add_argument("--ledger-db", type=Path, default=Path("data/paper.sqlite"))
     parser.add_argument("--target-wallet", default=DEFAULT_WALLET)

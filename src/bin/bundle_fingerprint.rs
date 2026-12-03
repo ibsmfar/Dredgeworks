@@ -1,7 +1,7 @@
 use std::{env, time::Duration};
 
 use anyhow::{Context, Result, bail};
-use kill_trenches::bundle_fingerprint::{
+use dredgeworks::bundle_fingerprint::{
     fetch_bundle_fingerprint, fetch_initial_bundle_fingerprint,
 };
 use reqwest::Client;

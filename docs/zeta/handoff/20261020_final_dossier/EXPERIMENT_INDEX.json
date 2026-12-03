@@ -1,7 +1,7 @@
 [
   {
     "experiment": "cap_ablation_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/cap_ablation_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/cap_ablation_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/cap_ablation_20261014_v1/COHORT.json",
@@ -83,7 +83,7 @@
   },
   {
     "experiment": "causal_replay_checkpoint_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/causal_replay_checkpoint_20261013_v1/COMPLETE.json",
@@ -153,7 +153,7 @@
   },
   {
     "experiment": "causal_replay_checkpoint_20261013_v2",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v2",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v2",
     "files": [
       {
         "relative_path": "zeta/generated/causal_replay_checkpoint_20261013_v2/COMPLETE.json",
@@ -239,7 +239,7 @@
   },
   {
     "experiment": "causal_replay_checkpoint_20261013_v3",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/causal_replay_checkpoint_20261013_v3",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/causal_replay_checkpoint_20261013_v3",
     "files": [
       {
         "relative_path": "zeta/generated/causal_replay_checkpoint_20261013_v3/COMPLETE.json",
@@ -381,7 +381,7 @@
   },
   {
     "experiment": "corrected_capped_genesis_replay_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_genesis_replay_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_genesis_replay_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/corrected_capped_genesis_replay_20261014_v1/ARITHMETIC_AUDIT.json",
@@ -463,7 +463,7 @@
   },
   {
     "experiment": "corrected_capped_loss_attribution_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_loss_attribution_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_loss_attribution_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/corrected_capped_loss_attribution_20261014_v1/HOLD_TIMES.json",
@@ -489,7 +489,7 @@
   },
   {
     "experiment": "corrected_capped_precision50_genesis_replay_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/corrected_capped_precision50_genesis_replay_20261014_v1/ARITHMETIC_AUDIT.json",
@@ -567,7 +567,7 @@
   },
   {
     "experiment": "corrected_capped_precision50_liq500_genesis_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/corrected_capped_precision50_liq500_genesis_20261014_v1/ARITHMETIC_AUDIT.json",
@@ -649,7 +649,7 @@
   },
   {
     "experiment": "corrected_capped_precision50_trade_breakdown_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_precision50_trade_breakdown_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_precision50_trade_breakdown_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/corrected_capped_precision50_trade_breakdown_20261014_v1/COIN_METADATA.json",
@@ -675,7 +675,7 @@
   },
   {
     "experiment": "corrected_capped_stop_path_audit_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_capped_stop_path_audit_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_capped_stop_path_audit_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/corrected_capped_stop_path_audit_20261014_v1/AUDIT_-0.05.json",
@@ -801,7 +801,7 @@
   },
   {
     "experiment": "corrected_cutoff_development_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/corrected_cutoff_development_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/corrected_cutoff_development_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/corrected_cutoff_development_20261014_v1/F1_POLICY_FROZEN.json",
@@ -855,7 +855,7 @@
   },
   {
     "experiment": "development_label_stability_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_label_stability_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_label_stability_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/development_label_stability_20261014_v1/COINS.json",
@@ -897,7 +897,7 @@
   },
   {
     "experiment": "development_quality_partition_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/development_quality_partition_20261014_v1/COINS.json",
@@ -939,7 +939,7 @@
   },
   {
     "experiment": "development_quality_partition_20261014_v2",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_quality_partition_20261014_v2",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_quality_partition_20261014_v2",
     "files": [
       {
         "relative_path": "zeta/generated/development_quality_partition_20261014_v2/COINS.json",
@@ -997,7 +997,7 @@
   },
   {
     "experiment": "development_return_reconstruction_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/development_return_reconstruction_20261014_v1/LEGACY_FILL_VALIDATION.json",
@@ -1023,7 +1023,7 @@
   },
   {
     "experiment": "development_return_reconstruction_20261014_v2",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/development_return_reconstruction_20261014_v2",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/development_return_reconstruction_20261014_v2",
     "files": [
       {
         "relative_path": "zeta/generated/development_return_reconstruction_20261014_v2/CONSTRAINED_VALIDATION.json",
@@ -1097,7 +1097,7 @@
   },
   {
     "experiment": "genesis_causal_price_barriers_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_causal_price_barriers_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_causal_price_barriers_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/genesis_causal_price_barriers_20261013_v1/COMPLETE.json",
@@ -1171,7 +1171,7 @@
   },
   {
     "experiment": "genesis_causal_price_preflight_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_causal_price_preflight_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_causal_price_preflight_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/genesis_causal_price_preflight_20261013_v1/COMPLETE.json",
@@ -1245,7 +1245,7 @@
   },
   {
     "experiment": "genesis_devrate_sensitivity_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_devrate_sensitivity_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_devrate_sensitivity_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/genesis_devrate_sensitivity_20261013_v1/COMPLETE.json",
@@ -1659,7 +1659,7 @@
   },
   {
     "experiment": "genesis_label_return_gap_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_label_return_gap_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_label_return_gap_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/genesis_label_return_gap_20261013_v1/Comparison.html",
@@ -1693,7 +1693,7 @@
   },
   {
     "experiment": "genesis_postswap_label_audit_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/genesis_postswap_label_audit_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/genesis_postswap_label_audit_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/genesis_postswap_label_audit_20261013_v1/Audit.html",
@@ -5743,7 +5743,7 @@
   },
   {
     "experiment": "invertibility_audit_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/invertibility_audit_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/invertibility_audit_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/invertibility_audit_20261013_v1/ADDITIONAL_CHECKS.json",
@@ -13957,7 +13957,7 @@
   },
   {
     "experiment": "label_ablation_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/label_ablation_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/label_ablation_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/label_ablation_20261014_v1/COHORT.json",
@@ -14039,7 +14039,7 @@
   },
   {
     "experiment": "local_train_dev_execution_audit_20261014_v3",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/local_train_dev_execution_audit_20261014_v3",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/local_train_dev_execution_audit_20261014_v3",
     "files": [
       {
         "relative_path": "zeta/generated/local_train_dev_execution_audit_20261014_v3/COMPLETE.json",
@@ -20929,7 +20929,7 @@
   },
   {
     "experiment": "old_label_capped_genesis_replay_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_genesis_replay_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_genesis_replay_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/old_label_capped_genesis_replay_20261014_v1/ARITHMETIC_AUDIT.json",
@@ -21011,7 +21011,7 @@
   },
   {
     "experiment": "old_label_capped_precision50_genesis_replay_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/old_label_capped_precision50_genesis_replay_20261014_v1/ARITHMETIC_AUDIT.json",
@@ -21089,7 +21089,7 @@
   },
   {
     "experiment": "original5000_genesis_replay_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_genesis_replay_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_genesis_replay_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/original5000_genesis_replay_20261014_v1/ARITHMETIC_AUDIT.json",
@@ -21171,7 +21171,7 @@
   },
   {
     "experiment": "original5000_screened_f1_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/original5000_screened_f1_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/original5000_screened_f1_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/original5000_screened_f1_20261014_v1/CLASSIFICATION.json",
@@ -21213,7 +21213,7 @@
   },
   {
     "experiment": "profitability_research_hour_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/profitability_research_hour_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/profitability_research_hour_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/profitability_research_hour_20261014_v1/ADDITIONAL_LOCAL_DATA_CHECK.json",
@@ -24547,7 +24547,7 @@
   },
   {
     "experiment": "relabel_local_availability_20261013_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/relabel_local_availability_20261013_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/relabel_local_availability_20261013_v1",
     "files": [
       {
         "relative_path": "zeta/generated/relabel_local_availability_20261013_v1/INVENTORY.json",
@@ -24569,7 +24569,7 @@
   },
   {
     "experiment": "screened_development_metrics_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_development_metrics_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_development_metrics_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/screened_development_metrics_20261014_v1/RESULTS.json",
@@ -24579,7 +24579,7 @@
   },
   {
     "experiment": "screened_matched_label_comparison_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_matched_label_comparison_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_matched_label_comparison_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/screened_matched_label_comparison_20261014_v1/INPUTS.json",
@@ -24617,7 +24617,7 @@
   },
   {
     "experiment": "screened_precision50_comparison_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/screened_precision50_comparison_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/screened_precision50_comparison_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/screened_precision50_comparison_20261014_v1/COMPARISON.json",
@@ -24671,7 +24671,7 @@
   },
   {
     "experiment": "wallet_recent_five_20261014_v1",
-    "directory": "/Users/ibrahim/anon_code/kill_trenches/zeta/generated/wallet_recent_five_20261014_v1",
+    "directory": "/Users/ibrahim/anon_code/dredgeworks/zeta/generated/wallet_recent_five_20261014_v1",
     "files": [
       {
         "relative_path": "zeta/generated/wallet_recent_five_20261014_v1/26xp31hd14TSM8EQSCx7BdD5hG8132WBrpfCze117KCTL5cpYasjGHxXTojufWypmVVfQRcrd7XJQ6Kw4JjpcGGd.json",

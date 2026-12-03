@@ -185,13 +185,13 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
     }
 
     let mut buys = Vec::new();
-    let mut expected_index = creation_index;
     let mut bundle_sequence_complete = false;
-    for transaction in transactions
-        .iter()
-        .skip(creation_position)
-        .take(MAX_BUNDLE_TRANSACTIONS)
-    {
+    for (expected_index, transaction) in (creation_index..).zip(
+        transactions
+            .iter()
+            .skip(creation_position)
+            .take(MAX_BUNDLE_TRANSACTIONS),
+    ) {
         if u64_field(transaction, "slot")? != creation_slot {
             bundle_sequence_complete = true;
             break;
@@ -220,7 +220,6 @@ fn analyze_launch_transactions(mint: &str, response: &Value) -> Result<LaunchAna
                 is_creation_transaction: is_creation,
             });
         }
-        expected_index += 1;
     }
 
     let bundled_tokens = buys.iter().map(|buy| buy.tokens_received).sum::<f64>();
